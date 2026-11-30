@@ -304,11 +304,7 @@
           {
             "ServiceAccountAuth": []
           }
-        ],
-        "x-release-stage": "closed-beta",
-        "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>"
-        }
+        ]
       },
       "post": {
         "operationId": "create_project_data_definition",
@@ -439,9 +435,8 @@
           "Owner",
           "Admin"
         ],
-        "x-release-stage": "closed-beta",
         "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>\n\n<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge> <Badge size=\"sm\">Admin</Badge></p>\n  </div>\n</div>"
+          "content": "<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge> <Badge size=\"sm\">Admin</Badge></p>\n  </div>\n</div>"
         }
       }
     },
@@ -505,9 +500,8 @@
         "x-roles": [
           "Owner"
         ],
-        "x-release-stage": "closed-beta",
         "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>\n\n<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">merge_events_properties</Badge> <Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge></p>\n  </div>\n</div>"
+          "content": "<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">merge_events_properties</Badge> <Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge></p>\n  </div>\n</div>"
         }
       }
     },
@@ -571,9 +565,8 @@
         "x-roles": [
           "Owner"
         ],
-        "x-release-stage": "closed-beta",
         "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>\n\n<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">merge_events_properties</Badge> <Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge></p>\n  </div>\n</div>"
+          "content": "<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">merge_events_properties</Badge> <Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge></p>\n  </div>\n</div>"
         }
       }
     },
@@ -660,11 +653,7 @@
           {
             "ServiceAccountAuth": []
           }
-        ],
-        "x-release-stage": "closed-beta",
-        "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>"
-        }
+        ]
       },
       "delete": {
         "operationId": "delete_project_data_definition",
@@ -713,11 +702,7 @@
           {
             "ServiceAccountAuth": []
           }
-        ],
-        "x-release-stage": "closed-beta",
-        "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>"
-        }
+        ]
       },
       "patch": {
         "operationId": "patch_project_data_definition",
@@ -811,11 +796,7 @@
           {
             "ServiceAccountAuth": []
           }
-        ],
-        "x-release-stage": "closed-beta",
-        "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>"
-        }
+        ]
       }
     },
     "/v1/projects/{project_id}/data-definition-tags": {
@@ -921,11 +902,7 @@
           {
             "ServiceAccountAuth": []
           }
-        ],
-        "x-release-stage": "closed-beta",
-        "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>"
-        }
+        ]
       },
       "post": {
         "operationId": "create_project_data_definition_tag",
@@ -986,9 +963,8 @@
           "Owner",
           "Admin"
         ],
-        "x-release-stage": "closed-beta",
         "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>\n\n<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge> <Badge size=\"sm\">Admin</Badge></p>\n  </div>\n</div>"
+          "content": "<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge> <Badge size=\"sm\">Admin</Badge></p>\n  </div>\n</div>"
         }
       }
     },
@@ -1040,11 +1016,7 @@
           {
             "ServiceAccountAuth": []
           }
-        ],
-        "x-release-stage": "closed-beta",
-        "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>"
-        }
+        ]
       },
       "patch": {
         "operationId": "rename_project_data_definition_tag",
@@ -1111,9 +1083,8 @@
           "Owner",
           "Admin"
         ],
-        "x-release-stage": "closed-beta",
         "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>\n\n<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge> <Badge size=\"sm\">Admin</Badge></p>\n  </div>\n</div>"
+          "content": "<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge> <Badge size=\"sm\">Admin</Badge></p>\n  </div>\n</div>"
         }
       },
       "delete": {
@@ -1171,9 +1142,8 @@
           "Owner",
           "Admin"
         ],
-        "x-release-stage": "closed-beta",
         "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>\n\n<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge> <Badge size=\"sm\">Admin</Badge></p>\n  </div>\n</div>"
+          "content": "<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge> <Badge size=\"sm\">Admin</Badge></p>\n  </div>\n</div>"
         }
       }
     },
@@ -1461,11 +1431,7 @@
           {
             "ServiceAccountAuth": []
           }
-        ],
-        "x-release-stage": "closed-beta",
-        "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>"
-        }
+        ]
       },
       "post": {
         "operationId": "create_workspace_data_definition",
@@ -1596,9 +1562,8 @@
           "Owner",
           "Admin"
         ],
-        "x-release-stage": "closed-beta",
         "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>\n\n<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge> <Badge size=\"sm\">Admin</Badge></p>\n  </div>\n</div>"
+          "content": "<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge> <Badge size=\"sm\">Admin</Badge></p>\n  </div>\n</div>"
         }
       }
     },
@@ -1662,9 +1627,8 @@
         "x-roles": [
           "Owner"
         ],
-        "x-release-stage": "closed-beta",
         "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>\n\n<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">merge_events_properties</Badge> <Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge></p>\n  </div>\n</div>"
+          "content": "<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">merge_events_properties</Badge> <Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge></p>\n  </div>\n</div>"
         }
       }
     },
@@ -1728,9 +1692,8 @@
         "x-roles": [
           "Owner"
         ],
-        "x-release-stage": "closed-beta",
         "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>\n\n<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">merge_events_properties</Badge> <Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge></p>\n  </div>\n</div>"
+          "content": "<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">merge_events_properties</Badge> <Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge></p>\n  </div>\n</div>"
         }
       }
     },
@@ -1817,11 +1780,7 @@
           {
             "ServiceAccountAuth": []
           }
-        ],
-        "x-release-stage": "closed-beta",
-        "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>"
-        }
+        ]
       },
       "delete": {
         "operationId": "delete_workspace_data_definition",
@@ -1870,11 +1829,7 @@
           {
             "ServiceAccountAuth": []
           }
-        ],
-        "x-release-stage": "closed-beta",
-        "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>"
-        }
+        ]
       },
       "patch": {
         "operationId": "patch_workspace_data_definition",
@@ -1968,11 +1923,7 @@
           {
             "ServiceAccountAuth": []
           }
-        ],
-        "x-release-stage": "closed-beta",
-        "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>"
-        }
+        ]
       }
     },
     "/v1/workspaces/{workspace_id}/data-definition-tags": {
@@ -2078,11 +2029,7 @@
           {
             "ServiceAccountAuth": []
           }
-        ],
-        "x-release-stage": "closed-beta",
-        "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>"
-        }
+        ]
       },
       "post": {
         "operationId": "create_workspace_data_definition_tag",
@@ -2143,9 +2090,8 @@
           "Owner",
           "Admin"
         ],
-        "x-release-stage": "closed-beta",
         "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>\n\n<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge> <Badge size=\"sm\">Admin</Badge></p>\n  </div>\n</div>"
+          "content": "<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge> <Badge size=\"sm\">Admin</Badge></p>\n  </div>\n</div>"
         }
       }
     },
@@ -2197,11 +2143,7 @@
           {
             "ServiceAccountAuth": []
           }
-        ],
-        "x-release-stage": "closed-beta",
-        "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>"
-        }
+        ]
       },
       "patch": {
         "operationId": "rename_workspace_data_definition_tag",
@@ -2268,9 +2210,8 @@
           "Owner",
           "Admin"
         ],
-        "x-release-stage": "closed-beta",
         "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>\n\n<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge> <Badge size=\"sm\">Admin</Badge></p>\n  </div>\n</div>"
+          "content": "<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge> <Badge size=\"sm\">Admin</Badge></p>\n  </div>\n</div>"
         }
       },
       "delete": {
@@ -2328,9 +2269,8 @@
           "Owner",
           "Admin"
         ],
-        "x-release-stage": "closed-beta",
         "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>\n\n<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge> <Badge size=\"sm\">Admin</Badge></p>\n  </div>\n</div>"
+          "content": "<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge> <Badge size=\"sm\">Admin</Badge></p>\n  </div>\n</div>"
         }
       }
     },
@@ -2476,6 +2416,66 @@
           }
         },
         "title": "CursorPaginationResponse",
+        "type": "object"
+      },
+      "ServiceAccountActorSummary": {
+        "properties": {
+          "type": {
+            "const": "service_account",
+            "description": "The actor is a service account.",
+            "title": "Type",
+            "type": "string"
+          },
+          "id": {
+            "description": "The service account's user ID.",
+            "title": "Id",
+            "type": "string"
+          },
+          "display_name": {
+            "description": "The service account's username.",
+            "title": "Display Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "display_name"
+        ],
+        "title": "ServiceAccountActorSummary",
+        "type": "object"
+      },
+      "UserActorSummary": {
+        "properties": {
+          "type": {
+            "const": "user",
+            "description": "The actor is a person.",
+            "title": "Type",
+            "type": "string"
+          },
+          "id": {
+            "description": "The actor's user ID.",
+            "title": "Id",
+            "type": "string"
+          },
+          "display_name": {
+            "description": "The actor's full name, or email when no name is set.",
+            "title": "Display Name",
+            "type": "string"
+          },
+          "email": {
+            "description": "The actor's email address.",
+            "title": "Email",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "display_name",
+          "email"
+        ],
+        "title": "UserActorSummary",
         "type": "object"
       },
       "AuditLog": {
@@ -3002,13 +3002,28 @@
           "last_verified_by": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/DataDefinitionVerifier"
+                "discriminator": {
+                  "mapping": {
+                    "service_account": "#/components/schemas/ServiceAccountActorSummary",
+                    "user": "#/components/schemas/UserActorSummary"
+                  },
+                  "propertyName": "type"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/UserActorSummary"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ServiceAccountActorSummary"
+                  }
+                ]
               },
               {
                 "type": "null"
               }
             ],
-            "description": "Who last verified the definition."
+            "description": "Who last verified the definition. Null if it was never verified or the verifier is no longer in the organization.",
+            "title": "Last Verified By"
           },
           "type": {
             "const": "behavior",
@@ -3304,13 +3319,28 @@
           "last_verified_by": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/DataDefinitionVerifier"
+                "discriminator": {
+                  "mapping": {
+                    "service_account": "#/components/schemas/ServiceAccountActorSummary",
+                    "user": "#/components/schemas/UserActorSummary"
+                  },
+                  "propertyName": "type"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/UserActorSummary"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ServiceAccountActorSummary"
+                  }
+                ]
               },
               {
                 "type": "null"
               }
             ],
-            "description": "Who last verified the definition."
+            "description": "Who last verified the definition. Null if it was never verified or the verifier is no longer in the organization.",
+            "title": "Last Verified By"
           },
           "type": {
             "const": "cohort",
@@ -3852,13 +3882,28 @@
           "last_verified_by": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/DataDefinitionVerifier"
+                "discriminator": {
+                  "mapping": {
+                    "service_account": "#/components/schemas/ServiceAccountActorSummary",
+                    "user": "#/components/schemas/UserActorSummary"
+                  },
+                  "propertyName": "type"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/UserActorSummary"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ServiceAccountActorSummary"
+                  }
+                ]
               },
               {
                 "type": "null"
               }
             ],
-            "description": "Who last verified the definition."
+            "description": "Who last verified the definition. Null if it was never verified or the verifier is no longer in the organization.",
+            "title": "Last Verified By"
           },
           "hidden": {
             "description": "Whether the definition is hidden in the UI.",
@@ -4224,38 +4269,6 @@
         "title": "DataDefinitionSummary",
         "type": "object"
       },
-      "DataDefinitionVerifier": {
-        "properties": {
-          "type": {
-            "$ref": "#/components/schemas/OwnerType",
-            "description": "Whether the verifier is a user or a team."
-          },
-          "id": {
-            "description": "The verifier's user or team ID.",
-            "title": "Id",
-            "type": "string"
-          },
-          "display_name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The verifier's name.",
-            "title": "Display Name"
-          }
-        },
-        "required": [
-          "type",
-          "id",
-          "display_name"
-        ],
-        "title": "DataDefinitionVerifier",
-        "type": "object"
-      },
       "Event": {
         "properties": {
           "filters": {
@@ -4547,13 +4560,28 @@
           "last_verified_by": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/DataDefinitionVerifier"
+                "discriminator": {
+                  "mapping": {
+                    "service_account": "#/components/schemas/ServiceAccountActorSummary",
+                    "user": "#/components/schemas/UserActorSummary"
+                  },
+                  "propertyName": "type"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/UserActorSummary"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ServiceAccountActorSummary"
+                  }
+                ]
               },
               {
                 "type": "null"
               }
             ],
-            "description": "Who last verified the definition."
+            "description": "Who last verified the definition. Null if it was never verified or the verifier is no longer in the organization.",
+            "title": "Last Verified By"
           },
           "blocked": {
             "description": "Whether the definition's incoming data is dropped at ingest.",
@@ -4939,13 +4967,28 @@
           "last_verified_by": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/DataDefinitionVerifier"
+                "discriminator": {
+                  "mapping": {
+                    "service_account": "#/components/schemas/ServiceAccountActorSummary",
+                    "user": "#/components/schemas/UserActorSummary"
+                  },
+                  "propertyName": "type"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/UserActorSummary"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ServiceAccountActorSummary"
+                  }
+                ]
               },
               {
                 "type": "null"
               }
             ],
-            "description": "Who last verified the definition."
+            "description": "Who last verified the definition. Null if it was never verified or the verifier is no longer in the organization.",
+            "title": "Last Verified By"
           },
           "blocked": {
             "description": "Whether the definition's incoming data is dropped at ingest.",
@@ -6119,13 +6162,28 @@
           "last_verified_by": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/DataDefinitionVerifier"
+                "discriminator": {
+                  "mapping": {
+                    "service_account": "#/components/schemas/ServiceAccountActorSummary",
+                    "user": "#/components/schemas/UserActorSummary"
+                  },
+                  "propertyName": "type"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/UserActorSummary"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ServiceAccountActorSummary"
+                  }
+                ]
               },
               {
                 "type": "null"
               }
             ],
-            "description": "Who last verified the definition."
+            "description": "Who last verified the definition. Null if it was never verified or the verifier is no longer in the organization.",
+            "title": "Last Verified By"
           },
           "type": {
             "const": "metric",
@@ -7796,6 +7854,82 @@
             "minLength": 1,
             "title": "Name",
             "type": "string"
+          },
+          "definition": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CustomEventDefinition"
+              },
+              {
+                "$ref": "#/components/schemas/CustomPropertyDefinition"
+              },
+              {
+                "description": "Set `type` to `event` for events counted as they happen, `funnel` for ordered steps, or `retention` for a start event and a return event.",
+                "discriminator": {
+                  "mapping": {
+                    "event": "#/components/schemas/EventBehavior",
+                    "funnel": "#/components/schemas/FunnelBehavior",
+                    "retention": "#/components/schemas/RetentionBehavior"
+                  },
+                  "propertyName": "type"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/EventBehavior"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FunnelBehavior"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RetentionBehavior"
+                  }
+                ]
+              },
+              {
+                "description": "One metric, or a formula's inputs followed by the formula, which refers to each input by its `display_name`.",
+                "items": {
+                  "description": "Set `type` to `event`, `funnel`, `retention`, `cohort`, or `formula` for a metric defined inline, or `saved_metric` for a saved metric.",
+                  "discriminator": {
+                    "mapping": {
+                      "cohort": "#/components/schemas/CohortMetric",
+                      "event": "#/components/schemas/EventMetric",
+                      "formula": "#/components/schemas/FormulaMetric",
+                      "funnel": "#/components/schemas/FunnelMetric",
+                      "retention": "#/components/schemas/RetentionMetric",
+                      "saved_metric": "#/components/schemas/SavedMetric"
+                    },
+                    "propertyName": "type"
+                  },
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/EventMetric"
+                    },
+                    {
+                      "$ref": "#/components/schemas/FunnelMetric"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RetentionMetric"
+                    },
+                    {
+                      "$ref": "#/components/schemas/CohortMetric"
+                    },
+                    {
+                      "$ref": "#/components/schemas/FormulaMetric"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SavedMetric"
+                    }
+                  ]
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "$ref": "#/components/schemas/CohortDefinition"
+              }
+            ],
+            "description": "Replaces the definition's whole body. Only for these types: `custom_event`, `custom_property`, `metric`, `behavior`, `cohort`.",
+            "title": "Definition"
           },
           "description": {
             "anyOf": [
