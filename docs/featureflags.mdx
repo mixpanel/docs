@@ -218,7 +218,7 @@ Client SDKs send an `$identify` event and reload flags only when the ID passed t
 
 On Original ID Merge, this affects cohort targeting. A user can open your app every day and call `identify(userId)`, but if the ID never changes, no new `$identify` events are recorded. Once the user's most recent `$identify` event is more than 90 days old, targeting falls back to their canonical ID. If that canonical ID is not the ID your SDK sends as `distinct_id`, the user may not match the cohort.
 
-To avoid this on Original ID Merge:
+For consistent IDs on Original ID Merge, follow these practices. They do not prevent the 90-day fallback described above:
 
 - Call `identify()` with a stable, consistent ID for each logged-in user.
 - When evaluating flags from a server SDK, pass the same `distinct_id` your client SDKs use.
