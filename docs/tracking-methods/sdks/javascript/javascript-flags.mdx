@@ -335,3 +335,7 @@ Each value is a full variant object, so [`variant_source`](#variant-source) and 
    - If using a custom Variant Assignment Key, ensure it is included in the `context` object
    - If using Runtime Targeting, ensure all properties used in targeting are included in the `custom_properties` object within `context`
 4. **Enable debug mode**: Use `debug: true` in initialization to see detailed logs in the browser console
+
+### How do I evaluate flags before the visitor gives consent?
+
+See [Evaluate feature flags before consent with the JavaScript SDK](/docs/tracking-methods/sdks/javascript/javascript-flags-consent). It covers which init options keep the visitor's variant the same across page loads before consent, and how to hold events until the visitor accepts.
