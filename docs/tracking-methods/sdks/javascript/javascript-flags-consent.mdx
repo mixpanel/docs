@@ -19,6 +19,8 @@ In this setup, the SDK does the following before the visitor gives consent:
 2. Stores queued events in local storage.
 3. Sends a flag request to Mixpanel that includes the distinct ID and device ID.
 
+If a visitor's browser blocks local storage, or saving to the queue fails, for example because storage is full, the SDK sends each event right away instead of queueing it. For those visitors, `batch_autostart: false` doesn't hold the exposure event. See [Events send before the visitor accepts](#events-send-before-the-visitor-accepts).
+
 Whether that's allowed under the consent rules for your site is your decision. Review this setup with your privacy or legal team before you ship it.
 </Warning>
 
@@ -89,12 +91,19 @@ In Path A, a single JavaScript SDK instance loads before the consent banner, eva
   <Step title="Start sending events when the visitor accepts">
 
     ```javascript
+    // Run on every page load, so a visitor who already accepted keeps sending events.
+    if (hasStoredConsent()) {
+      mixpanel.start_batch_senders();
+    }
+
+    // Run when the visitor accepts the banner.
     onConsentGranted(function () {
+      mixpanel.opt_in_tracking();
       mixpanel.start_batch_senders();
     });
     ```
 
-    Replace `onConsentGranted` with your consent tool's accept callback. The SDK sends the queued events, including the exposure event, and sends later events as they happen.
+    Replace `hasStoredConsent` with a check of your consent tool's saved choice, and `onConsentGranted` with its accept callback. `batch_autostart: false` applies on every page load, and `start_batch_senders()` only lasts for the current page, so call it on every page load where consent is already stored. Once it runs, the SDK sends the queued events, including the exposure event, and sends later events as they happen. `opt_in_tracking()` clears the opt-out that `opt_out_tracking()` saved if the visitor declined earlier and now accepts. Without it, their events stay blocked. It also sends an `$opt_in` event.
   </Step>
   <Step title="Stop storing data when the visitor declines">
 
@@ -185,8 +194,15 @@ Tracking instance:
   <Step title="Send the flag instance's queued events">
 
     ```javascript
+    // Run when the visitor accepts the banner.
+    mixpanel.tracking.opt_in_tracking();
+    mixpanel.preconsent.start_batch_senders();
+
+    // Run on every page load where the visitor already accepted.
     mixpanel.preconsent.start_batch_senders();
     ```
+
+    `opt_in_tracking()` clears the opt-out that `opt_out_tracking()` saved if the visitor declined earlier and now accepts. The opt-out is stored per project token, so it covers both instances, and one call clears it for both. Without it, their events stay blocked. It also sends an `$opt_in` event. `start_batch_senders()` only lasts for the current page, so call it on every page load where consent is already stored, and initialize the tracking instance on those page loads too.
   </Step>
   <Step title="When the visitor declines, stop the flag instance from storing data">
 
@@ -199,7 +215,7 @@ Tracking instance:
 </Steps>
 
 <Note>
-If you already know the visitor's ID before consent, for example a logged-in user ID from your own system, you can pass it in the flag context so the flag request and your tracked events use the same ID: `flags: { context: { distinct_id: 'YOUR_USER_ID' } }`. A `distinct_id` or `device_id` in `context` replaces the value the SDK would send.
+If you already know the visitor's ID before consent, for example a logged-in user ID from your own system, you can pass it in the flag context so the flag request uses that ID: `flags: { context: { distinct_id: 'YOUR_USER_ID' } }`. A `distinct_id` or `device_id` in `context` replaces the value the SDK would send in the flag request only. It doesn't change the ID stored by either instance, so the exposure event and later events still carry the stored ID. To make them match, call `identify('YOUR_USER_ID')` on both instances, for example `mixpanel.preconsent.identify('YOUR_USER_ID')` and, after consent, `mixpanel.tracking.identify('YOUR_USER_ID')`.
 </Note>
 
 ### Verify Path B
