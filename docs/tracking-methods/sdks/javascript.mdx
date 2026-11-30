@@ -965,7 +965,7 @@ With `'require_consent'` or `'exempt'`:
 - `opt_in_tracking()` starts full tracking on the page and tracks `$opt_in`.
 - `opt_out_tracking()` stops tracking on the page and deletes the identifiers, queued events, and feature flag variants the SDK stored on the device. It doesn't send a `$delete` request. Session Replay data that wasn't uploaded stays on the device and is uploaded only after the visitor consents again.
 - Under `'exempt'`, a visitor who refuses stays in exempt measurement. `object_to_tracking()` stops that too.
-- The browser's Do Not Track setting counts as an objection, unless you set `ignore_dnt: true`.
+- The browser's Do Not Track setting counts as an objection that `opt_in_tracking()` doesn't lift, unless you set `ignore_dnt: true`.
 - If you call `identify()` before the visitor decides, the SDK keeps the latest ID in memory, without storing or sending it, and applies it if they opt in on the same page. `reset()` and `object_to_tracking()` discard it.
 - The decision is stored with the SDK's `persistence` and cookie settings, so subdomains that share the Mixpanel cookie share the decision. `opt_out_tracking_by_default`, `opt_out_tracking_persistence_type`, and `opt_out_persistence_by_default` don't apply, and neither do the storage, `enable_persistence`, `clear_persistence`, and `delete_user` options of the opt-in and opt-out methods. `opt_out_tracking_cookie_prefix` still sets the storage key's prefix.
 
