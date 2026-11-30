@@ -19,7 +19,7 @@ France's data protection authority, the CNIL, lets a website measure its audienc
 
 ## Set up exempt measurement
 
-1. Ask [Mixpanel Support](https://mixpanel.com/get-support) to turn on CNIL exempt mode for your project. Do this before you deploy the next step.
+1. Sign the [Mixpanel DPA](https://mixpanel.com/legal/dpa/), then ask [Mixpanel Support](https://mixpanel.com/get-support) to turn on CNIL exempt mode for your project. Do this before you deploy the next step.
 2. Initialize the [JavaScript SDK](/docs/tracking-methods/sdks/javascript#consent-mode) with `consent_mode: 'exempt'` and turn on [Autocapture](/docs/tracking-methods/autocapture), which produces the audience events:
 
    ```javascript
@@ -74,7 +74,7 @@ Anything you add must also meet the CNIL's conditions. Don't add properties that
 
 ## What Mixpanel does with exempt events
 
-For every event with `$mp_exempt: true`, Mixpanel uses the IP address for geolocation and then discards it. It doesn't store the raw user agent or the millisecond timestamps it would otherwise add.
+For every event with `$mp_exempt: true`, Mixpanel uses the IP address to find the region and country, and then discards it. It doesn't keep the city. It doesn't store the raw user agent or the millisecond timestamps it would otherwise add.
 
 When CNIL exempt mode is on for a project:
 
@@ -85,13 +85,15 @@ When CNIL exempt mode is on for a project:
 
 ## How exempt events appear in reports
 
-Exempt events have no `distinct_id`, so they count toward event totals in reports such as Insights. They don't count as users, so unique user counts, Funnels, Retention, and cohorts leave them out.
+Exempt events have no `distinct_id`, so they count toward event totals in reports such as Insights. They don't count as users, so unique user counts, Funnels, Retention, and cohorts leave them out. Reports that break down or filter by the event ID (`$insert_id`) also leave them out.
 
 A visitor who opts in gets a new device ID. Their exempt events aren't linked to them.
 
 ## What you're responsible for
 
-- **Exports:** the [Raw Event Export API](/reference/raw-event-export) and pipelines that already existed return exempt events. Leave them out with the filter `not (properties["$mp_exempt"] == true)`, and delete pipelines that export them.
+- **Exports:** the [Raw Event Export API](/reference/raw-event-export), pipelines that already existed, and Real-Time Destinations return exempt events. Leave them out with the filter `not (properties["$mp_exempt"] == true)`, and delete pipelines that export them.
+- **Page titles and URLs:** exempt events carry page titles and URL paths as they are. Keep personal data, customer IDs, and campaign IDs out of them.
 - **Added data:** don't use `consent_exempt_allowlist`, hooks, or other tracking to send identifying data on exempt events.
+- **Other data:** don't combine exempt events with other data, such as CRM records.
 - **Privacy policy:** describe the exempt measurement and link to the objection.
 - **Retention:** keep exempt data for 25 months or less.
