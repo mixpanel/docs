@@ -20,7 +20,7 @@ France's data protection authority, the CNIL, lets a website measure its audienc
 ## Set up exempt measurement
 
 1. Sign the [Mixpanel DPA](https://mixpanel.com/legal/dpa/), then ask [Mixpanel Support](https://mixpanel.com/get-support) to turn on CNIL exempt mode for your project. Do this before you deploy the next step.
-2. Initialize the [JavaScript SDK](/docs/tracking-methods/sdks/javascript#consent-mode) with `consent_mode: 'exempt'` and turn on [Autocapture](/docs/tracking-methods/autocapture), which produces the audience events:
+2. Initialize the [JavaScript SDK](/docs/tracking-methods/sdks/javascript#consent-mode) (version 2.87.0 or later) with `consent_mode: 'exempt'` and turn on [Autocapture](/docs/tracking-methods/autocapture), which produces the audience events:
 
    ```javascript
    mixpanel.init('YOUR_PROJECT_TOKEN', {
@@ -28,6 +28,8 @@ France's data protection authority, the CNIL, lets a website measure its audienc
        autocapture: true
    });
    ```
+
+   If your project uses [EU data residency](/docs/privacy/eu-residency), also set `api_host: 'https://api-eu.mixpanel.com'`. Otherwise, the events aren't ingested.
 
    Page exits are off by default in Autocapture. To measure them, use `autocapture: {page_leave: true}`.
 3. Connect your consent banner. Call `mixpanel.opt_in_tracking()` when the visitor accepts, and `mixpanel.opt_out_tracking()` when they refuse or withdraw consent. After a refusal, the visitor stays in exempt measurement.
