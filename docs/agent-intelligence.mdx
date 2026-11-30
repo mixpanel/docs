@@ -88,21 +88,22 @@ Don't change any code yet. Find out:
 2. Whether we already have OpenTelemetry tracing: does anything register a global OTel TracerProvider or use OTel internally (our code, Sentry, Langfuse, Logfire, Datadog OTel mode, Honeycomb, a Collector, etc.)? Some vendor SDKs aren't OTel (e.g. Datadog ddtrace without OTel mode, or LangSmith's native tracer). Pick a path:
    - Path A (existing OTel): a TracerProvider already exists. We attach to it and never register a second one.
    - Path B (from scratch): no TracerProvider exists. We set one up.
+   The path only decides who owns the provider. If no GenAI spans exist yet (e.g. the existing tracing only covers HTTP/DB calls), we also add GenAI instrumentation, on either path.
 3. The agent loop: where a user turn starts and ends, where LLM calls happen (including streaming and retries), and where tools run. Does one trace equal one user turn? Check websocket/long-lived sessions, background or queue workers, parallel work, and multi-service hops. Describe any mismatch.
 4. Where the user ID and conversation ID are available at the start of a turn. Does the user ID match our Mixpanel distinct_id, including for anonymous/logged-out users (how does our Mixpanel identity setup handle them)? If there's no conversation ID, suggest a source.
 5. Path A only:
    - Where the TracerProvider is registered and who owns it. List all span processors, exporters, and the sampler with its rate.
-   - Which library produces the GenAI spans. Run one real agent turn with a console/in-memory exporter and paste the actual span names and attribute keys you see. Compare them to the semconv names in 2.5.
+   - Which library produces the GenAI spans, if any. Run one real agent turn with a console/in-memory exporter and paste the actual span names and attribute keys you see. Compare them to the semconv names in 2.5.
    - Whether prompt/response content is captured, and whether it's stored as span attributes or as log events (only span attributes reach Mixpanel).
    - Which non-agent spans are exported per turn, with approximate counts.
-6. Path B only: instrumentation options, in this order of preference:
+6. If there are no GenAI spans yet (always on Path B): instrumentation options, in this order of preference:
    a) Our framework/SDK has built-in OTel tracing that emits current `gen_ai.*` semconv.
    b) A maintained OTel GenAI instrumentation package exists for our SDK (e.g. the official OpenTelemetry contrib GenAI instrumentations, or OpenLLMetry).
    c) Manual instrumentation with the OTel API around our LLM and tool calls.
    For each option, check that the package actually exists in the registry and find out which attribute names it emits. Don't guess package names.
 7. Any semconv stability opt-in setting the instrumentation needs (e.g. `OTEL_SEMCONV_STABILITY_OPT_IN=gen_ai_latest_experimental` in the Python contrib instrumentations).
 
-Then present a short plan covering: the path and why, packages with pinned versions, where the exporter attaches, the filtering rule (Path A) or span structure (Path B), how user.id/conversation.id get onto spans, any attribute mapping, the sampling impact, and open questions. **Wait for my approval before you implement.**
+Then present a short plan covering: the path and why, packages with pinned versions, where the exporter attaches, the filtering rule (Path A), the span structure (if we add GenAI spans), how user.id/conversation.id get onto spans, any attribute mapping, the sampling impact, and open questions. **Wait for my approval before you implement.**
 
 ## Phase 2: Implement
 
@@ -129,7 +130,7 @@ Path A: Mixpanel-only filtering and shaping. Wrap the Mixpanel exporter (or use 
 - Do attribute renaming HERE, at export time. Spans are read-only after they end, so a span processor can't add token or response attributes in `onEnd`. Rename non-standard keys (e.g. `llm.*`, `ai.*`, old `gen_ai.prompt.*`/`gen_ai.completion.*`) to the current `gen_ai.*` names.
 - Truncate oversized attributes (tool results, message histories) so no span goes over ~1MB.
 
-Path B: span structure (GenAI semconv).
+Path B, or Path A without existing GenAI spans: span structure (GenAI semconv). On Path A, create these spans through the existing provider; the Mixpanel filter keeps them.
 - One root span per user turn: `invoke_agent {agent_name}`, `gen_ai.operation.name=invoke_agent`. Each turn is a NEW trace. Never put a whole conversation in one trace.
 - One child span per LLM call: `chat {model}`, `gen_ai.operation.name=chat`. Retries are separate spans.
 - One child span per tool call: `execute_tool {tool_name}`, `gen_ai.operation.name=execute_tool`.
@@ -171,7 +172,7 @@ Turn `MIXPANEL_AI_TRACING_ENABLED` on in the environment you test in. It default
 4. curl a single test span to the regional endpoint and get a 2xx. Use the test project if one was provided; otherwise use `user.id = "mp-ai-test"` so it's easy to find and exclude.
 5. Run a real 2+ turn conversation that includes a tool call and one forced error. Check the debug/console output: each turn is its own trace, all turns share a conversation ID, tokens and model are filled in, and the error is marked.
 6. All existing tests pass.
-7. Confirm the test conversation in Mixpanel with the MCP tools `List-Agent-Intelligence-Conversations` and `Get-Agent-Intelligence-Conversation`. Check that it shows the user, model, token counts, and a cost above $0. If the Mixpanel MCP server isn't connected, list these checks for me to do by hand.
+7. Confirm the test conversation in Mixpanel with the MCP tools `List-Agent-Intelligence-Conversations` and `Get-Agent-Intelligence-Conversation`. Check that it shows the user, model, token counts, and a cost above $0. A $0 cost passes only if the model has no published rate; list it under Known gaps. If the Mixpanel MCP server isn't connected, list these checks for me to do by hand.
 
 ## Final report
 - Path taken (A or B) and why
