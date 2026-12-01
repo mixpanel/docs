@@ -274,7 +274,7 @@ const variant = canUseLocalStorage()
   : 'control';
 ```
 
-The test can't catch a save that fails later, so it lowers the risk without removing it.
+The check only tests local storage at the moment it runs. If storage fills up afterward, a later save to the queue can still fail, and that event sends right away.
 
 ### The flag instance and tracking instance have different distinct IDs
 
