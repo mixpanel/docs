@@ -10,6 +10,18 @@ Get all the latest updates in your inbox.
 
 <SubscribeButtonWithModal />
 
+<Update label="2026-12-01">
+  ## Feature Flags: Flag exposure events outside experiments no longer count toward Monthly Events
+
+  On event-based plans, exposure events from Mixpanel feature flags that aren't running an experiment, such as feature gates and dynamic configs, no longer count toward your Monthly Events. The change applies to usage from December 1, 2026 onward and needs no change to your implementation.
+
+  The exclusion covers the `$experiment_started` events that Mixpanel's flags SDKs track for a feature gate, a dynamic config, or any flag without a running experiment. Exposure events from flags running an experiment still count toward MEU instead of Monthly Events. Exposure events from third-party flagging tools or in-house systems aren't covered.
+
+  Applies to organizations on event-based plans that use Mixpanel Feature Flags. MTU plans already exclude `$experiment_started` from MTU.
+
+  For example, rolling out a feature gate to all of your users no longer adds to your event usage. [Learn more →](/docs/featureflags#do-flag-exposure-events-count-toward-my-monthly-events)
+</Update>
+
 <Update label="2026-11-25">
   ## Ingestion API /import: 403 response for data sent to the wrong Data Residency Server
 
