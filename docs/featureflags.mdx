@@ -209,7 +209,7 @@ Flags are evaluated using the ID your SDK sends, but cohort targeting is evaluat
 | ID management | How cohort targeting resolves a user |
 | --- | --- |
 | Simplified ID Merge | Each user has a single canonical ID, which is their `user_id` once identified. No additional handling is needed. |
-| Original ID Merge | Any ID in a user's identity cluster can be the canonical ID. To keep targeting deterministic, Mixpanel uses the user's most recently identified ID, based on `$identify` events from the last 90 days. If there is no `$identify` event in that window, Mixpanel falls back to the user's current canonical ID. `$alias` and `$merge` events are not considered. |
+| Original ID Merge | Any ID in a user's identity cluster can be the canonical ID. To keep targeting deterministic, Mixpanel uses the user's most recently identified ID, based on `$identify` events from the last 90 days. If there is no `$identify` event in that window, Mixpanel falls back to the user's current canonical ID. `$create_alias` and `$merge` events are not considered. |
 | Legacy | Feature flags apply no special handling. |
 
 #### `identify()` only acts when the ID changes
