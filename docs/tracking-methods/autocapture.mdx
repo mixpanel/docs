@@ -38,16 +38,18 @@ Autocapture events are prefixed with `$mp_` (for the raw event name) / `[Auto]` 
 
 ### JavaScript (Web)
 
-On web, Autocapture collects the following predefined events. Each event is listed with its preset label (display name) in Mixpanel, followed by its raw event name:
+On web, Autocapture collects the following predefined events. The table lists each event's preset label (display name) in Mixpanel, its raw event name, and whether it is enabled by default:
 
-- `[Auto] Page View`: `$mp_web_page_view` (Enabled by default)
-- `[Auto] Element Click`: `$mp_click` (Enabled by default)
-- `[Auto] Dead Click`: `$mp_dead_click` (Enabled by default)
-- `[Auto] Rage Click`: `$mp_rage_click` (Enabled by default)
-- `[Auto] Input Change`: `$mp_input_change` (Enabled by default)
-- `[Auto] Form Submit`: `$mp_submit` (Enabled by default)
-- `[Auto] Page Scroll`: `$mp_scroll` (Enabled by default)
-- `[Auto] Page Leave`: `$mp_page_leave` (Disabled by default, enable it by setting `autocapture: { page_leave: true }`)
+| Display name | Raw event name | Default |
+| --- | --- | --- |
+| `[Auto] Page View` | `$mp_web_page_view` | Enabled |
+| `[Auto] Element Click` | `$mp_click` | Enabled |
+| `[Auto] Dead Click` | `$mp_dead_click` | Enabled |
+| `[Auto] Rage Click` | `$mp_rage_click` | Enabled |
+| `[Auto] Input Change` | `$mp_input_change` | Enabled |
+| `[Auto] Form Submit` | `$mp_submit` | Enabled |
+| `[Auto] Page Scroll` | `$mp_scroll` | Enabled |
+| `[Auto] Page Leave` | `$mp_page_leave` | Disabled; enable with `autocapture: { page_leave: true }` |
 
 Page view events also include attribution data, such as UTM parameters.
 
