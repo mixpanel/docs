@@ -269,6 +269,7 @@ function canUseLocalStorage() {
   }
 }
 
+// In Path B, use mixpanel.preconsent.flags.get_variant_value(...)
 const variant = canUseLocalStorage()
   ? await mixpanel.flags.get_variant_value('YOUR_FLAG_KEY', 'control')
   : 'control';
