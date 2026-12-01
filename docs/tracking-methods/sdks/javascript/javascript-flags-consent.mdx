@@ -8,7 +8,7 @@ related:
   - /docs/featureflags
 ---
 
-{/* Maintainer: checked against mixpanel-js 2.86.0 (src/mixpanel-core.js, src/opt-out-flag-decisions.js, src/consent-modes.js, src/flags/index.js, src/request-batcher.js). Depends on Feature Flags, which may be plan-dependent. Re-check against the pricing page and the permissions docs when plans change. Re-check the "Settings that break pre-consent flags" section whenever consent or opt-out behavior changes in the SDK. */}
+{/* Maintainer: checked against mixpanel-js 2.86.0 (src/mixpanel-core.js, src/opt-out-flag-decisions.js, src/consent-modes.js, src/flags/index.js, src/request-batcher.js, src/request-queue.js). The flag request uses get_api_host('flags'), which falls back to api_host, so one api_host setting covers EU routing. Depends on Feature Flags, which may be plan-dependent. Re-check against the pricing page and the permissions docs when plans change. Re-check the "Settings that break pre-consent flags" section whenever consent or opt-out behavior changes in the SDK. */}
 
 Some sites need to show a flagged experience, such as a badge or a layout change, before the visitor answers the consent banner, while sending no events to Mixpanel until the visitor accepts. This guide sets up the JavaScript SDK so the visitor's flag variant stays the same across page loads before consent, the exposure event waits on the device, and queued events send when the visitor accepts. For background, see [Implement Feature Flags (Web)](/docs/tracking-methods/sdks/javascript/javascript-flags).
 
@@ -30,6 +30,12 @@ Whether that's allowed under the consent rules for your site is your decision. R
 - You have a feature flag in your project and know its flag key. See [Feature Flags](/docs/featureflags).
 - Your consent management tool gives you a callback or event when the visitor accepts and when they decline.
 - Feature Flags availability depends on your plan. See [pricing](https://mixpanel.com/pricing/). For the permissions you need to create flags, see [Roles and permissions](/docs/orgs-and-projects/roles-and-permissions).
+
+## EU data residency and consent rules
+
+If your project uses EU data residency, set `api_host: 'https://api-eu.mixpanel.com'` in every `init()` call on this page, including the tracking instance in Path B. The flag request uses the same host as events, so this one setting sends both to Mixpanel's EU servers. See [EU Residency](/docs/privacy/eu-residency) and [EU Data Residency](/docs/tracking-methods/sdks/javascript#eu-data-residency) in the JavaScript SDK reference.
+
+EU residency controls where Mixpanel stores and processes your data. It doesn't change what the SDK stores on the visitor's device before consent. In France, the CNIL requires consent before a site reads or writes an identifier in a cookie or local storage, unless the storage is strictly necessary or falls under one of the CNIL's exemptions. Other EU regulators apply similar rules under the ePrivacy Directive. This setup stores a distinct ID and queued events and sends a flag request before consent, so your privacy or legal team needs to decide whether it fits your consent basis. If it doesn't, evaluate flags after the visitor accepts.
 
 ## Settings that break pre-consent flags
 
@@ -202,6 +208,8 @@ Tracking instance:
     mixpanel.preconsent.start_batch_senders();
     ```
 
+    Both instances use the same project token, so they share one event queue in local storage. Once the tracking instance loads, it can also send the exposure event from that queue. If both instances send it, Mixpanel keeps one copy, because it drops events that repeat the same event name, time, distinct ID, and `$insert_id`.
+
     `opt_in_tracking()` clears the opt-out that `opt_out_tracking()` saved if the visitor declined earlier and now accepts. The opt-out is stored per project token, so it covers both instances, and one call clears it for both. Without it, their events stay blocked. It also sends an `$opt_in` event. `start_batch_senders()` only lasts for the current page, so call it on every page load where consent is already stored, and initialize the tracking instance on those page loads too.
   </Step>
   <Step title="When the visitor declines, stop the flag instance from storing data">
@@ -240,7 +248,33 @@ If the two instances return different distinct IDs, go to [Troubleshooting](#tro
 
 ### Events send before the visitor accepts
 
-`batch_autostart` isn't `false` on the instance that tracks the exposure, or the browser can't use local storage. Without local storage, the SDK turns off queueing and sends each event right away, and logs `Turning off Mixpanel request-queueing` to the console. Set `batch_autostart: false`, and check that local storage is available.
+Check these causes:
+
+- `batch_autostart` isn't `false` on the instance that tracks the exposure. Set it to `false`.
+- A `track()` call passes `{send_immediately: true}`, which skips the queue. Remove that option from events you track before consent.
+- The browser can't use local storage. The SDK then turns off queueing, sends each event right away, and logs `Turning off Mixpanel request-queueing` to the console.
+- Saving to the queue failed, for example because local storage is full. The SDK sends that event right away instead of dropping it.
+
+If no event can leave the device before consent, test local storage before you read the flag, and show the default experience when the test fails. Skipping `get_variant_value()` means no exposure event is tracked:
+
+```javascript
+function canUseLocalStorage() {
+  try {
+    const key = '__mp_storage_test';
+    window.localStorage.setItem(key, '1');
+    window.localStorage.removeItem(key);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+const variant = canUseLocalStorage()
+  ? await mixpanel.flags.get_variant_value('YOUR_FLAG_KEY', 'control')
+  : 'control';
+```
+
+The test can't catch a save that fails later, so it lowers the risk without removing it.
 
 ### The flag instance and tracking instance have different distinct IDs
 
