@@ -93,6 +93,21 @@ In Path A, a single JavaScript SDK instance loads before the consent banner, eva
     ```
 
     Replace `YOUR_FLAG_KEY` with the flag key from the flag's page in Mixpanel. The SDK tracks a `$experiment_started` exposure event and adds it to the queue in local storage. It doesn't send it. Any other events you track before consent wait in the same queue.
+
+    If you load the SDK from the CDN snippet, the library loads asynchronously, and `mixpanel.flags` doesn't exist until it finishes. Read flags inside the `loaded` callback in your `init()` options so the call runs after the SDK is ready:
+
+    ```javascript
+    mixpanel.init('YOUR_PROJECT_TOKEN', {
+      flags: true,
+      batch_requests: true,
+      batch_autostart: false,
+      loaded: async function (mixpanel) {
+        const variant = await mixpanel.flags.get_variant_value('YOUR_FLAG_KEY', 'control');
+      },
+    });
+    ```
+
+    If you import the SDK from npm, you can call `mixpanel.flags` right after `init()`.
   </Step>
   <Step title="Start sending events when the visitor accepts">
 
@@ -186,6 +201,22 @@ Tracking instance:
     ```
 
     Replace `YOUR_FLAG_KEY` with the flag key from the flag's page in Mixpanel. The exposure event waits in the queue.
+
+    If you load the SDK from the CDN snippet, the library loads asynchronously, and `mixpanel.preconsent` doesn't exist until it finishes. Read flags inside the `loaded` callback of the flag instance's `init()` options. The callback receives the flag instance, so use its `flags` property directly:
+
+    ```javascript
+    mixpanel.init('YOUR_PROJECT_TOKEN', {
+      flags: true,
+      batch_requests: true,
+      batch_autostart: false,
+      persistence: 'localStorage',
+      loaded: async function (preconsent) {
+        const variant = await preconsent.flags.get_variant_value('YOUR_FLAG_KEY', 'control');
+      },
+    }, 'preconsent');
+    ```
+
+    If you import the SDK from npm, you can call `mixpanel.preconsent.flags` right after `init()`.
   </Step>
   <Step title="When the visitor accepts, initialize the tracking instance with the same storage settings">
 
