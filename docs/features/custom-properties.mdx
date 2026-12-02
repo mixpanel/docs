@@ -202,9 +202,17 @@ In this demonstration, we present an event called **"Purchase Completed"**, whic
 
 ### Borrowing Mechanics
 
-Borrowed Properties capture the value from the most recent borrowed event.
+Borrowed Properties capture the value from the same user's most recent source event (the event you borrow from) where the property is set. Only that user's own source events are considered, after identity resolution.
 
-We apply a seven-day lookback window, so the second event must occur within seven days of the first. If no first event exists within this window, the borrowed property is assigned the value (not set).
+We apply a seven-day lookback window, so the source event must occur within the seven days up to and including the time of the event borrowing the property. The window is inclusive at both ends: a source event with exactly the same timestamp (down to the millisecond) as the event borrowing the property is included, and so is a source event exactly seven days earlier. If no matching source event exists within this window, the borrowed property is assigned the value (not set).
+
+For example, say the “purchase” event borrows the “search term” property from the “search product” event:
+
+- If there are multiple “search product” events before “purchase”, the value comes from the most recent one where “search term” is set. Events where it isn't set are skipped.
+- If “purchase” occurred on 31st Jan and the most recent “search product” occurred on 20th Jan, “search term” is (not set), since 11 days is outside the lookback window.
+- In the rare case that “search product” and “purchase” have the exact same timestamp (down to the millisecond), “purchase” still borrows from that “search product” event.
+- If “search product” itself appears in a report, it uses its own “search term” value, unless another “search product” event for the same user has the exact same timestamp with a different value. If its own value isn't set, it borrows from the user's previous “search product” event in the window where it's set, or (not set) if there is none.
+- If several “search product” events for the same user share the exact same timestamp with different “search term” values, which value is borrowed isn't guaranteed.
 
 The video below demonstrates how to create a borrowed property.
 
@@ -218,10 +226,7 @@ Some key notes
 - List properties are excluded from borrowed properties
 - A project can have a maximum of 20 borrowed properties. Hence, you are encouraged to only create borrowed properties useful to the larger team
 - A borrowed property, once created, is like any other custom property. It can be accessed by all in the project, depending on permissions
-- Borrowing of a property is strictly from the most recent event in the 7-day lookback window. To elaborate
-
-  - Say on event “purchase”, you want to borrow property “search term” from an event “search product”. If there are multiple events “search product” before “purchase”, the property will be borrowed from the most recent “search product” event where the property is set.
-  - Lookback is also fixed to a 7-day window. Say the “purchase” event occurred on 31st Jan, if the  most recent “search product” occurred on 20th Jan, the borrow functionality will return “search term” = (not set), since this event happened 11 days ago, which is outside the lookback window range.
+- Borrowing of a property is strictly from the most recent event in the 7-day lookback window. See [Borrowing Mechanics](#borrowing-mechanics) for examples.
 
 To use a borrowed property with other [functions](/docs/features/custom-properties#functions), you would need to:
 
