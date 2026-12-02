@@ -116,6 +116,7 @@
                         "pages": [
                           "docs/tracking-methods/sdks/javascript/javascript-replay",
                           "docs/tracking-methods/sdks/javascript/javascript-flags",
+                          "docs/tracking-methods/sdks/javascript/javascript-flags-consent",
                           "docs/tracking-methods/sdks/javascript/javascript-openfeature"
                         ]
                       },
