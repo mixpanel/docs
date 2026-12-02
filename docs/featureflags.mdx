@@ -518,11 +518,11 @@ Feature Flags is included with [Experiments](/docs/experiments) on every Mixpane
 
 #### Do flag exposure events count toward my Monthly Events?
 
-On event-based plans, exposure events that Mixpanel's flags SDKs track for flags that aren't running an experiment, such as feature gates and dynamic configs, are excluded from your Monthly Events. This applies to usage from December 1, 2026 onward. Earlier months aren't recalculated. See [events excluded from Monthly Events](/docs/pricing#computed-monthly-across-projects).
+On event-based plans, exposure events that Mixpanel's flags SDKs track for flags that aren't running an experiment, such as feature gates, dynamic configs, and flags whose experiment has ended, are excluded from your Monthly Events. This applies to usage from December 1, 2026 onward. Earlier months aren't recalculated. See [events excluded from Monthly Events](/docs/pricing#computed-monthly-across-projects).
 
 On MTU plans, exposure events (`$experiment_started`) are already excluded from your MTU count. See [events excluded from MTU](/docs/pricing/legacy-mtu-billing#excluded-events).
 
-Exposure events from flags that are running an experiment are metered as [MEU](/docs/experiments#pricing-unit) rather than Monthly Events. This change doesn't apply to exposure events from third-party flagging tools or in-house systems, which are counted as they were before. See [Exposure events and MEU metering](/docs/experiments/exposure-event-metering) for how those are counted.
+Exposure events from flags that are running an experiment are metered as [MEU](/docs/experiments#pricing-unit) rather than Monthly Events. This change doesn't apply to exposure events from third-party flagging tools or in-house systems. Those are still metered as MEU; see [Exposure events and MEU metering](/docs/experiments/exposure-event-metering).
 
 If you track exposure events yourself instead of letting a Mixpanel SDK track them, contact your account team for guidance.
 
