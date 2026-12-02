@@ -41,7 +41,7 @@ Events tell you _what_ happened, properties tell you _how_ it happened. Properti
     Consistency in [data types](/docs/data-structure/property-reference/data-type) (e.g. string, numeric, or Boolean) ensures your metrics are accurate and comparable over time. For example, if a property is sometimes a string and sometimes a number, queries can break and charts can become unreliable.
   </Step>
   <Step title="Attach session-level context as super properties.">
-    Promoting context like app version, device type, or campaign source to a [super property](/docs/tracking-methods/sdks/javascript#setting-super-properties) auto-attaches it to every event, which saves engineering effort and guarantees important context is always available in your analysis.
+    Promoting context like app version, device type, or campaign source to a [super property](/docs/tracking-methods/sdks/javascript#setting-super-properties) auto-attaches it to every event, which saves engineering effort and guarantees important context is always available in your analysis. As a rule of thumb, make a property a super property when you send it with more than 80% of your events.
   </Step>
 </Steps>
 
