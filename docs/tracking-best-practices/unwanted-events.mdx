@@ -17,15 +17,15 @@ By the end, you can:
 
 ## Before you start
 
-- Some features in this guide depend on your plan and your role in the project. See the [pricing page](https://mixpanel.com/pricing/) and [Roles and permissions](https://docs.mixpanel.com/docs/orgs-and-projects/roles-and-permissions) to check what you can use.
+- Some features in this guide depend on your plan and your role in the project. See the [pricing page](https://mixpanel.com/pricing/) and [Roles and permissions](/docs/orgs-and-projects/roles-and-permissions) to check what you can use.
 - Know where your events come from: browsers, mobile apps, your servers, or a mix. The right approach depends on it.
-- Test tracking changes in a development project before you apply them to production. See [Managing projects](https://docs.mixpanel.com/docs/orgs-and-projects/managing-projects#creating-projects).
+- Test tracking changes in a development project before you apply them to production. See [Managing projects](/docs/orgs-and-projects/managing-projects#creating-projects).
 
 ## What your project token allows
 
-A project token is a unique value that tells Mixpanel which project should receive your data. It is not a secret. In browser code, anyone who loads your page can see it. See [Project Token](https://docs.mixpanel.com/reference/project-token).
+A project token is a unique value that tells Mixpanel which project should receive your data. It is not a secret. In browser code, anyone who loads your page can see it. See [Project Token](/reference/project-token).
 
-Ingestion calls such as [Track Events](https://docs.mixpanel.com/reference/track-event) and [Set User Profile Properties](https://docs.mixpanel.com/reference/profile-set) only require the project token. See [Authentication Methods](https://docs.mixpanel.com/reference/authentication) and [Ingestion API Authentication](https://docs.mixpanel.com/reference/ingestion-api-authentication). A request that includes your project token can send events or user profile properties to your project.
+Ingestion calls such as [Track Events](/reference/track-event) and [Set User Profile Properties](/reference/profile-set) only require the project token. See [Authentication Methods](/reference/authentication) and [Ingestion API Authentication](/reference/ingestion-api-authentication). A request that includes your project token can send events or user profile properties to your project.
 
 If you track from a browser or mobile app, the token has to be in code your users can read, so no setting makes it private. Client-side analytics tools generally work this way, because the tracking code runs in the browser or app. The options in this guide limit unwanted events and clean them up. Only tracking from your server keeps the token out of client code.
 
@@ -52,21 +52,21 @@ mp = Mixpanel("YOUR_PROJECT_TOKEN")
 
 Replace `YOUR_PROJECT_TOKEN` with the token from your project's settings.
 
-Your app then needs to send the information to your server, and your server sends the event to Mixpanel. This means you give up tracking directly from the browser or the app. See the [Python SDK](https://docs.mixpanel.com/docs/tracking-methods/sdks/python) page. Mixpanel also has server-side SDKs for other languages, such as Node.js and Go. See [Choosing the right method](https://docs.mixpanel.com/docs/tracking-methods/choosing-the-right-method) for the full list.
+Your app then needs to send the information to your server, and your server sends the event to Mixpanel. This means you give up tracking directly from the browser or the app. See the [Python SDK](/docs/tracking-methods/sdks/python) page. Mixpanel also has server-side SDKs for other languages, such as Node.js and Go. See [Choosing the right method](/docs/tracking-methods/choosing-the-right-method) for the full list.
 
 ## Route events through your own domain
 
-A proxy is a server you run that receives events from your site or app and forwards them to Mixpanel. Mixpanel documents a proxy setup for the JavaScript SDK, with a complete nginx configuration and the `api_host` and `lib_base_path` settings. See [Tracking via proxy](https://docs.mixpanel.com/docs/tracking-methods/sdks/javascript#tracking-via-proxy).
+A proxy is a server you run that receives events from your site or app and forwards them to Mixpanel. Mixpanel documents a proxy setup for the JavaScript SDK, with a complete nginx configuration and the `api_host` and `lib_base_path` settings. See [Tracking via proxy](/docs/tracking-methods/sdks/javascript#tracking-via-proxy).
 
 The documented setup forwards requests as they arrive, including the token your client sends. To hide the token, you need a custom proxy that adds the token itself, which the documented setup doesn't do. Because you run the proxy, you can add your own checks before it forwards a request, such as requiring a signed-in session. Those checks are your own implementation, and this guide doesn't cover how to build them.
 
 If your project uses EU or India data residency, point the proxy at your region's host, `api-eu.mixpanel.com` or `api-in.mixpanel.com`. Events sent to the wrong region aren't ingested.
 
-Note: Mixpanel also offers First-Party Domains, which point a subdomain you own at Mixpanel without a proxy server of your own. This feature is designed to reduce the impact of ad blockers. It does not hide your project token or let you add your own checks, so for that you need a custom proxy. See [First-Party Domains](https://docs.mixpanel.com/docs/tracking-methods/first-party-domains) and the [pricing page](https://mixpanel.com/pricing/) for availability.
+Note: Mixpanel also offers First-Party Domains, which point a subdomain you own at Mixpanel without a proxy server of your own. This feature is designed to reduce the impact of ad blockers. It does not hide your project token or let you add your own checks, so for that you need a custom proxy. See [First-Party Domains](/docs/tracking-methods/first-party-domains) and the [pricing page](https://mixpanel.com/pricing/) for availability.
 
 ## Filter events as they arrive
 
-Filtering stops events from being stored in your project. Two Lexicon tools do this: Drop Filters and blocking. See [Data Clean-Up](https://docs.mixpanel.com/docs/data-governance/data-clean-up) for the procedures.
+Filtering stops events from being stored in your project. Two Lexicon tools do this: Drop Filters and blocking. See [Data Clean-Up](/docs/data-governance/data-clean-up) for the procedures.
 
 | Tool | What it drops | Lexicon status |
 | - | - | - |
@@ -92,7 +92,7 @@ Mixpanel-defined events, which start with `$` such as `$experiment_started`, can
 
 ## Remove unwanted events already stored
 
-Data Deletion permanently removes events that are already in your project. Bot traffic that clutters an event is a listed use. You can narrow a deletion with event property filters, so you can remove a subset of an otherwise useful event. See [Data Clean-Up](https://docs.mixpanel.com/docs/data-governance/data-clean-up#2-deleting-problematic-data) for the procedure.
+Data Deletion permanently removes events that are already in your project. Bot traffic that clutters an event is a listed use. You can narrow a deletion with event property filters, so you can remove a subset of an otherwise useful event. See [Data Clean-Up](/docs/data-governance/data-clean-up#2-deleting-problematic-data) for the procedure.
 
 Data Deletion has these limits:
 
@@ -104,11 +104,11 @@ Data Deletion has these limits:
 Data Deletion becomes permanent and irreversible 7 days after you submit it. Until then, Mixpanel hides the data from your project and you can undo the request. Removing the data from storage can take up to 30 days in total, and the data might appear in raw exports during that time.
 </Warning>
 
-Data Deletion doesn't delete individual event properties. Use the [GDPR API](https://docs.mixpanel.com/reference/create-deletion) to delete data for a single distinct ID. To delete user profiles, see [Bulk delete profiles](https://docs.mixpanel.com/docs/data-structure/user-profiles#how-do-i-bulk-delete-profiles).
+Data Deletion doesn't delete individual event properties. Use the [GDPR API](/reference/create-deletion) to delete data for a single distinct ID. To delete user profiles, see [Bulk delete profiles](/docs/data-structure/user-profiles#how-do-i-bulk-delete-profiles).
 
 ## Ask Support to replace your project token
 
-You can't reset a project token yourself. To replace one, [contact Support](https://mixpanel.com/get-support). Support asks the project owner to approve the replacement and agrees on timing with you. Be ready to update the token in your code as soon as the new one is issued. After Mixpanel rotates it, the original token becomes invalid. Any code that still uses the original token sends data that won't be ingested into your project, so replace it with the new token everywhere you send data. Users on older versions of your app that still use the original token can lose data, because Mixpanel no longer ingests what those versions send. See [Managing projects](https://docs.mixpanel.com/docs/orgs-and-projects/managing-projects#reset-project-token).
+You can't reset a project token yourself. To replace one, [contact Support](https://mixpanel.com/get-support). Support asks the project owner to approve the replacement and agrees on timing with you. Be ready to update the token in your code as soon as the new one is issued. After Mixpanel rotates it, the original token becomes invalid. Any code that still uses the original token sends data that won't be ingested into your project, so replace it with the new token everywhere you send data. Users on older versions of your app that still use the original token can lose data, because Mixpanel no longer ingests what those versions send. See [Managing projects](/docs/orgs-and-projects/managing-projects#reset-project-token).
 
 ## Check that your changes worked
 
@@ -137,9 +137,9 @@ Check each approach you used.
 
 ## Related pages
 
-- [Project Token](https://docs.mixpanel.com/reference/project-token)
-- [Authentication Methods](https://docs.mixpanel.com/reference/authentication)
-- [Managing projects](https://docs.mixpanel.com/docs/orgs-and-projects/managing-projects)
-- [Data Clean-Up](https://docs.mixpanel.com/docs/data-governance/data-clean-up)
-- [Lexicon](https://docs.mixpanel.com/docs/data-governance/lexicon)
-- [JavaScript SDK](https://docs.mixpanel.com/docs/tracking-methods/sdks/javascript)
+- [Project Token](/reference/project-token)
+- [Authentication Methods](/reference/authentication)
+- [Managing projects](/docs/orgs-and-projects/managing-projects)
+- [Data Clean-Up](/docs/data-governance/data-clean-up)
+- [Lexicon](/docs/data-governance/lexicon)
+- [JavaScript SDK](/docs/tracking-methods/sdks/javascript)
