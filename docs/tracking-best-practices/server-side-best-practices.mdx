@@ -103,6 +103,28 @@ Page view tracking must be done manually for server-side implementations. Here a
 
   - See above for [parsing user agent](#tracking-browser-device-and-os) and [marketing attribution properties](#tracking-utms-and-referrer)
 
+## Add the same properties to every event
+
+Server-side SDKs don't support super properties. Client-side SDKs store super properties in the browser or on the device, which your server can't access, so you pass the properties you want on every event in each track call.
+
+To avoid repeating them, wrap the track method so it adds those properties before it sends the event. This Python example adds a company property to every event:
+
+from mixpanel import Mixpanel
+
+mp = Mixpanel("YOUR_PROJECT_TOKEN")
+
+def my_track(distinct_id, event_name, properties=None, meta=None):
+
+    super_properties = \{"company": "Acme"\}
+
+    if properties:
+
+        super_properties.update(properties)
+
+    mp.track(distinct_id, event_name, super_properties, meta)
+
+Properties you pass in a single call override the wrapper's values with the same name.
+
 ## Identifying Users
 
 Mixpanel's server-side SDKs and HTTP API do not generate IDs automatically, meaning your server is responsible for generating IDs and maintaining ID persistence.
