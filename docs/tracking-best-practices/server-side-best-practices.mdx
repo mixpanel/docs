@@ -109,19 +109,19 @@ Server-side SDKs don't support super properties. Client-side SDKs store super pr
 
 To avoid repeating them, wrap the track method so it adds those properties before it sends the event. This Python example adds a company property to every event:
 
-from mixpanel import Mixpanel
+`from mixpanel import Mixpanel`
 
-mp = Mixpanel("YOUR_PROJECT_TOKEN")
+`mp = Mixpanel("YOUR_PROJECT_TOKEN")`
 
-def my_track(distinct_id, event_name, properties=None, meta=None):
+`def my_track(distinct_id, event_name, properties=None, meta=None):`
 
-    super_properties = \{"company": "Acme"\}
+`    super_properties = {"company": "Acme"}`
 
-    if properties:
+`    if properties:`
 
-        super_properties.update(properties)
+`        super_properties.update(properties)`
 
-    mp.track(distinct_id, event_name, super_properties, meta)
+`    mp.track(distinct_id, event_name, super_properties, meta)`
 
 Properties you pass in a single call override the wrapper's values with the same name.
 
