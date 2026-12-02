@@ -31,10 +31,10 @@ Events are the backbone of Mixpanel. Start by mapping out the key user actions t
 
 Aim for a balance between events that are too broad and events that are too specific.
 
-- **Too broad:** An event like `button_click` forces you to add a filter for every action you want to measure. Track named actions instead, like `song_played` or `profile_updated.`
-- **Too specific:** Separate events like `add_shirt_to_cart,` `add_hoodie_to_cart,` and `add_socks_to_cart` make it hard to compare actions. Track one `item_added_to_cart` event with an `item` property.
+- **Too broad:** An event like `button_click` forces you to add a filter for every action you want to measure. Track named actions instead, like `song_played` or `profile_updated .`
+- **Too specific:** Separate events like `add_shirt_to_cart ,` `add_hoodie_to_cart ,` and `add_socks_to_cart` make it hard to compare actions. Track one `item_added_to_cart` event with an `item` property.
 
-Group similar actions to the level of the questions you ask most often. For a sign-up, you might ask which page people clicked **Sign Up** from, and which sign-up platform was most popular. Track one `start_signup` event with `page` and `platform` properties, instead of separate events like `homepage_start_signup_apple.` Then query the single event and break it down by `page` and `platform.`
+Group similar actions to the level of the questions you ask most often. For a sign-up, you might ask which page people clicked **Sign Up** from, and which sign-up platform was most popular. Track one `start_signup` event with `page` and `platform` properties, instead of separate events like `homepage_start_signup_apple .` Then query the single event and break it down by `page` and `platform .`
 
 I used snake_case and object-first names to match the guide and Set up Mixpanel. The SCORM uses title case ("Add to Cart").
 
