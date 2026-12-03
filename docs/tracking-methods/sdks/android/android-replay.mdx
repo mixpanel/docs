@@ -49,7 +49,7 @@ Replace `VERSION_NAME` with the latest version available on [Maven Central](http
 
 You should have the main Mixpanel Android SDK installed (minimum version `v8.0.2`), if not, please refer to [Prerequisite](/docs/tracking-methods/sdks/android).
 
-Initialize the `MPSessionReplay` SDK in your `Application` class, passing the current user's `identity` from the Mixpanel Android SDK so replays resolve to the same user as your events. On versions before `v8.14.0` (Session Replay `v1.7.0`), pass `mixpanel.distinctId` instead.
+Initialize the `MPSessionReplay` SDK in your `Application` class. We recommend passing the Mixpanel Android SDK's `identity`; it is required for projects with [Hierarchical Groups](/docs/tracking-methods/sdks/android#hierarchical-groups) enabled.
 
 **Example Usage**
 
@@ -69,6 +69,12 @@ private fun initializeMixpanel() {
  
     MPSessionReplay.initialize(this, token, mixpanel.identity, config)
 }
+```
+
+You can also initialize with a distinct ID:
+
+```kotlin
+MPSessionReplay.initialize(this, token, mixpanel.distinctId, config)
 ```
 
 ## Data Residency
@@ -205,38 +211,27 @@ MPSessionReplayConfig(autoMaskedViews = emptySet())
 
 #### Identity Management
 
-The identity of the current user is passed into the initializer and changed at runtime by calling the `.identify(identity)` method. Take it from the Mixpanel Android SDK's `identity`, which holds the user, the device, and the company on a project with [Hierarchical Groups](/docs/tracking-methods/sdks/android#hierarchical-groups).
+Pass the current user to the initializer and update it at runtime whenever the user changes. We recommend passing the Mixpanel Android SDK's `identity`; it is required for projects with [Hierarchical Groups](/docs/tracking-methods/sdks/android#hierarchical-groups) enabled.
 
-**Example Usage**
+**Identity (recommended)**
 
 ```kotlin
-// initialize the main Mixpanel tracking SDK
-val mixpanel = MixpanelAPI.getInstance(this, token, trackAutomaticEvents)
-
-// initialize the session replay SDK with the project token and identity from above
 MPSessionReplay.initialize(this, token, mixpanel.identity)
+
+// when the user logs in or out, pass the new identity
+mixpanel.reset()
+MPSessionReplay.getInstance()?.identify(mixpanel.identity)
 ```
 
-To change the identity later:
+**Distinct ID**
 
 ```kotlin
-// for example when the user logs in
-fun login() {
-    mixpanel.identify("user_123")
-    // change session replay identity
-    MPSessionReplay.getInstance()?.identify(mixpanel.identity)
-}
+MPSessionReplay.initialize(this, token, mixpanel.distinctId)
 
-// for example when the user logs out
-fun logout() {
-    // reset the main Mixpanel tracking SDK to clear the user
-    mixpanel.reset()
-    // change session replay identity
-    MPSessionReplay.getInstance()?.identify(mixpanel.identity)
-}
+// when the user logs in or out, pass the new distinct ID
+mixpanel.reset()
+MPSessionReplay.getInstance()?.identify(distinctId = mixpanel.distinctId)
 ```
-
-If you initialized with a distinct ID, call `.identify(distinctId =)` with `mixpanel.distinctId` instead.
 
 #### Manual Flushing
 
