@@ -192,28 +192,6 @@ Mixpanel.mainInstance().reset()
 // Flags are cleared immediately. A new fetch begins for the anonymous distinct_id.
 ```
 
-## Hierarchical Groups
-
-On a project with [Hierarchical Groups](/docs/tracking-methods/sdks/swift#hierarchical-groups) enabled, flags are evaluated for the identified user and company. Enable `hierarchicalGroups` in `MixpanelOptions` and identify the user with their company. Requires SDK version v7.2.0 or later.
-
-```swift
-let options = MixpanelOptions(
-    token: "YOUR_PROJECT_TOKEN",
-    featureFlagOptions: FeatureFlagOptions(enabled: true),
-    hierarchicalGroups: true
-)
-Mixpanel.initialize(options: options)
-
-// Flags are cleared and fetched again for user_123 in acme
-Mixpanel.mainInstance().identify(
-    identity: MixpanelIdentity(userId: "user_123", companyId: "acme")
-)
-```
-
-- Once a user and company are identified, flag requests are made for that user and company pair. Before that, they are made for the device.
-- Calling `identify(identity:)` with a different user or a different company clears the current flag assignments and triggers a new fetch for the new identity.
-- Calling `reset()` clears flag assignments. If `prefetchFlags` is enabled, a new fetch begins for the device.
-
 ## Deferred Flag Loading
 
 By default, feature flags are automatically fetched when the app first enters the foreground (`prefetchFlags` defaults to `true`). If your workflow requires calling `identify()` before the first flag fetch — for example, to ensure flags are evaluated against the correct user — you can defer automatic loading by setting `prefetchFlags` to `false`:

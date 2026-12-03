@@ -70,22 +70,6 @@ mixpanel.init("YOUR_PROJECT_TOKEN", {
 });
 ```
 
-### Hierarchical Groups
-
-On a project that uses [Hierarchical Groups](/docs/tracking-methods/sdks/javascript#hierarchical-groups), flags are evaluated for the identified user and their company. Once you call `identify()` with a `user_id` and `company_id`, the SDK sends both to Mixpanel in place of the `distinct_id`, so you don't add them to `context` yourself.
-
-```javascript Javascript
-mixpanel.init("YOUR_PROJECT_TOKEN", {
-  hierarchical_groups: true,
-  flags: true,
-});
-
-// flags are fetched again for user_123 in acme
-mixpanel.identify({ user_id: "user_123", company_id: "acme" });
-```
-
-Flag assignments are cleared and fetched again whenever the user or the company changes, including when the same user switches to another company. Before `identify()` is called, flags are evaluated for the anonymous device.
-
 ### Runtime Event and Property Evaluation
 
 Developers can pass properties to the SDK for runtime property evaluation or runtime event evaluation.

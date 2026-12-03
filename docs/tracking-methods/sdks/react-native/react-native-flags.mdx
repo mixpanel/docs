@@ -272,22 +272,6 @@ await mixpanel.flags.updateContext(
   In **native mode**, the SDK always merges the new context with the existing context. The `{ replace: true }` option is accepted for API parity but has no effect on native.
 </Note>
 
-### Hierarchical Groups
-
-On a project with [Hierarchical Groups](/docs/tracking-methods/sdks/react-native#hierarchical-groups) enabled, flags are evaluated for the identified user and company. Once both are identified, flag requests carry `$user_id` and `$company_id` in place of `distinct_id`.
-
-Flags are reloaded when `.identify()` changes the user or the company, so a user who switches company gets that company's flag assignments. This applies in both native and JavaScript modes.
-
-```javascript
-await mixpanel.init(false, {}, 'https://api.mixpanel.com', false, { enabled: true }, null, true);
-
-// flags are loaded for user "user_123" in company "acme"
-await mixpanel.identify({ userId: 'user_123', companyId: 'acme' });
-
-// the company changed, so flags are reloaded for "globex"
-await mixpanel.identify({ userId: 'user_123', companyId: 'globex' });
-```
-
 ## Flag Evaluation
 
 The SDK provides both asynchronous (Promise-based) and synchronous methods for evaluating flags.

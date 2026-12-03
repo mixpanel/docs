@@ -224,30 +224,6 @@ mixpanel.reset();
 // Flags are cleared immediately. A new fetch begins for the anonymous distinct_id.
 ```
 
-## Hierarchical Groups
-
-On a project with [Hierarchical Groups](/docs/tracking-methods/sdks/android#hierarchical-groups) enabled, flags are evaluated for the identified user and company. Enable `hierarchicalGroups` on `MixpanelOptions.Builder` and identify the user with their company. Requires SDK version v8.14.0 or later.
-
-```java
-FeatureFlagOptions featureFlagOptions = new FeatureFlagOptions.Builder()
-    .enabled(true)
-    .build();
-
-MixpanelOptions options = new MixpanelOptions.Builder()
-    .featureFlagOptions(featureFlagOptions)
-    .hierarchicalGroups(true)
-    .build();
-
-MixpanelAPI mixpanel = MixpanelAPI.getInstance(context, "YOUR_PROJECT_TOKEN", false, options);
-
-// Flags are cleared and fetched again for user_123 in acme
-mixpanel.identify(new MixpanelIdentity("user_123", "acme"));
-```
-
-- Once a user and company are identified, flag requests are made for that user and company pair. Before that, they are made for the device.
-- Calling `identify(MixpanelIdentity)` with a different user or a different company clears the current flag assignments and triggers a new fetch for the new identity.
-- Calling `reset()` clears flag assignments. If `prefetchFlags` is enabled, a new fetch begins for the device.
-
 ## Deferred Flag Loading
 
 By default, feature flags are automatically fetched when the app first enters the foreground (`prefetchFlags` defaults to `true`). If your workflow requires calling `identify()` before the first flag fetch — for example, to ensure flags are evaluated against the correct user — you can defer automatic loading by setting `prefetchFlags(false)`:
