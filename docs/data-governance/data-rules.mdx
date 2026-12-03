@@ -55,6 +55,10 @@ Bot management keeps automated traffic out of your project data. When you turn o
 
 Events whose Actor Type is `agent`, such as requests from an LLM acting on behalf of a person, are kept. You can still analyze how AI agents use your product. For how Mixpanel classifies events, see [Identify AI Agent and Bot Traffic](/docs/tracking-best-practices/bot-traffic#identify-ai-agent-and-bot-traffic).
 
+<Note>
+  If you track server-side, forward your end user's user agent as `$mp_raw_user_agent` or `$mp_user_agent`. Otherwise, Mixpanel classifies the user agent of your server's HTTP library, and Drop bot traffic may not detect or drop bot events. See [Tracking Browser, Device, and OS](/docs/tracking-best-practices/server-side-best-practices#tracking-browser-device-and-os).
+</Note>
+
 <Warning>
   Dropped events aren't stored and can't be recovered.
 </Warning>
