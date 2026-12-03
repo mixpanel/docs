@@ -10,6 +10,21 @@ Get all the latest updates in your inbox.
 
 <SubscribeButtonWithModal />
 
+<Update label="2026-12-03">
+  ## Platform API: Manage Lexicon data definitions programmatically
+
+  There was no public API that covered every type of Lexicon definition, so teams and AI agents that wanted to manage definitions in code had to work around it.
+
+  Data Definitions endpoints in the Platform API are now generally available for all projects. They give you a managed, structured contract for reading and writing your Lexicon definitions. With this update, you can:
+
+  - **Create, read, update, and delete definitions:** Manage events, event properties, custom events, custom properties, cohorts, metrics, and behaviors.
+  - **Plan your Lexicon before you send data:** Create definitions for events and properties you plan to track before any data is ingested.
+  - **Connect over plain HTTP:** Authenticate with [service account](/reference/service-accounts) credentials. No MCP connection is required, so an AI agent can manage definitions with only a service account and an HTTP request.
+  - **Build your own tooling:** Build custom views and workflows on the same endpoints, with [Lexicon](/docs/data-governance/lexicon) as the single source of truth.
+
+  [Learn more →](/reference/platform-api)
+</Update>
+
 <Update label="2026-12-01">
   ## Feature Flags: Flag exposure events outside experiments no longer count toward Monthly Events
 
