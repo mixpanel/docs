@@ -1,16 +1,17 @@
 ---
 sidebarTitle: "Bot & Unwanted Traffic"
 title: Block Unwanted Traffic
-description: "Keep bot traffic out of your Mixpanel data using the $ignore property, the JavaScript SDK's default bot filters, and user agent checks"
+description: "Keep bot traffic out of your Mixpanel data using Drop bot traffic in Data Rules, the $ignore property, the JavaScript SDK's default bot filters, and user agent checks"
 related:
   - /docs/tracking-best-practices/server-side-best-practices
   - /docs/data-governance/data-clean-up
   - /docs/tracking-best-practices/debugging
+  - /docs/data-governance/data-rules
 ---
 
 In this guide, we describe how to avoid bot traffic from affecting your tracking.
 
-At its core, blocking unwanted traffic relies on the reserved event property `$ignore` to drop unwanted traffic. Anytime our ingestion API detects the `$ignore` property on an event, it drops that event from ingestion.
+You can drop traffic that Mixpanel classifies as bots with [Drop bot traffic](#drop-bot-traffic-with-data-rules) in Data Rules, with no code changes. For other unwanted traffic, use the reserved event property `$ignore`: anytime our ingestion API detects the `$ignore` property on an event, it drops that event from ingestion.
 
 ## Identify AI Agent and Bot Traffic
 
