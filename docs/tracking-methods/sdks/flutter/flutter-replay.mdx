@@ -112,7 +112,7 @@ On iOS and macOS, the SDK's native code installs through Swift Package Manager o
 
 Session Replay requires initializing an instance and wrapping your app with `MixpanelSessionReplayWidget`. The SDK does not use a singleton — store the instance using State, Provider, or whichever state management fits your app.
 
-We recommend initializing with the identity from the main Mixpanel SDK; it is required for projects with [Hierarchical Groups](/docs/tracking-methods/sdks/flutter#hierarchical-groups) enabled.
+You can initialize with either the identity from the main Mixpanel SDK or a distinct ID. We recommend the identity if your SDK versions support it, as some projects require it (for example, projects with [Hierarchical Groups](/docs/tracking-methods/sdks/flutter#hierarchical-groups) enabled).
 
 Pass the instance to `MixpanelSessionReplayWidget` to begin capturing. Initialize asynchronously to avoid delaying your app's first frame — the widget handles transitioning from a `null` instance to an initialized one.
 
@@ -154,7 +154,7 @@ class _MyAppState extends State<MyApp> {
 }
 ```
 
-You can also initialize with a distinct ID:
+To initialize with a distinct ID instead:
 
 ```dart
 final result = await MixpanelSessionReplay.initialize(
@@ -413,9 +413,9 @@ options: SessionReplayOptions(
 
 ## Identity Management
 
-Pass the current user to the initializer and update it at runtime whenever the user changes. We recommend passing the identity from the main Mixpanel SDK; it is required for projects with [Hierarchical Groups](/docs/tracking-methods/sdks/flutter#hierarchical-groups) enabled.
+Pass the current user to the initializer and update it at runtime whenever the user changes. You can initialize with either the identity from the main Mixpanel SDK or a distinct ID. We recommend the identity if your SDK versions support it, as some projects require it (for example, projects with [Hierarchical Groups](/docs/tracking-methods/sdks/flutter#hierarchical-groups) enabled).
 
-**Identity (recommended)**
+**Identity**
 
 ```dart
 final result = await MixpanelSessionReplay.initializeWithIdentity(
