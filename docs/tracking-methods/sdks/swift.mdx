@@ -718,8 +718,6 @@ A few commonly used group methods are highlighted below:
 
 ## Hierarchical Groups
 
-Hierarchical Groups is a project mode for B2B products where every user belongs to a company. Mixpanel builds the user's distinct ID from the company and the user, so the same user ID in two companies is two different users. Events, user profiles, feature flags, and session replays are scoped to that user and company pair, and custom groups (for example a team) sit under the company.
-
 <Note>
   This section only applies to projects that have Hierarchical Groups enabled. It requires Swift SDK v7.2.0 or later.
 </Note>
@@ -752,7 +750,7 @@ Mixpanel.mainInstance().identify(
 Mixpanel.mainInstance().track(event: "sign in")
 ```
 
-The user ID only needs to be unique within the company. Events tracked before identify are attributed to the device, as they are on any other project.
+Events tracked before identify are attributed to the device, as they are on any other project.
 
 Identify completes in the background. To read the new identity, use the completion handler and the `identity` property, which returns the current user ID, company ID, and device ID.
 
@@ -763,19 +761,6 @@ mixpanel.identify(identity: MixpanelIdentity(userId: "user_123", companyId: "acm
     print(mixpanel.identity)
 }
 ```
-
-**Switching Company**
-
-When the same user moves to another company, call identify again with the new company. A user in another company is a different user, so this is an identity change: later events and profile updates go to the new user and company pair.
-
-```swift Swift
-/// the user switches from "acme" to "globex"
-Mixpanel.mainInstance().identify(
-    identity: MixpanelIdentity(userId: "user_123", companyId: "globex")
-)
-```
-
-Groups you set with `setGroup` are kept when you identify again, so set them again if they differ in the new company.
 
 **Call Reset on Logout**
 
@@ -788,7 +773,7 @@ Mixpanel.mainInstance().reset()
 
 ### User Profiles in a Company
 
-Use the same `people` methods to update the profile of the identified user in their company. A user has one profile per company.
+Use the same `people` methods to update the profile of the identified user in their company.
 
 The supported operations are `set`, `setOnce`, `unset`, `union`, `remove`, and `deleteUser`. `increment`, `append`, `trackCharge`, and `clearCharges` are not supported with hierarchical groups and are dropped.
 

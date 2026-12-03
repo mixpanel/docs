@@ -542,8 +542,6 @@ A few commonly used group methods are highlighted below:
 
 ## Hierarchical Groups
 
-Hierarchical Groups is a project mode for B2B products where every user belongs to a company. Mixpanel builds the user's distinct ID from the company and the user, so the same user ID in two companies is two different users. Events, user profiles, feature flags, and session replays are scoped to that user and company pair, and custom groups (for example, a team) sit under the company.
-
 <Note>
   Only use the methods in this section if your project has Hierarchical Groups enabled. The setting is per project, and the SDK must be initialized to match it.
 </Note>
@@ -566,7 +564,7 @@ final mixpanel = await Mixpanel.init(
 
 ### Identifying a User and Company
 
-Call `.identifyWithIdentity()` with a `MixpanelIdentity` that names both the user and their company. Both IDs are required. The user ID only needs to be unique within the company. `MixpanelIdentity` is exported by `package:mixpanel_flutter/mixpanel_flutter.dart`.
+Call `.identifyWithIdentity()` with a `MixpanelIdentity` that names both the user and their company. Both IDs are required. `MixpanelIdentity` is exported by `package:mixpanel_flutter/mixpanel_flutter.dart`.
 
 After this call, every event carries `$user_id`, `$company_id`, and `$device_id`. The user and company persist across app restarts.
 
@@ -583,16 +581,6 @@ mixpanel.track('report viewed');
 // read back who events are attributed to
 final identity = await mixpanel.getIdentity();
 print('${identity.userId} ${identity.companyId} ${identity.deviceId}');
-```
-
-**Switching Company**
-
-Identifying the same user with a different company is an identity change, the same as switching users. Call `.identifyWithIdentity()` again with the new company. Later events and profile updates belong to the user in the new company.
-
-```dart
-// the user switches from "acme" to "globex"
-await mixpanel.identifyWithIdentity(
-    MixpanelIdentity(userId: 'user_123', companyId: 'globex'));
 ```
 
 **Call Reset at Logout**

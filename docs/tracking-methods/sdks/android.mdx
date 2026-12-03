@@ -669,8 +669,6 @@ A few commonly used group methods are highlighted below:
 
 ## Hierarchical Groups
 
-Hierarchical Groups is a project mode for B2B products where every user belongs to a company. Mixpanel builds the user's distinct ID from the company and the user, so the same user ID in two companies is two different users. Events, user profiles, feature flags, and session replays are scoped to that user and company pair, and custom groups (for example a team) sit under the company.
-
 <Note>
   This section only applies to projects that have Hierarchical Groups enabled. It requires Android SDK v8.14.0 or later.
 </Note>
@@ -706,7 +704,7 @@ mixpanel.identify(new MixpanelIdentity("user_123", "acme"));
 mixpanel.track("sign in");
 ```
 
-The user ID only needs to be unique within the company. Events tracked before identify are attributed to the device, as they are on any other project.
+Events tracked before identify are attributed to the device, as they are on any other project.
 
 To read the current identity, call `getIdentity()`. It returns a `MixpanelIdentity` with the user ID, company ID, and device ID.
 
@@ -715,17 +713,6 @@ MixpanelIdentity identity = mixpanel.getIdentity();
 String userId = identity.getUserId();       // "user_123"
 String companyId = identity.getCompanyId(); // "acme"
 ```
-
-**Switching Company**
-
-When the same user moves to another company, call identify again with the new company. A user in another company is a different user, so this is an identity change: later events and profile updates go to the new user and company pair.
-
-```java Java
-// the user switches from "acme" to "globex"
-mixpanel.identify(new MixpanelIdentity("user_123", "globex"));
-```
-
-Groups you set with `setGroup()` are kept when you identify again, so set them again if they differ in the new company.
 
 **Call Reset at Logout**
 
@@ -738,7 +725,7 @@ mixpanel.reset();
 
 ### User Profiles in a Company
 
-Use the same `getPeople()` methods to update the profile of the identified user in their company. A user has one profile per company.
+Use the same `getPeople()` methods to update the profile of the identified user in their company.
 
 The supported operations are `set`, `setMap`, `setOnce`, `setOnceMap`, `unset`, `union`, `remove`, and `deleteUser`. `increment`, `append`, `merge`, `trackCharge`, `clearCharges`, and `withIdentity` are not supported with hierarchical groups and are dropped.
 

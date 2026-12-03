@@ -915,8 +915,6 @@ A few commonly used group methods are highlighted below:
   Hierarchical Groups only applies to projects that have it enabled. On any other project, leave the `hierarchical_groups` option off and use [Group Analytics](#group-analytics) as described above.
 </Note>
 
-Hierarchical Groups is a project mode for B2B products where every user belongs to a company. Mixpanel builds the user's identity from the company and the user together, so the same user ID in two companies is two different users. Events, user profiles, feature flags, and session replays are all attributed to that user and company. Custom groups, such as a team, sit under the company.
-
 ### Enabling Hierarchical Groups
 
 Set the `hierarchical_groups` option when you initialize the SDK. The option is read once at initialization and can't be changed afterwards with `set_config()`.
@@ -940,13 +938,6 @@ mixpanel.track('Report Viewed');
 ```
 
 After `.identify()`, every event, profile update, and session replay carries the user and company until the next `.identify()` or `.reset()`. Events tracked before `.identify()` are attributed to the anonymous device, and are connected to the user once they are identified.
-
-If a user can switch between companies, call `.identify()` again with the new `company_id`. Mixpanel treats this as a change of identity, in the same way as switching users.
-
-```javascript Javascript
-// the same person switches to the "globex" company account
-mixpanel.identify({ user_id: 'user_123', company_id: 'globex' });
-```
 
 Use `.get_identity()` to read the current user, company, and device ID, for example to pass them to your server.
 

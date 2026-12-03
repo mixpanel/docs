@@ -449,8 +449,6 @@ A few commonly used group methods are highlighted below:
   Hierarchical Groups only applies to projects that have it enabled. On any other project, leave the `hierarchical_groups` option off and use [Group Analytics](#group-analytics) as described above.
 </Note>
 
-Hierarchical Groups is a project mode for B2B products where every user belongs to a company. Mixpanel builds the user's distinct ID from the company and the user together, so the same user ID in two companies is two different users. Events, user profiles, and feature flags are attributed to that user and company. Custom groups, such as a team, sit under the company.
-
 Hierarchical Groups requires version `3.6.0` or later of the Ruby SDK.
 
 ### Enabling Hierarchical Groups
@@ -467,7 +465,7 @@ tracker = Mixpanel::Tracker.new('YOUR_PROJECT_TOKEN', hierarchical_groups: true)
 
 Create a `Mixpanel::Identity` with the user's `user_id` and `company_id`, and pass it to `track()` in place of the distinct\_id. `import_events()` accepts a `Mixpanel::Identity` in the same way.
 
-Each ID is a string or an integer, and is sent as a string. A `user_id` only needs to be unique within its company.
+Each ID is a string or an integer, and is sent as a string.
 
 **Example Usage**
 
