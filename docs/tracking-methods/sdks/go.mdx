@@ -594,7 +594,7 @@ err = mp.PeopleDeletePropertyByIdentity(ctx, user, []string{"plan"})
 
 ### Setting Company Profile Properties
 
-A company profile is the group profile with the group key `$company_id`. Every group profile update must state its company in a `$company_id` modifier, so use the `WithModifiers` form of the group methods. A company profile update names the company twice: as the group ID and as the modifier.
+A company profile is a group profile whose group key is `$company_id` and whose group ID is the company's ID. The SDK does not add the company for you: every group profile call must also state the company as `map[string]any{"$company_id": companyID}` in the `modifiers` argument of the `WithModifiers` form of each group method. For a company profile, this is the same value as the group ID. A call without it returns `ErrCompanyRequired`, and a company group ID that differs from it returns `ErrInvalidIdentity`.
 
 **Example Usage**
 
@@ -613,7 +613,7 @@ The other group methods have the same form: `GroupSetOnceWithModifiers()`, `Grou
 
 ### Custom Groups
 
-A custom group, such as a team, belongs to a company. Send the group key as an event property to attribute an event to the group, set it as a profile property to connect the user to the group, and pass the `$company_id` modifier when updating the group's profile.
+A custom group, such as a team, belongs to a company. Its profile uses your own group key and group ID, and the call must state the company the group belongs to as `map[string]any{"$company_id": companyID}` in the `modifiers` argument of the `WithModifiers` form of each group method, the same way as a company profile. To attribute an event to the group, send the group key as an event property. To connect a user to the group, set the group key as a property on the user's profile.
 
 **Example Usage**
 
@@ -648,7 +648,6 @@ err = mp.GroupSetWithModifiers(ctx, "team_id", "platform", map[string]any{
 - Invalid calls return an error and send nothing. Check for `mixpanel.ErrInvalidIdentity`, `mixpanel.ErrCompanyRequired`, and `mixpanel.ErrUnsupportedHierarchicalOperation` with `errors.Is()`.
 - A `MixpanelIdentity` with a `CompanyID` can only be used on a client created with `mixpanel.HierarchicalGroups()`. On any other client it returns `ErrInvalidIdentity`.
 - A user ID or company ID cannot contain the `|` character or be only whitespace. Either returns `ErrInvalidIdentity`.
-- Events are sent as given. An event with a `UserID` and no `CompanyID` is sent, but it belongs to a different user than the same `UserID` sent with a company, so include the company whenever the user has one.
 - User profile updates need both a user and a company. An identity with no `UserID` returns `ErrInvalidIdentity`, and an identity with a `UserID` and no `CompanyID` returns `ErrCompanyRequired`.
 - The distinct\_id people methods, such as `PeopleSet()`, return `ErrInvalidIdentity` for a plain distinct\_id. The only distinct\_id they accept is the one Mixpanel builds, in the form `$company:{company}|$user:{user}`.
 - A group method without a `$company_id` modifier, including `GroupSet()` and the other forms without modifiers, returns `ErrCompanyRequired`. An update to the `$company_id` group whose group ID differs from the modifier returns `ErrInvalidIdentity`.

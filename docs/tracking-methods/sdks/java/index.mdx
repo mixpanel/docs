@@ -705,7 +705,7 @@ mixpanel.sendMessage(unsetMessage);
 
 ### Setting Company Profile Properties
 
-A company profile is the group profile with the group key `$company_id`. Every group profile message must state its company in a `$company_id` modifier, so use the group methods that take a `modifiers` argument. A company profile message names the company twice: as the group ID and as the modifier.
+A company profile is a group profile whose group key is `$company_id` and whose group ID is the company's ID. The SDK does not add the company for you: every group profile call must also state the company as a `JSONObject` with a `$company_id` key in the `modifiers` argument. For a company profile, this is the same value as the group ID. A call without it throws `IllegalStateException`, and a company group ID that differs from it throws `IllegalArgumentException`.
 
 **Example Usage**
 
@@ -738,7 +738,7 @@ mixpanel.sendMessage(message);
 
 ### Custom Groups
 
-A custom group, such as a team, belongs to a company. Send the group key as an event property to attribute an event to the group, set it as a profile property to connect the user to the group, and pass the `$company_id` modifier when updating the group's profile.
+A custom group, such as a team, belongs to a company. Its profile uses your own group key and group ID, and the call must state the company the group belongs to as a `JSONObject` with a `$company_id` key in the `modifiers` argument, the same way as a company profile. To attribute an event to the group, send the group key as an event property. To connect a user to the group, set the group key as a property on the user's profile.
 
 **Example Usage**
 
@@ -780,7 +780,6 @@ mixpanel.sendMessage(
 - Invalid calls throw when the message is built, so nothing is sent.
 - A `MixpanelIdentity` with a `companyId` can only be used with a `MessageBuilder` created with `true` as the second argument. With any other `MessageBuilder` it throws an `IllegalArgumentException`.
 - A user ID or company ID cannot contain the `|` character, be empty, or be only whitespace. Each throws an `IllegalArgumentException`.
-- Events are sent as given. An event with a `userId` and no `companyId` is sent, but it belongs to a different user than the same `userId` sent with a company, so include the company whenever the user has one.
 - User profile updates need both a user and a company. An identity with no `userId` throws an `IllegalArgumentException`, and an identity with a `userId` and no company throws an `IllegalStateException`.
 - The profile methods that take a distinct\_id, such as `set(String, JSONObject)`, throw an `IllegalArgumentException` for a plain distinct\_id. The only distinct\_id they accept is the one Mixpanel builds, in the form `$company:{company}|$user:{user}`.
 - A group profile method without a `$company_id` modifier throws an `IllegalStateException`. A message for the `$company_id` group whose group ID differs from the modifier throws an `IllegalArgumentException`.

@@ -510,7 +510,7 @@ mp.people_union(user, {'Features Used': ['reports']})
 
 ### Setting Company Profile Properties
 
-A company's profile is a group profile with the group key `$company_id`. Update it with the `group_*` methods, and state the company on each call by passing `meta={'$company_id': company_id}`.
+A company profile is a group profile whose group key is `$company_id` and whose group ID is the company's ID. The SDK does not add the company for you: every group profile call must also state the company as `meta={'$company_id': company_id}`. For a company profile, this is the same value as the group ID. A call without it raises `CompanyRequiredError`, and a company group ID that differs from it raises `ValueError`.
 
 **Example Usage**
 
@@ -524,9 +524,11 @@ mp.group_set('$company_id', 'acme', {
 }, meta={'$company_id': 'acme'})
 ```
 
+`group_set()`, `group_set_once()`, `group_union()`, `group_unset()`, `group_remove()`, and `group_delete()` all take `meta` as their last argument.
+
 ### Custom Groups
 
-A company can contain other groups, such as a team. Update a custom group's profile with the `group_*` methods, and pass the company it belongs to in `meta` on every call.
+A custom group, such as a team, belongs to a company. Its profile uses your own group key and group ID, and the call must state the company the group belongs to as `meta={'$company_id': company_id}`, the same way as a company profile.
 
 **Example Usage**
 
