@@ -10,6 +10,26 @@ Get all the latest updates in your inbox.
 
 <SubscribeButtonWithModal />
 
+<Update label="2026-12-03">
+  ## Agent Classification: Analyze AI agent and bot traffic
+
+  AI agents and bots use your product alongside people, but their events looked like everyone else's in Mixpanel. That made it hard to see what this traffic does, or to keep unwanted bot events out of your project.
+
+  Agent Classification is now generally available. Mixpanel classifies the user agent behind each event, so you can analyze agent and bot traffic across all of your events. With this update, you can:
+
+  - **See the user agent behind each event:** The raw user agent is available as the event property `$mp_raw_user_agent`. Mixpanel infers it from the request automatically, and you can set it yourself to override it.
+  - **Break down agent and bot traffic:** Events from a detected agent or bot are labelled with Actor Type (`$mp_actor_type`, either `agent` or `bot`), Actor Name (`$mp_actor_name`, such as `GPTBot` or `ClaudeBot`), and Automation Provider (`$mp_automation_provider`). Events that aren't flagged as either are treated as human.
+  - **Drop bot traffic:** Turn on **Drop bot traffic** under Bot management in [Data Rules](/docs/data-governance/data-rules#bot-management) to drop events labelled `bot` automatically. Agent events are kept, so you can still analyze them.
+
+  To exclude bots or agents from a report, filter on Actor Type is not `bot` or `agent`. Don't filter on Actor Type equals `none`: events tracked before classification was available show `(not set)` and would be left out.
+
+  If you track server-side, forward your end user's user agent as `$mp_raw_user_agent`. Otherwise, Mixpanel classifies your server's user agent instead. See [Tracking Browser, Device, and OS](/docs/tracking-best-practices/server-side-best-practices#tracking-browser-device-and-os).
+
+  To compare how agents and people use your product, see [Measure how AI agents use your product](/guides/guides-by-use-case/engage-your-users/measure-agent-users).
+
+  [Learn more →](/docs/tracking-best-practices/bot-traffic#identify-ai-agent-and-bot-traffic)
+</Update>
+
 <Update label="2026-12-01">
   ## Feature Flags: Flag exposure events outside experiments no longer count toward Monthly Events
 
