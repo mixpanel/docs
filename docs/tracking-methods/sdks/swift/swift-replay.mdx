@@ -134,6 +134,26 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 }
 ```
 
+#### Initialize with a Mixpanel Identity
+
+With Session Replay SDK 2.1.0 or later and Mixpanel Swift SDK 7.2.0 or later, you can pass the `identity` the Mixpanel Swift SDK reports instead of a distinct ID. Replays then resolve to the same user as your events. Use this form on a project with [Hierarchical Groups](/docs/tracking-methods/sdks/swift#hierarchical-groups) enabled, where a user is identified by their user ID and company ID.
+
+```swift Swift
+import Mixpanel
+import MixpanelSessionReplay
+
+let mixpanel = Mixpanel.mainInstance()
+let config = MPSessionReplayConfig(wifiOnly: false, enableLogging: true)
+
+// pass the identity (user, company, and device) reported by the Mixpanel Swift SDK
+MPSessionReplay.initialize(token: mixpanel.apiToken, identity: mixpanel.identity, config: config) { result in
+    guard case .success(let replay?) = result else { return }
+    // keep `replay` to update the identity later
+}
+```
+
+Call `identify(identity:)` on the instance whenever you identify in the Mixpanel Swift SDK. See [Identity Management](#identity-management).
+
 ## Data Residency
 
 <Info>
@@ -331,40 +351,28 @@ func logout() {
 }
 ```
 
-#### Hierarchical Groups
+#### Updating a Mixpanel Identity
 
-On a project with [Hierarchical Groups](/docs/tracking-methods/sdks/swift#hierarchical-groups) enabled, a user is identified by their user ID and company ID. Pass Session Replay a `MixpanelIdentity` instead of a distinct ID so replays resolve to the same user and company as your events. Requires Session Replay SDK 2.1.0 or later and Mixpanel Swift SDK 7.2.0 or later.
+If you [initialized with a Mixpanel identity](#initialize-with-a-mixpanel-identity), which a project with [Hierarchical Groups](/docs/tracking-methods/sdks/swift#hierarchical-groups) requires, call `identify(identity:)` on the Session Replay instance every time you identify or reset in the Mixpanel Swift SDK.
 
-Initialize with `MPSessionReplay.initialize(token:identity:config:completion:)`, passing the `identity` reported by the Mixpanel Swift SDK. Keep the instance returned in the completion handler, and call `identify(identity:)` on it every time you identify in the Mixpanel Swift SDK.
+The Mixpanel Swift SDK identifies in the background, so read `mixpanel.identity` in the completion handler of `identify` or `reset`.
 
 **Example Usage**
 
 ```swift Swift
-import Mixpanel
-import MixpanelSessionReplay
+let mixpanel = Mixpanel.mainInstance()
 
-// initialize the main Mixpanel tracking SDK with hierarchical groups enabled
-let mixpanel = Mixpanel.initialize(options: MixpanelOptions(token: token, hierarchicalGroups: true))
-
-// initialize the session replay SDK with the identity from above
-MPSessionReplay.initialize(token: token, identity: mixpanel.identity) { result in
-    guard case .success(let replay?) = result else { return }
-
-    // identify the user and their company, then pass the new identity to session replay
+// for example when the user logs in
+func login() {
+    // identify the user and their company
     mixpanel.identify(identity: MixpanelIdentity(userId: "user_123", companyId: "acme")) {
-        replay.identify(identity: mixpanel.identity)
+        // change session replay identity
+        MPSessionReplay.getInstance()?.identify(identity: mixpanel.identity)
     }
 }
-```
 
-The Mixpanel Swift SDK identifies in the background, so read `mixpanel.identity` in the completion handler of `identify` or `reset`.
-
-To change the identity later:
-
-```swift Swift
 // for example when the user logs out
 func logout() {
-    let mixpanel = Mixpanel.mainInstance()
     // reset the main Mixpanel tracking SDK to clear the user and company
     mixpanel.reset {
         // change session replay identity

@@ -151,6 +151,31 @@ class _MyAppState extends State<MyApp> {
 }
 ```
 
+#### Initialize with a Mixpanel Identity
+
+You can pass the identity the main Mixpanel SDK reports instead of a distinct ID, using `MixpanelSessionReplay.initializeWithIdentity()`. It takes the same `token` and `options` as `initialize()`. Replays then resolve to the same user as your events. Use this form on a project with [Hierarchical Groups](/docs/tracking-methods/sdks/flutter#hierarchical-groups) enabled, where a user is identified by their user ID and company ID.
+
+```dart
+Future<void> _initSessionReplay() async {
+  // `mixpanel` is the instance returned by Mixpanel.init()
+  final result = await MixpanelSessionReplay.initializeWithIdentity(
+    token: 'YOUR_MIXPANEL_TOKEN',
+    // the identity (user, company, and device) reported by the main SDK
+    identity: await mixpanel.getIdentity(),
+    options: SessionReplayOptions(
+      autoRecordSessionsPercent: 100.0,
+    ),
+  );
+  if (result.success) {
+    setState(() => _sessionReplay = result.instance);
+  } else {
+    debugPrint('Session Replay init failed: ${result.errorMessage}');
+  }
+}
+```
+
+Call `.identifyWithIdentity()` on the instance whenever you identify in the main SDK. See [Identity Management](#identity-management).
+
 ## Data Residency
 
 If your Mixpanel project lives in the EU or India data center, or you route all Mixpanel traffic through a self-hosted proxy, set `serverUrl` on `SessionReplayOptions`. The SDK exposes a `DataResidency` class with the managed region URLs so you don't have to hardcode them.
@@ -427,29 +452,9 @@ void logout() {
 }
 ```
 
-### Hierarchical Groups
+### Updating a Mixpanel Identity
 
-On a project with [Hierarchical Groups](/docs/tracking-methods/sdks/flutter#hierarchical-groups) enabled, a user is identified by their company and user ID, so Session Replay takes a `MixpanelIdentity` instead of a distinct ID. Replays then carry the same `$user_id`, `$company_id`, and `$device_id` as the events sent by the main SDK.
-
-Initialize with `MixpanelSessionReplay.initializeWithIdentity()`, passing the identity reported by the main SDK's `getIdentity()`. It takes the same `token` and `options` as `initialize()`.
-
-```dart
-// initialize the main Mixpanel tracking SDK for a hierarchical groups project
-final mixpanel = await Mixpanel.init(
-  'YOUR_MIXPANEL_TOKEN',
-  trackAutomaticEvents: false,
-  hierarchicalGroups: true,
-);
-
-// initialize the session replay SDK with the identity from above
-final result = await MixpanelSessionReplay.initializeWithIdentity(
-  token: 'YOUR_MIXPANEL_TOKEN',
-  identity: await mixpanel.getIdentity(),
-);
-final sessionReplay = result.instance;
-```
-
-Whenever the main SDK's identity changes, pass the new identity to `.identifyWithIdentity()` on the session replay instance. Await the main SDK's call first, so `getIdentity()` reports the new identity.
+If you [initialized with a Mixpanel identity](#initialize-with-a-mixpanel-identity), which a project with [Hierarchical Groups](/docs/tracking-methods/sdks/flutter#hierarchical-groups) requires, pass the new identity to `.identifyWithIdentity()` on the session replay instance whenever the main SDK's identity changes. Await the main SDK's call first, so `getIdentity()` reports the new identity.
 
 ```dart
 // the user logs in
@@ -462,7 +467,7 @@ await mixpanel.reset();
 sessionReplay?.identifyWithIdentity(await mixpanel.getIdentity());
 ```
 
-Replay data already captured keeps the identity it was captured under. An identity with neither a user ID nor a device ID is not accepted: `initializeWithIdentity()` returns a failed result, and `.identifyWithIdentity()` logs a warning and keeps the current identity.
+Replays carry the same `$user_id`, `$company_id`, and `$device_id` as the events sent by the main SDK. Replay data already captured keeps the identity it was captured under. An identity with neither a user ID nor a device ID is not accepted: `initializeWithIdentity()` returns a failed result, and `.identifyWithIdentity()` logs a warning and keeps the current identity.
 
 ## Manual Flushing
 

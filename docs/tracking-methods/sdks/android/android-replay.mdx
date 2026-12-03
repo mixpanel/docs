@@ -71,6 +71,29 @@ private fun initializeMixpanel() {
 }
 ```
 
+#### Initialize with a Mixpanel Identity
+
+With Session Replay SDK 1.7.0 or later and Mixpanel Android SDK 8.14.0 or later, you can pass the identity the Mixpanel Android SDK reports instead of a distinct ID. Replays then resolve to the same user as your events. Use this form on a project with [Hierarchical Groups](/docs/tracking-methods/sdks/android#hierarchical-groups) enabled, where a user is identified by their user ID and company ID.
+
+```kotlin
+private fun initializeMixpanel() {
+    val token = "MY_PROJECT_TOKEN"
+    val trackAutomaticEvents = true
+
+    val mixpanel = MixpanelAPI.getInstance(this, token, trackAutomaticEvents)
+
+    val config = MPSessionReplayConfig(
+        wifiOnly = false,
+        enableLogging = true
+    )
+
+    // pass the identity (user, company, and device) reported by the Mixpanel Android SDK
+    MPSessionReplay.initialize(this, token, mixpanel.identity, config)
+}
+```
+
+Call `identify(identity)` whenever you identify in the Mixpanel Android SDK. See [Identity Management](#identity-management).
+
 ## Data Residency
 
 <Info>
@@ -230,26 +253,11 @@ fun logout() {
 }
 ```
 
-#### Hierarchical Groups
+#### Updating a Mixpanel Identity
 
-On a project with [Hierarchical Groups](/docs/tracking-methods/sdks/android#hierarchical-groups) enabled, a user is identified by their user ID and company ID. Pass Session Replay a `MixpanelIdentity` instead of a distinct ID so replays resolve to the same user and company as your events. Requires Session Replay SDK 1.7.0 or later and Mixpanel Android SDK 8.14.0 or later.
-
-Initialize with `MPSessionReplay.initialize(appContext, token, identity, config, completion)`, passing the `identity` reported by the Mixpanel Android SDK. The `config` and `completion` arguments are optional. Call `identify(identity)` every time you identify in the Mixpanel Android SDK.
+If you [initialized with a Mixpanel identity](#initialize-with-a-mixpanel-identity), which a project with [Hierarchical Groups](/docs/tracking-methods/sdks/android#hierarchical-groups) requires, call `identify(identity)` every time you identify or reset in the Mixpanel Android SDK.
 
 **Example Usage**
-
-```kotlin
-// initialize the main Mixpanel tracking SDK with hierarchical groups enabled
-val options = MixpanelOptions.Builder()
-    .hierarchicalGroups(true)
-    .build()
-val mixpanel = MixpanelAPI.getInstance(this, token, trackAutomaticEvents, options)
-
-// initialize the session replay SDK with the identity from above
-MPSessionReplay.initialize(this, token, mixpanel.identity)
-```
-
-To change the identity later:
 
 ```kotlin
 // for example when the user logs in
