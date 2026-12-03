@@ -63,7 +63,7 @@ To exclude only bots, set the filter to Actor Type is not `bot`. Events tracked 
 If you don't send the end user's user agent as `$mp_raw_user_agent` or `$mp_user_agent`, classification uses the user agent of the request that reached Mixpanel. With server-side tracking, that is your server's HTTP library, so classification can be inaccurate. If you track server-side, forward your end user's raw user agent as `$mp_raw_user_agent` or `$mp_user_agent`. See [Tracking Browser, Device, and OS](/docs/tracking-best-practices/server-side-best-practices#tracking-browser-device-and-os).
 
 <Info>
-  If you want to block bots at ingestion, review [how Mixpanel handles unwanted traffic](/docs/tracking-best-practices/bot-traffic).
+  To drop bots at ingestion and keep agents, turn on **Drop bot traffic** in [Data Rules](/docs/data-governance/data-rules#bot-management). For other ways to block bots, review [how Mixpanel handles unwanted traffic](/docs/tracking-best-practices/bot-traffic).
 </Info>
 
 ### Define success for an agent

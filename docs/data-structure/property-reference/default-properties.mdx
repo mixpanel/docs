@@ -31,9 +31,10 @@ To disable capturing of geolocation properties (i.e. City, Region, Country) refe
 | \$mp\_raw\_user\_agent | Raw User Agent | The raw user agent associated with the request. If the sender specified a user agent via `$mp_user_agent` or `$mp_raw_user_agent`, this is that value; otherwise, it is the user agent extracted from the HTTP request sent to Mixpanel. |
 | \$mp\_actor\_type | Actor Type | Classification of the user agent behind the event: <br /> **agent** - a request from an LLM acting on behalf of a human user (e.g. the user agents of ChatGPT or Claude Code) <br /> **bot** - generic automated traffic, such as crawlers, search indexers, and other automated collectors <br /> **none** - the default when the request is classified as neither an agent nor a bot |
 | \$mp\_actor\_name | Actor Name | The classified identity behind an `agent` or `bot` actor type (e.g. `GPTBot`, `ClaudeBot`, `MistralAI-User`). Only present when \$mp\_actor\_type is `agent` or `bot`. |
+| \$mp\_automation\_provider | Automation Provider | The provider behind the detected automation, such as the organization that operates the bot or agent. Only present when \$mp\_actor\_type is `agent` or `bot`. |
 
 <Note>
-`$mp_actor_type` and `$mp_actor_name` are derived from the request's user agent. For how classification works, including how to forward your end user's user agent when tracking server-side, see [Identify AI Agent and Bot Traffic](/docs/tracking-best-practices/bot-traffic#identify-ai-agent-and-bot-traffic).
+`$mp_actor_type`, `$mp_actor_name`, and `$mp_automation_provider` are derived from the request's user agent. For how classification works, including how to forward your end user's user agent when tracking server-side, see [Identify AI Agent and Bot Traffic](/docs/tracking-best-practices/bot-traffic#identify-ai-agent-and-bot-traffic).
 </Note>
 
 ### User Properties
