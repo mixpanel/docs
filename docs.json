@@ -12,12 +12,7 @@
       "tagId": "GTM-MRDR9SP"
     },
     "mixpanel": {
-      "projectToken": "metrics-1",
-      "options": {
-        "record_sessions_percent": 100,
-        "record_heatmap_data": true,
-        "record_mask_all_text": false
-      }
+      "projectToken": "metrics-1"
     }
   },
   "background": {
