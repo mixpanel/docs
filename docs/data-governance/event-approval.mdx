@@ -3,6 +3,7 @@ sidebarTitle: Event Approval
 title: "Event Approval"
 description: "Review unexpected events before they are visible"
 related:
+  - /docs/data-governance/data-rules
   - /docs/data-governance/data-standards
   - /docs/data-governance/lexicon
   - /docs/data-governance/data-volume-monitoring
@@ -18,11 +19,18 @@ Event Approval is a Data Governance feature for organizations that want visibili
 
 ### Enabling Event Approval
 
-To enable Event Approval, navigate to Lexicon, scroll to Event Approval under the Data Governance section, and click the Event Approval toggle.
+You configure Event Approval on the **Event approval** card in [Data Rules](/docs/data-governance/data-rules). To enable it:
 
-When enabling this setting, input email addresses or aliases to be notified when a new event is ingested. Admins can also set up a Slack channel to be notified when a new event is ingested.
+1. Open **Lexicon**.
+2. Go to **Data Governance** → **Data Rules**.
+3. On the **Event approval** card, turn on event approval.
+4. Click **Save Changes**.
 
-You can also enable new property detection, which will notify the same email addresses or Slack channels about new properties detected on new and existing events.
+If you open Event Approval from the Data Governance section of Lexicon, a banner links you to Data Rules.
+
+On the **Event approval** card, enter the email addresses or aliases to notify when a new event is ingested. You can also choose a Slack channel to notify.
+
+You can also turn on new property detection on the card. It notifies the same email addresses and Slack channel about new properties detected on new and existing events.
 
 Notifications are sent once per day. If multiple events are implemented in a project within one day, the notification will batch all these events.
 
@@ -31,6 +39,10 @@ Only Project Admins or Owners can enable this setting, and it's only available o
 <Frame>
   ![event-approval-settings](/images/event-approval-settings.png)
 </Frame>
+
+### Auto-approve events that meet data standards
+
+On the **Event approval** card, turn on **Auto-approve events that meet data standards** to skip review for new events that comply with your [Data Standards](/docs/data-governance/data-standards). These events skip the "Pending" status and are visible right away. New events that don't meet your standards stay hidden for review.
 
 ### Lexicon Workflow
 
@@ -51,4 +63,4 @@ If new property detection is enabled, notifications will also include a "View Ne
 ### Additional Notes
 
 - Please note that all [custom properties](/docs/features/custom-properties) will **not** be marked as "Pending"
-- Event Approval is not available for projects with \> 3000 hidden events and will be auto-disabled if projects exceed this limit
+- Event Approval isn't available for projects with more than 10,000 hidden events, and it's turned off automatically if a project exceeds this limit
