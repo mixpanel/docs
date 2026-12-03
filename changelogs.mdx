@@ -10,6 +10,34 @@ Get all the latest updates in your inbox.
 
 <SubscribeButtonWithModal />
 
+<Update label="2026-12-01">
+  ## Feature Flags: Flag exposure events outside experiments no longer count toward Monthly Events
+
+  On event-based plans, exposure events from Mixpanel feature flags that aren't running an experiment, such as feature gates and dynamic configs, no longer count toward your Monthly Events. The change applies to usage from December 1, 2026 onward and needs no change to your implementation.
+
+  The exclusion covers the `$experiment_started` events that Mixpanel's flags SDKs track for a feature gate, a dynamic config, or a flag whose experiment has ended. Exposure events from flags running an experiment are metered as MEU rather than Monthly Events. This change doesn't apply to exposure events from third-party flagging tools or in-house systems, which are still metered as MEU.
+
+  Applies to organizations on event-based plans that use Mixpanel Feature Flags. MTU plans already exclude `$experiment_started` from MTU.
+
+  For example, rolling out a feature gate to all of your users no longer adds to your event usage. [Learn more →](/docs/featureflags#do-flag-exposure-events-count-toward-my-monthly-events)
+</Update>
+
+<Update label="2026-11-30">
+  ## Navigate Mixpanel faster with the command palette
+
+  Press ⌘K or Ctrl+K, or click **Search** in the sidebar to open the command palette. Type to find a page, setting, project, or saved report and go straight to it.
+
+  With this update, you can:
+
+  - **Go to any page:** Jump to pages in the sidebar, Lexicon, and settings, including individual settings tabs such as two-factor authentication and invoice preferences.
+  - **Find saved content:** See search results in the same list, with owners, view counts, and recently viewed items.
+  - **Switch projects:** Open any project you have access to.
+  - **Run actions:** Create new content from the **Create New** menu, open Mixpanel Agent, undo and redo, and export or share the report you're viewing.
+  - **Link to a settings tab:** Each settings tab has its own URL, so you can bookmark it or share it with a teammate.
+
+  The command palette is available on all plans. Open it and type "two-factor" to go straight to two-factor authentication settings.
+</Update>
+
 <Update label="2026-11-25">
   ## Ingestion API /import: 403 response for data sent to the wrong Data Residency Server
 
@@ -37,6 +65,20 @@ Get all the latest updates in your inbox.
   [Learn more →](/reference/import-events)
 </Update>
 
+<Update label="2026-11-23">
+  ## Lexicon: Preview and undo AI-filled metadata
+
+  Fill in the blanks previously applied AI-generated display names and descriptions across your whole project in one click, with no review step or undo.
+
+  You can now review and edit every suggestion before it is saved, and remove AI-written values later with one click. With this update, you can:
+
+  - **Preview before you apply:** From Lexicon → Tidy Up → Fill in the blanks, a preview shows each suggested display name and description before anything is saved. Edit any suggestion, or clear it to skip it. Display names that break your naming rules are flagged with a warning.
+  - **Undo previous fills:** Remove every display name and description written by Mixpanel AI in one click. Fields you edited in the preview are kept.
+  - **Spot AI-written values:** A sparkle icon marks AI-written values in the events table, the sidebar, and event details, so you can see what to review.
+
+  [Learn more →](/docs/data-governance/ai-powered-data-governance#automated-metadata-enrichment)
+</Update>
+
 <Update label="2026-11-20">
   ## MCP Server: Plan your events in Mixpanel with tracking plans
 
@@ -55,6 +97,22 @@ Get all the latest updates in your inbox.
   For example, ask "Which events in the Checkout Redesign tracking plan haven't been received yet?"
 
   [Learn more →](/docs/data-governance/tracking-plans)
+</Update>
+
+<Update label="2026-11-18">
+  ## Insights: Expected Range
+
+  It was hard to tell whether a change in an Insights chart was normal or worth a closer look. You could only see a metric’s normal range while setting up an anomaly alert, and you couldn’t save it or change the dates.
+
+  Now you can add Expected Range to Insights line charts. Mixpanel looks at the metric’s past data to estimate where it should be, shows that as a shaded band, and highlights any point that falls outside it. With this update, you can:
+
+  - **Turn it on from Compare:** Select **Expected Range** from the **Compare** menu on Insights line charts.
+  - **Monitor key metrics on a board:** Expected Range saves with the report and appears on its board card. Put your most important metrics on one board to see quickly if anything looks off.
+  - **Find out what changed:** When a point falls outside the range, open [Root Cause Analysis](/docs/root-cause-analysis) to see what’s driving it.
+
+  Expected Range only covers past dates. It doesn’t forecast future values yet.
+
+  [Learn more →](/docs/reports/insights#expected-range-comparisons)
 </Update>
 
 <Update label="2026-11-18">
