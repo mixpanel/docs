@@ -67,7 +67,6 @@ Events whose Actor Type is `agent`, such as requests from an LLM acting on behal
 
 - **It applies to new data only.** Mixpanel drops bot events at ingestion, right after it classifies them. Events already in your project aren't removed. To exclude bot events you've already ingested, filter your reports on Actor Type is not `bot`.
 - **It's separate from Drop Filters.** Drop bot traffic doesn't appear in your list of [Drop Filters](/docs/data-governance/data-clean-up#3-drop-filters) and doesn't count toward the drop filter limit. You manage it only from the **Bot management** card.
-- **It can match bot classification.** Drop Filters are evaluated before Mixpanel adds the properties it computes server-side, so a drop filter can't match Actor Type. Drop bot traffic is evaluated after bot classification.
 
 ### Turn on Drop bot traffic
 
