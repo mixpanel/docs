@@ -619,6 +619,176 @@ A few commonly used group methods are highlighted below:
   </Tab>
 </Tabs>
 
+## Hierarchical Groups
+
+Hierarchical Groups is a project mode for B2B products where every user belongs to a company. Mixpanel builds the user's distinct ID from the company and the user, so the same user ID in two companies is two different users. Events, user profiles, and feature flags are scoped to that user and company pair. Custom groups, such as a team, sit under the company.
+
+<Note>
+  Hierarchical Groups only applies to projects that have Hierarchical Groups enabled. It requires Java SDK `1.13.0` or later.
+</Note>
+
+### Enabling Hierarchical Groups
+
+Pass `true` as the second argument when creating the `MessageBuilder`.
+
+```java
+import com.mixpanel.mixpanelapi.MessageBuilder;
+
+// initialize MessageBuilder for a Hierarchical Groups project
+MessageBuilder messageBuilder =
+    new MessageBuilder("YOUR_PROJECT_TOKEN", true);
+```
+
+### Sending Events for a User in a Company
+
+Describe the user with a `MixpanelIdentity` that has a `userId` and a `companyId`, and pass it to `MessageBuilder.event()` or `MessageBuilder.importEvent()` in place of the distinct\_id. The message carries the IDs as the `$user_id` and `$company_id` event properties.
+
+**Example Usage**
+
+```java
+import com.mixpanel.mixpanelapi.MessageBuilder;
+import com.mixpanel.mixpanelapi.MixpanelAPI;
+import com.mixpanel.mixpanelapi.MixpanelIdentity;
+
+MixpanelAPI mixpanel = new MixpanelAPI();
+MessageBuilder messageBuilder =
+    new MessageBuilder("YOUR_PROJECT_TOKEN", true);
+
+// user_123 in the acme company
+MixpanelIdentity user = MixpanelIdentity.builder()
+    .userId("user_123")
+    .companyId("acme")
+    .build();
+
+// create "some_event" with a "Plan" event prop for the user
+JSONObject props = new JSONObject();
+props.put("Plan", "Premium");
+JSONObject event = messageBuilder.event(user, "some_event", props);
+
+// send the event to mixpanel
+mixpanel.sendMessage(event);
+```
+
+### Setting User Profile Properties
+
+Pass the same `MixpanelIdentity` in place of the distinct\_id to update the user's profile within the company. `set()`, `setOnce()`, `unset()`, `union()`, `remove()`, and `delete()` are supported.
+
+`increment()`, `append()`, and `trackCharge()` are not supported and throw an `UnsupportedOperationException`.
+
+**Example Usage**
+
+```java
+import com.mixpanel.mixpanelapi.MessageBuilder;
+import com.mixpanel.mixpanelapi.MixpanelAPI;
+import com.mixpanel.mixpanelapi.MixpanelIdentity;
+import java.util.Collections;
+
+MixpanelAPI mixpanel = new MixpanelAPI();
+MessageBuilder messageBuilder =
+    new MessageBuilder("YOUR_PROJECT_TOKEN", true);
+
+MixpanelIdentity user = MixpanelIdentity.builder()
+    .userId("user_123")
+    .companyId("acme")
+    .build();
+
+// set "name" and "Plan" on the profile of user_123 in acme
+JSONObject props = new JSONObject();
+props.put("name", "sam");
+props.put("Plan", "Premium");
+JSONObject setMessage = messageBuilder.set(user, props);
+mixpanel.sendMessage(setMessage);
+
+// remove the "Plan" property
+JSONObject unsetMessage =
+    messageBuilder.unset(user, Collections.singletonList("Plan"));
+mixpanel.sendMessage(unsetMessage);
+```
+
+### Setting Company Profile Properties
+
+A company profile is the group profile with the group key `$company_id`. Every group profile message must state its company in a `$company_id` modifier, so use the group methods that take a `modifiers` argument. A company profile message names the company twice: as the group ID and as the modifier.
+
+**Example Usage**
+
+```java
+import com.mixpanel.mixpanelapi.MessageBuilder;
+import com.mixpanel.mixpanelapi.MixpanelAPI;
+
+MixpanelAPI mixpanel = new MixpanelAPI();
+MessageBuilder messageBuilder =
+    new MessageBuilder("YOUR_PROJECT_TOKEN", true);
+
+// the company that the group profile belongs to
+JSONObject company = new JSONObject();
+company.put("$company_id", "acme");
+
+// set "name" and "industry" on the acme company profile
+JSONObject companyProperties = new JSONObject();
+companyProperties.put("name", "Acme Inc.");
+companyProperties.put("industry", "Manufacturing");
+JSONObject message = messageBuilder.groupSet(
+    "$company_id",
+    "acme",
+    companyProperties,
+    company
+);
+mixpanel.sendMessage(message);
+```
+
+`groupSetOnce()`, `groupUnion()`, `groupRemove()`, `groupUnset()`, and `groupDelete()` take the same `modifiers` argument.
+
+### Custom Groups
+
+A custom group, such as a team, belongs to a company. Send the group key as an event property to attribute an event to the group, set it as a profile property to connect the user to the group, and pass the `$company_id` modifier when updating the group's profile.
+
+**Example Usage**
+
+```java
+import com.mixpanel.mixpanelapi.MessageBuilder;
+import com.mixpanel.mixpanelapi.MixpanelAPI;
+import com.mixpanel.mixpanelapi.MixpanelIdentity;
+
+MixpanelAPI mixpanel = new MixpanelAPI();
+MessageBuilder messageBuilder =
+    new MessageBuilder("YOUR_PROJECT_TOKEN", true);
+
+MixpanelIdentity user = MixpanelIdentity.builder()
+    .userId("user_123")
+    .companyId("acme")
+    .build();
+
+// attribute "some_event" to the "platform" team in acme
+JSONObject eventProps = new JSONObject();
+eventProps.put("team_id", "platform");
+mixpanel.sendMessage(messageBuilder.event(user, "some_event", eventProps));
+
+// connect the user to the "platform" team
+JSONObject userProps = new JSONObject();
+userProps.put("team_id", "platform");
+mixpanel.sendMessage(messageBuilder.set(user, userProps));
+
+// set "name" on the "platform" team profile in acme
+JSONObject company = new JSONObject();
+company.put("$company_id", "acme");
+JSONObject teamProps = new JSONObject();
+teamProps.put("name", "Platform");
+mixpanel.sendMessage(
+    messageBuilder.groupSet("team_id", "platform", teamProps, company));
+```
+
+### Things to Know
+
+- Invalid calls throw when the message is built, so nothing is sent.
+- A `MixpanelIdentity` with a `companyId` can only be used with a `MessageBuilder` created with `true` as the second argument. With any other `MessageBuilder` it throws an `IllegalArgumentException`.
+- A user ID or company ID cannot contain the `|` character, be empty, or be only whitespace. Each throws an `IllegalArgumentException`.
+- Events are sent as given. An event with a `userId` and no `companyId` is sent, but it belongs to a different user than the same `userId` sent with a company, so include the company whenever the user has one.
+- User profile updates need both a user and a company. An identity with no `userId` throws an `IllegalArgumentException`, and an identity with a `userId` and no company throws an `IllegalStateException`.
+- The profile methods that take a distinct\_id, such as `set(String, JSONObject)`, throw an `IllegalArgumentException` for a plain distinct\_id. The only distinct\_id they accept is the one Mixpanel builds, in the form `$company:{company}|$user:{user}`.
+- A group profile method without a `$company_id` modifier throws an `IllegalStateException`. A message for the `$company_id` group whose group ID differs from the modifier throws an `IllegalArgumentException`.
+- The `$ignore_alias` modifier is not supported on profile updates, and the `$distinct_id` modifier is not supported on group profile updates. Both throw an `IllegalArgumentException`.
+- Feature flags have their own setting. See [Feature Flags (Java)](/docs/tracking-methods/sdks/java/java-flags#hierarchical-groups).
+
 ## Privacy-Friendly Tracking
 
 You have control over the data you send to Mixpanel. The Ruby SDK have a few configurations to help you protect user data.

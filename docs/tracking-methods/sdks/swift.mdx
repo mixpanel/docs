@@ -716,6 +716,151 @@ A few commonly used group methods are highlighted below:
   </Tab>
 </Tabs>
 
+## Hierarchical Groups
+
+Hierarchical Groups is a project mode for B2B products where every user belongs to a company. Mixpanel builds the user's distinct ID from the company and the user, so the same user ID in two companies is two different users. Events, user profiles, feature flags, and session replays are scoped to that user and company pair, and custom groups (for example a team) sit under the company.
+
+<Note>
+  This section only applies to projects that have Hierarchical Groups enabled. It requires Swift SDK v7.2.0 or later.
+</Note>
+
+### Enabling Hierarchical Groups
+
+Set `hierarchicalGroups: true` in `MixpanelOptions` when you initialize the SDK. The option defaults to `false`. Set it to match your project from the first launch of your app; it is not meant to be changed for an existing install.
+
+```swift Swift
+import Mixpanel
+
+let options = MixpanelOptions(
+    token: "YOUR_PROJECT_TOKEN",
+    hierarchicalGroups: true
+)
+Mixpanel.initialize(options: options)
+```
+
+### Identifying a User with Their Company
+
+Call `identify(identity:completion:)` with a `MixpanelIdentity` that names both the user and their company. This is typically at account registration and at log in. Both IDs are stored and persist across app restarts until the next identify or `reset()`.
+
+```swift Swift
+/// upon sign in, identify the user and the company they belong to
+Mixpanel.mainInstance().identify(
+    identity: MixpanelIdentity(userId: "user_123", companyId: "acme")
+)
+
+/// later events carry $user_id "user_123" and $company_id "acme"
+Mixpanel.mainInstance().track(event: "sign in")
+```
+
+The user ID only needs to be unique within the company. Events tracked before identify are attributed to the device, as they are on any other project.
+
+Identify completes in the background. To read the new identity, use the completion handler and the `identity` property, which returns the current user ID, company ID, and device ID.
+
+```swift Swift
+let mixpanel = Mixpanel.mainInstance()
+mixpanel.identify(identity: MixpanelIdentity(userId: "user_123", companyId: "acme")) {
+    /// MixpanelIdentity(userId=user_123, companyId=acme, deviceId=...)
+    print(mixpanel.identity)
+}
+```
+
+**Switching Company**
+
+When the same user moves to another company, call identify again with the new company. A user in another company is a different user, so this is an identity change: later events and profile updates go to the new user and company pair.
+
+```swift Swift
+/// the user switches from "acme" to "globex"
+Mixpanel.mainInstance().identify(
+    identity: MixpanelIdentity(userId: "user_123", companyId: "globex")
+)
+```
+
+Groups you set with `setGroup` are kept when you identify again, so set them again if they differ in the new company.
+
+**Call Reset on Logout**
+
+Call `reset()` when the user logs out. It clears the user ID, the company ID, and super properties. Later events are attributed to the device until the next identify.
+
+```swift Swift
+Mixpanel.mainInstance().track(event: "log out")
+Mixpanel.mainInstance().reset()
+```
+
+### User Profiles in a Company
+
+Use the same `people` methods to update the profile of the identified user in their company. A user has one profile per company.
+
+The supported operations are `set`, `setOnce`, `unset`, `union`, `remove`, and `deleteUser`. `increment`, `append`, `trackCharge`, and `clearCharges` are not supported with hierarchical groups and are dropped.
+
+```swift Swift
+let mixpanel = Mixpanel.mainInstance()
+mixpanel.identify(identity: MixpanelIdentity(userId: "user_123", companyId: "acme"))
+
+/// set profile properties for user_123 in acme
+mixpanel.people.set(properties: ["plan": "Premium", "$email": "joe.doe@example.com"])
+
+/// set "first_login" only if it does not exist yet
+mixpanel.people.setOnce(properties: ["first_login": Date()])
+
+/// add "admin" to the "roles" list, excluding duplicates
+mixpanel.people.union(properties: ["roles": ["admin"]])
+```
+
+Profile updates made before identify are queued and sent to the user's profile once a user and company are identified. Calling `reset()` discards them.
+
+### Company Profile and Custom Groups
+
+**Company Profile**
+
+Call `getCompany()` to get the profile of the identified company, then set properties on it with the [`Group`](https://mixpanel.github.io/mixpanel-swift/Classes/Group.html) methods. It returns `nil` until a company is identified, so call it from the identify completion handler or later.
+
+```swift Swift
+let mixpanel = Mixpanel.mainInstance()
+mixpanel.identify(identity: MixpanelIdentity(userId: "user_123", companyId: "acme")) {
+    /// set properties on the "acme" company profile
+    mixpanel.getCompany()?.set(properties: [
+        "name": "Acme",
+        "tier": "enterprise"
+    ])
+}
+```
+
+**Custom Groups**
+
+Custom groups, such as a team, belong to the identified company. Call `setGroup(groupKey:groupID:)` to assign the user to a group. The group key is then added to all events moving forward and to the user's profile. A user belongs to one group per group key, so pass a single group ID, not a list.
+
+To set properties on a custom group's profile, call `getGroup(groupKey:groupID:)` and chain a `Group` method. The update is sent for the group within the identified company.
+
+```swift Swift
+let mixpanel = Mixpanel.mainInstance()
+mixpanel.identify(identity: MixpanelIdentity(userId: "user_123", companyId: "acme")) {
+    /// assign the user to the "design" team in "acme"
+    mixpanel.setGroup(groupKey: "team_id", groupID: "design")
+
+    /// event prop "team_id" = "design" is added automatically
+    mixpanel.track(event: "some_event")
+
+    /// set properties on the "design" team profile in "acme"
+    mixpanel.getGroup(groupKey: "team_id", groupID: "design").set(properties: [
+        "name": "Design"
+    ])
+}
+```
+
+Call `removeGroup(groupKey:groupID:)` to remove the user from a group they belong to.
+
+### Things to Know
+
+- Calls that are not supported with hierarchical groups are logged and ignored; the SDK does not throw. [Enable SDK logs](#enable-sdk-logs) to see the messages.
+- An identity needs both a user ID and a company ID. An identify call where either is missing, empty, or only whitespace is ignored and the current identity is kept.
+- A user ID or company ID can't contain the `|` character, and a user ID can't start with `$device:`.
+- `identify(distinctId:)`, `createAlias`, and `optInTracking(distinctId:)` are not supported. Use `identify(identity:)`, and `optInTracking(identity:properties:)` to opt a user back in and identify them.
+- Read the current user from `identity`. `distinctId` logs a warning when read and can't be set.
+- `$company_id` is reserved for the identified company. `registerSuperProperties`, `registerSuperPropertiesOnce`, `unregisterSuperProperty`, `setGroup`, and `removeGroup` calls that name it are dropped. A `$company_id` passed in an event's properties is replaced with the identified company, or removed if no company is identified yet.
+- A user belongs to one group per group key. `setGroup(groupKey:groupIDs:)`, `addGroup`, `setGroup` with an array value, and `trackWithGroups` with an array value are dropped.
+- Company and custom group profile updates made before a company is identified are dropped.
+- If `hierarchicalGroups` is not enabled, an identity that includes a company ID is ignored.
+
 ## Autocapture
 
 The Mixpanel Swift SDK provides methods on the `autocapture` object to help you track common user interactions with minimal instrumentation. These methods fire standardized events that are recognized by the Mixpanel platform.

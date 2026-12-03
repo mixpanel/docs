@@ -466,6 +466,131 @@ A few commonly used group methods are highlighted below:
   </Tab>
 </Tabs>
 
+## Hierarchical Groups
+
+Hierarchical Groups is a project mode for B2B products where every user belongs to a company. Mixpanel builds the user's distinct ID from the company and the user, so the same user ID in two companies is two different users. Events, user profiles, and feature flags are scoped to that user and company pair. Custom groups, such as a team, sit under the company.
+
+<Note>
+  Hierarchical Groups only applies to projects that have Hierarchical Groups enabled. It requires Node.js SDK `v0.26.0` or later.
+</Note>
+
+### Enabling Hierarchical Groups
+
+Set the `hierarchical_groups` config option to `true` when initializing the library. The option is read once at initialization.
+
+```javascript
+const Mixpanel = require('mixpanel');
+const { MixpanelIdentity } = Mixpanel;
+
+const mp = Mixpanel.init('YOUR_PROJECT_TOKEN', {
+    hierarchical_groups: true
+});
+```
+
+### Sending Events for a User in a Company
+
+Describe the user with a `MixpanelIdentity` that has a `user_id` and a `company_id`, and pass it as the first argument to `track()` or `import()`. The SDK sends the IDs as the `$user_id` and `$company_id` event properties. IDs can be strings or integers and are sent as strings.
+
+**Example Usage**
+
+```javascript
+const user = new MixpanelIdentity({
+    user_id: 'user_123',
+    company_id: 'acme'
+});
+
+// track "some_event" for user_123 in the acme company
+mp.track(user, 'some_event', {
+    'Plan Type': 'Premium'
+});
+
+// import a historical event for the same user
+mp.import(user, 'old_event', new Date(2024, 0, 15, 12, 0, 0), {
+    'Plan Type': 'Free'
+});
+```
+
+### Setting User Profile Properties
+
+Pass the same `MixpanelIdentity` in place of the distinct\_id to update the user's profile within the company. `people.set()`, `people.set_once()`, `people.unset()`, `people.union()`, `people.remove()`, and `people.delete_user()` are supported.
+
+`people.increment()`, `people.append()`, `people.track_charge()`, and `people.clear_charges()` are not supported and throw a `MixpanelUnsupportedOperationError`.
+
+**Example Usage**
+
+```javascript
+const user = new MixpanelIdentity({
+    user_id: 'user_123',
+    company_id: 'acme'
+});
+
+// set "name" and "plan" on the profile of user_123 in acme
+mp.people.set(user, {
+    name: 'sam',
+    plan: 'premium'
+});
+
+// add "reports" to the "features" list property
+mp.people.union(user, {
+    features: ['reports']
+});
+
+// remove the "plan" property
+mp.people.unset(user, 'plan');
+```
+
+### Setting Company Profile Properties
+
+A company profile is the group profile with the group key `$company_id`. Every group profile update must state its company in a `$company_id` modifier, so a company profile update names the company twice: as the group ID and as the modifier.
+
+**Example Usage**
+
+```javascript
+// set "name" and "industry" on the acme company profile
+mp.groups.set('$company_id', 'acme', {
+    name: 'Acme Inc.',
+    industry: 'Manufacturing'
+}, { $company_id: 'acme' });
+```
+
+### Custom Groups
+
+A custom group, such as a team, belongs to a company. Send the group key as an event property to attribute an event to the group, set it as a profile property to connect the user to the group, and pass the `$company_id` modifier when updating the group's profile.
+
+**Example Usage**
+
+```javascript
+const user = new MixpanelIdentity({
+    user_id: 'user_123',
+    company_id: 'acme'
+});
+
+// attribute "some_event" to the "platform" team in acme
+mp.track(user, 'some_event', {
+    team_id: 'platform'
+});
+
+// connect the user to the "platform" team
+mp.people.set(user, 'team_id', 'platform');
+
+// set "name" on the "platform" team profile in acme
+mp.groups.set('team_id', 'platform', {
+    name: 'Platform'
+}, { $company_id: 'acme' });
+```
+
+### Things to Know
+
+- Invalid calls throw before anything is sent. The SDK exports `MixpanelArgumentError`, `MixpanelUnsupportedOperationError`, and `MixpanelCompanyRequiredError` so that you can catch them.
+- A `MixpanelIdentity` with a `company_id` can only be used on a client initialized with `hierarchical_groups: true`. On any other client it throws a `MixpanelArgumentError`.
+- A user ID or company ID cannot contain the `|` character. An ID that does throws a `MixpanelArgumentError`.
+- Events are sent as given. An event with a `user_id` and no `company_id` is sent, but it belongs to a different user than the same `user_id` sent with a company, so include the company whenever the user has one.
+- User profile updates need both a user and a company. An identity with no `user_id` throws a `MixpanelArgumentError`, and an identity with no company throws a `MixpanelCompanyRequiredError`.
+- The `people` methods reject a plain distinct\_id with a `MixpanelArgumentError`. The only distinct\_id they accept is the one Mixpanel builds, in the form `$company:{company}|$user:{user}`.
+- A `groups` update without a `$company_id` modifier throws a `MixpanelCompanyRequiredError`. An update to the `$company_id` group whose group ID differs from the modifier throws a `MixpanelArgumentError`.
+- `alias()` is not supported and throws a `MixpanelUnsupportedOperationError`.
+- The `$ignore_alias` modifier is not supported on profile updates, and the `$distinct_id` modifier is not supported on group profile updates. Both throw a `MixpanelArgumentError`.
+
 ## Debug Mode
 
 To enable debug mode, set the [`debug`](https://github.com/mixpanel/mixpanel-node/blob/master/lib/mixpanel-node.d.ts#L19) configuration option to `true` during the library initialization.

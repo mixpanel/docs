@@ -331,6 +331,50 @@ func logout() {
 }
 ```
 
+#### Hierarchical Groups
+
+On a project with [Hierarchical Groups](/docs/tracking-methods/sdks/swift#hierarchical-groups) enabled, a user is identified by their user ID and company ID. Pass Session Replay a `MixpanelIdentity` instead of a distinct ID so replays resolve to the same user and company as your events. Requires Session Replay SDK 2.1.0 or later and Mixpanel Swift SDK 7.2.0 or later.
+
+Initialize with `MPSessionReplay.initialize(token:identity:config:completion:)`, passing the `identity` reported by the Mixpanel Swift SDK. Keep the instance returned in the completion handler, and call `identify(identity:)` on it every time you identify in the Mixpanel Swift SDK.
+
+**Example Usage**
+
+```swift Swift
+import Mixpanel
+import MixpanelSessionReplay
+
+// initialize the main Mixpanel tracking SDK with hierarchical groups enabled
+let mixpanel = Mixpanel.initialize(options: MixpanelOptions(token: token, hierarchicalGroups: true))
+
+// initialize the session replay SDK with the identity from above
+MPSessionReplay.initialize(token: token, identity: mixpanel.identity) { result in
+    guard case .success(let replay?) = result else { return }
+
+    // identify the user and their company, then pass the new identity to session replay
+    mixpanel.identify(identity: MixpanelIdentity(userId: "user_123", companyId: "acme")) {
+        replay.identify(identity: mixpanel.identity)
+    }
+}
+```
+
+The Mixpanel Swift SDK identifies in the background, so read `mixpanel.identity` in the completion handler of `identify` or `reset`.
+
+To change the identity later:
+
+```swift Swift
+// for example when the user logs out
+func logout() {
+    let mixpanel = Mixpanel.mainInstance()
+    // reset the main Mixpanel tracking SDK to clear the user and company
+    mixpanel.reset {
+        // change session replay identity
+        MPSessionReplay.getInstance()?.identify(identity: mixpanel.identity)
+    }
+}
+```
+
+An identity needs a user ID or a device ID. Without either, initialization fails and `identify(identity:)` is logged and ignored.
+
 #### Manual Flushing
 
 You can flush any currently queued session replay events at any time by calling `.flush()`:

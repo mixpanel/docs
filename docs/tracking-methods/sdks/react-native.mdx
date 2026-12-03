@@ -640,6 +640,134 @@ A few commonly used group methods are highlighted below:
   </Tab>
 </Tabs>
 
+## Hierarchical Groups
+
+Hierarchical Groups is a project mode for B2B products where every user belongs to a company. Mixpanel builds the user's distinct ID from the company and the user, so the same user ID in two companies is two different users. Events, user profiles, and feature flags are scoped to that user and company pair, and custom groups (for example, a team) sit under the company.
+
+<Note>
+  Only use the methods in this section if your project has Hierarchical Groups enabled. The setting is per project, and the SDK must be initialized to match it.
+</Note>
+
+### Enabling Hierarchical Groups
+
+Pass `true` as the seventh argument of `.init()`, `hierarchicalGroups`. It defaults to `false` and can't be changed after initialization. This works in both native mode and Javascript mode.
+
+**Example Usage**
+
+```javascript
+import { Mixpanel } from 'mixpanel-react-native';
+
+const trackAutomaticEvents = false;
+const mixpanel = new Mixpanel('YOUR_PROJECT_TOKEN', trackAutomaticEvents);
+
+await mixpanel.init(
+  false,                        // optOutTrackingDefault
+  {},                           // superProperties
+  'https://api.mixpanel.com',   // serverURL
+  false,                        // useGzipCompression
+  {},                           // featureFlagsOptions
+  null,                         // autocaptureOptions
+  true                          // hierarchicalGroups
+);
+```
+
+### Identifying a User and Company
+
+Call `.identify()` with an object that names both the user and their company: `identify({ userId, companyId })`. Both IDs are required strings. The user ID only needs to be unique within the company.
+
+After this call, every event carries `$user_id`, `$company_id`, and `$device_id`. Events tracked before the call are anonymous and carry no company. The user and company persist across app restarts.
+
+**Example Usage**
+
+```javascript
+// user "user_123" of company "acme" signs in
+await mixpanel.identify({ userId: 'user_123', companyId: 'acme' });
+
+// sent with $user_id "user_123" and $company_id "acme"
+mixpanel.track('report viewed');
+
+// read back who events are attributed to
+const { userId, companyId, deviceId } = await mixpanel.getIdentity();
+```
+
+**Switching Company**
+
+Identifying the same user with a different company is an identity change, the same as switching users. Call `.identify()` again with the new company. Later events and profile updates belong to the user in the new company.
+
+```javascript
+// the user switches from "acme" to "globex"
+await mixpanel.identify({ userId: 'user_123', companyId: 'globex' });
+```
+
+**Call Reset at Logout**
+
+Call `.reset()` when the user logs out. It clears the user and the company, and later events are anonymous until the next `.identify()`.
+
+```javascript
+mixpanel.track('log out');
+mixpanel.reset();
+```
+
+### Storing User Profiles
+
+Use the same `.getPeople()` methods to update the profile of the identified user within their company. Updates made before a user and company are identified are held and sent once `.identify()` is called.
+
+| Method | Supported |
+| --- | --- |
+| `set()`, `setOnce()`, `unset()`, `union()`, `remove()`, `deleteUser()` | Yes |
+| `increment()`, `append()`, `trackCharge()`, `clearCharges()` | No, the update is dropped |
+
+**Example Usage**
+
+```javascript
+await mixpanel.identify({ userId: 'user_123', companyId: 'acme' });
+
+mixpanel.getPeople().set('plan', 'Premium');
+mixpanel.getPeople().setOnce('first_login', '2026-01-15');
+mixpanel.getPeople().union('roles', ['admin']);
+```
+
+### Company Profile and Custom Groups
+
+Call `.getCompany()` to get the identified user's company as a [`MixpanelGroup`](https://mixpanel.github.io/mixpanel-react-native/MixpanelGroup.html), then set properties on it. It returns a promise that resolves to `null` if no company is identified. The returned group keeps the company that was identified when you called it.
+
+To place the user in a custom group under the company, call `.setGroup()` with the group key and a single group ID. The group key is then added to the user's events and to their profile. Set properties on the custom group with `.getGroup()`. Call `.removeGroup()` to take the user out of the group.
+
+**Example Usage**
+
+```javascript
+await mixpanel.identify({ userId: 'user_123', companyId: 'acme' });
+
+// set properties on the company "acme"
+const company = await mixpanel.getCompany();
+company?.set('tier', 'enterprise');
+
+// put the user in team "team_42" under "acme"
+mixpanel.setGroup('team_id', 'team_42');
+
+// event property "team_id" = "team_42" is added automatically
+mixpanel.track('report viewed');
+
+// set properties on the team
+mixpanel.getGroup('team_id', 'team_42').set('name', 'Growth');
+
+// take the user out of the team
+mixpanel.removeGroup('team_id', 'team_42');
+```
+
+### Things to Know
+
+These rules apply in both native mode and Javascript mode. Unless noted, a call that breaks a rule is logged as an error and ignored. It does not throw. Call `mixpanel.setLoggingEnabled(true)` to see these logs.
+
+- `.identify()` with a string, or with an object that is missing `userId` or `companyId`, identifies nothing.
+- `userId` and `companyId` can't be empty or contain the `|` character, and `userId` can't start with `$device:`. A value that is not a string rejects the promise returned by `.identify()`.
+- `.alias()` is not supported.
+- `.getPeople()` does not support `increment()`, `append()`, `trackCharge()`, or `clearCharges()`.
+- `$company_id` is reserved and is only set by `.identify()`. Super property and `.setGroup()` or `.removeGroup()` calls that name `$company_id` are ignored. A `$company_id` property passed to `.track()` is replaced with the identified company, or removed if no company is identified.
+- A user belongs to one group per group key. `.addGroup()` is not supported, and `.setGroup()` or `.trackWithGroups()` with a list of group IDs is dropped.
+- Group profile updates made before a company is identified are dropped.
+- Use `.getIdentity()` instead of `.getDistinctId()`, which logs a warning.
+
 ## Feature Flags
 
 Feature Flags let you control the rollout of features, run A/B experiments, and change application behavior without shipping new code. They work in both native mode (iOS and Android) and JavaScript mode (React Native Web).

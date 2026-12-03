@@ -520,6 +520,143 @@ A few commonly used group methods are highlighted below:
   </Tab>
 </Tabs>
 
+## Hierarchical Groups
+
+Hierarchical Groups is a project mode for B2B products where every user belongs to a company. Mixpanel builds the user's distinct ID from the company and the user, so the same user ID in two companies is two different users. Events, user profiles, and feature flags are scoped to that user and company pair. Custom groups, such as a team, sit under the company.
+
+<Note>
+  Hierarchical Groups only applies to projects that have Hierarchical Groups enabled. It requires Go SDK `v2.4.0` or later.
+</Note>
+
+### Enabling Hierarchical Groups
+
+Pass the `mixpanel.HierarchicalGroups()` option to `NewApiClient()`.
+
+```go
+// create an instance of Mixpanel for a Hierarchical Groups project
+mp := mixpanel.NewApiClient("YOUR_PROJECT_TOKEN", mixpanel.HierarchicalGroups())
+```
+
+### Sending Events for a User in a Company
+
+Describe the user with a `mixpanel.MixpanelIdentity` that has a `UserID` and a `CompanyID`. Create the event with `NewIdentityEvent()`, then send it with `Track()` or `Import()`. The SDK sends the IDs as the `$user_id` and `$company_id` event properties.
+
+`NewIdentityEvent()` returns an error when the identity cannot be used.
+
+**Example Usage**
+
+```go
+ctx := context.Background()
+mp := mixpanel.NewApiClient("YOUR_PROJECT_TOKEN", mixpanel.HierarchicalGroups())
+
+// user_123 in the acme company
+user := mixpanel.MixpanelIdentity{UserID: "user_123", CompanyID: "acme"}
+
+// create "some_event" with "plan" event prop for the user
+event, err := mp.NewIdentityEvent("some_event", user, map[string]any{
+	"plan": "premium",
+})
+if err != nil {
+	return err
+}
+
+err = mp.Track(ctx, []*mixpanel.Event{event})
+```
+
+### Setting User Profile Properties
+
+Use the `ByIdentity` people methods to update the user's profile within the company:
+
+- `PeopleSetByIdentity()`
+- `PeopleSetOnceByIdentity()`
+- `PeopleUnionPropertyByIdentity()`
+- `PeopleRemoveListPropertyByIdentity()`
+- `PeopleDeletePropertyByIdentity()`
+- `PeopleDeleteProfileByIdentity()`
+
+`PeopleIncrement()` and `PeopleAppendListProperty()` are not supported and return `ErrUnsupportedHierarchicalOperation`.
+
+**Example Usage**
+
+```go
+ctx := context.Background()
+mp := mixpanel.NewApiClient("YOUR_PROJECT_TOKEN", mixpanel.HierarchicalGroups())
+
+user := mixpanel.MixpanelIdentity{UserID: "user_123", CompanyID: "acme"}
+
+// set "name" and "plan" on the profile of user_123 in acme
+err := mp.PeopleSetByIdentity(ctx, user, map[string]any{
+	"name": "sam",
+	"plan": "premium",
+})
+
+// remove the "plan" property
+err = mp.PeopleDeletePropertyByIdentity(ctx, user, []string{"plan"})
+```
+
+### Setting Company Profile Properties
+
+A company profile is the group profile with the group key `$company_id`. Every group profile update must state its company in a `$company_id` modifier, so use the `WithModifiers` form of the group methods. A company profile update names the company twice: as the group ID and as the modifier.
+
+**Example Usage**
+
+```go
+ctx := context.Background()
+mp := mixpanel.NewApiClient("YOUR_PROJECT_TOKEN", mixpanel.HierarchicalGroups())
+
+// set "name" and "industry" on the acme company profile
+err := mp.GroupSetWithModifiers(ctx, "$company_id", "acme", map[string]any{
+	"name":     "Acme Inc.",
+	"industry": "Manufacturing",
+}, map[string]any{"$company_id": "acme"})
+```
+
+The other group methods have the same form: `GroupSetOnceWithModifiers()`, `GroupUnionListPropertyWithModifiers()`, `GroupRemoveListPropertyWithModifiers()`, `GroupDeletePropertyWithModifiers()`, and `GroupDeleteWithModifiers()`.
+
+### Custom Groups
+
+A custom group, such as a team, belongs to a company. Send the group key as an event property to attribute an event to the group, set it as a profile property to connect the user to the group, and pass the `$company_id` modifier when updating the group's profile.
+
+**Example Usage**
+
+```go
+ctx := context.Background()
+mp := mixpanel.NewApiClient("YOUR_PROJECT_TOKEN", mixpanel.HierarchicalGroups())
+
+user := mixpanel.MixpanelIdentity{UserID: "user_123", CompanyID: "acme"}
+
+// attribute "some_event" to the "platform" team in acme
+event, err := mp.NewIdentityEvent("some_event", user, map[string]any{
+	"team_id": "platform",
+})
+if err != nil {
+	return err
+}
+err = mp.Track(ctx, []*mixpanel.Event{event})
+
+// connect the user to the "platform" team
+err = mp.PeopleSetByIdentity(ctx, user, map[string]any{
+	"team_id": "platform",
+})
+
+// set "name" on the "platform" team profile in acme
+err = mp.GroupSetWithModifiers(ctx, "team_id", "platform", map[string]any{
+	"name": "Platform",
+}, map[string]any{"$company_id": "acme"})
+```
+
+### Things to Know
+
+- Invalid calls return an error and send nothing. Check for `mixpanel.ErrInvalidIdentity`, `mixpanel.ErrCompanyRequired`, and `mixpanel.ErrUnsupportedHierarchicalOperation` with `errors.Is()`.
+- A `MixpanelIdentity` with a `CompanyID` can only be used on a client created with `mixpanel.HierarchicalGroups()`. On any other client it returns `ErrInvalidIdentity`.
+- A user ID or company ID cannot contain the `|` character or be only whitespace. Either returns `ErrInvalidIdentity`.
+- Events are sent as given. An event with a `UserID` and no `CompanyID` is sent, but it belongs to a different user than the same `UserID` sent with a company, so include the company whenever the user has one.
+- User profile updates need both a user and a company. An identity with no `UserID` returns `ErrInvalidIdentity`, and an identity with a `UserID` and no `CompanyID` returns `ErrCompanyRequired`.
+- The distinct\_id people methods, such as `PeopleSet()`, return `ErrInvalidIdentity` for a plain distinct\_id. The only distinct\_id they accept is the one Mixpanel builds, in the form `$company:{company}|$user:{user}`.
+- A group method without a `$company_id` modifier, including `GroupSet()` and the other forms without modifiers, returns `ErrCompanyRequired`. An update to the `$company_id` group whose group ID differs from the modifier returns `ErrInvalidIdentity`.
+- `Alias()` and `Merge()` are not supported and return `ErrUnsupportedHierarchicalOperation`.
+- The `$ignore_alias` and `$distinct_id` modifiers are not supported on group profile updates, and `PeopleDeleteProfile()` does not support `ignoreAlias` set to `true`. Both return `ErrUnsupportedHierarchicalOperation`.
+
 ## Privacy-Friendly Tracking
 
 You have control over the data you send to Mixpanel. The Go SDK has a few configurations to help you protect user data.

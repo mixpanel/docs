@@ -443,6 +443,118 @@ A few commonly used group methods are highlighted below:
   </Tab>
 </Tabs>
 
+## Hierarchical Groups
+
+<Note>
+  Hierarchical Groups only applies to projects that have it enabled. On any other project, leave the `hierarchical_groups` option off and use [Group Analytics](#group-analytics) as described above.
+</Note>
+
+Hierarchical Groups is a project mode for B2B products where every user belongs to a company. Mixpanel builds the user's distinct ID from the company and the user together, so the same user ID in two companies is two different users. Events, user profiles, and feature flags are attributed to that user and company. Custom groups, such as a team, sit under the company.
+
+Hierarchical Groups requires version `3.6.0` or later of the Ruby SDK.
+
+### Enabling Hierarchical Groups
+
+Pass `hierarchical_groups: true` when you create the tracker.
+
+```ruby
+require 'mixpanel-ruby'
+
+tracker = Mixpanel::Tracker.new('YOUR_PROJECT_TOKEN', hierarchical_groups: true)
+```
+
+### Sending Events for a User in a Company
+
+Create a `Mixpanel::Identity` with the user's `user_id` and `company_id`, and pass it to `track()` in place of the distinct\_id. `import_events()` accepts a `Mixpanel::Identity` in the same way.
+
+Each ID is a string or an integer, and is sent as a string. A `user_id` only needs to be unique within its company.
+
+**Example Usage**
+
+```ruby
+require 'mixpanel-ruby'
+
+tracker = Mixpanel::Tracker.new('YOUR_PROJECT_TOKEN', hierarchical_groups: true)
+
+# user "user_123" in the "acme" company
+user = Mixpanel::Identity.new(user_id: 'user_123', company_id: 'acme')
+
+# this event is attributed to user_123 in acme
+tracker.track(user, 'Report Viewed', {
+  'Report Type' => 'Funnel'
+})
+```
+
+### Setting User Profile Properties
+
+Pass the same `Mixpanel::Identity` to the `people` methods in place of the distinct\_id. The profile belongs to the user within their company, so the identity needs both a `user_id` and a `company_id`.
+
+The supported methods are `people.set()`, `people.set_once()`, `people.unset()`, `people.union()`, and `people.delete_user()`.
+
+**Example Usage**
+
+```ruby
+require 'mixpanel-ruby'
+
+tracker = Mixpanel::Tracker.new('YOUR_PROJECT_TOKEN', hierarchical_groups: true)
+user = Mixpanel::Identity.new(user_id: 'user_123', company_id: 'acme')
+
+tracker.people.set(user, {
+  '$name' => 'Sam Rivera',
+  'Role' => 'Admin'
+})
+tracker.people.set_once(user, { 'First Login' => '2025-01-15T09:30:00' })
+tracker.people.union(user, { 'Features Used' => ['reports'] })
+```
+
+### Setting Company Profile Properties
+
+A company's profile is a group profile with the group key `$company_id`. Update it with the `groups` methods, and state the company on each call by passing `{'$company_id' => company_id}` as the `optional_params` argument, after the `ip` argument.
+
+**Example Usage**
+
+```ruby
+tracker = Mixpanel::Tracker.new('YOUR_PROJECT_TOKEN', hierarchical_groups: true)
+
+# set profile properties for the "acme" company
+tracker.groups.set('$company_id', 'acme', {
+  '$name' => 'Acme Inc.',
+  'Plan' => 'Enterprise'
+}, nil, { '$company_id' => 'acme' })
+```
+
+### Custom Groups
+
+A company can contain other groups, such as a team. Update a custom group's profile with the `groups` methods, and pass the company it belongs to in `optional_params` on every call.
+
+**Example Usage**
+
+```ruby
+tracker = Mixpanel::Tracker.new('YOUR_PROJECT_TOKEN', hierarchical_groups: true)
+
+# set profile properties for the "design" team in the "acme" company
+tracker.groups.set('team_id', 'design', {
+  'Team Size' => 12
+}, nil, { '$company_id' => 'acme' })
+```
+
+### Things to Know
+
+When `hierarchical_groups` is on, the SDK raises an error in the cases below, before anything is sent. `Mixpanel::UnsupportedOperationError`, `Mixpanel::CompanyRequiredError`, and `Mixpanel::InvalidIdentityError` are subclasses of `Mixpanel::MixpanelError`. They are raised to your code directly and are not passed to the tracker's error handler.
+
+- `alias()` raises `Mixpanel::UnsupportedOperationError`. Identify the user with a `Mixpanel::Identity` instead.
+- `people.increment()`, `people.plus_one()`, `people.append()`, `people.track_charge()`, and `people.clear_charges()` raise `Mixpanel::UnsupportedOperationError`.
+- A user profile update with a `Mixpanel::Identity` that has a `user_id` but no company raises `Mixpanel::CompanyRequiredError`. One that has no `user_id` raises `Mixpanel::InvalidIdentityError`.
+- A user profile update with a plain distinct\_id string raises `Mixpanel::InvalidIdentityError`, unless it is a distinct ID that Mixpanel built from a company and a user.
+- A `groups` call without a `$company_id` in `optional_params` raises `Mixpanel::CompanyRequiredError`.
+- A `groups` call for the `$company_id` group key raises `Mixpanel::InvalidIdentityError` if the group ID is not the same company as the `$company_id` in `optional_params`.
+- A `user_id` or `company_id` that contains the `|` character raises `Mixpanel::InvalidIdentityError`.
+- `$ignore_alias` in the `optional_params` of a user or group profile update raises `Mixpanel::UnsupportedOperationError`, as does `$distinct_id` in the `optional_params` of a group profile update.
+
+`track()` still accepts a plain distinct\_id string and sends it as given. On a Hierarchical Groups project, a distinct\_id that Mixpanel did not build from a company and a user is a separate user, so use a `Mixpanel::Identity`.
+
+A `Mixpanel::Identity` with a `company_id` can only be used when `hierarchical_groups: true`. On a tracker created without the option, it raises `Mixpanel::InvalidIdentityError`.
+
 ## Privacy-Friendly Tracking
 
 You have control over the data you send to Mixpanel. The Ruby SDK have a few configurations to help you protect user data.

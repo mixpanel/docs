@@ -230,6 +230,47 @@ fun logout() {
 }
 ```
 
+#### Hierarchical Groups
+
+On a project with [Hierarchical Groups](/docs/tracking-methods/sdks/android#hierarchical-groups) enabled, a user is identified by their user ID and company ID. Pass Session Replay a `MixpanelIdentity` instead of a distinct ID so replays resolve to the same user and company as your events. Requires Session Replay SDK 1.7.0 or later and Mixpanel Android SDK 8.14.0 or later.
+
+Initialize with `MPSessionReplay.initialize(appContext, token, identity, config, completion)`, passing the `identity` reported by the Mixpanel Android SDK. The `config` and `completion` arguments are optional. Call `identify(identity)` every time you identify in the Mixpanel Android SDK.
+
+**Example Usage**
+
+```kotlin
+// initialize the main Mixpanel tracking SDK with hierarchical groups enabled
+val options = MixpanelOptions.Builder()
+    .hierarchicalGroups(true)
+    .build()
+val mixpanel = MixpanelAPI.getInstance(this, token, trackAutomaticEvents, options)
+
+// initialize the session replay SDK with the identity from above
+MPSessionReplay.initialize(this, token, mixpanel.identity)
+```
+
+To change the identity later:
+
+```kotlin
+// for example when the user logs in
+fun login() {
+    // identify the user and their company
+    mixpanel.identify(MixpanelIdentity(userId = "user_123", companyId = "acme"))
+    // change session replay identity
+    MPSessionReplay.getInstance()?.identify(mixpanel.identity)
+}
+
+// for example when the user logs out
+fun logout() {
+    // reset the main Mixpanel tracking SDK to clear the user and company
+    mixpanel.reset()
+    // change session replay identity
+    MPSessionReplay.getInstance()?.identify(mixpanel.identity)
+}
+```
+
+`MixpanelIdentity` is in the `com.mixpanel.android.identity` package. An identity needs a user ID or a device ID. Without either, initialization fails and `identify(identity)` is logged and ignored.
+
 #### Manual Flushing
 
 You can flush any currently queued session replay events at any time by calling `.flush()`:

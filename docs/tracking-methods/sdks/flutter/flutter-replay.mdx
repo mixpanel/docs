@@ -427,6 +427,43 @@ void logout() {
 }
 ```
 
+### Hierarchical Groups
+
+On a project with [Hierarchical Groups](/docs/tracking-methods/sdks/flutter#hierarchical-groups) enabled, a user is identified by their company and user ID, so Session Replay takes a `MixpanelIdentity` instead of a distinct ID. Replays then carry the same `$user_id`, `$company_id`, and `$device_id` as the events sent by the main SDK.
+
+Initialize with `MixpanelSessionReplay.initializeWithIdentity()`, passing the identity reported by the main SDK's `getIdentity()`. It takes the same `token` and `options` as `initialize()`.
+
+```dart
+// initialize the main Mixpanel tracking SDK for a hierarchical groups project
+final mixpanel = await Mixpanel.init(
+  'YOUR_MIXPANEL_TOKEN',
+  trackAutomaticEvents: false,
+  hierarchicalGroups: true,
+);
+
+// initialize the session replay SDK with the identity from above
+final result = await MixpanelSessionReplay.initializeWithIdentity(
+  token: 'YOUR_MIXPANEL_TOKEN',
+  identity: await mixpanel.getIdentity(),
+);
+final sessionReplay = result.instance;
+```
+
+Whenever the main SDK's identity changes, pass the new identity to `.identifyWithIdentity()` on the session replay instance. Await the main SDK's call first, so `getIdentity()` reports the new identity.
+
+```dart
+// the user logs in
+await mixpanel.identifyWithIdentity(
+    MixpanelIdentity(userId: 'user_123', companyId: 'acme'));
+sessionReplay?.identifyWithIdentity(await mixpanel.getIdentity());
+
+// the user logs out
+await mixpanel.reset();
+sessionReplay?.identifyWithIdentity(await mixpanel.getIdentity());
+```
+
+Replay data already captured keeps the identity it was captured under. An identity with neither a user ID nor a device ID is not accepted: `initializeWithIdentity()` returns a failed result, and `.identifyWithIdentity()` logs a warning and keeps the current identity.
+
 ## Manual Flushing
 
 You can flush any currently queued session replay events at any time by calling `.flush()`:

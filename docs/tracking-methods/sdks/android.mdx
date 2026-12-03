@@ -667,6 +667,146 @@ A few commonly used group methods are highlighted below:
   </Tab>
 </Tabs>
 
+## Hierarchical Groups
+
+Hierarchical Groups is a project mode for B2B products where every user belongs to a company. Mixpanel builds the user's distinct ID from the company and the user, so the same user ID in two companies is two different users. Events, user profiles, feature flags, and session replays are scoped to that user and company pair, and custom groups (for example a team) sit under the company.
+
+<Note>
+  This section only applies to projects that have Hierarchical Groups enabled. It requires Android SDK v8.14.0 or later.
+</Note>
+
+### Enabling Hierarchical Groups
+
+Call `hierarchicalGroups(true)` on `MixpanelOptions.Builder` and pass the options to `getInstance()`. The option defaults to `false`. Set it to match your project from the first launch of your app; it is not meant to be changed for an existing install.
+
+```java Java
+import com.mixpanel.android.mpmetrics.MixpanelAPI;
+import com.mixpanel.android.mpmetrics.MixpanelOptions;
+
+MixpanelOptions options = new MixpanelOptions.Builder()
+    .hierarchicalGroups(true)
+    .build();
+
+MixpanelAPI mixpanel =
+    MixpanelAPI.getInstance(context, "YOUR_PROJECT_TOKEN", false, options);
+```
+
+### Identifying a User with Their Company
+
+Call `identify(MixpanelIdentity)` with a `MixpanelIdentity` that names both the user and their company. This is typically at account registration and at log in. Both IDs are stored and persist across app restarts until the next identify or `reset()`.
+
+```java Java
+import com.mixpanel.android.identity.MixpanelIdentity;
+
+// upon sign in, identify the user and the company they belong to
+// the first param is the user ID, the second is the company ID
+mixpanel.identify(new MixpanelIdentity("user_123", "acme"));
+
+// later events carry $user_id "user_123" and $company_id "acme"
+mixpanel.track("sign in");
+```
+
+The user ID only needs to be unique within the company. Events tracked before identify are attributed to the device, as they are on any other project.
+
+To read the current identity, call `getIdentity()`. It returns a `MixpanelIdentity` with the user ID, company ID, and device ID.
+
+```java Java
+MixpanelIdentity identity = mixpanel.getIdentity();
+String userId = identity.getUserId();       // "user_123"
+String companyId = identity.getCompanyId(); // "acme"
+```
+
+**Switching Company**
+
+When the same user moves to another company, call identify again with the new company. A user in another company is a different user, so this is an identity change: later events and profile updates go to the new user and company pair.
+
+```java Java
+// the user switches from "acme" to "globex"
+mixpanel.identify(new MixpanelIdentity("user_123", "globex"));
+```
+
+Groups you set with `setGroup()` are kept when you identify again, so set them again if they differ in the new company.
+
+**Call Reset at Logout**
+
+Call `reset()` when the user logs out. It clears the user ID, the company ID, and super properties. Later events are attributed to the device until the next identify.
+
+```java Java
+mixpanel.track("log out");
+mixpanel.reset();
+```
+
+### User Profiles in a Company
+
+Use the same `getPeople()` methods to update the profile of the identified user in their company. A user has one profile per company.
+
+The supported operations are `set`, `setMap`, `setOnce`, `setOnceMap`, `unset`, `union`, `remove`, and `deleteUser`. `increment`, `append`, `merge`, `trackCharge`, `clearCharges`, and `withIdentity` are not supported with hierarchical groups and are dropped.
+
+```java Java
+mixpanel.identify(new MixpanelIdentity("user_123", "acme"));
+
+// set profile properties for user_123 in acme
+mixpanel.getPeople().set("plan", "Premium");
+
+// set "first_login" only if it does not exist yet
+mixpanel.getPeople().setOnce("first_login", "2026-01-15T09:00:00");
+
+// add "admin" to the "roles" list, excluding duplicates
+mixpanel.getPeople().union("roles", new JSONArray().put("admin"));
+```
+
+Profile updates made before identify are queued and sent to the user's profile once a user and company are identified. Calling `reset()` discards them.
+
+### Company Profile and Custom Groups
+
+**Company Profile**
+
+Call `getCompany()` to get the profile of the identified company, then set properties on it with the [`Group`](https://mixpanel.github.io/mixpanel-android/com/mixpanel/android/mpmetrics/MixpanelAPI.Group.html) methods. It returns `null` until a company is identified.
+
+```java Java
+mixpanel.identify(new MixpanelIdentity("user_123", "acme"));
+
+// set properties on the "acme" company profile
+MixpanelAPI.Group company = mixpanel.getCompany();
+if (company != null) {
+    company.set("name", "Acme");
+    company.set("tier", "enterprise");
+}
+```
+
+**Custom Groups**
+
+Custom groups, such as a team, belong to the identified company. Call `setGroup(String, Object)` to assign the user to a group. The group key is then added to all events moving forward and to the user's profile. A user belongs to one group per group key, so pass a single group ID, not a list.
+
+To set properties on a custom group's profile, call `getGroup()` and chain a `Group` method. The update is sent for the group within the identified company.
+
+```java Java
+mixpanel.identify(new MixpanelIdentity("user_123", "acme"));
+
+// assign the user to the "design" team in "acme"
+mixpanel.setGroup("team_id", "design");
+
+// event property "team_id" = "design" is added automatically
+mixpanel.track("some_event");
+
+// set properties on the "design" team profile in "acme"
+mixpanel.getGroup("team_id", "design").set("name", "Design");
+```
+
+Call `removeGroup(String, Object)` to remove the user from a group they belong to.
+
+### Things to Know
+
+- Calls that are not supported with hierarchical groups are logged and ignored; the SDK does not throw. The messages are written to Logcat.
+- An identity needs both a user ID and a company ID. An identify call where either is missing, empty, or only whitespace is ignored and the current identity is kept.
+- A user ID or company ID can't contain the `|` character, and a user ID can't start with `$device:`.
+- `identify(String)`, `identify(String, boolean)`, `alias()`, and `optInTracking()` with a distinct ID are not supported. Use `identify(MixpanelIdentity)`, and `optInTrackingWithIdentity()` to opt a user back in and identify them.
+- Read the current user from `getIdentity()`. `getDistinctId()` logs a warning.
+- `$company_id` is reserved for the identified company. `registerSuperProperties()`, `registerSuperPropertiesOnce()`, `unregisterSuperProperty()`, `setGroup()`, and `removeGroup()` calls that name it are dropped, and `updateSuperProperties()` can't add, change, or remove it. A `$company_id` passed in an event's properties is replaced with the identified company, or removed if no company is identified yet.
+- A user belongs to one group per group key. `setGroup(String, List)`, `addGroup()`, `setGroup()` with a list or array value, and `trackWithGroups()` with a list or array value are dropped.
+- Company and custom group profile updates made before a company is identified are dropped.
+- If `hierarchicalGroups` is not enabled, an identity that includes a company ID is ignored.
+
 ## Autocapture
 
 The Mixpanel Android SDK provides methods on the `autocapture` object to help you track common user interactions with minimal instrumentation. These methods fire standardized events that are recognized by the Mixpanel platform.
