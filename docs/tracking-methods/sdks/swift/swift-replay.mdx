@@ -80,7 +80,7 @@ To capture Session Replays in your app, add the [Session Replay SDK](/docs/track
 
 The examples below use the Mixpanel Swift SDK to supply the project token and the current user. The Mixpanel Swift SDK is optional; if you don't use it, provide your project token and distinct ID directly.
 
-You can pass either the Mixpanel Swift SDK's `identity` or a distinct ID. We recommend `identity` if you are on Mixpanel Swift SDK `v7.2.0` or later and Session Replay SDK `v2.1.0` or later, as some projects require it (for example, projects with [Hierarchical Groups](/docs/tracking-methods/sdks/swift#hierarchical-groups) enabled). See [Prerequisite](/docs/tracking-methods/sdks/swift/swift-replay#prerequisite) for version requirements.
+You can pass either the Mixpanel Swift SDK's `identity` or a distinct ID. We recommend `identity` if you are on Mixpanel Swift SDK v7.2.0+ and Session Replay SDK v2.1.0+, as some projects require it (for example, projects with [Hierarchical Groups](/docs/tracking-methods/sdks/swift#hierarchical-groups) enabled). See [Prerequisite](/docs/tracking-methods/sdks/swift/swift-replay#prerequisite) for version requirements.
 
 Add the following code to your **SwiftUI** or **UIKit** app.
 
@@ -315,7 +315,7 @@ config.enableSessionReplayOniOS26AndLater = true
 
 #### Identity Management
 
-Pass the current user to the initializer and update it at runtime whenever the user changes. You can pass either the Mixpanel Swift SDK's `identity` or a distinct ID. We recommend `identity` if you are on Mixpanel Swift SDK `v7.2.0` or later and Session Replay SDK `v2.1.0` or later, as some projects require it (for example, projects with [Hierarchical Groups](/docs/tracking-methods/sdks/swift#hierarchical-groups) enabled).
+Pass the current user to the initializer and update it at runtime whenever the user changes. You can pass either the Mixpanel Swift SDK's `identity` or a distinct ID. We recommend `identity` if you are on Mixpanel Swift SDK v7.2.0+ and Session Replay SDK v2.1.0+, as some projects require it (for example, projects with [Hierarchical Groups](/docs/tracking-methods/sdks/swift#hierarchical-groups) enabled).
 
 **Identity**
 
