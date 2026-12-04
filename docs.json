@@ -364,7 +364,8 @@
                 "root": "docs/experiments",
                 "pages": [
                   "docs/experiments/exposure-event-metering",
-                  "docs/experiments/no-code-experiments"
+                  "docs/experiments/no-code-experiments",
+                  "docs/experiments/holdout-groups"
                 ]
               },
               "docs/metric_tree",
