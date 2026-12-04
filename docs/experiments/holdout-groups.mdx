@@ -55,13 +55,13 @@ Do this for every child experiment. There is no project-wide setting. Both metho
 
 ### Cohort method
 
-The cohort method needs no code beyond evaluating `global_holdout` first. It works on Growth and Enterprise plans, because Free plans can't save cohorts for reuse.
+The cohort method needs no code beyond evaluating `global_holdout` first. It works with the `distinct_id` assignment key on Growth and Enterprise plans, because Free plans can't save cohorts for reuse.
 
 <Steps>
   <Step title="Create the cohort">
     Create and save a [cohort](/docs/users/cohorts#creating-a-cohort-via-the-cohort-builder) of users who did `$experiment_started` where `Experiment name` is `global_holdout` and `Variant name` is `treatment`. Use a time range that starts when you enabled the global holdout flag.
 
-    This creates a user cohort, which fits flags that use `distinct_id`. If your flags use a group key, create a group cohort instead, as described in [Targeting and Identity Management](/docs/featureflags#targeting-&-identity-management). User cohorts for `device_id` flags only reach authenticated users, so for `device_id` flags use the [runtime property method](#runtime-property-method).
+    This builds a user cohort, so the cohort method works only when your flags use the `distinct_id` assignment key. For `device_id` or group-key flags, use the [runtime property method](#runtime-property-method). User cohorts don't match group entities, and for `device_id` flags they reach only authenticated users.
   </Step>
   <Step title="Add the cohort to every rollout group">
     In each child experiment's flag, add the cohort as a filter to every rollout group. A cohort filter combines with your other filters using AND.
