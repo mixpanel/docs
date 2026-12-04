@@ -775,17 +775,6 @@ mixpanel.sendMessage(
     messageBuilder.groupSet("team_id", "platform", teamProps, company));
 ```
 
-### Things to Know
-
-- Invalid calls throw when the message is built, so nothing is sent.
-- A `MixpanelIdentity` with a `companyId` can only be used with a `MessageBuilder` created with `true` as the second argument. With any other `MessageBuilder` it throws an `IllegalArgumentException`.
-- A user ID or company ID cannot contain the `|` character, be empty, or be only whitespace. Each throws an `IllegalArgumentException`.
-- User profile updates need both a user and a company. An identity with no `userId` throws an `IllegalArgumentException`, and an identity with a `userId` and no company throws an `IllegalStateException`.
-- The profile methods that take a distinct\_id, such as `set(String, JSONObject)`, throw an `IllegalArgumentException` for a plain distinct\_id. The only distinct\_id they accept is the one Mixpanel builds, in the form `$company:{company}|$user:{user}`.
-- A group profile method without a `$company_id` modifier throws an `IllegalStateException`. A message for the `$company_id` group whose group ID differs from the modifier throws an `IllegalArgumentException`.
-- The `$ignore_alias` modifier is not supported on profile updates, and the `$distinct_id` modifier is not supported on group profile updates. Both throw an `IllegalArgumentException`.
-- Feature flags have their own setting. See [Feature Flags (Java)](/docs/tracking-methods/sdks/java/java-flags#hierarchical-groups).
-
 ## Privacy-Friendly Tracking
 
 You have control over the data you send to Mixpanel. The Ruby SDK have a few configurations to help you protect user data.

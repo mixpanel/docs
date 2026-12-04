@@ -744,19 +744,6 @@ mixpanel.getGroup('team_id', 'team_42').set('name', 'Growth');
 mixpanel.removeGroup('team_id', 'team_42');
 ```
 
-### Things to Know
-
-These rules apply in both native mode and Javascript mode. Unless noted, a call that breaks a rule is logged as an error and ignored. It does not throw. Call `mixpanel.setLoggingEnabled(true)` to see these logs.
-
-- `.identify()` with a string, or with an object that is missing `userId` or `companyId`, identifies nothing.
-- `userId` and `companyId` can't be empty or contain the `|` character, and `userId` can't start with `$device:`. A value that is not a string rejects the promise returned by `.identify()`.
-- `.alias()` is not supported.
-- `.getPeople()` does not support `increment()`, `append()`, `trackCharge()`, or `clearCharges()`.
-- `$company_id` is reserved and is only set by `.identify()`. Super property and `.setGroup()` or `.removeGroup()` calls that name `$company_id` are ignored. A `$company_id` property passed to `.track()` is replaced with the identified company, or removed if no company is identified.
-- A user belongs to one group per group key. `.addGroup()` is not supported, and `.setGroup()` or `.trackWithGroups()` with a list of group IDs is dropped.
-- Group profile updates made before a company is identified are dropped.
-- Use `.getIdentity()` instead of `.getDistinctId()`, which logs a warning.
-
 ## Feature Flags
 
 Feature Flags let you control the rollout of features, run A/B experiments, and change application behavior without shipping new code. They work in both native mode (iOS and Android) and JavaScript mode (React Native Web).

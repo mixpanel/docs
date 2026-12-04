@@ -638,19 +638,6 @@ mixpanel.getGroup('team_id', 'team_42').set('name', 'Growth');
 mixpanel.removeGroup('team_id', 'team_42');
 ```
 
-### Things to Know
-
-A call that breaks one of these rules is logged and ignored. It does not throw. Call `mixpanel.setLoggingEnabled(true)` to see the logs from the native SDKs.
-
-- `.identify()` with a distinct ID is not supported. Use `.identifyWithIdentity()`. An identity without a `companyId` identifies nothing.
-- `userId` and `companyId` can't be empty or contain the `|` character, and `userId` can't start with `$device:`.
-- `.alias()` is not supported.
-- `.getPeople()` does not support `increment()`, `append()`, `trackCharge()`, or `clearCharges()`.
-- `$company_id` is reserved and is only set by `.identifyWithIdentity()`. Super property and `.setGroup()` or `.removeGroup()` calls that name `$company_id` are ignored. A `$company_id` property passed to `.track()` is replaced with the identified company, or removed if no company is identified.
-- A user belongs to one group per group key. `.addGroup()` is not supported, and `.setGroup()` with a list of group IDs is dropped.
-- Group profile updates made before a company is identified are dropped.
-- Use `.getIdentity()` instead of `.getDistinctId()`, which logs a warning.
-
 ## Autocapture
 
 The Mixpanel Flutter SDK provides methods on the `autocapture` object to help you track common user interactions with minimal instrumentation. These methods fire standardized events that are recognized by the Mixpanel platform.

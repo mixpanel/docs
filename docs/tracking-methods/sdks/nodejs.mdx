@@ -579,17 +579,6 @@ mp.groups.set('team_id', 'platform', {
 }, { $company_id: 'acme' });
 ```
 
-### Things to Know
-
-- Invalid calls throw before anything is sent. The SDK exports `MixpanelArgumentError`, `MixpanelUnsupportedOperationError`, and `MixpanelCompanyRequiredError` so that you can catch them.
-- A `MixpanelIdentity` with a `company_id` can only be used on a client initialized with `hierarchical_groups: true`. On any other client it throws a `MixpanelArgumentError`.
-- A user ID or company ID cannot contain the `|` character. An ID that does throws a `MixpanelArgumentError`.
-- User profile updates need both a user and a company. An identity with no `user_id` throws a `MixpanelArgumentError`, and an identity with no company throws a `MixpanelCompanyRequiredError`.
-- The `people` methods reject a plain distinct\_id with a `MixpanelArgumentError`. The only distinct\_id they accept is the one Mixpanel builds, in the form `$company:{company}|$user:{user}`.
-- A `groups` update without a `$company_id` modifier throws a `MixpanelCompanyRequiredError`. An update to the `$company_id` group whose group ID differs from the modifier throws a `MixpanelArgumentError`.
-- `alias()` is not supported and throws a `MixpanelUnsupportedOperationError`.
-- The `$ignore_alias` modifier is not supported on profile updates, and the `$distinct_id` modifier is not supported on group profile updates. Both throw a `MixpanelArgumentError`.
-
 ## Debug Mode
 
 To enable debug mode, set the [`debug`](https://github.com/mixpanel/mixpanel-node/blob/master/lib/mixpanel-node.d.ts#L19) configuration option to `true` during the library initialization.

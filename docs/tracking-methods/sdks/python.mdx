@@ -541,23 +541,6 @@ mp.group_set('team_id', 'design', {
 }, meta={'$company_id': 'acme'})
 ```
 
-### Things to Know
-
-When `hierarchical_groups` is on, the SDK raises an error in the cases below, before anything is sent. `UnsupportedOperationError` and `CompanyRequiredError` can be imported from `mixpanel`, and both are subclasses of `ValueError`.
-
-- `alias()` and `merge()` raise `UnsupportedOperationError`. Identify the user with a `MixpanelIdentity` instead.
-- `people_increment()`, `people_append()`, `people_track_charge()`, and `people_clear_charges()` raise `UnsupportedOperationError`.
-- A user profile update with a `MixpanelIdentity` that has a `user_id` but no company raises `CompanyRequiredError`. One that has no `user_id` raises `ValueError`.
-- A user profile update with a plain distinct\_id string raises `ValueError`, unless it is a distinct ID that Mixpanel built from a company and a user.
-- A `group_*` call without a `$company_id` in `meta` raises `CompanyRequiredError`.
-- A `group_*` call for the `$company_id` group key raises `ValueError` if the group ID is not the same company as the `$company_id` in `meta`.
-- A `user_id` or `company_id` that contains the `|` character raises `ValueError`.
-- `$ignore_alias` in the `meta` of a user or group profile update raises `ValueError`, as does `$distinct_id` in the `meta` of a group profile update.
-
-`track()` still accepts a plain distinct\_id string and sends it as given. On a Hierarchical Groups project, a distinct\_id that Mixpanel did not build from a company and a user is a separate user, so use a `MixpanelIdentity`.
-
-A `MixpanelIdentity` with a `company_id` can only be used when `hierarchical_groups=True`. On a client created without the option, it raises `ValueError`.
-
 ## Privacy-Friendly Tracking
 
 You have control over the data you send to Mixpanel. The Python SDK have a few configurations to help you protect user data.

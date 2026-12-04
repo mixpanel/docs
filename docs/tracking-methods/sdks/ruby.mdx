@@ -538,23 +538,6 @@ tracker.groups.set('team_id', 'design', {
 }, nil, { '$company_id' => 'acme' })
 ```
 
-### Things to Know
-
-When `hierarchical_groups` is on, the SDK raises an error in the cases below, before anything is sent. `Mixpanel::UnsupportedOperationError`, `Mixpanel::CompanyRequiredError`, and `Mixpanel::InvalidIdentityError` are subclasses of `Mixpanel::MixpanelError`. They are raised to your code directly and are not passed to the tracker's error handler.
-
-- `alias()` raises `Mixpanel::UnsupportedOperationError`. Identify the user with a `Mixpanel::Identity` instead.
-- `people.increment()`, `people.plus_one()`, `people.append()`, `people.track_charge()`, and `people.clear_charges()` raise `Mixpanel::UnsupportedOperationError`.
-- A user profile update with a `Mixpanel::Identity` that has a `user_id` but no company raises `Mixpanel::CompanyRequiredError`. One that has no `user_id` raises `Mixpanel::InvalidIdentityError`.
-- A user profile update with a plain distinct\_id string raises `Mixpanel::InvalidIdentityError`, unless it is a distinct ID that Mixpanel built from a company and a user.
-- A `groups` call without a `$company_id` in `optional_params` raises `Mixpanel::CompanyRequiredError`.
-- A `groups` call for the `$company_id` group key raises `Mixpanel::InvalidIdentityError` if the group ID is not the same company as the `$company_id` in `optional_params`.
-- A `user_id` or `company_id` that contains the `|` character raises `Mixpanel::InvalidIdentityError`.
-- `$ignore_alias` in the `optional_params` of a user or group profile update raises `Mixpanel::UnsupportedOperationError`, as does `$distinct_id` in the `optional_params` of a group profile update.
-
-`track()` still accepts a plain distinct\_id string and sends it as given. On a Hierarchical Groups project, a distinct\_id that Mixpanel did not build from a company and a user is a separate user, so use a `Mixpanel::Identity`.
-
-A `Mixpanel::Identity` with a `company_id` can only be used when `hierarchical_groups: true`. On a tracker created without the option, it raises `Mixpanel::InvalidIdentityError`.
-
 ## Privacy-Friendly Tracking
 
 You have control over the data you send to Mixpanel. The Ruby SDK have a few configurations to help you protect user data.

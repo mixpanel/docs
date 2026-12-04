@@ -782,18 +782,6 @@ mixpanel.getGroup("team_id", "design").set("name", "Design");
 
 Call `removeGroup(String, Object)` to remove the user from a group they belong to.
 
-### Things to Know
-
-- Calls that are not supported with hierarchical groups are logged and ignored; the SDK does not throw. The messages are written to Logcat.
-- An identity needs both a user ID and a company ID. An identify call where either is missing, empty, or only whitespace is ignored and the current identity is kept.
-- A user ID or company ID can't contain the `|` character, and a user ID can't start with `$device:`.
-- `identify(String)`, `identify(String, boolean)`, `alias()`, and `optInTracking()` with a distinct ID are not supported. Use `identify(MixpanelIdentity)`, and `optInTrackingWithIdentity()` to opt a user back in and identify them.
-- Read the current user from `getIdentity()`. `getDistinctId()` logs a warning.
-- `$company_id` is reserved for the identified company. `registerSuperProperties()`, `registerSuperPropertiesOnce()`, `unregisterSuperProperty()`, `setGroup()`, and `removeGroup()` calls that name it are dropped, and `updateSuperProperties()` can't add, change, or remove it. A `$company_id` passed in an event's properties is replaced with the identified company, or removed if no company is identified yet.
-- A user belongs to one group per group key. `setGroup(String, List)`, `addGroup()`, `setGroup()` with a list or array value, and `trackWithGroups()` with a list or array value are dropped.
-- Company and custom group profile updates made before a company is identified are dropped.
-- If `hierarchicalGroups` is not enabled, an identity that includes a company ID is ignored.
-
 ## Autocapture
 
 The Mixpanel Android SDK provides methods on the `autocapture` object to help you track common user interactions with minimal instrumentation. These methods fire standardized events that are recognized by the Mixpanel platform.

@@ -533,24 +533,6 @@ $mp->group->set("team_id", "design", array(
 ), false, array('$company_id' => "acme"));
 ```
 
-### Things to Know
-
-When `hierarchical_groups` is on, the SDK throws an exception in the cases below, before anything is queued or sent.
-
-- `createAlias()` throws `BadMethodCallException`, and so does `identify()` when it is called with an `$anon_id`. Identify the user with `identifyWithIdentity()` instead.
-- `people->increment()`, `people->append()` with a single value, `people->trackCharge()`, and `people->clearCharges()` throw `BadMethodCallException`.
-- A user profile update with a `MixpanelIdentity` that has a `user_id` but no `company_id` throws `LogicException`. One that has no `user_id` throws `InvalidArgumentException`.
-- A user profile update with a plain distinct\_id throws `InvalidArgumentException`, unless it is a distinct ID that Mixpanel built from a company and a user.
-- A user profile update with `$ignore_alias` set to `true` throws `InvalidArgumentException`.
-- A `group` call without a `$company_id` throws `LogicException`.
-- A `group` call for the `$company_id` group key throws `InvalidArgumentException` if the group ID is not the same company as the `$company_id` passed in the last argument.
-- A `$distinct_id` or `$ignore_alias` key in the last argument of a `group` call throws `InvalidArgumentException`.
-- A `user_id` or `company_id` that contains the `|` character throws `InvalidArgumentException`.
-
-`track()` still sends a distinct\_id set with `identify()` as given. On a Hierarchical Groups project, a distinct\_id that Mixpanel did not build from a company and a user is a separate user, so use a `MixpanelIdentity`.
-
-A `MixpanelIdentity` with a `company_id` can only be used when `hierarchical_groups` is `true`. On an instance created without the option, it throws `InvalidArgumentException`.
-
 ## Debug Mode
 
 To enable debug mode, set the `debug` configuration option to `true` when initializing the Mixpanel class.

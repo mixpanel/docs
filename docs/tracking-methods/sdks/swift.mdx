@@ -834,18 +834,6 @@ mixpanel.identify(identity: MixpanelIdentity(userId: "user_123", companyId: "acm
 
 Call `removeGroup(groupKey:groupID:)` to remove the user from a group they belong to.
 
-### Things to Know
-
-- Calls that are not supported with hierarchical groups are logged and ignored; the SDK does not throw. [Enable SDK logs](#enable-sdk-logs) to see the messages.
-- An identity needs both a user ID and a company ID. An identify call where either is missing, empty, or only whitespace is ignored and the current identity is kept.
-- A user ID or company ID can't contain the `|` character, and a user ID can't start with `$device:`.
-- `identify(distinctId:)`, `createAlias`, and `optInTracking(distinctId:)` are not supported. Use `identify(identity:)`, and `optInTracking(identity:properties:)` to opt a user back in and identify them.
-- Read the current user from `identity`. `distinctId` logs a warning when read and can't be set.
-- `$company_id` is reserved for the identified company. `registerSuperProperties`, `registerSuperPropertiesOnce`, `unregisterSuperProperty`, `setGroup`, and `removeGroup` calls that name it are dropped. A `$company_id` passed in an event's properties is replaced with the identified company, or removed if no company is identified yet.
-- A user belongs to one group per group key. `setGroup(groupKey:groupIDs:)`, `addGroup`, `setGroup` with an array value, and `trackWithGroups` with an array value are dropped.
-- Company and custom group profile updates made before a company is identified are dropped.
-- If `hierarchicalGroups` is not enabled, an identity that includes a company ID is ignored.
-
 ## Autocapture
 
 The Mixpanel Swift SDK provides methods on the `autocapture` object to help you track common user interactions with minimal instrumentation. These methods fire standardized events that are recognized by the Mixpanel platform.
