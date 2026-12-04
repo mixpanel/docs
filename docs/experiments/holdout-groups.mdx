@@ -59,7 +59,7 @@ The cohort method needs no code beyond evaluating `global_holdout` first. It wor
 
 <Steps>
   <Step title="Create the cohort">
-    Create and save a [cohort](/docs/users/cohorts#creating-a-cohort-via-the-cohort-builder) of users who did `$experiment_started` where `Experiment name` is `global_holdout` and `Variant name` is `treatment`. Use a time range that starts when you enabled the global holdout flag.
+    Create and save a [cohort](/docs/users/cohorts#creating-a-cohort-via-the-cohort-builder) of users who did `$experiment_started` where `Experiment name` is `global_holdout` and `Variant name` is `treatment`. Also add a condition that the user did not do `$experiment_started` where `Experiment name` is `global_holdout` and `Variant name` is `control`. This keeps out users who were in treatment before they logged in and then landed in the holdout. Use a time range that starts when you enabled the global holdout flag.
 
     This builds a user cohort, so the cohort method works only when your flags use the `distinct_id` assignment key. For `device_id` or group-key flags, use the [runtime property method](#runtime-property-method). User cohorts don't match group entities, and for `device_id` flags they reach only authenticated users.
   </Step>
