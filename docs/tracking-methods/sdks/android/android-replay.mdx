@@ -49,7 +49,7 @@ Replace `VERSION_NAME` with the latest version available on [Maven Central](http
 
 You should have the main Mixpanel Android SDK installed (minimum version `v8.0.2`), if not, please refer to [Prerequisite](/docs/tracking-methods/sdks/android).
 
-Initialize the `MPSessionReplay` SDK in your `Application` class:
+Initialize the `MPSessionReplay` SDK in your `Application` class. You can pass either the Mixpanel Android SDK's `identity` or a distinct ID. We recommend `identity` if you are on Mixpanel Android SDK v8.14.0+ and Session Replay SDK v1.7.0+, as some projects require it (for example, projects with [Hierarchical Groups](/docs/tracking-methods/sdks/android#hierarchical-groups) enabled).
 
 **Example Usage**
 
@@ -67,8 +67,14 @@ private fun initializeMixpanel() {
         enableLogging = true
     )
  
-    MPSessionReplay.initialize(this, token, mixpanel.distinctId, config)
+    MPSessionReplay.initialize(this, token, mixpanel.identity, config)
 }
+```
+
+To initialize with a distinct ID instead:
+
+```kotlin
+MPSessionReplay.initialize(this, token, mixpanel.distinctId, config)
 ```
 
 ## Data Residency
@@ -205,29 +211,26 @@ MPSessionReplayConfig(autoMaskedViews = emptySet())
 
 #### Identity Management
 
-The Mixpanel distinct ID for the current user can be passed into the initializer and changed at runtime by calling the `.identify(distinctId =)` method:
+Pass the current user to the initializer and update it at runtime whenever the user changes. You can pass either the Mixpanel Android SDK's `identity` or a distinct ID. We recommend `identity` if you are on Mixpanel Android SDK v8.14.0+ and Session Replay SDK v1.7.0+, as some projects require it (for example, projects with [Hierarchical Groups](/docs/tracking-methods/sdks/android#hierarchical-groups) enabled).
 
-**Example Usage**
+**Identity**
 
 ```kotlin
-// initialize the main Mixpanel tracking SDK
- MixpanelAPI.getInstance(this, token, trackAutomaticEvents)
+MPSessionReplay.initialize(this, token, mixpanel.identity)
 
-// initialize the session replay SDK with the project token and distinct ID from above
- MPSessionReplay.initialize(this, token, mixpanel.distinctId)
+// when the user logs in or out, pass the new identity
+mixpanel.reset()
+MPSessionReplay.getInstance()?.identify(mixpanel.identity)
 ```
 
-To change the distinct ID later:
+**Distinct ID**
 
 ```kotlin
-// for example when the user logs out
-fun logout() {
-    // reset the main Mixpanel tracking SDK to generate a new distinct ID
-    mixpanel.reset()
-    val newDistinctId = mixpanel.distinctId
-    // change session replay distinct ID
-    MPSessionReplay.getInstance()?.identify(distinctId = newDistinctId)
-}
+MPSessionReplay.initialize(this, token, mixpanel.distinctId)
+
+// when the user logs in or out, pass the new distinct ID
+mixpanel.reset()
+MPSessionReplay.getInstance()?.identify(distinctId = mixpanel.distinctId)
 ```
 
 #### Manual Flushing

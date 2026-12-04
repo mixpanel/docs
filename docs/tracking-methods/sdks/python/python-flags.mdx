@@ -154,3 +154,34 @@ variants = mp.remote_flags.get_all_variants(user_context)
 # Given a flag key and the selected variant for that key, manually track an exposure event for a given flag and assigned variant, after exposing the user to the variant
 mp.remote_flags.track_exposure_event(flagKey, selected_variant, user_context)
 ```
+
+## Hierarchical Groups
+
+On a project that uses [Hierarchical Groups](/docs/tracking-methods/sdks/python#hierarchical-groups), flags are evaluated for a user and their company. This requires version `5.6.0` or later of the SDK.
+
+Create the `Mixpanel` object with `hierarchical_groups=True`, and put both `$user_id` and `$company_id` in the user context as strings. A context with only one of the two is not evaluated for the user and company. `MixpanelIdentity.to_flag_context()` builds the context for you, so you don't write the `$user_id` and `$company_id` keys by hand.
+
+```python
+import mixpanel
+from mixpanel import MixpanelIdentity
+
+remote_config = mixpanel.RemoteFlagsConfig(api_host="api.mixpanel.com", request_timeout_in_seconds=5)
+
+mp = mixpanel.Mixpanel(
+    "YOUR_PROJECT_TOKEN",
+    remote_flags_config=remote_config,
+    hierarchical_groups=True,
+)
+
+# user "user_123" in the "acme" company
+user = MixpanelIdentity(user_id="user_123", company_id="acme")
+
+# {"$user_id": "user_123", "$company_id": "acme", "custom_properties": {"platform": "python"}}
+user_context = user.to_flag_context(custom_properties={"platform": "python"})
+
+variant_value = mp.remote_flags.get_variant_value("sample-flag", "control", user_context)
+```
+
+`to_flag_context()` also takes a `groups` dictionary, for flags that use another Variant Assignment Key. Its keys are added to the top level of the context.
+
+The same context works with `mp.local_flags`. Exposure events are attributed to the `$user_id` and `$company_id` in the context.

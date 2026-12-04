@@ -198,6 +198,47 @@ for (Map.Entry<String, SelectedVariant<Object>> entry : allVariants.entrySet()) 
 mixpanel.close();
 ```
 
+## Hierarchical Groups
+
+On a project with [Hierarchical Groups](/docs/tracking-methods/sdks/java#hierarchical-groups) enabled, call `hierarchicalGroups(true)` on the `LocalFlagsConfig` or `RemoteFlagsConfig` builder. This setting is separate from the `MessageBuilder` setting, so set both. This requires SDK version `1.13.0` or later.
+
+The user context identifies the user with the `$user_id` and `$company_id` keys in place of `distinct_id`. Both values must be non-empty strings. `FlagContext.builder()` builds this context for you from a `MixpanelIdentity`. Use `group()` and `customProperty()` to add groups and custom properties.
+
+```java
+import com.mixpanel.mixpanelapi.MixpanelAPI;
+import com.mixpanel.mixpanelapi.MixpanelIdentity;
+import com.mixpanel.mixpanelapi.featureflags.FlagContext;
+import com.mixpanel.mixpanelapi.featureflags.config.RemoteFlagsConfig;
+import java.util.Map;
+
+// Configure remote flags for a Hierarchical Groups project
+RemoteFlagsConfig remoteConfig = RemoteFlagsConfig.builder()
+    .projectToken("YOUR_PROJECT_TOKEN")
+    .hierarchicalGroups(true)
+    .build();
+
+MixpanelAPI mixpanel = new MixpanelAPI(remoteConfig);
+
+MixpanelIdentity user = MixpanelIdentity.builder()
+    .userId("user_123")
+    .companyId("acme")
+    .build();
+
+// Builds a context with "$user_id", "$company_id", "team_id", and "custom_properties"
+Map<String, Object> userContext = FlagContext.builder()
+    .identity(user)
+    .group("team_id", "platform")
+    .customProperty("platform", "java")
+    .build();
+
+String variantValue = mixpanel.getRemoteFlags().getVariantValue("sample-flag", "control", userContext);
+
+// Clean up resources when done
+mixpanel.close();
+```
+
+Exposure events are sent with the `$user_id` and `$company_id` from the context. If the context has neither a `$company_id` nor a `distinct_id`, the exposure event is not tracked.
+
 ## Best Practices
 
 ### Context Management

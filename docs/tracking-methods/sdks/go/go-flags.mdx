@@ -223,3 +223,38 @@ func main() {
 	mp = mixpanel.NewApiClient("YOUR_PROJECT_TOKEN", mixpanel.WithLocalFlagsAndTracker(localConfig, asyncTracker))
 }
 ```
+
+## Hierarchical Groups
+
+On a project with [Hierarchical Groups](/docs/tracking-methods/sdks/go#hierarchical-groups) enabled, create the client with the `mixpanel.HierarchicalGroups()` option. The local and remote flag providers created by the client take this setting from it. This requires SDK version `v2.4.0` or later.
+
+The user context identifies the user with the `$user_id` and `$company_id` keys in place of `distinct_id`. Both values must be non-empty strings. The `FlagContext()` method of `mixpanel.MixpanelIdentity` builds this context for you. It takes a map of groups and a map of custom properties, and either can be `nil`.
+
+```go
+remoteConfig := flags.RemoteFlagsConfig{
+	FlagsConfig: flags.FlagsConfig{
+		APIHost: "api.mixpanel.com",
+	},
+}
+
+mp := mixpanel.NewApiClient("YOUR_PROJECT_TOKEN",
+	mixpanel.HierarchicalGroups(),
+	mixpanel.WithRemoteFlags(remoteConfig, mixpanel.DefaultFlagsExposureTracker),
+)
+
+ctx := context.Background()
+
+user := mixpanel.MixpanelIdentity{UserID: "user_123", CompanyID: "acme"}
+
+// Builds flags.FlagContext{"$user_id": "user_123", "$company_id": "acme", "team_id": "platform", "custom_properties": map[string]any{"platform": "go"}}
+userContext := user.FlagContext(
+	map[string]any{"team_id": "platform"},
+	map[string]any{"platform": "go"},
+)
+
+variantValue, err := mp.RemoteFlags.GetVariantValue(ctx, "sample-flag", "control", userContext)
+```
+
+Exposure events are sent with the `$user_id` and `$company_id` from the context. If the context has neither a `$company_id` nor a `distinct_id`, the exposure event is not tracked.
+
+If you use a [custom tracker](#custom-exposure-tracking), its `distinctID` argument is an empty string when the context has no `distinct_id`. Send the event without a `distinct_id` property in that case. The `$user_id` and `$company_id` are already in `props`.

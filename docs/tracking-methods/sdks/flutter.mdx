@@ -540,6 +540,104 @@ A few commonly used group methods are highlighted below:
   </Tab>
 </Tabs>
 
+## Hierarchical Groups
+
+<Note>
+  Only use the methods in this section if your project has Hierarchical Groups enabled. The setting is per project, and the SDK must be initialized to match it.
+</Note>
+
+### Enabling Hierarchical Groups
+
+Pass `hierarchicalGroups: true` to `Mixpanel.init()`. It defaults to `false` and can't be changed after initialization.
+
+**Example Usage**
+
+```dart
+import 'package:mixpanel_flutter/mixpanel_flutter.dart';
+
+final mixpanel = await Mixpanel.init(
+  "YOUR_PROJECT_TOKEN",
+  trackAutomaticEvents: false,
+  hierarchicalGroups: true,
+);
+```
+
+### Identifying a User and Company
+
+Call `.identifyWithIdentity()` with a `MixpanelIdentity` that names both the user and their company. Both IDs are required. `MixpanelIdentity` is exported by `package:mixpanel_flutter/mixpanel_flutter.dart`.
+
+After this call, every event carries `$user_id`, `$company_id`, and `$device_id`. The user and company persist across app restarts.
+
+**Example Usage**
+
+```dart
+// user "user_123" of company "acme" signs in
+await mixpanel.identifyWithIdentity(
+    MixpanelIdentity(userId: 'user_123', companyId: 'acme'));
+
+// sent with $user_id "user_123" and $company_id "acme"
+mixpanel.track('report viewed');
+
+// read back who events are attributed to
+final identity = await mixpanel.getIdentity();
+print('${identity.userId} ${identity.companyId} ${identity.deviceId}');
+```
+
+**Call Reset at Logout**
+
+Call `.reset()` when the user logs out. It clears the user and the company, and later events are anonymous until the next `.identifyWithIdentity()`.
+
+```dart
+mixpanel.track('log out');
+await mixpanel.reset();
+```
+
+### Storing User Profiles
+
+Use the same `.getPeople()` methods to update the profile of the identified user within their company. Updates made before a user and company are identified are held and sent once `.identifyWithIdentity()` is called.
+
+| Method | Supported |
+| --- | --- |
+| `set()`, `setOnce()`, `unset()`, `union()`, `remove()`, `deleteUser()` | Yes |
+| `increment()`, `append()`, `trackCharge()`, `clearCharges()` | No, the update is dropped |
+
+**Example Usage**
+
+```dart
+await mixpanel.identifyWithIdentity(
+    MixpanelIdentity(userId: 'user_123', companyId: 'acme'));
+
+mixpanel.getPeople().set('plan', 'Premium');
+mixpanel.getPeople().setOnce('first_login', '2026-01-15');
+mixpanel.getPeople().union('roles', ['admin']);
+```
+
+### Company Profile and Custom Groups
+
+Call `.getCompany()` to get the identified user's company as a [`MixpanelGroup`](https://mixpanel.github.io/mixpanel-flutter/mixpanel_flutter/MixpanelGroup-class.html), then set properties on it. It returns a `Future` that completes with `null` if no company is identified. The returned group keeps the company that was identified when you called it.
+
+To place the user in a custom group under the company, call `.setGroup()` with the group key and a single group ID. Set properties on the custom group with `.getGroup()`. Call `.removeGroup()` to take the user out of the group.
+
+**Example Usage**
+
+```dart
+await mixpanel.identifyWithIdentity(
+    MixpanelIdentity(userId: 'user_123', companyId: 'acme'));
+
+// set properties on the company "acme"
+final company = await mixpanel.getCompany();
+company?.set('tier', 'enterprise');
+
+// put the user in team "team_42" under "acme"
+mixpanel.setGroup('team_id', 'team_42');
+
+// set properties on the team
+mixpanel.getGroup('team_id', 'team_42').set('name', 'Growth');
+
+// take the user out of the team
+mixpanel.removeGroup('team_id', 'team_42');
+```
+
 ## Autocapture
 
 The Mixpanel Flutter SDK provides methods on the `autocapture` object to help you track common user interactions with minimal instrumentation. These methods fire standardized events that are recognized by the Mixpanel platform.
