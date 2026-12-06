@@ -1,0 +1,41 @@
+{
+  "x-release-date": "2026-12-06T00:00:00Z",
+  "description": "A project's token was reset. The previous token no longer works. The new token is not recorded.",
+  "properties": {
+    "entity_id": {
+      "type": "string"
+    },
+    "entity_name": {
+      "default": "UNSET",
+      "type": "string"
+    },
+    "entity_type": {
+      "const": "project",
+      "default": "project",
+      "type": "string"
+    },
+    "payload": {
+      "properties": {},
+      "type": "object"
+    },
+    "action": {
+      "const": "token_reset",
+      "default": "token_reset",
+      "type": "string"
+    },
+    "type": {
+      "const": "project.token_reset",
+      "default": "project.token_reset",
+      "type": "string"
+    }
+  },
+  "required": [
+    "entity_id",
+    "entity_name",
+    "entity_type",
+    "payload",
+    "action",
+    "type"
+  ],
+  "type": "object"
+}
