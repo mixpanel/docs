@@ -147,7 +147,11 @@ Then select the Projects tab.
 
 #### Reset Project API Secret and API Key
 
-You can reset the API Secret and API Keys for any projects you own. To do so, go to **Settings** → **Profile** → **Projects** → **Your Projects**, and click **Reset** next to the desired project.
+You can reset the API Secret and API Key for any projects you own. To do so, go to **Settings** → **Profile** → **Projects** → **Your Projects**, and click **Reset** next to the desired project.
+
+A single reset rotates both the API Secret and the API Key. The API Key is no longer shown in Mixpanel, but it still exists and is regenerated automatically whenever you reset the API Secret. It's only used together with the API Secret to sign legacy requests to the Query and Export APIs (the `api_key`, `sig`, and `expire` parameters), and it can't authenticate requests on its own.
+
+Reset is only available for projects that still have an API Secret. As noted under [Access Keys](#access-keys), the API Secret is deprecated and newly created projects don't have one. If you still sign requests with `api_key` and `sig`, migrate to [Service Accounts](/reference/service-accounts).
 
 #### Reset Project Token
 
