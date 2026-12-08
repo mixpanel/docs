@@ -106,10 +106,6 @@ Data Deletion becomes permanent and irreversible 7 days after you submit it. Unt
 
 Data Deletion doesn't delete individual event properties. Use the [GDPR API](/reference/create-deletion) to delete data for a single distinct ID. To delete user profiles, see [Bulk delete profiles](/docs/data-structure/user-profiles#how-do-i-bulk-delete-profiles).
 
-## Ask Support to replace your project token
-
-You can't reset a project token yourself. To replace one, [contact Support](https://mixpanel.com/get-support). Support asks the project owner to approve the replacement and agrees on timing with you. Be ready to update the token in your code as soon as the new one is issued. After Mixpanel rotates it, the original token becomes invalid. Any code that still uses the original token sends data that won't be ingested into your project, so replace it with the new token everywhere you send data. Users on older versions of your app that still use the original token can lose data, because Mixpanel no longer ingests what those versions send. See [Managing projects](/docs/orgs-and-projects/managing-projects#reset-project-token).
-
 ## Check that your changes worked
 
 Check each approach you used.
