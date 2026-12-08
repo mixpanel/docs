@@ -82,22 +82,22 @@ The runtime property method needs more code: on every platform, your app reads t
 
 <Steps>
   <Step title="Read the user's global holdout variant">
-    In your app, evaluate `global_holdout` and read the variant it returns. Use `control` as the fallback value, so a failed evaluation keeps the user out of child experiments.
+    In your app, evaluate `global_holdout` and read the key of the variant it returns, not its value. Use a fallback variant with the key `control`, so a failed evaluation keeps the user out of child experiments.
   </Step>
   <Step title="Pass the variant in the flag context">
     Add the variant to the `custom_properties` object in the flag context, for example as `global_holdout_variant`, then reload flags. In the JavaScript SDK:
 
     ```javascript
-    // Evaluate the global holdout first. "control" is the fallback.
-    const holdoutVariant = await mixpanel.flags.get_variant_value(
-      "global_holdout",
-      "control"
-    );
+    // Evaluate the global holdout first. The "control" key is the fallback.
+    const holdout = await mixpanel.flags.get_variant("global_holdout", {
+      key: "control",
+      value: "control",
+    });
 
-    // Pass the variant you got, not a fixed value.
+    // Pass the variant key you got, not its value or a fixed string.
     mixpanel.flags.update_context({
       custom_properties: {
-        global_holdout_variant: holdoutVariant,
+        global_holdout_variant: holdout.key,
       },
     });
     ```
