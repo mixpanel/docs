@@ -12,7 +12,7 @@ A holdout group is a share of users you keep out of your experiments. Comparing 
 
 ## Overview
 
-- A global holdout experiment assigns every user to a control variant (the holdout, usually 10% of users or fewer) or a treatment variant (everyone else).
+- A global holdout experiment assigns each user it targets to a control variant (the holdout, usually 10% of users or fewer) or a treatment variant (everyone else). Only users it targets are eligible for experiments.
 - Your app evaluates the global holdout flag before any other flag.
 - Each of your other experiments, the child experiments, only serves users who were assigned the global experiment's treatment variant. Holdout users match no rollout group, so the SDK returns your fallback value and doesn't track an exposure event. They don't appear in child experiment results.
 - Each flag randomizes on its own, so a user's global holdout variant doesn't affect which variant they get in a child experiment.
@@ -34,8 +34,10 @@ Both methods start with the same global holdout experiment.
   <Step title="Set the variants">
     Use two variants: control for the holdout and treatment for everyone else, for example `control` at 10% and `treatment` at 90%.
   </Step>
-  <Step title="Target all users">
-    Set one rollout group to **All Users** at 100%.
+  <Step title="Choose who is eligible for experiments">
+    Target the global holdout flag at only the users you want eligible for experiments. For example, set the rollout percentage to a small share of your user base, or add a cohort or runtime filter for users who reach the parts of your product you test. To make every user eligible, set one rollout group to **All Users** at 100%.
+
+    Users outside the global holdout's targeting don't receive a variant, so they don't track an exposure event or count toward your MEU. They also aren't eligible for any child experiment.
   </Step>
   <Step title="Enable the flag and set up the experiment">
     Enable the flag and set up its experiment in [Experiments](/docs/experiments#setup--launch-your-experiment), with the long-term metrics you want to compare.
@@ -46,7 +48,7 @@ Both methods start with the same global holdout experiment.
 </Steps>
 
 <Warning>
-  Don't change the variant splits or the rollout percentage after you enable the global holdout flag. Changing them can reassign users and mix the holdout with everyone else. The control variant is never sticky, so a change can move holdout users into treatment.
+  Don't change the variant splits or lower the rollout percentage after you enable the global holdout flag. Changing them can reassign users and mix the holdout with everyone else. Raising the rollout percentage doesn't reassign users, so you can widen the eligible audience later. The control variant is never sticky, so a change can move holdout users into treatment.
 </Warning>
 
 ## Step 2: Make child experiments serve only the treatment variant
@@ -120,7 +122,7 @@ Add the cohort or runtime filter to a child experiment's flag before you enable 
 ## Usage and billing
 
 - The global holdout flag counts as one active flag toward your plan's [flag allowance](/docs/featureflags#plan-availability).
-- While the global holdout experiment runs, every user exposed to `global_holdout` counts toward your [MEU](/docs/experiments#plan-availability), including the holdout. Child experiments usually don't add to that count, because a user exposed to several experiments in a month counts as one MEU. If your users average more than 30 exposure events per MEU in a month, MEU is calculated as total exposure events divided by 30. See [Does it matter how many experiments a user is exposed to within the month?](/docs/experiments#does-it-matter-how-many-experiments-a-user-is-exposed-to-within-the-month)
+- While the global holdout experiment runs, every user exposed to `global_holdout` counts toward your [MEU](/docs/experiments#plan-availability), including the holdout. To limit MEU, target the global holdout flag at only the users you want eligible for experiments (see [Step 1](#step-1-create-the-global-holdout-experiment)). Child experiments usually don't add to that count, because a user exposed to several experiments in a month counts as one MEU. If your users average more than 30 exposure events per MEU in a month, MEU is calculated as total exposure events divided by 30. See [Does it matter how many experiments a user is exposed to within the month?](/docs/experiments#does-it-matter-how-many-experiments-a-user-is-exposed-to-within-the-month)
 - On a Growth plan, MEU beyond your included or purchased amount is billed as additional usage. On a Free plan, Experiments pauses until the next calendar month. See [What happens if I go over my included or purchased MEU?](/docs/experiments#what-happens-if-i-go-over-my-included-or-purchased-meu)
 - Holdout users don't track exposure events on child experiments.
 
