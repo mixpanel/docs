@@ -363,6 +363,34 @@ Note that message content, agent responses, and tool calls are optional attribut
 
 If you want readable transcripts, but prefer to scrub them first, redact in your own OpenTelemetry Collector using the [redaction processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/redactionprocessor). You can mask values matching your patterns and drops any attribute not on your allow list. Be sure not to remove `user.id` , which is required on every span.
 
+### Restrict who can read prompts and responses
+
+Prompts, responses, and tool inputs and outputs are stored as properties on `$mp_ai_span` events. To limit who can read them, mark those properties as [Classified Data](/docs/data-governance/data-views-and-classification#data-classification). Everyone with access to the project still sees cost, tokens, latency, errors, models, and tool usage. Only people with the **Classified Data Access** permission see the content. No default role has this permission, including Owner and Admin; see [classified data access](/docs/orgs-and-projects/roles-and-permissions#changes-to-classified-data-access-april-2026).
+
+<Info>
+Data Classification isn't available on every plan. For current plan availability, see our [pricing page](https://mixpanel.com/pricing/).
+</Info>
+
+To mark the content properties as classified (you need the **Mark Classified Data** permission):
+
+1. In **Lexicon**, open **Event Properties**.
+2. Select the content properties: `gen_ai.input.messages`, `gen_ai.output.messages`, `gen_ai.tool.call.arguments`, and `gen_ai.tool.call.result`.
+3. Click **Mark Classified**.
+
+What people without Classified Data Access see:
+
+- **Usage**: The default metrics don't use message content, so they're unchanged.
+- **Conversations**: The list loads as usual, but they can't filter by a classified property.
+- **Conversation detail**: Turns, spans, timing, cost, errors, models, and tool names appear. Classified properties aren't returned, so prompt, response, and tool input and output fields are empty.
+- **Mixpanel Agent and MCP**: Conversation reads run as the signed-in user and follow the same rules.
+- **Reports, events, and user profiles**: Standard [classified data behavior](/docs/data-governance/data-views-and-classification#analysis-experience-for-users-who-cannot-view-properties-marked-as-classified-data) applies.
+
+**Limits**
+
+- Classification controls who can view data in Mixpanel. It doesn't change what's stored. To keep content out of Mixpanel, leave the attributes out or redact them before sending, as described in **Redacting sensitive data yourself** above.
+- Requests authenticated with the project secret, and service accounts with classified data access, can read classified properties through the Export and Query APIs.
+- [Data Views](/docs/data-governance/data-views-and-classification#data-views-overview) also apply to Agent Intelligence. Use a data view to limit which conversations a group sees, for example by `gen_ai.agent.name`, and use classification to hide content inside the conversations they can see.
+
 ---
 
 ## Intelligence on your Agents
