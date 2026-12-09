@@ -11,7 +11,7 @@
 // Each step is idempotent so SPA route changes don't duplicate DOM nodes.
 // Wrapped in an IIFE with var so top-level lexical bindings don't
 // collide across re-injected classic <script> tags.
-(function() {
+(function () {
   if (typeof window === "undefined") return;
 
   var TRUSTARC_CM_ID = "9iv2en";
@@ -58,12 +58,9 @@
 
   addScriptOnce(TRUSTARC_AUTOBLOCK_CORE_SRC);
   addScriptOnce(TRUSTARC_AUTOBLOCK_SRC);
-  addScriptOnce(TRUSTARC_NOTICE_SRC, {
-    async: true,
-    type: "text/javascript"
-  });
+  addScriptOnce(TRUSTARC_NOTICE_SRC, { async: true, type: "text/javascript" });
 
-  whenBodyReady(function() {
+  whenBodyReady(function () {
     ensureConsentBanner();
     ensureCookiePreferencesLink();
   });
@@ -92,9 +89,7 @@
 
   function whenBodyReady(fn) {
     if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", fn, {
-        once: true
-      });
+      document.addEventListener("DOMContentLoaded", fn, { once: true });
     } else {
       fn();
     }
@@ -116,10 +111,7 @@
       window.__mxpTrustArcFooterObserver.disconnect();
     }
     var observer = new MutationObserver(injectCookiePreferencesLink);
-    observer.observe(document.body, {
-      childList: true,
-      subtree: true
-    });
+    observer.observe(document.body, { childList: true, subtree: true });
     window.__mxpTrustArcFooterObserver = observer;
   }
 
@@ -131,7 +123,7 @@
     link.className = COOKIE_PREF_LINK_CLASS;
     link.href = "#";
     link.textContent = "Your Privacy Rights";
-    link.addEventListener("click", function(event) {
+    link.addEventListener("click", function (event) {
       event.preventDefault();
       if (
         window.truste &&
@@ -156,7 +148,7 @@
     // If TrustArc never loads (preview domains outside the cmId allowlist,
     // blocked scripts), the key is left as is and analytics stay off.
     var pollStartedAt = Date.now();
-    var poll = setInterval(function() {
+    var poll = setInterval(function () {
       var timedOut = Date.now() - pollStartedAt > TRUSTARC_API_POLL_TIMEOUT_MS;
       if (syncConsent() || timedOut) {
         clearInterval(poll);
@@ -272,7 +264,7 @@
     window.__mxpConsentPageViewSent = true;
     var path = window.location.pathname;
     import(MIXPANEL_MODULE_SRC)
-      .then(function(module) {
+      .then(function (module) {
         var mixpanel = module.default;
         var instance =
           mixpanel[MIXPANEL_INSTANCE_NAME] ||
@@ -286,13 +278,13 @@
             },
             MIXPANEL_INSTANCE_NAME
           );
-        MINTLIFY_PAGE_VIEW_EVENTS.forEach(function(eventName) {
+        MINTLIFY_PAGE_VIEW_EVENTS.forEach(function (eventName) {
           instance.track(eventName, {
             path: path
           });
         });
       })
-      .catch(function(error) {
+      .catch(function (error) {
         console.warn("[trustarc] failed to send the consented page view", error);
       });
   }
@@ -311,7 +303,7 @@
 
   function listenForTrustArcPreferenceChanges() {
     if (window.__mxpTrustArcConsentListener) return;
-    window.__mxpTrustArcConsentListener = function(event) {
+    window.__mxpTrustArcConsentListener = function (event) {
       if (!isTrustArcPreferenceMessage(event.data)) return;
       syncConsentWhenTrustArcReady();
       setTimeout(syncConsent, TRUSTARC_DECISION_SETTLE_DELAY_MS);
