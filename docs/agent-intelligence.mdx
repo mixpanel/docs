@@ -382,7 +382,7 @@ What people without Classified Data Access see:
 - **Usage**: The default metrics don't use message content, so they're unchanged.
 - **Conversations**: The list loads as usual, but they can't filter by a classified property.
 - **Conversation detail**: Turns, spans, timing, cost, errors, models, and tool names appear. Classified properties aren't returned, so prompt, response, and tool input and output fields are empty.
-- **Mixpanel Agent and MCP**: Conversation reads run as the signed-in user and follow the same rules.
+- **Mixpanel Agent and MCP**: Conversation reads in Mixpanel Agent and in MCP clients connected with OAuth run as the signed-in user and follow the same rules. MCP connections that use a [service account](/docs/mcp#connecting-with-service-accounts) follow that service account's permissions, including whether it has Classified Data Access.
 - **Reports, events, and user profiles**: Standard [classified data behavior](/docs/data-governance/data-views-and-classification#analysis-experience-for-users-who-cannot-view-properties-marked-as-classified-data) applies.
 
 **Limits**
