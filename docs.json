@@ -13,6 +13,10 @@
     },
     "mixpanel": {
       "projectToken": "metrics-1"
+    },
+    "cookies": {
+      "key": "mxp_analytics_consent",
+      "value": "granted"
     }
   },
   "background": {
