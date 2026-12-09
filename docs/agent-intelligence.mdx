@@ -365,19 +365,32 @@ If you want readable transcripts, but prefer to scrub them first, redact in your
 
 ### Restrict who can read prompts and responses
 
-Prompts, responses, and tool inputs and outputs are stored as properties on `$mp_ai_span` events. To limit who can read them, mark those properties as [Classified Data](/docs/data-governance/data-views-and-classification#data-classification). Everyone with access to the project still sees cost, tokens, latency, errors, models, and tool usage. Only people with the **Classified Data Access** permission see the content. No default role has this permission, including Owner and Admin; see [classified data access](/docs/orgs-and-projects/roles-and-permissions#changes-to-classified-data-access-april-2026).
+Prompts, responses, and tool inputs and outputs are stored as properties on `$mp_ai_span` events. To limit who can read them, mark those properties as [Classified Data](/docs/data-governance/data-views-and-classification#data-classification). Everyone with access to the project still sees cost, tokens, latency, errors, models, and tool usage. Only people with the **Classified Data Access** permission see the content.
 
 <Info>
 Data Classification isn't available on every plan. For current plan availability, see our [pricing page](https://mixpanel.com/pricing/).
 </Info>
 
-To mark the content properties as classified (you need the **Mark Classified Data** permission):
+#### 1. Mark the content properties as classified
 
-1. In **Lexicon**, open **Event Properties**.
-2. Select the content properties: `gen_ai.input.messages`, `gen_ai.output.messages`, `gen_ai.tool.call.arguments`, and `gen_ai.tool.call.result`.
-3. Click **Mark Classified**.
+In **Lexicon**, open **Event Properties**, select the properties below, and click **Mark Classified**. You need the **Mark Classified Data** permission.
 
-What people without Classified Data Access see:
+| **Property** | **What it holds** |
+| :-- | :-- |
+| `gen_ai.input.messages` | Prompts and conversation history sent to the model |
+| `gen_ai.output.messages` | Model and agent responses |
+| `gen_ai.system_instructions` | System prompt |
+| `gen_ai.tool.call.arguments` | Tool inputs |
+| `gen_ai.tool.call.result` | Tool outputs |
+| `gen_ai.tool.definitions` | Tool definitions sent to the model |
+
+The conversation view shows every property on a span, so also classify any other attribute your instrumentation sends that can hold user text or sensitive values. Classification applies per property: an attribute you start sending later is not classified until someone marks it.
+
+#### 2. Grant access to the people who need it
+
+No default role, including Owner and Admin, can view classified data. Give the **Classified Data Access** permission through a custom role, or through a team's project assignment. See [Changes to Classified Data Access](/docs/orgs-and-projects/roles-and-permissions#changes-to-classified-data-access-april-2026). Once the properties are marked, anyone without access, including the person who marked them, stops seeing message content.
+
+#### What people without access see
 
 - **Usage**: The default metrics don't use message content, so they're unchanged.
 - **Conversations**: The list loads as usual, but they can't filter by a classified property.
