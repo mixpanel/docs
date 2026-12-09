@@ -125,7 +125,7 @@ Each Mixpanel account can contain multiple projects. Each project has its own un
 
 ### Locate Current Project Token
 
-Click the Settings gear in the lower left-hand corner of your Mixpanel project and select Project settings to see your Project Token under the Access Keys table.
+Click the Settings gear in the lower left-hand corner of your Mixpanel project and select Project Settings to see your Project Token under the Access Keys table.
 
 <Frame>
   ![manageprojects 4 Image](/images/manageprojects4.png)
@@ -151,7 +151,25 @@ You can reset the API Secret and API Keys for any projects you own. To do so, go
 
 #### Reset Project Token
 
-Project Token cannot be reset in a self-serve manner. If you need to reset your project token for any reason, please [reach out to our Support team](https://mixpanel.com/get-support). After rotating it, the original one becomes invalid, so you will need to replace it with the new one in your implementation's code. Otherwise, no new events will be sent to your Mixpanel project.
+<Note>
+  You must have an Admin or Owner organization/project role to regenerate a project's token. Learn more about [Roles and Permissions](/docs/orgs-and-projects/roles-and-permissions).
+</Note>
+
+<Warning>
+  **Resetting the project's token immediately invalidates the current one**.
+Data sent by SDKs, servers, and integrations still using the old token will be automatically discarded and **can't be recovered**. It's strongly recommended to perform this action outside business hours to avoid data loss.
+To resume sending data to your project, update your implementation(s) with the new token - do note that it can take up to about an hour for the change to take effect everywhere.
+
+This action can't be undone, so proceed carefully.
+</Warning>
+
+To rotate your project's token:
+
+1. Navigate to the 'Access Keys' section using either route:
+   - **Settings** -\> **Project Settings** -\> Overview tab -\> 'Access Keys' section.
+   - **Settings** -\> **Organization Settings** -\> **Projects** tab -\> select the project -\> Overview tab -\> 'Access Keys' section.
+2. Click the 'Reset' button.
+3. Update your SDKs, servers, and integrations with the new token.
 
 ## Manage Timezones for Projects
 

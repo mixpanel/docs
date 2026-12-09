@@ -1,0 +1,132 @@
+---
+title: "Holdout groups with Feature Flags"
+description: "Keep a share of users out of all your experiments with a global holdout experiment, and measure the long-term impact of what you ship."
+sidebarTitle: "Holdout groups"
+related:
+  - /docs/experiments
+  - /docs/featureflags
+  - /docs/users/cohorts
+---
+
+A holdout group is a share of users you keep out of your experiments. Comparing them with everyone else shows the long-term impact of everything you ship together. You can build one with [Feature Flags](/docs/featureflags): a global holdout experiment splits users into a holdout and everyone else, and each of your other experiments only serves users in the global experiment's treatment variant.
+
+## Overview
+
+- A global holdout experiment assigns each user it targets to a control variant (the holdout, usually 10% of users or fewer) or a treatment variant (everyone else). Only users it targets are eligible for experiments.
+- Your app evaluates the global holdout flag before any other flag.
+- Each of your other experiments, the child experiments, only serves users who were assigned the global experiment's treatment variant. Holdout users match no rollout group, so the SDK returns your fallback value and doesn't track an exposure event. They don't appear in child experiment results.
+- Each flag randomizes on its own, so a user's global holdout variant doesn't affect which variant they get in a child experiment.
+- The global holdout experiment's results compare the holdout with everyone else.
+
+There are two ways to limit child experiments to the treatment variant:
+
+- [Cohort method](#cohort-method): target a Mixpanel [cohort](/docs/users/cohorts) of users exposed to the treatment variant. See [Targeting and Identity Management](/docs/featureflags#targeting-&-identity-management) for how cohort targeting works in flags.
+- [Runtime property method](#runtime-property-method): your app passes the user's variant as a [runtime property](/docs/featureflags#targeting-&-identity-management), and each child experiment checks it.
+
+Both methods start with the same global holdout experiment.
+
+## Step 1: Create the global holdout experiment
+
+<Steps>
+  <Step title="Create an Experiment flag">
+    Create a flag of type **Experiment**, for example with the flag key `global_holdout`. Use the same Variant Assignment Key as your child experiments (`distinct_id`, `device_id`, or a group key). You can't change the key after you enable the flag.
+  </Step>
+  <Step title="Set the variants">
+    Use two variants: control for the holdout and treatment for everyone else, for example `control` at 10% and `treatment` at 90%.
+  </Step>
+  <Step title="Choose who is eligible for experiments">
+    Target the global holdout flag at only the users you want eligible for experiments. For example, set the rollout percentage to a small share of your user base, or add a cohort or runtime filter for users who reach the parts of your product you test. To make every user eligible, set one rollout group to **All Users** at 100%.
+
+    Users outside the global holdout's targeting don't receive a variant, so they don't track an exposure event or count toward your MEU. They also aren't eligible for any child experiment.
+  </Step>
+  <Step title="Enable the flag and set up the experiment">
+    Enable the flag and set up its experiment in [Experiments](/docs/experiments#setup--launch-your-experiment), with the long-term metrics you want to compare.
+  </Step>
+  <Step title="Evaluate the flag first">
+    In your app, evaluate `global_holdout` before any other flag. Evaluating it tracks an `$experiment_started` event with `Experiment name` set to `global_holdout` and `Variant name` set to the user's variant.
+  </Step>
+</Steps>
+
+<Warning>
+  Don't change the variant splits or lower the rollout percentage after you enable the global holdout flag. Changing them can reassign users and mix the holdout with everyone else. Raising the rollout percentage doesn't reassign users, so you can widen the eligible audience later. The control variant is never sticky, so a change can move holdout users into treatment.
+</Warning>
+
+## Step 2: Make child experiments serve only the treatment variant
+
+Do this for every child experiment. There is no project-wide setting. Both methods need your app to evaluate `global_holdout` before every other flag.
+
+### Cohort method
+
+The cohort method needs no code beyond evaluating `global_holdout` first. It works with the `distinct_id` assignment key on Growth and Enterprise plans, because Free plans can't save cohorts for reuse.
+
+<Steps>
+  <Step title="Create the cohort">
+    Create and save a [cohort](/docs/users/cohorts#creating-a-cohort-via-the-cohort-builder) of users who did `$experiment_started` where `Experiment name` is `global_holdout` and `Variant name` is `treatment`. Also add a condition that the user did not do `$experiment_started` where `Experiment name` is `global_holdout` and `Variant name` is `control`. This keeps out users who were in treatment before they logged in and then landed in the holdout. Use a time range that starts when you enabled the global holdout flag.
+
+    This builds a user cohort, so the cohort method works only when your flags use the `distinct_id` assignment key. For `device_id` or group-key flags, use the [runtime property method](#runtime-property-method). User cohorts don't match group entities, and for `device_id` flags they reach only authenticated users.
+  </Step>
+  <Step title="Add the cohort to every rollout group">
+    In each child experiment's flag, add the cohort as a filter to every rollout group. A cohort filter combines with your other filters using AND.
+  </Step>
+</Steps>
+
+Cohorts used in flag targeting refresh about every 2 hours. A new user enters the cohort only after they've been exposed to `global_holdout` and the cohort has refreshed. Until then they get your fallback value for every child experiment.
+
+<Warning>
+  Cohort targeting isn't supported in server-side Local Evaluation. If you evaluate flags locally on your server, use the runtime property method.
+</Warning>
+
+### Runtime property method
+
+The runtime property method needs more code: on every platform, your app reads the `global_holdout` variant and passes it in the flag context. In return, a new user is eligible for child experiments immediately, with no wait for a cohort refresh. It works on every plan, with server-side Local Evaluation, and with any assignment key.
+
+<Steps>
+  <Step title="Read the user's global holdout variant">
+    In your app, evaluate `global_holdout` and read the key of the variant it returns, not its value. Use a fallback variant with the key `control`, so a failed evaluation keeps the user out of child experiments.
+  </Step>
+  <Step title="Pass the variant in the flag context">
+    Add the variant to the `custom_properties` object in the flag context, for example as `global_holdout_variant`, then reload flags. In the JavaScript SDK:
+
+    ```javascript
+    // Evaluate the global holdout first. The "control" key is the fallback.
+    const holdout = await mixpanel.flags.get_variant("global_holdout", {
+      key: "control",
+      value: "control",
+    });
+
+    // Pass the variant key you got, not its value or a fixed string.
+    mixpanel.flags.update_context({
+      custom_properties: {
+        global_holdout_variant: holdout.key,
+      },
+    });
+    ```
+
+    For other SDKs, see your SDK's feature flags page under [Implementation](/docs/featureflags#implementation).
+  </Step>
+  <Step title="Add a runtime filter to every rollout group">
+    In each child experiment's flag, add a **Runtime Property** filter to every rollout group: `global_holdout_variant`, data type **String**, operator **Is**, value `treatment`.
+  </Step>
+</Steps>
+
+Users whose context doesn't include `global_holdout_variant` don't match the filter, so they get your fallback value until the property arrives. This covers the first flag fetch before your app reads the variant, and any time `global_holdout` can't be evaluated.
+
+<Warning>
+  Use **Is** `treatment`, not **Is not** `control`. Depending on where the flag is evaluated, a user with no `global_holdout_variant` can pass an **Is not** condition and enter the child experiment.
+</Warning>
+
+## Add the holdout before you enable a child experiment
+
+Add the cohort or runtime filter to a child experiment's flag before you enable it. With [Sticky Variants](/docs/featureflags#targeting-&-identity-management), a user who already received a sticky variant keeps it after you add the filter, even if they're in the holdout. Sticky Variants work only with remote evaluation, not server-side Local Evaluation.
+
+## Usage and billing
+
+- The global holdout flag counts as one active flag toward your plan's [flag allowance](/docs/featureflags#plan-availability).
+- While the global holdout experiment runs, every user exposed to `global_holdout` counts toward your [MEU](/docs/experiments#plan-availability), including the holdout. To limit MEU, target the global holdout flag at only the users you want eligible for experiments (see [Step 1](#step-1-create-the-global-holdout-experiment)). Child experiments usually don't add to that count, because a user exposed to several experiments in a month counts as one MEU. If your users average more than 30 exposure events per MEU in a month, MEU is calculated as total exposure events divided by 30. See [Does it matter how many experiments a user is exposed to within the month?](/docs/experiments#does-it-matter-how-many-experiments-a-user-is-exposed-to-within-the-month)
+- On a Growth plan, MEU beyond your included or purchased amount is billed as additional usage. On a Free plan, Experiments pauses until the next calendar month. See [What happens if I go over my included or purchased MEU?](/docs/experiments#what-happens-if-i-go-over-my-included-or-purchased-meu)
+- Holdout users don't track exposure events on child experiments.
+
+## Limitations
+
+- The holdout applies only to child experiments you add the filter to.
+- The holdout includes only users who evaluate `global_holdout`, and only if your app evaluates it before other flags.
