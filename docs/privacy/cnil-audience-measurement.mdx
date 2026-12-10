@@ -9,6 +9,8 @@ related:
 
 France's data protection authority, the CNIL, lets a website measure its audience without asking visitors for consent if the measurement meets [strict conditions](https://www.cnil.fr/fr/cookies-et-autres-traceurs/regles/cookies-solutions-pour-les-outils-de-mesure-daudience). Mixpanel can be configured to fall within this exemption. Until a visitor consents, the JavaScript SDK sends only anonymous audience events. A project setting then limits what Mixpanel stores and who can see those events one by one.
 
+CNIL exempt mode is available for websites using the JavaScript SDK. The mobile SDKs don't support it yet.
+
 Mixpanel's [CNIL self-assessment](/files/cnil-self-assessment.pdf) goes through each of the CNIL's criteria.
 
 <Note>
@@ -42,14 +44,13 @@ Mixpanel's [CNIL self-assessment](/files/cnil-self-assessment.pdf) goes through 
 
 Until the visitor opts in, the SDK stores nothing on the device, such as cookies or local storage, and sends no visitor, device, or user ID. Tracking calls, profile and group updates, feature flags, and Session Replay don't run.
 
-It sends only these Autocapture events:
+It sends only these three types of Autocapture events:
 
-| Event | Mixpanel name |
+| Type | Events |
 | --- | --- |
-| `$mp_web_page_view` | \[Auto\] Page View |
-| `$mp_click` | \[Auto\] Element Click |
-| `$mp_scroll` | \[Auto\] Page Scroll |
-| `$mp_page_leave` | \[Auto\] Page Leave |
+| Page view | `$mp_web_page_view` (\[Auto\] Page View) |
+| Click | `$mp_click` (\[Auto\] Element Click) |
+| Scroll and page exit | `$mp_scroll` (\[Auto\] Page Scroll), `$mp_page_leave` (\[Auto\] Page Leave) |
 
 Each event carries only basic page and browser information, plus `$mp_exempt: true`:
 
@@ -60,28 +61,15 @@ Each event carries only basic page and browser information, plus `$mp_exempt: tr
 - on scrolls, how far the visitor scrolled
 - the event time, rounded down to the hour
 
-To send more events or properties before consent, add them to `consent_exempt_allowlist`:
-
-```javascript
-mixpanel.init('YOUR_PROJECT_TOKEN', {
-    consent_mode: 'exempt',
-    autocapture: true,
-    consent_exempt_allowlist: {events: ['$mp_submit'], properties: ['site_section']}
-});
-```
-
-<Warning>
-Anything you add must also meet the CNIL's conditions. Don't add properties that can identify a visitor, such as IDs, email addresses, or precise timestamps.
-</Warning>
-
 ## What Mixpanel does with exempt events
 
-For every event with `$mp_exempt: true`, Mixpanel uses the IP address to find the region and country, and then discards it. It doesn't keep the city. It doesn't store the raw user agent or the millisecond timestamps it would otherwise add.
+For every event with `$mp_exempt: true`, Mixpanel uses the IP address to find the region and country, and then discards it. It doesn't keep the city. It doesn't store the raw user agent.
 
 When CNIL exempt mode is on for a project:
 
 - The **Events** page, its CSV download, **View events**, user profile activity feeds, and live events in the Mixpanel MCP server leave out exempt events.
 - JQL is turned off for the project.
+- Lexicon can't drop Mixpanel-defined properties, because that would drop `$mp_exempt`. Mixpanel Support turns that setting off if it's on.
 - You can't create new event pipelines from Mixpanel.
 - Mixpanel doesn't use the project's exempt events for its own purposes, such as internal volume statistics. Mixpanel Support also turns off use of your organization's data to improve Mixpanel's AI features.
 
@@ -95,7 +83,6 @@ A visitor who opts in gets a new device ID. Their exempt events aren't linked to
 
 - **Exports:** the [Raw Event Export API](/reference/raw-event-export) and pipelines that already existed return exempt events, and Real-Time Destinations send them. Leave them out with the filter `not (properties["$mp_exempt"] == true)`, and delete pipelines that export them.
 - **Page titles and URLs:** exempt events carry page titles and URL paths as they are. Keep personal data, customer IDs, and campaign IDs out of them.
-- **Added data:** don't use `consent_exempt_allowlist` to send identifying data on exempt events.
 - **Other data:** don't combine exempt events with other data, such as CRM records.
 - **Privacy policy:** describe the exempt measurement and link to the objection.
 - **Retention:** keep exempt data for 25 months or less.
