@@ -55,6 +55,9 @@
   var MINTLIFY_PAGE_VIEW_EVENTS = ["pageview", "docs.content.view"];
   // Mintlify loads GTM (docs.json integrations.gtm) only when analytics are on.
   var MINTLIFY_GTM_SCRIPT_SELECTOR = 'script[src*="googletagmanager.com/gtm.js?id=GTM-MRDR9SP"]';
+  // Same container as docs.json integrations.gtm, loaded by this script when
+  // consent arrives after Mintlify skipped it (see loadGoogleTagManager).
+  var GTM_SCRIPT_SRC = "https://www.googletagmanager.com/gtm.js?id=GTM-MRDR9SP";
 
   addScriptOnce(TRUSTARC_AUTOBLOCK_CORE_SRC);
   addScriptOnce(TRUSTARC_AUTOBLOCK_SRC);
@@ -262,9 +265,17 @@
     if (window.__mxpConsentAtPageLoad === ANALYTICS_CONSENT_GRANTED) return;
     if (document.querySelector(MINTLIFY_GTM_SCRIPT_SELECTOR)) return;
     window.__mxpConsentPageViewSent = true;
+    loadGoogleTagManager();
     var path = window.location.pathname;
     import(MIXPANEL_MODULE_SRC)
+      .catch(function (error) {
+        // Let a later consent check retry the page view after a failed download.
+        window.__mxpConsentPageViewSent = false;
+        throw error;
+      })
       .then(function (module) {
+        // The visitor may have declined while the module downloaded.
+        if (!hasCurrentAnalyticsConsent()) return;
         var mixpanel = module.default;
         var instance =
           mixpanel[MIXPANEL_INSTANCE_NAME] ||
@@ -289,6 +300,29 @@
       });
   }
 
+  // Mintlify skips its GTM integration when the consent key is unset at page
+  // load, so load the same container here once consent is granted. The
+  // selector and the flag keep it from running twice.
+  function loadGoogleTagManager() {
+    if (window.__mxpConsentGtmLoaded) return;
+    if (document.querySelector(MINTLIFY_GTM_SCRIPT_SELECTOR)) return;
+    window.__mxpConsentGtmLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    var script = document.createElement("script");
+    script.async = true;
+    script.src = GTM_SCRIPT_SRC;
+    document.head.appendChild(script);
+  }
+
+  // Reads the live TrustArc decision, so work that finishes later can tell
+  // whether consent is still in place. Fails closed when TrustArc can't answer.
+  function hasCurrentAnalyticsConsent() {
+    if (window.__mxpConsentReloading) return false;
+    var decision = readTrustArcConsentDecision();
+    return Boolean(decision) && isAnalyticsConsented(decision.consentDecision);
+  }
+
   // Clears the cookie Mixpanel set before the visitor declined. With the
   // default cross_subdomain_cookie it lives on the parent domain.
   function removeMixpanelCookie() {
@@ -304,11 +338,27 @@
   function listenForTrustArcPreferenceChanges() {
     if (window.__mxpTrustArcConsentListener) return;
     window.__mxpTrustArcConsentListener = function (event) {
+      if (!isTrustedMessageOrigin(event.origin)) return;
       if (!isTrustArcPreferenceMessage(event.data)) return;
       syncConsentWhenTrustArcReady();
       setTimeout(syncConsent, TRUSTARC_DECISION_SETTLE_DELAY_MS);
     };
     window.addEventListener("message", window.__mxpTrustArcConsentListener);
+  }
+
+  // TrustArc posts from its own domains; the page itself may post too.
+  function isTrustedMessageOrigin(origin) {
+    if (origin === window.location.origin) return true;
+    var url;
+    try {
+      url = new URL(origin);
+    } catch (error) {
+      return false;
+    }
+    return (
+      url.protocol === "https:" &&
+      (url.hostname === "trustarc.com" || /\.trustarc\.com$/.test(url.hostname))
+    );
   }
 
   function isTrustArcPreferenceMessage(data) {
