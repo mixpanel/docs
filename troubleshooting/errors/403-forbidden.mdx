@@ -3,7 +3,7 @@ title: 403 Forbidden
 description: "Which Mixpanel ingestion endpoints return a 403, what the response looks like, and how it differs from a 401"
 ---
 
-A 403 means Mixpanel recognized the request but refused it. Among the ingestion endpoints, `/track`, `/engage`, `/groups`, and `/import` return a 403.
+A `403` means Mixpanel recognized the request but refused it. Among the ingestion endpoints, `/track`, `/engage`, `/groups`, and `/import` return a 403.
 
 <Note>
   `/import` returns a 403 only when the project does not reside in the data residency region of the server the request was sent to. Its response body has a different shape from the other endpoints; see the `/import` wrong-region response below. For credential problems, see [401 Unauthorized](/troubleshooting/errors/401-unauthorized).
