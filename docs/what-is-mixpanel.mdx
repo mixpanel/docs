@@ -1,72 +1,36 @@
 ---
 title: "What is Mixpanel?"
-description: "An introduction to Mixpanel product analytics and its three core concepts: events, users, and properties"
+description: "An introduction to Mixpanel, its features, and what you can do with them."
 related:
-  - /docs/quickstart
+  - /docs/overview
   - /docs/what-to-track
   - /docs/data-structure/concepts
 ---
 
-import { ExtendedButton } from "/snippets/ExtendedButton/ExtendedButton.jsx";
+Mixpanel is a product analytics platform for understanding how people and agents use your product. Track their behavior, test changes, and watch sessions to find where to improve.
 
-Mixpanel will help you better understand your customers and answer questions about your product. It enables you to track how users engage with your product and analyze this data with interactive reports that let you query and visualize the results with just a few clicks.
+## Platform
 
-Mixpanel is built on three key concepts: [**Events**](#events), [**Users**](#users), and [**Properties**](#properties).
+Our platform includes:
 
-<Frame>
-  <iframe src="https://www.youtube-nocookie.com/embed/sRQCfmvh3vg" frameBorder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowFullScreen />
-</Frame>
+- [Behavioral analytics](/docs/reports) to track and then visualize events across web and mobile.
+- [Feature flags](/docs/featureflags) to help with feature rollout and experimentation.
+- [Experiments](/docs/experiments) to measure the impact of A/B tests.
+- [Metric trees](/docs/metric_tree) to map relationships between input and output metrics for team decision-making.
+- [Session replay](/docs/session-replay) to show playbacks of digital experiences, including heatmaps, console logs, and rage and dead clicks.
 
-## Concepts
+Though these features are powerful on their own, you can unlock even more value by using the entire platform.
 
-Before you get started, you should know three Mixpanel concepts:
+For example, you could:
 
-- **Events** are actions that happen in your product
-- **Users** are the people who use your product
-- **Properties** are the attributes of your users and events
-
-### Events
-
-An event is a data point that represents an interaction between a user and your product. Events can be a wide range of interactions.
-
-Imagine you run a cafe where customers can purchase a coffee via an app. Each purchase is an event that can be tracked in Mixpanel.
-
-<Frame>
-  ![image](/images/event-1.svg)
-</Frame>
-
-### Users
-
-On the other side of an event is a user — the specific individual who completed an interaction with your product.
-
-Each user has a unique identifier that you can use to track their activity. This identifier can be an email address, a username, or a unique ID. Mixpanel uses a unique ID to identify users.
-
-<Frame>
-  ![image](/images/events-and-users.svg)
-</Frame>
-
-### Properties
-
-You can track additional information about **users** and **events**. These details are called **properties**.
-
-An **Event Property** describes an event. For a coffee purchase, the event would be _Purchased Item_ and the event properties could be _type_ (in this case a Coffee) and _price_ (in this case \$2.50).
-
-<Frame>
-  ![image](/images/event.svg)
-</Frame>
-
-A **User Property** describes a User. This could be their name, email, age, etc.
-
-<Frame>
-  ![image](/images/user-profile.svg)
-</Frame>
-
-Properties allow you to create groups of users (aka [cohorts](/docs/users/cohorts)) and also enable you to filter for certain events or users. These powerful features make it easy to identify trends and new customer insights.
+- Combine session replay with behavioral analytics, finding low-performing parts of your sales funnel and then watching session replays (or having [AI summarize them](/docs/session-replay#magic-playlists)) to find friction points.
+- Use experiments together with analytics, tracking whether new variants affect the key metrics for your business.
+- Ship new functionality with feature flags, and then analyze recordings with session replay to get a sense of how users are finding and interacting with a new UI before shipping it out broadly.
 
 ## Next Steps
 
-Now that you understand the basics, **we recommend planning the first events you would like to track**. This will help you understand what you need to get started. Choosing these events should take no more than 5 minutes.
+From here, you can:
 
-#### Already Know What You Want to Track?
-
-If you already know the events you want to track, you can skip planning and start by installing Mixpanel.
+- [Plan the first events](/docs/set-up-mixpanel) you would like to track. This will help you understand what you need to get started.
+- Learn about three [core concepts](/docs/concepts/) of Mixpanel: users, events, and properties.
+- [Install Mixpanel](/docs/overview/install-mixpanel) (if you already know what events you want to track).
