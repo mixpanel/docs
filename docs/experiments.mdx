@@ -7,6 +7,7 @@ related:
   - /docs/experiments/no-code-experiments
   - /docs/experiments/exposure-event-metering
   - /docs/experiments/holdout-groups
+  - /docs/metric_tree
 ---
 
 Mixpanel Experiments measures how a change affects your metrics, so you can decide which variant to roll out.
@@ -67,6 +68,7 @@ The Experiment report analyzes how one variant impacts your metrics versus other
 Before creating an experiment report, ensure you have:
 
 - A clear hypothesis about what change will improve which metric
+  - A [Metric Tree](/docs/metric_tree) can help you choose which input metric to target
 - Defined primary success metrics (and secondary/guardrail metrics)
 - Estimated sample size and test duration requirements (use the [Sample Size Calculator](#sample-size-calculator))
 - Proper exposure event tracking implemented
@@ -975,6 +977,7 @@ Once the experiment is ready to review, you can choose to 'End Analysis'. Use th
 - **Track long-term effects** beyond your experiment window
 - **Watch for novelty effects** that may wear off
 - **Document learnings** for future experiments
+  - Record the outcome in the relevant metric's Logbook in your [Metric Tree](/docs/metric_tree#measure-the-impact-of-your-initiatives-with-experiments)
 
 ### Decision Options in Mixpanel
 
