@@ -35,6 +35,10 @@ For existing EU projects created prior to August 18, 2025, we encourage you to u
 
 You can find where your data is stored under Project Settings \> Data Residency for existing projects. Additionally, projects stored in the EU will have a URL that starts with 'eu.mixpanel.com', whereas projects stored in the US will have a 'mixpanel.com' URL. If the wrong Data Residency location was chosen before implementation, you will need to create a new project with the applicable data storage option and migrate all your existing data. Mixpanel cannot assist with migrating an existing project with the wrong residency location. You can find out more about creating a new project [here](/docs/orgs-and-projects/managing-projects#creating-projects).
 
+## Collaboration features
+
+Some collaboration features, including [Metric Tree](/docs/metric_tree), comments on reports and boards, and certain in-app notifications, use a real-time collaboration service hosted in the United States. For projects in the EU or India data residency regions, content in these features, such as metric definitions and comment text, is stored and processed in the US. Event data stays in your project's region.
+
 ## Using Our SDKs
 
 Next, you'll need to set the server location to EU when initializing the Mixpanel library. You can find instructions for the required config settings for each SDK below:

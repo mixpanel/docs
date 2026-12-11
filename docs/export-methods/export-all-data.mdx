@@ -45,7 +45,7 @@ Export limits apply per project. The Raw Event Export API limits are the same on
 | API | Limits |
 |---|---|
 | Raw Event Export API | 60 queries per hour, 3 queries per second, 100 concurrent queries |
-| Engage API | 60 queries per hour, 5 concurrent queries |
+| Engage API | 60 queries per minute, 200 queries per hour, 5 concurrent queries |
 
 If you go over a limit, the API returns a `429` error. See [Rate Limits](/reference/rate-limits) for details.
 

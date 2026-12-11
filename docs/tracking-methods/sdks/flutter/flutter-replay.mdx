@@ -458,7 +458,7 @@ await sessionReplay.flush();
 ## Remote Configuration
 
 <Note>
-  Available only for customers with a paid session replay add-on.
+  Available in Flutter Session Replay SDK version `1.0.0` and later. Requires a paid Session Replay add-on.
 </Note>
 
 By setting `remoteSettingsMode` you can quickly set SDK options for your project in Mixpanel under `Settings > Organization Settings > Session Replay`.
@@ -486,6 +486,7 @@ List of currently supported remote settings:
 - `autoRecordSessionsPercent`
 - `web.idleTimeout` (web only)
 - `web.maxSessionDuration` (web only)
+- Event triggers: [conditional rules](/docs/session-replay#conditional-rules) configured in UI Controls (requires `mixpanel_flutter` v2.9.0 or later and `mixpanel_flutter_session_replay` v1.0.0 or later)
 
 Settings that are not yet supported will not appear in the remote configuration. These non-included options will use the value from the SDK initialization config.
 

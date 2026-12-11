@@ -351,7 +351,7 @@ MPSessionReplay.getInstance()?.flush()
 ## Remote Configuration
 
 <Note>
-  Available only for customers with a paid session replay add-on.
+  Available in iOS Session Replay SDK version `1.3.0` and later. Requires a paid Session Replay add-on.
 </Note>
 
 By setting `remote_settings_mode` you can quickly set SDK options for your project in Mixpanel under `Settings > Organization Settings > Session Replay`.
@@ -367,6 +367,7 @@ Can use this setting to quickly update and adjust configurations to your liking.
 List of currently supported remote settings:
 
 - `recordingSessionsPercent`
+- Event triggers: [conditional rules](/docs/session-replay#conditional-rules) configured in UI Controls (requires `Mixpanel-swift` v6.3.0 or later and `MixpanelSessionReplay` v1.5.0 or later)
 
 Settings that are not yet supported, will not appear in the remote configuration. These non-included options will use the value from the SDK initialization config.
 
