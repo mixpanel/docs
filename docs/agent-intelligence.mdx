@@ -405,8 +405,8 @@ No default role, including Owner and Admin, can view classified data. Give the *
 **Limits**
 
 - Classification controls who can view data in Mixpanel. It doesn't change what's stored. To keep content out of Mixpanel, leave the attributes out or redact them before sending, as described in **Redacting sensitive data yourself** above.
-- Requests authenticated with the project secret, and service accounts with classified data access, can read classified properties through the Export and Query APIs.
-- [Data Views](/docs/data-governance/data-views-and-classification#data-views-overview) also apply to Agent Intelligence. Use a data view to limit which conversations a group sees, for example by `gen_ai.agent.name`, and use classification to hide content inside the conversations they can see. Data views don't apply to API requests authenticated with the project secret or project token.
+- Service accounts with **Classified Data Access** can read classified properties through the Export and Query APIs.
+- [Data Views](/docs/data-governance/data-views-and-classification#data-views-overview) also apply to Agent Intelligence. Use a data view to limit which conversations a group sees, for example by `gen_ai.agent.name`, and use classification to hide content inside the conversations they can see. Data view filters match individual spans, so this works only when every span carries `gen_ai.agent.name`. Data views don't apply to API requests authenticated with the project secret or project token.
 
 ---
 
