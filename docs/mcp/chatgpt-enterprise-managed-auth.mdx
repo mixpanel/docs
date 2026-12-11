@@ -31,16 +31,6 @@ Both paths end the same way: you test and enable the connection in ChatGPT. They
 
 With ChatGPT as the issuer, ChatGPT confirms only that the person is a current member of your ChatGPT workspace with that email address. It doesn't confirm a sign-in at your IdP, and it doesn't check your MFA or Mixpanel's own sign-in rules, including [Mixpanel SSO](/docs/access-security/single-sign-on). If you need those rules applied, use Okta.
 
-## Values from Mixpanel
-
-A Mixpanel organization admin can find these values under **Organization Settings** → **Access Security** → **AI Agent Access**, in **Values for your identity provider**.
-
-| Value | Setting |
-| - | - |
-| **Authorization server (audience)** | `https://auth.mixpanel.com` |
-| **Resource** | `https://mcp.mixpanel.com/mcp` |
-| **ChatGPT Client ID** | `PN1P6zXxCBmdF5GbwmGURzYKhNFg7xT3WFFUBALJ` |
-
 ## Set up with ChatGPT as the issuer
 
 1. **Copy the issuer URL (ChatGPT admin)**
@@ -63,6 +53,8 @@ Continue to [Test and enable in ChatGPT](#test-and-enable-in-chatgpt).
 
 With Okta as the issuer, ChatGPT asks Okta for a signed statement about the member, using Okta's Cross App Access (XAA). Okta issues it only if ChatGPT is registered as an AI agent with a connection to your Mixpanel app.
 
+Several Okta settings below use values from Mixpanel. A Mixpanel organization admin can find them under **Organization Settings** → **Access Security** → **AI Agent Access**, in **Values for your identity provider**.
+
 ### Settings
 
 Okta, Mixpanel app, **Machine Assignments** → **Callers** → **Cross App Access (XAA)**:
@@ -70,7 +62,7 @@ Okta, Mixpanel app, **Machine Assignments** → **Callers** → **Cross App Acce
 | Setting | Value |
 | - | - |
 | Cross App Access | **Enabled** |
-| **Issuer URL** | `https://auth.mixpanel.com` |
+| **Issuer URL** | **Authorization server (audience)** from Mixpanel |
 | **Audience/tenant ID** | Leave blank |
 
 Okta, **Directory** → **AI Agents** → ChatGPT:
@@ -79,8 +71,8 @@ Okta, **Directory** → **AI Agents** → ChatGPT:
 | - | - |
 | **Client registration** | **Client ID Metadata Document (CIMD)**, with the URL `https://chatgpt.com/oauth/ema/client.json` |
 | **Resource connection**, application | Your Mixpanel app |
-| **Resource connection**, client ID | `PN1P6zXxCBmdF5GbwmGURzYKhNFg7xT3WFFUBALJ` |
-| **Resource connection**, resource identifier | `https://mcp.mixpanel.com/mcp` |
+| **Resource connection**, client ID | **ChatGPT Client ID** from Mixpanel |
+| **Resource connection**, resource identifier | **Resource** from Mixpanel |
 | **Resource connection**, scopes | **Allow any scope** |
 
 Mixpanel, **AI Agent Access** tab:
@@ -90,7 +82,7 @@ Mixpanel, **AI Agent Access** tab:
 | **Issuer URL** | Your Okta org URL with no path, such as `https://acme.okta.com`, or your custom Okta domain if you use one |
 | **JWKS URL** | Leave blank |
 
-> **Warning:** In Okta, the Mixpanel app's **Issuer URL** must be exactly `https://auth.mixpanel.com`, with no trailing slash and no path. Any other value makes the test fail at **Request an identity assertion**.
+> **Warning:** In Okta, the Mixpanel app's **Issuer URL** must match Mixpanel's **Authorization server (audience)** value exactly, with no trailing slash. Any other value makes the test fail at **Request an identity assertion**.
 
 > **Warning:** In Mixpanel, don't use the Okta admin console address (`acme-admin.okta.com`) or an authorization server URL (`.../oauth2/default`) as the **Issuer URL**.
 
@@ -147,7 +139,7 @@ The test stops at the first check that fails. Open a failed check to see what Ch
 | Check | Error | Usual cause | What to do |
 | - | - | - | - |
 | **Discover authorization server** | Any | Mixpanel's sign-in details are unavailable. | Contact Mixpanel support. |
-| **Request an identity assertion** | `invalid_target` | Okta has no matching connection for Mixpanel. The Mixpanel app's XAA **Issuer URL** isn't exactly `https://auth.mixpanel.com`, the ChatGPT agent has no saved resource connection to the Mixpanel app, or the resource identifier isn't `https://mcp.mixpanel.com/mcp`. | Fix the values in Okta and run the test again. |
+| **Request an identity assertion** | `invalid_target` | Okta has no matching connection for Mixpanel. The Mixpanel app's XAA **Issuer URL** doesn't exactly match Mixpanel's **Authorization server (audience)** value, the ChatGPT agent has no saved resource connection to the Mixpanel app, or the resource identifier doesn't match Mixpanel's **Resource** value. | Fix the values in Okta and run the test again. |
 | **Request an identity assertion** | Other | ChatGPT isn't registered as an AI agent in Okta, or the member isn't assigned to it. | Check the ChatGPT agent in Okta. |
 | **Get an app access token** | `invalid_grant` | The issuer URL isn't saved in Mixpanel or is disabled, the member's email domain isn't verified on the Mixpanel organization, no Mixpanel user has the member's email, or that user isn't a member of the organization. | Check each value in Mixpanel and run the test again. |
 
