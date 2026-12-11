@@ -10,6 +10,37 @@ Get all the latest updates in your inbox.
 
 <SubscribeButtonWithModal />
 
+<Update label="2026-12-10">
+  ## Agent Intelligence: Send LiteLLM traces to Mixpanel (Beta)
+
+  LiteLLM v1.113.0 and later includes a Mixpanel callback that sends OpenTelemetry traces to Agent Intelligence. With this update, you can:
+
+  - **Set up the callback:** Add `mixpanel` to your LiteLLM callbacks and configure your project token and region.
+  - **Connect traces to product analytics:** Send a user ID with each request so Mixpanel can associate spans with that user.
+  - **Route teams and keys to separate projects:** Send a LiteLLM team's or key's traces to its own Mixpanel project and region.
+  - **Choose whether to capture content:** Prompts and completions aren't sent by default; you can opt in.
+
+  Agent Intelligence is in public beta and available to every Mixpanel account.
+
+  [Learn more →](/docs/agent-intelligence#c-send-traces-from-litellm)
+</Update>
+
+<Update label="2026-12-09">
+  ## Agent Intelligence is now in Public Beta
+
+  Agent Intelligence is now in public beta, and every Mixpanel account has access. Most agent tools stop at observability or help you build a better agent. Agent Intelligence ties each agent conversation to the same user as the rest of your product data, so you can measure how your agent changes user behavior and whether it drives the outcomes you care about. With this update, you can:
+
+  - **Measure agent impact on user outcomes:** Build funnels, retention reports, and cohorts that compare users who engage with your agent against users who don't.
+  - **Weigh value against cost:** Compare conversion, retention, or revenue against agent spend, broken down by agent or model.
+  - **Find and fix failing conversations:** Read every turn and span, see which step errored, and check whether failures cost you conversions.
+  - **Test changes to your agent:** Run experiments on models, prompts, and tools, with cost and error rate as metrics alongside your product KPIs.
+  - **Ask in plain language:** Mixpanel Agent and the Mixpanel MCP server can run Usage reports and read conversation transcripts for you.
+
+  To get started, send your agent's OpenTelemetry traces to your Mixpanel project. There is no extra charge for access to Agent Intelligence. Ingested spans count toward your event volume.
+
+  [Learn more →](/docs/agent-intelligence)
+</Update>
+
 <Update label="2026-12-03">
   ## Agent Classification: Analyze AI agent and bot traffic
 
