@@ -1,23 +1,23 @@
 ---
 title: "Agent Intelligence"
-description: "Send your AI agent traces to Mixpanel over OpenTelemetry and analyze usage, cost, errors, and conversations alongside your product data"
+description: "Send your AI agent traces to Mixpanel over OpenTelemetry and measure how agent usage changes user behavior and drives product outcomes"
 tag: "BETA"
 related:
-  - /docs/agent-intelligence/find-and-fix-agent-failures
-  - /docs/agent-intelligence/integrations/litellm
-  - /docs/tracking-methods/integrations/langfuse
-  - /docs/reports/insights
-  - /docs/data-structure/events-and-properties
+  - "/docs/agent-intelligence/find-and-fix-agent-failures"
+  - "/docs/agent-intelligence/integrations/litellm"
+  - "/docs/tracking-methods/integrations/langfuse"
+  - "/docs/reports/insights"
+  - "/docs/data-structure/events-and-properties"
 ---
 
-Agent Intelligence brings your AI agent's traces into Mixpanel, next to the product data you already track.
+Agent Intelligence brings your AI agent's traces into Mixpanel, next to the product data you already track, so you can measure how your agent changes user behavior and drives product outcomes.
 
-With Agent Intelligence you can answer: **how is my agent being used? Is it working?**
+Observability tools tell you whether an agent call succeeded, and evaluation tools help you build a better agent. Agent Intelligence answers the question that comes after: **is the agent making your product better?** Because each conversation is tied to the same user as the rest of your events, you can see whether people who use the agent convert, retain, and expand more than people who don't.
 
 It requires no new installations. Traces land in your existing Mixpanel project, so agent data and product data work together in the same charts, funnels, and cohorts.
 
 <Note>
-  **Beta**. Agent Intelligence is currently available to a limited set of customers during Beta. If you'd like to participate, request access [here](https://mxpnl.notion.site/93631162c3994cd1b274f0a6b439add4?pvs=105).
+  **Public Beta**. Agent Intelligence is now in public beta and available to every Mixpanel account. To get started, send your first traces by following the [implementation steps](#implementation).
 </Note>
 
 ---
@@ -407,6 +407,8 @@ For example, ask:
 When you ask the Mixpanel Agent from a conversation's page, it already knows which conversation you have open. In an AI client connected through MCP, paste the conversation's link.
 
 ### Link Agent data to your product outcomes
+
+This is where Agent Intelligence goes beyond observability. Usage and error metrics tell you the agent is running. Outcome analysis tells you whether it's worth running: whether it changes what users do next and moves the metrics your business cares about.
 
 Spans are events, so agent data works in every Mixpanel report. You can answer questions like:
 
