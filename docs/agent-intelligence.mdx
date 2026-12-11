@@ -34,10 +34,12 @@ It requires no new installations. Traces land in your existing Mixpanel project,
 
 ## Before you start
 
+Using a LiteLLM proxy? Follow the [LiteLLM guide](/docs/agent-intelligence/integrations/litellm) to send proxy traces to Mixpanel without configuring your own exporter.
+
 You need:
 
 - A Mixpanel project and its project token
-- An agent instrumented with OpenTelemetry using the `gen_ai.*` [semantic conventions](https://github.com/open-telemetry/semantic-conventions-genai) (v1.41 or later)
+- An agent instrumented with OpenTelemetry using the `gen_ai.*` [semantic conventions](https://github.com/open-telemetry/semantic-conventions-genai) (v1.41 or later), or a LiteLLM proxy (v1.113.0 or later)
 - A `user.id` attribute on your spans, set to the same value you use as `distinct_id` in Mixpanel
 
 ---
