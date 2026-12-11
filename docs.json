@@ -1584,7 +1584,7 @@
     },
     {
       "source": "/developer-docs-redirect/php",
-      "destination": "http://mixpanel.github.io/mixpanel-php/classes/Mixpanel.html"
+      "destination": "https://mixpanel.github.io/mixpanel-php/classes/Mixpanel.html"
     },
     {
       "source": "/developer-docs-redirect/plan-your-implementation",
@@ -1999,10 +1999,6 @@
       "destination": "/docs/what-to-track"
     },
     {
-      "source": "/docs/getting-started/what-should-i-track#how-to-track",
-      "destination": "/docs/what-to-track#we-recommend-server-side-tracking"
-    },
-    {
       "source": "/docs/how-it-works/concepts",
       "destination": "/docs/data-structure/concepts"
     },
@@ -2363,10 +2359,6 @@
       "destination": "/docs/experiments"
     },
     {
-      "source": "/docs/reports/funnels#counting-method",
-      "destination": "/docs/reports/funnels#measurements"
-    },
-    {
       "source": "/docs/reports/overview",
       "destination": "/docs/reports"
     },
@@ -2377,10 +2369,6 @@
     {
       "source": "/docs/search",
       "destination": "/docs/what-is-mixpanel"
-    },
-    {
-      "source": "/docs/session-replay/session-replay-web#server-side-stitching-beta",
-      "destination": "/docs/session-replay#server-side-stitching"
     },
     {
       "source": "/docs/session-replay/session-replay-web",
@@ -2405,10 +2393,6 @@
     {
       "source": "/docs/tracking-methods/data-warehouse",
       "destination": "/docs/tracking-methods/warehouse-connectors"
-    },
-    {
-      "source": "/docs/tracking-methods/data-warehouse#mirror",
-      "destination": "/docs/tracking-methods/warehouse-connectors#mirror"
     },
     {
       "source": "/docs/tracking-methods/data-warehouse/bigquery",
