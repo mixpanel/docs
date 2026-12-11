@@ -1,0 +1,91 @@
+---
+title: Other SAML 2.0 identity providers
+description: "Configure SAML single sign-on for Mixpanel with any SAML 2.0 identity provider that doesn't have its own setup guide"
+related:
+  - /docs/access-security/single-sign-on
+  - /docs/access-security/single-sign-on/jumpcloud
+  - /docs/access-security/single-sign-on/google
+---
+
+## Overview
+
+Before using this document, read the [general Mixpanel SSO set-up instructions](/docs/access-security/single-sign-on).
+
+Use this page if your identity provider (IdP) supports SAML 2.0 but doesn't have its own Mixpanel setup guide. It lists the values to enter in your IdP, the values to copy from your IdP into Mixpanel, and the SAML settings Mixpanel expects.
+
+### Before you start
+
+1. [Claim and verify](/docs/access-security/single-sign-on#claim-a-domain) every email domain your users sign in with. Mixpanel rejects a login when the email address in the SAML response isn't on a claimed domain. Matching isn't case-sensitive.
+2. Claim each subdomain used in email addresses separately. Claiming `example.com` doesn't cover `sub.example.com`.
+3. Copy your [Postback URL](/docs/access-security/single-sign-on#postback-url) from **Organization Settings** > **Access Security** > **Single Sign-On**.
+
+### Configure the Mixpanel app in your IdP
+
+Create a custom SAML application in your IdP and enter these values. They're the same for every Mixpanel organization, except for the Postback URL.
+
+| IdP field | Value |
+| --- | --- |
+| **ACS URL** (also called Reply URL, Recipient, or Destination) | `https://sso.mixpanel.com/sso/saml2`, with the HTTP-POST binding |
+| **SP Entity ID** (also called Audience) | `https://mixpanel.com/security/sso/v2/authorize/` |
+| **Start URL**, **Sign-on URL**, or **Login URL** (optional) | Your Postback URL: `https://mixpanel.com/security/sso/v2/authorize/?org_id=YOUR_ORG_ID` |
+
+<Warning>
+  The Postback URL isn't the ACS URL. The Postback URL only starts a login and ignores any SAML response posted to it, so entering it as the ACS URL breaks login.
+</Warning>
+
+Make sure to pass through the attributes: `email`, `firstName`, and `lastName`. Only `email` is required, but the other two are useful if you want to provision new users with SSO through [IdP Managed Access](/docs/access-security/single-sign-on#idp-managed-access).
+
+### SAML settings in your IdP
+
+Set up your IdP's SAML application as follows:
+
+- **Authentication request signing:** Turn off signing of authentication requests (AuthnRequests). In IdP metadata this is `WantAuthnRequestsSigned="false"`; most IdPs also have a setting for it. Mixpanel doesn't sign authentication requests and doesn't publish an SP signing certificate.
+- **Response signing:** Sign the SAML response, the assertion, or both. Any of these works. Use SHA-256.
+- **NameID:** Send the user's email address as the NameID. Use the `emailAddress` NameID format, or the `unspecified` format with the email address as its value. Persistent and transient IDs don't work.
+- **Attributes:** Send `email` (required), plus `firstName` and `lastName` (recommended).
+
+### Enter your IdP details in Mixpanel
+
+In Mixpanel, go to **Organization Settings** > **Access Security** > **Single Sign-On**, then:
+
+<Steps>
+  <Step title="Upload the certificate">
+    In **SAML Certificate**, upload your IdP's X.509 signing certificate as a **.pem**, **.cert**, or **.cer** file. We recommend adding the expiration date to the file name to make it easier to manage. See [SAML Certificate](/docs/access-security/single-sign-on#saml-certificate) for how expiry and rotation work.
+  </Step>
+  <Step title="Enter the sign-in URL">
+    In **Identity Provider Sign-in URL**, enter your IdP's SingleSignOnService location. This URL must accept the HTTP-POST binding, because Mixpanel sends the authentication request with HTTP-POST.
+  </Step>
+  <Step title="Enter the issuer URL">
+    In **Issuer URL**, enter your IdP's entity ID (entityID), copied exactly. It must be unique across all Mixpanel customers. We recommend a URL, which makes it more likely to be unique.
+  </Step>
+  <Step title="Save">
+    Click **Update**.
+  </Step>
+</Steps>
+
+Test SSO by logging in with a non-admin account before you [require SSO](/docs/access-security/single-sign-on#require-users-to-log-in-using-sso).
+
+### Not supported
+
+Mixpanel doesn't support:
+
+- Signed authentication requests.
+- Encrypted assertions. Mixpanel doesn't publish an SP encryption certificate.
+- SP metadata XML. There is no SP metadata URL, so enter the values in [Configure the Mixpanel app in your IdP](#configure-the-mixpanel-app-in-your-idp) by hand.
+- IdP metadata upload. Mixpanel accepts a certificate file, not an IdP metadata .xml file.
+
+### Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="The request is rejected before your IdP's login page appears">
+    Turn off authentication request signing in your IdP, and check that the **Identity Provider Sign-in URL** accepts the HTTP-POST binding.
+  </Accordion>
+
+  <Accordion title="Login loops or starts over after users authenticate">
+    Set the ACS URL in your IdP to `https://sso.mixpanel.com/sso/saml2`. This happens when the ACS URL is set to your Postback URL.
+  </Accordion>
+
+  <Accordion title="Users authenticate in your IdP but Mixpanel login fails">
+    Check that the NameID is an email address on a [claimed domain](/docs/access-security/single-sign-on#claim-a-domain). Then check that the certificate, **Issuer URL**, and SP Entity ID (Audience) match between your IdP and Mixpanel.
+  </Accordion>
+</AccordionGroup>

@@ -480,7 +480,8 @@
                       "docs/access-security/single-sign-on/jumpcloud",
                       "docs/access-security/single-sign-on/okta",
                       "docs/access-security/single-sign-on/shared-sso",
-                      "docs/access-security/single-sign-on/google"
+                      "docs/access-security/single-sign-on/google",
+                      "docs/access-security/single-sign-on/generic-saml"
                     ]
                   },
                   {

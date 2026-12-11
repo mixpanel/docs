@@ -7,6 +7,7 @@ related:
   - /docs/access-security/single-sign-on/azure
   - /docs/access-security/single-sign-on/google
   - /docs/access-security/single-sign-on/jumpcloud
+  - /docs/access-security/single-sign-on/generic-saml
   - /docs/access-security/single-sign-on/shared-sso
   - /docs/access-security/login-methods
 ---
@@ -43,7 +44,7 @@ If you use [Shared SSO](/docs/access-security/single-sign-on/shared-sso) to shar
 
 1. [Claim and verify your domain](#claim-a-domain).
 2. [Copy your postback URL](#postback-url).
-3. [Configure the Mixpanel app in your IdP](#set-up-your-idp) (see the provider pages).
+3. [Configure the Mixpanel app in your IdP](#set-up-your-idp) (see the [provider pages](#set-up-your-idp), or [Other SAML 2.0 identity providers](/docs/access-security/single-sign-on/generic-saml) if your IdP isn't listed).
 4. [Enter your IdP's certificate, sign-in URL, and issuer URL in Mixpanel](#enter-your-idp-details-in-mixpanel).
 5. Test SSO by logging in with a non-admin account.
 6. Optionally [require SSO](#require-users-to-log-in-using-sso).
@@ -137,7 +138,7 @@ See the supported IdPs below:
 | [Microsoft Entra ID (Azure)](/docs/access-security/single-sign-on/azure) | Mixpanel app, added as a new application under Enterprise Applications | Supported |
 | [Google Workspace](/docs/access-security/single-sign-on/google) | Mixpanel app in Google Workspace's app store, or a custom Mixpanel app | Not available. Use [IdP Managed Access](#idp-managed-access) (no group-to-Team mapping) |
 | [JumpCloud](/docs/access-security/single-sign-on/jumpcloud) | Custom application | Not recommended (see the JumpCloud page) |
-| Other SAML 2.0 IdPs | [Contact support](https://mixpanel.com/contact-us/support/) | — |
+| [Other SAML 2.0 IdPs](/docs/access-security/single-sign-on/generic-saml) | Custom SAML application | — |
 
 Microsoft also documents [Mixpanel provisioning for Entra ID](https://learn.microsoft.com/en-us/azure/active-directory/saas-apps/mixpanel-provisioning-tutorial).
 
@@ -147,7 +148,7 @@ The "Mixpanel" application in the OneLogin application store supports SAML SSO a
 
 ## SAML Certificate
 
-Upload your identity provider's (IdP) X.509 signing certificate as a **.cert** or **.pem** file.
+Upload your identity provider's (IdP) X.509 signing certificate as a **.cert**, **.cer**, or **.pem** file.
 
 - .xml files (such as IdP metadata files) are not valid. Download the certificate file itself from your IdP.
 - Mixpanel doesn't issue this certificate or set its expiration. Your IdP does, and the expiry window depends on your IdP and how your SAML app is configured. You can find the expiration date in your IdP's SAML app settings.
