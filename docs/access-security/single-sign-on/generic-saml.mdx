@@ -14,7 +14,7 @@ Use this page to set up SSO with an identity provider (IdP) that supports SAML 2
 ### Before you start
 
 1. [Claim and verify](/docs/access-security/single-sign-on#claim-a-domain) every email domain your users sign in with. Claim subdomains separately: claiming `example.com` doesn't cover `sub.example.com`.
-2. Copy your [Postback URL](/docs/access-security/single-sign-on#postback-url) from **Organization Settings** > **Access Security** > **Single Sign-On**.
+2. Copy your [Postback URL](/docs/access-security/single-sign-on#postback-url) from **Organization Settings** > **Access Security** > **Single Sign-On**. It looks like `https://mixpanel.com/security/sso/v2/authorize/?org_id=<ORG_ID>`, where `<ORG_ID>` is your organization ID.
 
 <Note>
   SSO only works for email addresses on a claimed domain. Users with other email addresses sign in with a password or magic link instead, and are locked out once [**Require Single Sign-On**](/docs/access-security/single-sign-on#require-users-to-log-in-using-sso) is on. Organization admins and owners can still sign in unless **Require Single Sign-On for administrators** is also on.
@@ -28,7 +28,7 @@ Create a custom SAML application in your IdP and enter these values:
 | --- | --- |
 | **ACS URL** (also called Reply URL, Recipient, or Destination) | `https://sso.mixpanel.com/sso/saml2` (HTTP-POST) |
 | **SP Entity ID** (also called Audience) | `https://mixpanel.com/security/sso/v2/authorize/` |
-| **Start URL** or **Login URL** (optional) | Your Postback URL |
+| **Start URL** or **Login URL** (optional) | Your Postback URL: `https://mixpanel.com/security/sso/v2/authorize/?org_id=<ORG_ID>` |
 
 <Warning>
   Don't enter the Postback URL as the ACS URL. The Postback URL only starts a login, so SSO fails if your IdP sends the SAML response there.
@@ -53,7 +53,7 @@ In Mixpanel, go to **Organization Settings** > **Access Security** > **Single Si
     In **Identity Provider Sign-in URL**, enter your IdP's SSO URL (the SingleSignOnService location in its metadata). It must accept HTTP-POST.
   </Step>
   <Step title="Enter the issuer">
-    In **Issuer URL**, enter your IdP's entity ID exactly as your IdP shows it. It must be unique across all Mixpanel customers, so a URL is the safest choice.
+    In **Issuer URL**, enter your IdP's entity ID exactly as your IdP shows it. Despite the field name, it doesn't have to be a URL, but it must be unique across all Mixpanel customers, so a URL is the safest choice.
   </Step>
   <Step title="Save">
     Click **Update**.
