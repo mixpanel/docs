@@ -15,7 +15,7 @@ Use this page if your identity provider (IdP) supports SAML 2.0 but doesn't have
 
 ### Before you start
 
-1. [Claim and verify](/docs/access-security/single-sign-on#claim-a-domain) every email domain your users sign in with. Mixpanel rejects a login when the email address in the SAML response isn't on a claimed domain. Matching isn't case-sensitive.
+1. [Claim and verify](/docs/access-security/single-sign-on#claim-a-domain) every email domain your users sign in with. SSO only works for email addresses on a claimed domain: Mixpanel rejects a SAML login when the email address in the response isn't on one (matching isn't case-sensitive). Users whose email is on another domain sign in with email and password or a magic link instead, and can't sign in at all once [**Require Single Sign-On**](/docs/access-security/single-sign-on#require-users-to-log-in-using-sso) is on, unless they're an organization admin or owner and **Require Single Sign-On for administrators** is off.
 2. Claim each subdomain used in email addresses separately. Claiming `example.com` doesn't cover `sub.example.com`.
 3. Copy your [Postback URL](/docs/access-security/single-sign-on#postback-url) from **Organization Settings** > **Access Security** > **Single Sign-On**.
 
