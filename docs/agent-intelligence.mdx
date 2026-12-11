@@ -342,6 +342,31 @@ curl -X POST https://ingestion-us.mixpanel.com/v1/ai/otel/traces \
 
 Then open Agent Intelligence in your project. Your conversation should appear shortly.
 
+### C. Send traces from LiteLLM
+
+LiteLLM v1.113.0 and later includes a `mixpanel` callback that sends proxy traces to Agent Intelligence.
+
+1. Add the callback to your proxy's `config.yaml`:
+
+   ```yaml
+   litellm_settings:
+     callbacks: ["mixpanel"]
+   ```
+
+2. Set these environment variables on the proxy and restart it:
+
+   ```bash
+   export LITELLM_OTEL_V2=true
+   export MIXPANEL_PROJECT_TOKEN="YOUR_PROJECT_TOKEN"
+   export MIXPANEL_REGION=us  # Use eu or in for EU or India projects
+   ```
+
+3. Send a user ID with each request, for example in the `user` field or `metadata["user.id"]`. Mixpanel drops spans without a `user.id`.
+
+LiteLLM doesn't send prompt or completion content by default. To include it, set `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=span_only` on the proxy.
+
+For per-team and per-key routing, Admin UI setup, and using the callback with other OpenTelemetry callbacks, see [LiteLLM's Mixpanel guide](https://docs.litellm.ai/docs/observability/mixpanel).
+
 ## Data privacy
 
 Mixpanel’s [security and access controls](https://docs.mixpanel.com/docs/access-security) apply to your agent traces.
