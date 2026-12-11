@@ -101,6 +101,7 @@
                   "event",
                   "custom_event",
                   "event_property",
+                  "user_property",
                   "custom_property",
                   "metric",
                   "behavior",
@@ -144,11 +145,11 @@
                   "type": "null"
                 }
               ],
-              "description": "`true`: only hidden definitions. `false`: only those not hidden, including every definition of a type that cannot be hidden. Omit for both. Types that can be hidden: `event`, `custom_event`, `event_property`.",
+              "description": "`true`: only hidden definitions. `false`: only those not hidden, including every definition of a type that cannot be hidden. Omit for both. Types that can be hidden: `event`, `custom_event`, `event_property`, `user_property`.",
               "title": "Hidden"
             },
             "required": false,
-            "description": "`true`: only hidden definitions. `false`: only those not hidden, including every definition of a type that cannot be hidden. Omit for both. Types that can be hidden: `event`, `custom_event`, `event_property`."
+            "description": "`true`: only hidden definitions. `false`: only those not hidden, including every definition of a type that cannot be hidden. Omit for both. Types that can be hidden: `event`, `custom_event`, `event_property`, `user_property`."
           },
           {
             "in": "query",
@@ -334,7 +335,8 @@
                       "custom_property": "#/components/schemas/CustomPropertyDataDefinitionResponse",
                       "event": "#/components/schemas/EventDataDefinitionResponse",
                       "event_property": "#/components/schemas/EventPropertyDataDefinitionResponse",
-                      "metric": "#/components/schemas/MetricDataDefinitionResponse"
+                      "metric": "#/components/schemas/MetricDataDefinitionResponse",
+                      "user_property": "#/components/schemas/UserPropertyDataDefinitionResponse"
                     },
                     "propertyName": "type"
                   },
@@ -344,6 +346,9 @@
                     },
                     {
                       "$ref": "#/components/schemas/EventPropertyDataDefinitionResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/UserPropertyDataDefinitionResponse"
                     },
                     {
                       "$ref": "#/components/schemas/CustomEventDataDefinitionResponse"
@@ -605,7 +610,8 @@
                       "custom_property": "#/components/schemas/CustomPropertyDataDefinitionResponse",
                       "event": "#/components/schemas/EventDataDefinitionResponse",
                       "event_property": "#/components/schemas/EventPropertyDataDefinitionResponse",
-                      "metric": "#/components/schemas/MetricDataDefinitionResponse"
+                      "metric": "#/components/schemas/MetricDataDefinitionResponse",
+                      "user_property": "#/components/schemas/UserPropertyDataDefinitionResponse"
                     },
                     "propertyName": "type"
                   },
@@ -615,6 +621,9 @@
                     },
                     {
                       "$ref": "#/components/schemas/EventPropertyDataDefinitionResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/UserPropertyDataDefinitionResponse"
                     },
                     {
                       "$ref": "#/components/schemas/CustomEventDataDefinitionResponse"
@@ -738,7 +747,8 @@
                       "custom_property": "#/components/schemas/CustomPropertyDataDefinitionResponse",
                       "event": "#/components/schemas/EventDataDefinitionResponse",
                       "event_property": "#/components/schemas/EventPropertyDataDefinitionResponse",
-                      "metric": "#/components/schemas/MetricDataDefinitionResponse"
+                      "metric": "#/components/schemas/MetricDataDefinitionResponse",
+                      "user_property": "#/components/schemas/UserPropertyDataDefinitionResponse"
                     },
                     "propertyName": "type"
                   },
@@ -748,6 +758,9 @@
                     },
                     {
                       "$ref": "#/components/schemas/EventPropertyDataDefinitionResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/UserPropertyDataDefinitionResponse"
                     },
                     {
                       "$ref": "#/components/schemas/CustomEventDataDefinitionResponse"
@@ -1228,6 +1241,7 @@
                   "event",
                   "custom_event",
                   "event_property",
+                  "user_property",
                   "custom_property",
                   "metric",
                   "behavior",
@@ -1271,11 +1285,11 @@
                   "type": "null"
                 }
               ],
-              "description": "`true`: only hidden definitions. `false`: only those not hidden, including every definition of a type that cannot be hidden. Omit for both. Types that can be hidden: `event`, `custom_event`, `event_property`.",
+              "description": "`true`: only hidden definitions. `false`: only those not hidden, including every definition of a type that cannot be hidden. Omit for both. Types that can be hidden: `event`, `custom_event`, `event_property`, `user_property`.",
               "title": "Hidden"
             },
             "required": false,
-            "description": "`true`: only hidden definitions. `false`: only those not hidden, including every definition of a type that cannot be hidden. Omit for both. Types that can be hidden: `event`, `custom_event`, `event_property`."
+            "description": "`true`: only hidden definitions. `false`: only those not hidden, including every definition of a type that cannot be hidden. Omit for both. Types that can be hidden: `event`, `custom_event`, `event_property`, `user_property`."
           },
           {
             "in": "query",
@@ -1461,7 +1475,8 @@
                       "custom_property": "#/components/schemas/CustomPropertyDataDefinitionResponse",
                       "event": "#/components/schemas/EventDataDefinitionResponse",
                       "event_property": "#/components/schemas/EventPropertyDataDefinitionResponse",
-                      "metric": "#/components/schemas/MetricDataDefinitionResponse"
+                      "metric": "#/components/schemas/MetricDataDefinitionResponse",
+                      "user_property": "#/components/schemas/UserPropertyDataDefinitionResponse"
                     },
                     "propertyName": "type"
                   },
@@ -1471,6 +1486,9 @@
                     },
                     {
                       "$ref": "#/components/schemas/EventPropertyDataDefinitionResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/UserPropertyDataDefinitionResponse"
                     },
                     {
                       "$ref": "#/components/schemas/CustomEventDataDefinitionResponse"
@@ -1732,7 +1750,8 @@
                       "custom_property": "#/components/schemas/CustomPropertyDataDefinitionResponse",
                       "event": "#/components/schemas/EventDataDefinitionResponse",
                       "event_property": "#/components/schemas/EventPropertyDataDefinitionResponse",
-                      "metric": "#/components/schemas/MetricDataDefinitionResponse"
+                      "metric": "#/components/schemas/MetricDataDefinitionResponse",
+                      "user_property": "#/components/schemas/UserPropertyDataDefinitionResponse"
                     },
                     "propertyName": "type"
                   },
@@ -1742,6 +1761,9 @@
                     },
                     {
                       "$ref": "#/components/schemas/EventPropertyDataDefinitionResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/UserPropertyDataDefinitionResponse"
                     },
                     {
                       "$ref": "#/components/schemas/CustomEventDataDefinitionResponse"
@@ -1865,7 +1887,8 @@
                       "custom_property": "#/components/schemas/CustomPropertyDataDefinitionResponse",
                       "event": "#/components/schemas/EventDataDefinitionResponse",
                       "event_property": "#/components/schemas/EventPropertyDataDefinitionResponse",
-                      "metric": "#/components/schemas/MetricDataDefinitionResponse"
+                      "metric": "#/components/schemas/MetricDataDefinitionResponse",
+                      "user_property": "#/components/schemas/UserPropertyDataDefinitionResponse"
                     },
                     "propertyName": "type"
                   },
@@ -1875,6 +1898,9 @@
                     },
                     {
                       "$ref": "#/components/schemas/EventPropertyDataDefinitionResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/UserPropertyDataDefinitionResponse"
                     },
                     {
                       "$ref": "#/components/schemas/CustomEventDataDefinitionResponse"
@@ -5913,7 +5939,8 @@
                   "custom_property": "#/components/schemas/CustomPropertyDataDefinitionResponse",
                   "event": "#/components/schemas/EventDataDefinitionResponse",
                   "event_property": "#/components/schemas/EventPropertyDataDefinitionResponse",
-                  "metric": "#/components/schemas/MetricDataDefinitionResponse"
+                  "metric": "#/components/schemas/MetricDataDefinitionResponse",
+                  "user_property": "#/components/schemas/UserPropertyDataDefinitionResponse"
                 },
                 "propertyName": "type"
               },
@@ -5923,6 +5950,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/EventPropertyDataDefinitionResponse"
+                },
+                {
+                  "$ref": "#/components/schemas/UserPropertyDataDefinitionResponse"
                 },
                 {
                   "$ref": "#/components/schemas/CustomEventDataDefinitionResponse"
@@ -7089,6 +7119,154 @@
         "title": "TimeUnit",
         "type": "string"
       },
+      "UserPropertyDataDefinitionResponse": {
+        "properties": {
+          "id": {
+            "description": "Opaque definition ID, stable across renames.",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "tags": {
+            "description": "The definition's tag names.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          },
+          "owners": {
+            "items": {
+              "$ref": "#/components/schemas/DataDefinitionOwner"
+            },
+            "title": "Owners",
+            "type": "array"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the definition was created. Null if the event or property has no stored definition.",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the definition was last updated. Null if the event or property has no stored definition.",
+            "title": "Updated At"
+          },
+          "verified": {
+            "description": "Whether the definition is verified.",
+            "title": "Verified",
+            "type": "boolean"
+          },
+          "last_verified_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the definition was last verified.",
+            "title": "Last Verified At"
+          },
+          "last_verified_by": {
+            "anyOf": [
+              {
+                "discriminator": {
+                  "mapping": {
+                    "service_account": "#/components/schemas/ServiceAccountActorSummary",
+                    "user": "#/components/schemas/UserActorSummary"
+                  },
+                  "propertyName": "type"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/UserActorSummary"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ServiceAccountActorSummary"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Who last verified the definition. Null if it was never verified or the verifier is no longer in the organization.",
+            "title": "Last Verified By"
+          },
+          "hidden": {
+            "description": "Whether the definition is hidden in the UI.",
+            "title": "Hidden",
+            "type": "boolean"
+          },
+          "display_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The name shown in the UI.",
+            "title": "Display Name"
+          },
+          "type": {
+            "const": "user_property",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "description",
+          "tags",
+          "owners",
+          "created_at",
+          "updated_at",
+          "verified",
+          "last_verified_at",
+          "last_verified_by",
+          "hidden",
+          "display_name",
+          "type"
+        ],
+        "title": "UserPropertyDataDefinitionResponse",
+        "type": "object"
+      },
       "CreateBehaviorDataDefinitionRequest": {
         "additionalProperties": false,
         "properties": {
@@ -7628,6 +7806,7 @@
           "event",
           "custom_event",
           "event_property",
+          "user_property",
           "custom_property",
           "metric",
           "behavior",
@@ -7954,7 +8133,7 @@
                 "type": "null"
               }
             ],
-            "description": "The name shown in the UI. `null` clears it. Only for these types: `event`, `custom_event`, `event_property`.",
+            "description": "The name shown in the UI. `null` clears it. Only for these types: `event`, `custom_event`, `event_property`, `user_property`.",
             "title": "Display Name"
           },
           "tags": {
@@ -7966,7 +8145,7 @@
             "description": "Change the definition's owners."
           },
           "hidden": {
-            "description": "Hide or unhide the definition. Only for these types: `event`, `custom_event`, `event_property`.",
+            "description": "Hide or unhide the definition. Only for these types: `event`, `custom_event`, `event_property`, `user_property`.",
             "title": "Hidden",
             "type": "boolean"
           },
@@ -7976,7 +8155,7 @@
             "type": "boolean"
           },
           "verified": {
-            "description": "Verify the definition. Only for these types: `event`, `custom_event`, `event_property`, `metric`, `behavior`, `cohort`.",
+            "description": "Verify the definition. Only for these types: `event`, `custom_event`, `event_property`, `user_property`, `metric`, `behavior`, `cohort`.",
             "title": "Verified",
             "type": "boolean"
           }
