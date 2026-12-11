@@ -117,6 +117,7 @@ You can initialize with either the identity from the main Mixpanel SDK or a dist
 Pass the instance to `MixpanelSessionReplayWidget` to begin capturing. Initialize asynchronously to avoid delaying your app's first frame — the widget handles transitioning from a `null` instance to an initialized one.
 
 ```dart
+import 'package:mixpanel_flutter/mixpanel_flutter.dart';
 import 'package:mixpanel_flutter_session_replay/mixpanel_flutter_session_replay.dart';
 
 class _MyAppState extends State<MyApp> {
@@ -129,6 +130,9 @@ class _MyAppState extends State<MyApp> {
   }
 
   Future<void> _initSessionReplay() async {
+    // the main Mixpanel SDK instance
+    final mixpanel = await Mixpanel.init('YOUR_MIXPANEL_TOKEN', trackAutomaticEvents: false);
+
     final result = await MixpanelSessionReplay.initializeWithIdentity(
       token: 'YOUR_MIXPANEL_TOKEN',
       // the current user's identity from the main Mixpanel SDK
