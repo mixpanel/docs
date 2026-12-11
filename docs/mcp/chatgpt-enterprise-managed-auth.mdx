@@ -1,12 +1,12 @@
 ---
 title: "Set up enterprise-managed connections for Mixpanel in ChatGPT"
 sidebarTitle: "ChatGPT Enterprise Managed Authentication"
-description: "Connect ChatGPT to the Mixpanel MCP Server for everyone in your organization at once, using ChatGPT or Okta as the issuer."
+description: "Connect ChatGPT to the Mixpanel MCP Server for everyone in your organization at once, using OpenAI or Okta as the issuer."
 ---
 
 Enterprise-managed connections let admins connect ChatGPT to the [Mixpanel MCP Server](/docs/mcp) for every member at once. Members don't sign in or approve anything. A ChatGPT workspace admin and a Mixpanel organization admin set it up once, and an Okta admin joins if you use Okta as the issuer. Mixpanel still checks each person's project and data access on every request.
 
-Without managed authorization, each member connects the Mixpanel app in ChatGPT and approves access themselves. With managed authorization, there is no approval step. When a member uses Mixpanel in ChatGPT, the issuer (ChatGPT or Okta) vouches for the member's identity and sends Mixpanel their email address. Mixpanel matches that email to a user in your organization and authorizes ChatGPT to act as that user.
+Without managed authorization, each member connects the Mixpanel app in ChatGPT and approves access themselves. With managed authorization, there is no approval step. When a member uses Mixpanel in ChatGPT, the issuer (OpenAI or Okta) vouches for the member's identity and sends Mixpanel their email address. Mixpanel matches that email to a user in your organization and authorizes ChatGPT to act as that user.
 
 Each connection lasts up to one hour. After that, ChatGPT gets a new authorization from the issuer. If the member has lost access by then, the new connection fails.
 
@@ -15,7 +15,7 @@ If a member belongs to more than one Mixpanel organization, the connection works
 ## Before you begin
 
 * Admin access for each role in your chosen path. One person can hold more than one role. See [Choose your setup](#choose-your-setup).
-* A ChatGPT plan that supports enterprise-managed authorization for apps. TODO: confirm plan names and link OpenAI's admin guide.
+* A ChatGPT workspace with enterprise-managed authorization for apps. If you don't see it in the Mixpanel app's settings, contact your OpenAI account team.
 * MCP enabled for your Mixpanel organization. See [Permissions and access](/docs/mcp#permissions--access).
 * A [claimed email domain](/docs/access-security/single-sign-on#claim-a-domain) on your Mixpanel organization, for the domain your members use in ChatGPT. Mixpanel only accepts members whose email domain is verified on the organization.
 * Matching emails. Each member's ChatGPT email must match their Mixpanel email. Mixpanel compares the full address and ignores only letter case, so aliases and plus-addresses don't match.
@@ -26,16 +26,16 @@ Both paths end the same way: you test and enable the connection in ChatGPT. They
 
 | If you... | Use | Done by |
 | - | - | - |
-| Want the quickest setup, with no identity provider (IdP) configuration | [ChatGPT as the issuer](#set-up-with-chatgpt-as-the-issuer) | ChatGPT admin and Mixpanel organization admin |
+| Want the quickest setup, with no identity provider (IdP) configuration | [OpenAI as the issuer](#set-up-with-openai-as-the-issuer) | ChatGPT admin and Mixpanel organization admin |
 | Want Okta to vouch for each member using its own sign-in and MFA rules, and to choose which users get access | [Okta as the issuer](#set-up-with-okta-as-the-issuer) | Okta admin, ChatGPT admin, and Mixpanel organization admin |
 
-With ChatGPT as the issuer, ChatGPT confirms only that the person is a current member of your ChatGPT workspace with that email address. It doesn't confirm a sign-in at your IdP, and it doesn't check your MFA or Mixpanel's own sign-in rules, including [Mixpanel SSO](/docs/access-security/single-sign-on). If you need those rules applied, use Okta.
+With OpenAI as the issuer, OpenAI confirms only that the person is a current member of your ChatGPT workspace with that email address. It doesn't confirm a sign-in at your IdP, and it doesn't check your MFA or Mixpanel's own sign-in rules, including [Mixpanel SSO](/docs/access-security/single-sign-on). If you need those rules applied, use Okta.
 
-## Set up with ChatGPT as the issuer
+## Set up with OpenAI as the issuer
 
 1. **Copy the issuer URL (ChatGPT admin)**
 
-   In ChatGPT, open the Mixpanel app's enterprise-managed authorization setup and choose OpenAI as the identity source. Copy the **issuer URL** shown. It looks like `https://auth.openai.com/issuers/<id>`.
+   In ChatGPT, open the Mixpanel app's enterprise-managed authorization setup. In **Choose identity source**, choose **OpenAI**. Copy the **issuer URL** shown. It looks like `https://auth.openai.com/issuers/<id>`.
 
    If you aren't a Mixpanel organization admin, send the issuer URL to one.
 
@@ -104,7 +104,7 @@ Mixpanel, **AI Agent Access** tab:
 
 4. **Choose Okta in ChatGPT (ChatGPT admin)**
 
-   In the Mixpanel app's enterprise-managed authorization setup, choose Okta as the identity source and select your Okta connection. TODO: confirm the ChatGPT navigation and option names.
+   In ChatGPT, open the Mixpanel app's enterprise-managed authorization setup. In **Choose identity source**, choose **Okta** and select your workspace's Okta connection, then complete **Configure authentication**.
 
 5. **Add the issuer in Mixpanel (Mixpanel organization admin)**
 
@@ -118,11 +118,11 @@ Both paths finish here. A ChatGPT admin does these steps.
 
 1. **Run the test**
 
-   In the setup's **Test connection** step, run the test and confirm that every check passes. The test stops at the first check that fails. See [Troubleshooting](#troubleshooting).
+   In the **Test connection** step, run the test and confirm that every check passes. The test stops at the first check that fails. See [Troubleshooting](#troubleshooting).
 
 2. **Enable the connection**
 
-   Turn on managed authorization for the Mixpanel app. TODO: confirm the ChatGPT step names.
+   After every check passes, finish the setup to turn on managed authorization for the Mixpanel app.
 
 ## Verify the connection
 
@@ -134,7 +134,7 @@ To confirm on the Mixpanel side, check the [audit log](/docs/access-security/aud
 
 ## Troubleshooting
 
-The test stops at the first check that fails. Open a failed check to see what ChatGPT sent and the error it received.
+The test stops at the first check that fails. Open a failed check to see what ChatGPT sent and the error it received. After you fix the cause, click **Retry test**.
 
 | Check | Error | Usual cause | What to do |
 | - | - | - | - |
@@ -151,7 +151,7 @@ To stop access right away, remove the member from your Mixpanel organization. A 
 
 To stop new connections, also remove them from the issuer:
 
-* **ChatGPT as the issuer:** remove them from your ChatGPT workspace.
+* **OpenAI as the issuer:** remove them from your ChatGPT workspace.
 * **Okta as the issuer:** remove them from Okta, or unassign them from the ChatGPT AI agent.
 
 > **Warning:** If you give a former member's email address to someone new, remove the former member's Mixpanel account first. Otherwise the new person connects to the old account.
@@ -178,7 +178,7 @@ Yes. Both use the same Mixpanel app in Okta and the same issuer on Mixpanel's **
 
 #### Does this replace Mixpanel SSO?
 
-No. [Mixpanel SSO](/docs/access-security/single-sign-on) still controls sign-in to Mixpanel itself. With ChatGPT as the issuer, Mixpanel's sign-in rules, including SSO, aren't applied to the ChatGPT connection. If you need those rules, use Okta as the issuer.
+No. [Mixpanel SSO](/docs/access-security/single-sign-on) still controls sign-in to Mixpanel itself. With OpenAI as the issuer, Mixpanel's sign-in rules, including SSO, aren't applied to the ChatGPT connection. If you need those rules, use Okta as the issuer.
 
 ## Next steps
 
