@@ -20,7 +20,7 @@ Each group key you define is **independent**. Mixpanel does not assume any relat
 
 User level:
 
-```
+```text
 distinct_id = <user_id>
 ```
 
@@ -30,7 +30,7 @@ distinct_id = <user_id>
 
 Group level:
 
-```
+```text
 distinct_id = <group_id>
 ```
 
@@ -253,7 +253,7 @@ Yes. Group properties are available as filters and breakdowns when analyzing by 
 
 Use the [Engage API endpoint](https://developer.mixpanel.com/reference/engage-query) to export Group Profiles by adding `data_group_id` in the `data` param of the request.
 
-```
+```bash
 curl --request POST \
   --url https://eu.mixpanel.com/api/2.0/engage \
   --header 'Authorization: Basic <redacted>' \
