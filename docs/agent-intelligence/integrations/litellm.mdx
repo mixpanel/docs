@@ -97,10 +97,6 @@ Requests without a conversation ID still count toward users, tokens, and errors 
 
 To join the proxy spans to an existing application trace, send its W3C `traceparent` header. With LiteLLM's default sampling, an unsampled parent (for example, a `traceparent` ending in `-00`) can prevent the proxy spans from being exported.
 
-<Warning>
-  If your application also sends an LLM span for the same call, Agent Intelligence can count tokens and cost from both the application and proxy spans. Joining them with `traceparent` does not prevent double counting. Avoid sending duplicate model spans to the same project.
-</Warning>
-
 ## Name models after the provider's model ID
 
 By default, Mixpanel estimates cost from the model name and token usage when it has a matching rate. LiteLLM sends the `model_name` from your proxy config. Use a recognized provider model ID, such as `claude-haiku-5-5` or `gpt-4o`, so Mixpanel can price it. A custom alias like `fast-model` may not match a rate, leaving the cost unpriced. A stored or custom cost property can also be used.
