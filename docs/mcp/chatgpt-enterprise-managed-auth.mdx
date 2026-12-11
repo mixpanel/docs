@@ -6,7 +6,7 @@ description: "Connect ChatGPT to the Mixpanel MCP Server for everyone in your or
 
 Enterprise-managed connections let admins connect ChatGPT to the [Mixpanel MCP Server](/docs/mcp) for every member at once. Members don't sign in or approve anything. A ChatGPT workspace admin and a Mixpanel organization admin set it up once, and an Okta admin joins if you use Okta as the issuer. Mixpanel still checks each person's project and data access on every request.
 
-Without managed authorization, each member connects the Mixpanel app in ChatGPT and approves access themselves. With managed authorization, there is no approval step. When a member uses Mixpanel in ChatGPT, the issuer (OpenAI or Okta) vouches for the member's identity and sends Mixpanel their email address. Mixpanel matches that email to a user in your organization and authorizes ChatGPT to act as that user.
+Without managed authorization, each member connects the Mixpanel plugin in ChatGPT and approves access themselves. With managed authorization, there is no approval step. When a member uses Mixpanel in ChatGPT, the issuer (OpenAI or Okta) vouches for the member's identity and sends Mixpanel their email address. Mixpanel matches that email to a user in your organization and authorizes ChatGPT to act as that user.
 
 Each connection lasts up to one hour. After that, ChatGPT gets a new authorization from the issuer. If the member has lost access by then, the new connection fails.
 
@@ -15,7 +15,7 @@ If a member belongs to more than one Mixpanel organization, the connection works
 ## Before you begin
 
 * Admin access for each role in your chosen path. One person can hold more than one role. See [Choose your setup](#choose-your-setup).
-* A ChatGPT workspace with enterprise-managed authorization for apps. If you don't see it in the Mixpanel app's settings, contact your OpenAI account team.
+* A ChatGPT workspace with enterprise-managed authorization for apps. If you don't see it in the Mixpanel plugin's settings, contact your OpenAI account team.
 * MCP enabled for your Mixpanel organization. See [Permissions and access](/docs/mcp#permissions--access).
 * A [claimed email domain](/docs/access-security/single-sign-on#claim-a-domain) on your Mixpanel organization, for the domain your members use in ChatGPT. Mixpanel only accepts members whose email domain is verified on the organization.
 * Matching emails. Each member's ChatGPT email must match their Mixpanel email. Mixpanel compares the full address and ignores only letter case, so aliases and plus-addresses don't match.
@@ -35,7 +35,7 @@ With OpenAI as the issuer, OpenAI confirms only that the person is a current mem
 
 1. **Copy the issuer URL (ChatGPT admin)**
 
-   In ChatGPT, open the Mixpanel app's enterprise-managed authorization setup. In **Choose identity source**, choose **OpenAI**. Copy the **issuer URL** shown. It looks like `https://auth.openai.com/issuers/<id>`.
+   In ChatGPT, go to **Plugins** → **Mixpanel** and start the enterprise-managed authorization setup. In **Choose identity source**, choose **OpenAI**. Copy the **issuer URL** shown. It looks like `https://auth.openai.com/issuers/<id>`.
 
    If you aren't a Mixpanel organization admin, send the issuer URL to one.
 
@@ -104,7 +104,7 @@ Mixpanel, **AI Agent Access** tab:
 
 4. **Choose Okta in ChatGPT (ChatGPT admin)**
 
-   In ChatGPT, open the Mixpanel app's enterprise-managed authorization setup. In **Choose identity source**, choose **Okta** and select your workspace's Okta connection, then complete **Configure authentication**.
+   In ChatGPT, go to **Plugins** → **Mixpanel** and start the enterprise-managed authorization setup. In **Choose identity source**, choose **Okta** and select your workspace's Okta connection, then complete **Configure authentication**.
 
 5. **Add the issuer in Mixpanel (Mixpanel organization admin)**
 
@@ -118,11 +118,19 @@ Both paths finish here. A ChatGPT admin does these steps.
 
 1. **Run the test**
 
-   In the **Test connection** step, run the test and confirm that every check passes. The test stops at the first check that fails. See [Troubleshooting](#troubleshooting).
+   In the **Configure authentication** step, click **Run test**. ChatGPT moves to the **Test connection** step and shows the result of each check. Every check under **Test results** should pass, and **Connection status** should show **Connected**.
 
-2. **Enable the connection**
+   The test stops at the first check that fails. Fix the cause, then click **Retry test** to run it again from the **Test connection** step. See [Troubleshooting](#troubleshooting).
 
-   After every check passes, finish the setup to turn on managed authorization for the Mixpanel app.
+2. **Give roles access to the plugin**
+
+   If no role can use the Mixpanel plugin yet, ChatGPT shows **No roles have access** under the test results. Click **Manage access**. In **Manage policy per role**, choose a policy for **Workspace default**, or search for a role to set it for that role only:
+
+   | Policy | Effect |
+   | - | - |
+   | **Available to install** | Role members can install the plugin themselves. |
+   | **Installed for workspace** | The plugin is installed for role members. Only an admin can uninstall it. |
+   | **Disabled** | Role members can't use the plugin. |
 
 ## Verify the connection
 
@@ -134,7 +142,7 @@ To confirm on the Mixpanel side, check the [audit log](/docs/access-security/aud
 
 ## Troubleshooting
 
-The test stops at the first check that fails. Open a failed check to see what ChatGPT sent and the error it received. After you fix the cause, click **Retry test**.
+The test stops at the first check that fails. Open a failed check in **Test connection** to see what ChatGPT sent and the error it received. After you fix the cause, click **Retry test**.
 
 | Check | Error | Usual cause | What to do |
 | - | - | - | - |
@@ -142,6 +150,7 @@ The test stops at the first check that fails. Open a failed check to see what Ch
 | **Request an identity assertion** | `invalid_target` | Okta has no matching connection for Mixpanel. The Mixpanel app's XAA **Issuer URL** doesn't exactly match Mixpanel's **Authorization server (audience)** value, the ChatGPT agent has no saved resource connection to the Mixpanel app, or the resource identifier doesn't match Mixpanel's **Resource** value. | Fix the values in Okta and run the test again. |
 | **Request an identity assertion** | Other | ChatGPT isn't registered as an AI agent in Okta, or the member isn't assigned to it. | Check the ChatGPT agent in Okta. |
 | **Get an app access token** | `invalid_grant` | The issuer URL isn't saved in Mixpanel or is disabled, the member's email domain isn't verified on the Mixpanel organization, no Mixpanel user has the member's email, or that user isn't a member of the organization. | Check each value in Mixpanel and run the test again. |
+| **Connect to the MCP server** | Any | Mixpanel issued a token, but the Mixpanel MCP Server refused it. | Contact Mixpanel support with the time of the test. |
 
 ## Remove access or turn off the connection
 
@@ -158,7 +167,7 @@ To stop new connections, also remove them from the issuer:
 
 ### Turn off the connection
 
-In ChatGPT, turn off managed authorization for the Mixpanel app. Members then connect to Mixpanel themselves.
+In ChatGPT, turn off managed authorization in the Mixpanel plugin's settings. Members then connect to Mixpanel themselves. To block the plugin for a role entirely, set its policy to **Disabled** in **Manage policy per role**.
 
 To stop trusting the issuer entirely, also turn it off on Mixpanel's **AI Agent Access** tab. New connections stop, and active ones expire within an hour.
 
