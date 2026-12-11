@@ -41,7 +41,7 @@ Set up your IdP's SAML application as follows:
 
 - **Authentication request signing:** Turn off signing of authentication requests (AuthnRequests). In IdP metadata this is `WantAuthnRequestsSigned="false"`; most IdPs also have a setting for it. Mixpanel doesn't sign authentication requests and doesn't publish an SP signing certificate.
 - **Response signing:** Sign the SAML response, the assertion, or both. Any of these works. Use SHA-256.
-- **NameID:** Send the user's email address as the NameID. Use the `emailAddress` NameID format, or the `unspecified` format with the email address as its value. Persistent and transient IDs don't work.
+- **NameID:** Send the user's email address as the NameID value. The `emailAddress` format (`urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress`) is recommended; `unspecified` (`urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified`) also works. Mixpanel requests the `unspecified` format, so make sure your IdP maps NameID to the email address rather than falling back to an opaque persistent or transient identifier, which won't match any user.
 - **Attributes:** Send `email` (required), plus `firstName` and `lastName` (recommended).
 
 ### Enter your IdP details in Mixpanel
