@@ -290,6 +290,24 @@ We recommend starting with a subset of data in a materialized view to test the i
 
 After validating your use case, navigate to the imported table and select "Delete Import" to hard delete the subset data. This step ensures that you can then import the entire table without worrying about duplicate data.
 
+### How do I update credentials or connection details for a source?
+
+Edit the existing source in Warehouse Sources and enter the new values, such as a new Snowflake password or key pair, a new Databricks access token or OAuth secret, or updated Redshift or Postgres connection settings. Your existing syncs and their progress are kept.
+
+Avoid deleting and recreating a source just to change credentials. Syncs can't be moved to a different source, so a new source needs new syncs, and new syncs re-import the full table, which can create duplicate events in Mixpanel.
+
+Some settings can't be edited after a source is created, such as the GCP project for BigQuery or the account for Snowflake. Changing those requires a new source and new syncs.
+
+For BigQuery, Mixpanel doesn't store a key. Access is controlled by the roles you granted to the Mixpanel service account shown on the source page, so change or remove those roles to change or revoke access. See [BigQuery](/docs/tracking-methods/warehouse-connectors/bigquery) for setup details.
+
+### What happens to imported data when I delete a sync or source?
+
+A source can't be deleted while it still has syncs, so delete its syncs first.
+
+Deleting a sync stops future imports. Data that was already imported stays in Mixpanel unless you select "Also Delete Existing Data" when deleting the sync. This option is available for event syncs and Profile History syncs. Other User Profile and Group Profile syncs, and Lookup Table syncs, keep their data in Mixpanel.
+
+Data deleted with this option is hidden from reports right away and permanently removed after 7 days. To undo the deletion within that window, [contact Mixpanel Support](https://mixpanel.com/get-support). These deletions don't appear on the Data Deletion page, so they can't be undone there. Undoing a deletion restores the data but not the deleted sync.
+
 ### I already track data to Mixpanel via SDK or CDP, can I still use Warehouse Connectors?
 
 Yes! You can send some events (eg, web and app data) directly via our SDKs and send other data (eg, user profiles from CRM or logs from your backend) from your warehouse and analyze them together in Mixpanel.
