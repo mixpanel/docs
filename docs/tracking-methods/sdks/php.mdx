@@ -391,6 +391,148 @@ $mp->people->set("USER_ID", array(
 ..
 ```
 
+## Hierarchical Groups
+
+<Note>
+  [Hierarchical Groups](/docs/data-structure/group-analytics/hierarchical-groups) only applies to projects that have it enabled. On any other project, leave the `hierarchical_groups` option off and use [Group Analytics](#group-analytics) as described above.
+</Note>
+
+Hierarchical Groups requires version `2.12.0` or later of the PHP SDK.
+
+### Enabling Hierarchical Groups
+
+Set the `hierarchical_groups` option to `true` when you create the Mixpanel instance. The value must be a boolean.
+
+```php
+<?php
+// import dependencies
+require 'vendor/autoload.php';
+
+// create an instance of the Mixpanel class
+$mp = Mixpanel::getInstance("YOUR_PROJECT_TOKEN", array(
+    "hierarchical_groups" => true
+));
+?>
+```
+
+### Sending Events for a User in a Company
+
+Create a `MixpanelIdentity` with the user's `user_id` and `company_id`, and pass it to `identifyWithIdentity()`. Every later `track()` call is attributed to that user and company.
+
+Each ID is a string or an integer, and is sent as a string.
+
+**Example Usage**
+
+```php
+<?php
+// import dependencies
+require 'vendor/autoload.php';
+
+// create an instance of the Mixpanel class
+$mp = Mixpanel::getInstance("YOUR_PROJECT_TOKEN", array(
+    "hierarchical_groups" => true
+));
+
+// user "user_123" in the "acme" company
+$user = new MixpanelIdentity(array(
+    "user_id"    => "user_123",
+    "company_id" => "acme"
+));
+$mp->identifyWithIdentity($user);
+
+// this event is attributed to user_123 in acme
+$mp->track("Report Viewed", array(
+    "Report Type" => "Funnel"
+));
+?>
+```
+
+To set the user and company for a single event, use `trackWithIdentity()`. It does not change the identity set with `identifyWithIdentity()`.
+
+```php
+$other_user = new MixpanelIdentity(array(
+    "user_id"    => "user_456",
+    "company_id" => "globex"
+));
+
+$mp->trackWithIdentity("Report Viewed", array(
+    "Report Type" => "Funnel"
+), $other_user);
+```
+
+### Setting User Profile Properties
+
+Pass a `MixpanelIdentity` to the `people` methods in place of the distinct\_id. The profile belongs to the user within their company, so the identity needs both a `user_id` and a `company_id`.
+
+The supported methods are `people->set()`, `people->setOnce()`, `people->remove()`, `people->append()` with an array of values, and `people->deleteUser()`.
+
+**Example Usage**
+
+```php
+<?php
+// import dependencies
+require 'vendor/autoload.php';
+
+// create an instance of the Mixpanel class
+$mp = Mixpanel::getInstance("YOUR_PROJECT_TOKEN", array(
+    "hierarchical_groups" => true
+));
+
+$user = new MixpanelIdentity(array(
+    "user_id"    => "user_123",
+    "company_id" => "acme"
+));
+
+$mp->people->set($user, array(
+    '$name' => "Sam Rivera",
+    'Role'  => "Admin"
+));
+$mp->people->setOnce($user, array(
+    'First Login' => "2025-01-15T09:30:00"
+));
+$mp->people->append($user, "Features Used", array("reports"));
+?>
+```
+
+### Setting Company Profile Properties
+
+A company profile is a group profile whose group key is `$company_id` and whose group ID is the company's ID. The SDK does not add the company for you: every group profile call must also state the company as `array('$company_id' => $company_id)` in the last argument. For a company profile, this is the same value as the group ID. A call without it throws `LogicException`, and a company group ID that differs from it throws `InvalidArgumentException`.
+
+**Example Usage**
+
+```php
+<?php
+// import dependencies
+require 'vendor/autoload.php';
+
+// create an instance of the Mixpanel class
+$mp = Mixpanel::getInstance("YOUR_PROJECT_TOKEN", array(
+    "hierarchical_groups" => true
+));
+
+// set profile properties for the "acme" company
+$mp->group->set('$company_id', "acme", array(
+    '$name' => "Acme Inc.",
+    'Plan'  => "Enterprise"
+), false, array('$company_id' => "acme"));
+?>
+```
+
+The company is passed after the `$ignore_time` argument: it is the fifth argument of `group->set()`, `group->setOnce()`, and `group->remove()`, the sixth argument of `group->union()`, and the fourth argument of `group->deleteGroup()`.
+
+### Custom Groups
+
+A custom group, such as a team, belongs to a company. Its profile uses your own group key and group ID, and the call must state the company the group belongs to as `array('$company_id' => $company_id)` in the last argument, the same way as a company profile.
+
+**Example Usage**
+
+```php
+// set profile properties for the "design" team in the "acme" company
+$mp->group->set("team_id", "design", array(
+    'Team Size' => 12
+), false, array('$company_id' => "acme"));
+```
+
 ## Debug Mode
 
 To enable debug mode, set the `debug` configuration option to `true` when initializing the Mixpanel class.

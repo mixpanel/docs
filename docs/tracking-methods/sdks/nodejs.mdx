@@ -466,6 +466,119 @@ A few commonly used group methods are highlighted below:
   </Tab>
 </Tabs>
 
+## Hierarchical Groups
+
+<Note>
+  Hierarchical Groups only applies to projects that have [Hierarchical Groups](/docs/data-structure/group-analytics/hierarchical-groups) enabled. It requires Node.js SDK `v0.26.0` or later.
+</Note>
+
+### Enabling Hierarchical Groups
+
+Set the `hierarchical_groups` config option to `true` when initializing the library. The option is read once at initialization.
+
+```javascript
+const Mixpanel = require('mixpanel');
+const { MixpanelIdentity } = Mixpanel;
+
+const mp = Mixpanel.init('YOUR_PROJECT_TOKEN', {
+    hierarchical_groups: true
+});
+```
+
+### Sending Events for a User in a Company
+
+Describe the user with a `MixpanelIdentity` that has a `user_id` and a `company_id`, and pass it as the first argument to `track()` or `import()`. The SDK sends the IDs as the `$user_id` and `$company_id` event properties. IDs can be strings or integers and are sent as strings.
+
+**Example Usage**
+
+```javascript
+const user = new MixpanelIdentity({
+    user_id: 'user_123',
+    company_id: 'acme'
+});
+
+// track "some_event" for user_123 in the acme company
+mp.track(user, 'some_event', {
+    'Plan Type': 'Premium'
+});
+
+// import a historical event for the same user
+mp.import(user, 'old_event', new Date(2024, 0, 15, 12, 0, 0), {
+    'Plan Type': 'Free'
+});
+```
+
+### Setting User Profile Properties
+
+Pass the same `MixpanelIdentity` in place of the distinct\_id to update the user's profile within the company. `people.set()`, `people.set_once()`, `people.unset()`, `people.union()`, `people.remove()`, and `people.delete_user()` are supported.
+
+`people.increment()`, `people.append()`, `people.track_charge()`, and `people.clear_charges()` are not supported and throw a `MixpanelUnsupportedOperationError`.
+
+**Example Usage**
+
+```javascript
+const user = new MixpanelIdentity({
+    user_id: 'user_123',
+    company_id: 'acme'
+});
+
+// set "name" and "plan" on the profile of user_123 in acme
+mp.people.set(user, {
+    name: 'sam',
+    plan: 'premium'
+});
+
+// add "reports" to the "features" list property
+mp.people.union(user, {
+    features: ['reports']
+});
+
+// remove the "plan" property
+mp.people.unset(user, 'plan');
+```
+
+### Setting Company Profile Properties
+
+A company profile is a group profile whose group key is `$company_id` and whose group ID is the company's ID. The SDK does not add the company for you: every group profile call must also state the company as `{ $company_id: company_id }` in the `modifiers` argument. For a company profile, this is the same value as the group ID. A call without it throws `MixpanelCompanyRequiredError`, and a company group ID that differs from it throws `MixpanelArgumentError`.
+
+**Example Usage**
+
+```javascript
+// set "name" and "industry" on the acme company profile
+mp.groups.set('$company_id', 'acme', {
+    name: 'Acme Inc.',
+    industry: 'Manufacturing'
+}, { $company_id: 'acme' });
+```
+
+`modifiers` follows the properties in `groups.set()`, `groups.set_once()`, `groups.union()`, `groups.remove()`, and `groups.unset()`, and follows the group ID in `groups.delete_group()`.
+
+### Custom Groups
+
+A custom group, such as a team, belongs to a company. Its profile uses your own group key and group ID, and the call must state the company the group belongs to as `{ $company_id: company_id }` in the `modifiers` argument, the same way as a company profile. To attribute an event to the group, send the group key as an event property. To connect a user to the group, set the group key as a property on the user's profile.
+
+**Example Usage**
+
+```javascript
+const user = new MixpanelIdentity({
+    user_id: 'user_123',
+    company_id: 'acme'
+});
+
+// attribute "some_event" to the "platform" team in acme
+mp.track(user, 'some_event', {
+    team_id: 'platform'
+});
+
+// connect the user to the "platform" team
+mp.people.set(user, 'team_id', 'platform');
+
+// set "name" on the "platform" team profile in acme
+mp.groups.set('team_id', 'platform', {
+    name: 'Platform'
+}, { $company_id: 'acme' });
+```
+
 ## Debug Mode
 
 To enable debug mode, set the [`debug`](https://github.com/mixpanel/mixpanel-node/blob/master/lib/mixpanel-node.d.ts#L19) configuration option to `true` during the library initialization.

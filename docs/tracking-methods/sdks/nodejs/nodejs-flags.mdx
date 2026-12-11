@@ -151,3 +151,37 @@ const variants = await mixpanel.remote_flags.getAllVariants(userContext);
 // Given a flag key and the selected variant for that key, manually track an exposure event for a given flag and assigned variant, after exposing the user to the variant
 mixpanel.remote_flags.trackExposureEvent(flagKey, selectedVariant, userContext);
 ```
+
+## Hierarchical Groups
+
+On a project with [Hierarchical Groups](/docs/tracking-methods/sdks/nodejs#hierarchical-groups) enabled, initialize the SDK with `hierarchical_groups: true`. The local and remote flag providers take this setting from the client. This requires SDK version `v0.26.0` or later.
+
+The user context identifies the user with the `$user_id` and `$company_id` keys in place of `distinct_id`. Both values must be non-empty strings. `MixpanelIdentity.to_flag_context()` builds this context for you. It accepts optional `groups` and `custom_properties`.
+
+```javascript
+const Mixpanel = require('mixpanel');
+const { MixpanelIdentity } = Mixpanel;
+
+const mixpanel = Mixpanel.init('YOUR_PROJECT_TOKEN', {
+    hierarchical_groups: true,
+    remote_flags_config: {
+        api_host: 'api.mixpanel.com',
+        request_timeout_in_seconds: 5
+    }
+});
+
+const user = new MixpanelIdentity({
+    user_id: 'user_123',
+    company_id: 'acme'
+});
+
+// Builds { $user_id: 'user_123', $company_id: 'acme', team_id: 'platform', custom_properties: { platform: 'node' } }
+const userContext = user.to_flag_context({
+    groups: { team_id: 'platform' },
+    custom_properties: { platform: 'node' }
+});
+
+const variantValue = await mixpanel.remote_flags.getVariantValue('sample-flag', 'control', userContext);
+```
+
+Exposure events are sent with the `$user_id` and `$company_id` from the context. If the context has neither a `$company_id` nor a `distinct_id`, the exposure event is not tracked and an error is logged.

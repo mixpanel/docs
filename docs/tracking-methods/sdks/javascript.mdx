@@ -909,6 +909,83 @@ A few commonly used group methods are highlighted below:
   </Tab>
 </Tabs>
 
+## Hierarchical Groups
+
+<Note>
+  [Hierarchical Groups](/docs/data-structure/group-analytics/hierarchical-groups) only applies to projects that have it enabled. On any other project, leave the `hierarchical_groups` option off and use [Group Analytics](#group-analytics) as described above.
+</Note>
+
+### Enabling Hierarchical Groups
+
+Set the `hierarchical_groups` option when you initialize the SDK. The option is read once at initialization and can't be changed afterwards with `set_config()`.
+
+```javascript Javascript
+mixpanel.init('YOUR_PROJECT_TOKEN', {
+  hierarchical_groups: true,
+});
+```
+
+### Identifying a User and Their Company
+
+Call `.identify()` with an object that names the user and their company. Both `user_id` and `company_id` are required.
+
+```javascript Javascript
+// your user signs in to the "acme" company account
+mixpanel.identify({ user_id: 'user_123', company_id: 'acme' });
+
+// this event is attributed to user_123 in acme
+mixpanel.track('Report Viewed');
+```
+
+After `.identify()`, every event, profile update, and session replay carries the user and company until the next `.identify()` or `.reset()`. Events tracked before `.identify()` are attributed to the anonymous device, and are connected to the user once they are identified.
+
+Use `.get_identity()` to read the current user, company, and device ID, for example to pass them to your server.
+
+```javascript Javascript
+mixpanel.get_identity();
+// { user_id: 'user_123', company_id: 'acme', device_id: '3f6c...' }
+```
+
+Call `.reset()` at logout, as you would on any other project. It clears the user and the company.
+
+### Setting User Profile Properties
+
+Use `mixpanel.people` to update the identified user's profile. The profile belongs to the user within their company.
+
+```javascript Javascript
+mixpanel.identify({ user_id: 'user_123', company_id: 'acme' });
+
+mixpanel.people.set({ '$name': 'Sam Rivera', 'Role': 'Admin' });
+mixpanel.people.set_once('First Login', new Date().toISOString());
+mixpanel.people.union('Features Used', ['reports']);
+```
+
+The supported operations are `.set()`, `.set_once()`, `.unset()`, `.union()`, `.remove()`, and `.delete_user()`. Updates made before `.identify()` are held and sent once the user is identified.
+
+### Setting Company Profile Properties
+
+Use `.get_company()` to get the identified user's company as a group, then update its profile with the same methods as any other [group profile](#setting-group-profile-properties). It returns `null` if no company has been identified yet.
+
+```javascript Javascript
+mixpanel.identify({ user_id: 'user_123', company_id: 'acme' });
+
+mixpanel.get_company().set({ '$name': 'Acme Inc.', 'Plan': 'Enterprise' });
+```
+
+### Custom Groups
+
+A user can also belong to other groups under their company, such as a team. A user belongs to one group per group key, so pass a single group ID.
+
+```javascript Javascript
+// assign the user to a team: later events carry team_id
+mixpanel.set_group('team_id', 'design');
+
+// update the team's group profile
+mixpanel.get_group('team_id', 'design').set({ 'Team Size': 12 });
+```
+
+Group profile updates need a company, so call `.identify()` before updating a group profile.
+
 ## Debug Mode
 
 To enable debug mode, set the `debug` configuration option to `true` when initializing the Mixpanel object.
