@@ -30,7 +30,7 @@ With Events, you can see a feed of events along with all of their properties com
 
 ### Find Yourself
 
-The next step to validating your events is to manually trigger some of those events on your own device. After you have fired some events, navigate to Events and search or filter using any user-level information you know is available in the event's raw payload. Search by `$user_id`, `$device_id`, `distinct_id`, or user property values. If you are using Mixpanel's JavaScript SDK, you can use [`mixpanel.get_distinct_id`](https://github.com/mixpanel/mixpanel-js/blob/master/doc/readme.io/javascript-full-api-reference.md#mixpanelget_distinct_id) to return your own distinct\_id in your browser console and copy the distinct\_id value into the Events search bar.
+The next step to validating your events is to manually trigger some of those events on your own device. After you have fired some events, navigate to Events and search or filter using any user-level information you know is available in the event's raw payload. Search by `$user_id`, `$device_id`, `distinct_id`, or user property values. If you are using Mixpanel's JavaScript SDK, you can use `mixpanel.get_distinct_id` to return your own distinct_id in your browser console and copy the distinct_id value into the Events search bar. The Events report defaults to **Today** and **All Events**. Expand the timeframe and select the specific events you expect to see. To choose which properties appear as columns, click **Edit Columns**.
 
 <Frame>
   ![Events Filter](/images/events-filter.png)
@@ -57,6 +57,8 @@ User Profiles allow you to see the events feed and all user properties for a spe
 2. Whether the expected events are appearing in the Activity Feed correctly and in order. For example, if you only trigger an event onces but two instances of the event appear in the event stream, you should check your initialization and the logic triggering the event for errors.
 3. If user property names are in the correct taxonomy and casing **(Mixpanel is CaSe Sensitive)**
 
+To troubleshoot identity, use the Activity Feed. It shows a user's merged pre- and post-login activity within about a minute, while other reports (such as Insights and Funnels) can take up to 24 hours for the identity mapping to propagate. Learn more about [how identity merging works](https://docs.mixpanel.com/docs/tracking-methods/id-management/identifying-users-simplified#mechanism).
+
 <Frame>
   ![User Profile](/images/user-profile.png)
 </Frame>
@@ -73,6 +75,8 @@ If you are using one of Mixpanel's client-side SDKs, you can enable debug mode t
 - [Android - Debugging and Logging](/docs/tracking-methods/sdks/android#debugging-and-logging)
 - [React Native - Debugging and Logging](/docs/tracking-methods/sdks/react-native#debug-mode)
 - [Flutter - Debugging and Logging](/docs/tracking-methods/sdks/flutter#debug-mode)
+
+Turn debug mode off before you deploy to production. It adds logging that can affect performance and can expose sensitive data.
 
 ### Debugging with the Browser Console (Web)
 

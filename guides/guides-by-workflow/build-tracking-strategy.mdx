@@ -27,6 +27,15 @@ Events are the backbone of Mixpanel. Start by mapping out the key user actions t
 - ✅ **Do** choose events that represent meaningful behaviors connected to business goals.
 - ❌ **Do not** track every click or interaction simply because it is possible, since doing so can clutter your analysis.
 
+#### Find the right event depth
+
+Aim for a balance between events that are too broad and events that are too specific.
+
+- **Too broad:** An event like `button_click` forces you to add a filter for every action you want to measure. Track named actions instead, like `song_played` or `profile_updated`.
+- **Too specific:** Separate events like `add_shirt_to_cart`, `add_hoodie_to_cart`, and `add_socks_to_cart` make it hard to compare actions. Track one `item_added_to_cart` event with an `item` property.
+
+Group similar actions to the level of the questions you ask most often. For a sign-up, you might ask which page people clicked **Sign Up** from, and which sign-up platform was most popular. Track one `start_signup` event with `page` and `platform` properties, instead of separate events like `homepage_start_signup_apple`. Then query the single event and break it down by `page` and `platform`.
+
 Learn more about [Events](/docs/data-structure/events-and-properties).
 
 ### Use Event Properties to Add Context
@@ -40,8 +49,11 @@ Events tell you _what_ happened, properties tell you _how_ it happened. Properti
   <Step title="Use consistent data types for predictable analysis.">
     Consistency in [data types](/docs/data-structure/property-reference/data-type) (e.g. string, numeric, or Boolean) ensures your metrics are accurate and comparable over time. For example, if a property is sometimes a string and sometimes a number, queries can break and charts can become unreliable.
   </Step>
+  <Step title="Leave out values you don't have.">
+    If a property value isn't available, don't send the property with the event or profile. Skip placeholder values like `null`, `N/A`, a dash, or an empty string.
+  </Step>
   <Step title="Attach session-level context as super properties.">
-    Promoting context like app version, device type, or campaign source to a [super property](/docs/tracking-methods/sdks/javascript#setting-super-properties) auto-attaches it to every event, which saves engineering effort and guarantees important context is always available in your analysis.
+    Promoting context like app version, device type, or campaign source to a [super property](/docs/tracking-methods/sdks/javascript#setting-super-properties) auto-attaches it to every event, which saves engineering effort and guarantees important context is always available in your analysis. As a rule of thumb, make a property a super property when you send it with more than 80% of your events.
   </Step>
 </Steps>
 
