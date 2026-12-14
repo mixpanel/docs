@@ -107,7 +107,7 @@ You can use the Data Deletion tool in these scenarios:
 
 Once you've identified the problematic data, and confirmed you want to delete:
 
-1. Navigate to the **Lexicon \> Data Governance \> Data Deletion**
+1. Navigate to the **Lexicon \> Data Governance \> Data Drop and Deletion**
 2. Click ‘Request an Event Deletion’
 3. Select which event you want to delete
 4. Select time range (event time cannot be more than 180 days in the past)
@@ -127,7 +127,7 @@ You may undo Data Deletion requests **for only 7 days after submitting**, after 
   ![image](/images/data-deletion2.png)
 </Frame>
 
-1. Navigate to the **Lexicon \> Data Governance \> Data Deletion**
+1. Navigate to the **Lexicon \> Data Governance \> Data Drop and Deletion**
 2. Locate the Deletion request you wish to undo in the table
 3. Click ‘Undo’ button in the Deletion Data column
 
@@ -153,11 +153,16 @@ Billing behavior for successfully deleted events depends on your plan:
 - Legacy event timestamp billing — Deleted events are excluded from the current month's usage calculation.
 - Ingestion timestamp billing — Deleted events are still counted toward your usage for the month.
 
-**_Do you support property deletion?_**
+**_Can I delete event properties only?_**
 
-Not as of now. If you have events with properties you want to delete, you should do an Extract, Transform, Load approach. The goal would be to run a raw export on the event and then delete the bad imported data. Once this data has been transformed, re-import the data into the project. Then, call this event something slightly different and then hide the original one
+Yes, but not by yourself.
 
-Please refer to 'Reminders with ETL Approach' section as you proceed, and submit feedback (accessible in-app with our help menu) if this is a blocker for you and your team
+By yourself, you can either:
+
+- Delete the event entirely
+- Run an [Extract, Transform, and Load operation](/docs/data-governance/data-clean-up#reminders-with-etl-approach) to export the event, delete sensitive properties, and then re-import data into your project. Then, call this event something slightly different and then hide the original one
+
+If needed, you can [open a support ticket](https://mixpanel.com/get-support) to get help deleting a specific event property.
 
 ## 3. Drop Filters
 
