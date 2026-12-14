@@ -52,13 +52,32 @@ Continue to [Test and enable in ChatGPT](#test-and-enable-in-chatgpt).
 
 ## Set up with Okta as the issuer
 
-With Okta as the issuer, ChatGPT asks Okta for a signed statement about the member, using Okta's Cross App Access (XAA). Okta issues it only if ChatGPT is registered as an AI agent with a connection to your Mixpanel app.
+With Okta as the issuer, ChatGPT asks Okta for a signed statement about the member, using Okta's Cross App Access (XAA). Okta issues it only if ChatGPT is registered as an AI agent with a connection to your Mixpanel MCP app.
 
 Several Okta settings below use values from Mixpanel. A Mixpanel organization admin can find them under **Organization Settings** → **Access Security** → **AI Agent Access**, in **Values for your identity provider**.
 
 ### Settings
 
-Okta, Mixpanel app, **Machine Assignments** → **Callers** → **Cross App Access (XAA)**:
+You will have to create a separate Mixpanel MCP app in Okta for this integration. We have two different set up options: OIDC and SAML 2.0. If you've already set up an app in Okta for Mixpanel MCP, such as for Claude, you can skip the app creation steps and use the existing app.
+
+Okta app integration, OIDC:
+
+| Setting | Value |
+| - | - |
+| **Token Exchange** | Enabled |
+| All other settings | Default |
+
+Okta app integration, SAML 2.0:
+
+| Setting | Value |
+| - | - |
+| **Single sign-on URL** | `https://mixpanel.com/` |
+| **Audience URI (SP Entity ID)** | `https://auth.mixpanel.com` |
+| **Name ID format** | **EmailAddress** |
+| **Application username** | **Email** |
+| **Do not display application icon to users** (**General** tab) | On |
+
+Okta, Mixpanel MCP app, **Machine Assignments** → **Callers** → **Cross App Access (XAA)**:
 
 | Setting | Value |
 | - | - |
@@ -71,7 +90,7 @@ Okta, **Directory** → **AI Agents** → ChatGPT:
 | Setting | Value |
 | - | - |
 | **Client registration** | **Client ID Metadata Document (CIMD)**, with the URL `https://chatgpt.com/oauth/ema/client.json` |
-| **Resource connection**, application | Your Mixpanel app |
+| **Resource connection**, application | Your Mixpanel MCP app |
 | **Resource connection**, client ID | **ChatGPT Client ID** from Mixpanel |
 | **Resource connection**, resource identifier | **Resource** from Mixpanel |
 | **Resource connection**, scopes | **Allow any scope** |
@@ -83,17 +102,19 @@ Mixpanel, **AI Agent Access** tab:
 | **Issuer URL** | Your Okta org URL with no path, such as `https://acme.okta.com`, or your custom Okta domain if you use one |
 | **JWKS URL** | Leave blank |
 
-> **Warning:** In Okta, the Mixpanel app's **Issuer URL** must match Mixpanel's **Authorization server (audience)** value exactly, with no trailing slash. Any other value makes the test fail at **Request an identity assertion**.
+> **Warning:** In Okta, the Mixpanel MCP app's **Issuer URL** must match Mixpanel's **Authorization server (audience)** value exactly, with no trailing slash. Any other value makes the test fail at **Request an identity assertion**.
 
 > **Warning:** In Mixpanel, don't use the Okta admin console address (`acme-admin.okta.com`) or an authorization server URL (`.../oauth2/default`) as the **Issuer URL**.
 
 ### Connect Okta, ChatGPT, and Mixpanel
 
-1. **Set up the Mixpanel app (Okta admin)**
+1. **Create the Mixpanel MCP app (Okta admin)**
 
-   If you don't have a Mixpanel app in Okta yet, create a custom SAML 2.0 app integration. See [Set up the Mixpanel app in Okta](/docs/mcp/claude-enterprise-managed-auth#set-up-with-okta-as-the-issuer) for its settings. You can reuse the app you created for Claude.
+   Mixpanel isn't in Okta's app catalog with Cross App Access (XAA), Okta's feature that lets one app reach another app on a user's behalf without a separate sign-in or consent screen. Instead, create a custom app integration using either OIDC or SAML 2.0. See [Okta's guide to creating an app integration](https://developer.okta.com/docs/guides/create-an-app-integration/openidconnect/main/). Use the values in the Okta tables above. Or view the instructions for SAML 2.0 to set up the [Mixpanel app in Okta](https://docs.mixpanel.com/docs/access-security/single-sign-on/okta#configure-saml).
 
-   On the app's **Machine Assignments** tab, open **Callers**, edit **Cross App Access (XAA)**, and use the values in the first Okta table above.
+   On the **Assignments** tab, assign the users who should have access. For SAML 2.0, the app isn't used to sign in, which is why the settings hide its icon.
+
+   On the app's **Machine Assignments** tab, open **Callers**, edit **Cross App Access (XAA)**, and use the values in the **Cross App Access (XAA)** table above.
 
 2. **Register ChatGPT as an AI agent (Okta admin)**
 
@@ -101,7 +122,7 @@ Mixpanel, **AI Agent Access** tab:
 
 3. **Connect ChatGPT to Mixpanel (Okta admin)**
 
-   On the ChatGPT agent, add a resource connection to your Mixpanel app, using the values in the second Okta table above. Click **Save**.
+   On the ChatGPT agent, add a resource connection to your Mixpanel MCP app, using the **Resource connection** values in the **AI Agents** table above. Click **Save**.
 
 4. **Choose Okta in ChatGPT (ChatGPT admin)**
 
@@ -155,7 +176,7 @@ The test stops at the first check that fails. Open a failed check in **Test conn
 | Check | Error | Usual cause | What to do |
 | - | - | - | - |
 | **Discover authorization server** | Any | Mixpanel's sign-in details are unavailable. | Contact Mixpanel support. |
-| **Request an identity assertion** | `invalid_target` | Okta has no matching connection for Mixpanel. The Mixpanel app's XAA **Issuer URL** doesn't exactly match Mixpanel's **Authorization server (audience)** value, the ChatGPT agent has no saved resource connection to the Mixpanel app, or the resource identifier doesn't match Mixpanel's **Resource** value. | Fix the values in Okta and run the test again. |
+| **Request an identity assertion** | `invalid_target` | Okta has no matching connection for Mixpanel. The Mixpanel MCP app's XAA **Issuer URL** doesn't exactly match Mixpanel's **Authorization server (audience)** value, the ChatGPT agent has no saved resource connection to the Mixpanel MCP app, or the resource identifier doesn't match Mixpanel's **Resource** value. | Fix the values in Okta and run the test again. |
 | **Request an identity assertion** | Other | ChatGPT isn't registered as an AI agent in Okta, or the member isn't assigned to it. | Check the ChatGPT agent in Okta. |
 | **Get an app access token** | `invalid_grant` | The issuer URL isn't saved in Mixpanel or is disabled, the member's email domain isn't verified on the Mixpanel organization, no Mixpanel user has the member's email, or that user isn't a member of the organization. | Check each value in Mixpanel and run the test again. |
 | **Connect to the MCP server** | Any | Mixpanel issued a token, but the Mixpanel MCP Server refused it. | Contact Mixpanel support with the time of the test. |
@@ -191,7 +212,7 @@ Only what that member can already access. ChatGPT acts as the member, and Mixpan
 
 #### Can I use the same Okta setup for Claude and ChatGPT?
 
-Yes. Both use the same Mixpanel app in Okta and the same issuer on Mixpanel's **AI Agent Access** tab. Each agent has its own client ID and its own connection in Okta. For Claude, see [Set up enterprise-managed connections for Claude](/docs/mcp/claude-enterprise-managed-auth).
+Yes. Both use the same Mixpanel MCP app in Okta and the same issuer on Mixpanel's **AI Agent Access** tab. Each agent has its own client ID and its own connection in Okta. For Claude, see [Set up enterprise-managed connections for Claude](/docs/mcp/claude-enterprise-managed-auth).
 
 #### Does this replace Mixpanel SSO?
 
