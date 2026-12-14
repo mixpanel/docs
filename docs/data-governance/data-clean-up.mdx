@@ -187,8 +187,7 @@ A Drop Filter targets a specific event, narrowed by one or more property values.
 
 You can combine multiple criteria within a single filter to target precisely the events you want to drop.
 
-Only events matching the event name _and_ the specified property values will be dropped. Filtering by event name alone is not supported with drop filters. To drop a full event by event name with no property filters, go to Lexicon and add a Dropped tag to the event.
-
+Only events matching the event name _and_ the specified property values will be dropped. Fore more details, refer to [Dropping a full event](/docs/data-governance/data-clean-up#dropping-a-full-event).
 <Note>
   Drop filters are evaluated before Mixpanel enriches incoming events with properties it computes server-side, such as [geolocation properties](/docs/tracking-best-practices/geolocation) derived from the IP address (`mp_country_code`, `$city`, `$region`). A drop filter can't match these IP-derived values, so those events are still ingested. Filter on properties your implementation sends with the event instead, including geolocation properties you [set manually](/docs/tracking-best-practices/geolocation#define-geolocation-properties).
 </Note>
@@ -233,7 +232,13 @@ To stop dropping events, locate the filter in **Lexicon \> Data Governance \> Da
 
 ### Dropping a full event
 
-To drop an entire event, locate the event in Lexicon under the **Events** tab. Select the event and under **_Status_** toggle on **_Blocked_**. Fully dropped events have a status of **_Blocked_** on lexicon while events dropped with drop filters have a status of **_Filtered_**
+To drop an entire event:
+
+1. Navigate to **Lexicon \> Events**
+2. Select the event.
+3. Under **_Status_**, toggle on **_Blocked_**. 
+
+Fully dropped events have a status of **_Blocked_** within Lexicon, while events dropped with [drop filters](/docs/data-governance/data-clean-up#3-drop-filters) have a status of **_Filtered_**.
 
 <Note>
   Mixpanel-defined events (those prefixed with `$`, such as `$experiment_started`) can't be dropped, with the sole exception of `$opt_in`. This applies to both drop filters and fully dropping an event in Lexicon (the Block status).
