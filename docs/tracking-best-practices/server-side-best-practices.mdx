@@ -62,7 +62,7 @@ from urllib.parse import urlparse
 
 from mixpanel import Mixpanel
 
-mp = mixpanel.init("YOUR_TOKEN")
+mp = Mixpanel("YOUR_TOKEN")
 
 def track_to_mp(request, event_name, properties):
 
