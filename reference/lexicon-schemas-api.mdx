@@ -32,6 +32,16 @@ Sync your internal data dictionary or tracking plan with Mixpanel using Schemas.
   As mentioned above, the Lexicon Schemas API is unlikely to return all of the data you see in Lexicon. If you want all of the data, you can do a CSV export from the Lexicon UI. The resulting CSV will contain events and properties that have associated schemas and events and properties that were sent in the last 30 days even if they do not have associated schemas.
 </Note>
 
+## Base URL
+
+Each request should be sent to the regional host for your project's data residency — [EU](/docs/privacy/eu-residency) or [India](/docs/privacy/in-residency).
+
+| Residency | Base URL |
+| --- | --- |
+| US (default) | `https://mixpanel.com/api/app/projects` |
+| EU | `https://eu.mixpanel.com/api/app/projects` |
+| India | `https://in.mixpanel.com/api/app/projects` |
+
 ## Example
 
 The following is an example of how an event can be described by a schema:

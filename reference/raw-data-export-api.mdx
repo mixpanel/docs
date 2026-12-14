@@ -5,6 +5,16 @@ description: "The Mixpanel Export Data APIs allow you to export your raw data ei
 
 The Mixpanel Export Data APIs allow you to export your raw data either manually or through a pipeline.
 
+## Base URL
+
+Each request should be sent to the regional host for your project's data residency — [EU](/docs/privacy/eu-residency) or [India](/docs/privacy/in-residency).
+
+| Residency | Base URL |
+| --- | --- |
+| US (default) | `https://data.mixpanel.com/api/2.0/export` |
+| EU | `https://data-eu.mixpanel.com/api/2.0/export` |
+| India | `https://data-in.mixpanel.com/api/2.0/export` |
+
 Please note that deduplication is not applied to raw data exports. If you export events via the API, you may see duplicates. It is recommended to apply deduplication logic (event name, distinct\_id, timestamp, \$insert\_id) to all exported data.
 
 Example usage:

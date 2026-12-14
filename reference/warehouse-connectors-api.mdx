@@ -5,4 +5,14 @@ description: "Connect a data warehouse to import events, users, groups, and look
 
 Warehouse Connectors allow you to connect a warehouse of your choice to import events, users, groups, and lookup tables.
 
+## Base URL
+
+Each request should be sent to the regional host for your project's data residency — [EU](/docs/privacy/eu-residency) or [India](/docs/privacy/in-residency).
+
+| Residency | Base URL |
+| --- | --- |
+| US (default) | `https://mixpanel.com/api/app/projects` |
+| EU | `https://eu.mixpanel.com/api/app/projects` |
+| India | `https://in.mixpanel.com/api/app/projects` |
+
 Use Warehouse Connectors API to run a specific import manually.

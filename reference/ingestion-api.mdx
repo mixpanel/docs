@@ -9,6 +9,16 @@ If you're implementing client-side, we recommend using one of our SDKs. If you'r
 
 See our [Client-Side vs Server-Side Tracking](/docs/tracking-methods/choosing-the-right-method) guide for tradeoffs between the different integration approaches.
 
+## Base URL
+
+Each request should be sent to the regional host for your project's data residency — [EU](/docs/privacy/eu-residency) or [India](/docs/privacy/in-residency).
+
+| Residency | Base URL |
+| --- | --- |
+| US (default) | `https://api.mixpanel.com` |
+| EU | `https://api-eu.mixpanel.com` |
+| India | `https://api-in.mixpanel.com` |
+
 ## Ingestion HTTP APIs
 
 - [Events](/reference/import-events)
