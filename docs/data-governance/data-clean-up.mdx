@@ -160,7 +160,10 @@ Yes, but not by yourself.
 By yourself, you can either:
 
 - Delete the event entirely
-- Run an [Extract, Transform, and Load operation](/docs/data-governance/data-clean-up#reminders-with-etl-approach) to export the event, delete sensitive properties, and then re-import data into your project. Then, call this event something slightly different and then hide the original one
+- Transform the event using an [Extract, Transform, and Load operation](/docs/data-governance/data-clean-up#reminders-with-etl-approach):
+  1. Export the event data.
+  2. [Delete](/docs/data-governance/data-clean-up#2-deleting-problematic-data) the original event data.
+  3. In the exported data, delete sensitive properties and then re-import data into your project. Then, call this event something slightly different and then hide the original one.
 
 If needed, you can [open a support ticket](https://mixpanel.com/get-support) to get help deleting a specific event property.
 
