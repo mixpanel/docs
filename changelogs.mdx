@@ -10,6 +10,19 @@ Get all the latest updates in your inbox.
 
 <SubscribeButtonWithModal />
 
+<Update label="2026-12-14">
+  ## MCP Connections: Write Access is now Generally Available
+
+  Write access for [MCP Connections](/docs/mcp-connections) is now available to all customers. Mixpanel Agent can make changes in GitHub, Jira, Linear, and Notion, not only read from them. For example, it can create a Jira ticket for a drop it found in a funnel or comment on a GitHub pull request. With this update:
+
+  - **Reads run on their own:** Calls that only read from a connected tool run without asking.
+  - **You confirm every change:** Calls that would change something pause and show what the Agent is about to do. They run only if you confirm. If you cancel, nothing changes.
+  - **Unclear calls need confirmation too:** If Mixpanel can't assess a call, for example because the check timed out, it asks you to confirm before running it.
+  - **The Agent acts as you:** It can only do what your account on the connected tool allows, and changes appear under your name there.
+
+  [Learn more →](/docs/mcp-connections)
+</Update>
+
 <Update label="2026-12-10">
   ## Agent Intelligence: Send LiteLLM traces to Mixpanel (Beta)
 
