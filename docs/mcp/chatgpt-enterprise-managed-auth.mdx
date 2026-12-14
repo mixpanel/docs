@@ -110,7 +110,7 @@ Mixpanel, **AI Agent Access** tab:
 
 1. **Create the Mixpanel MCP app (Okta admin)**
 
-   Mixpanel isn't in Okta's app catalog with Cross App Access (XAA), Okta's feature that lets one app reach another app on a user's behalf without a separate sign-in or consent screen. Instead, create a custom app integration using either OIDC or SAML 2.0. See [Okta's guide to creating an app integration](https://developer.okta.com/docs/guides/create-an-app-integration/openidconnect/main/). Use the values in the Okta tables above. Or view the instructions for SAML 2.0 to set up the [Mixpanel app in Okta](https://docs.mixpanel.com/docs/access-security/single-sign-on/okta#configure-saml).
+   Mixpanel isn't in Okta's app catalog with Cross App Access (XAA), Okta's feature that lets one app reach another app on a user's behalf without a separate sign-in or consent screen. Instead, create a custom app integration using either OIDC or SAML 2.0. See [Okta's guide to creating an app integration](https://developer.okta.com/docs/guides/create-an-app-integration/openidconnect/main/). Use the values in the Okta tables above. For SAML 2.0, use the values in the SAML 2.0 table above.
 
    On the **Assignments** tab, assign the users who should have access. For SAML 2.0, the app isn't used to sign in, which is why the settings hide its icon.
 
@@ -161,11 +161,13 @@ Both paths finish here. A ChatGPT admin does these steps.
    | **Installed for workspace** | The plugin is installed for role members. Only an admin can uninstall it. |
    | **Disabled** | Role members can't use the plugin. |
 
+   To connect Mixpanel for members with no action on their part, choose **Installed for workspace**. With **Available to install**, each member installs the plugin once. It then connects through managed authorization, with no sign-in or consent screen.
+
 ## Verify the connection
 
 Before you announce the change, ask two or three members to open ChatGPT and run a request that uses Mixpanel.
 
-You should see Mixpanel already connected in ChatGPT, with no sign-in or consent screen.
+With **Installed for workspace**, members should see Mixpanel already connected in ChatGPT, with no sign-in or consent screen. With **Available to install**, they install the plugin first, and it connects without a sign-in or consent screen.
 
 To confirm on the Mixpanel side, check the [audit log](/docs/access-security/audit-log) for an `mcp_client.authorized` entry. Each connection is recorded in the audit log of every Mixpanel organization the member belongs to. Because connections last up to an hour, you'll see a new entry roughly every hour while a member is actively using Mixpanel in ChatGPT.
 
@@ -204,7 +206,7 @@ To stop trusting the issuer entirely, also turn it off on Mixpanel's **AI Agent 
 
 #### Do members need to do anything?
 
-No. After an admin finishes setup, Mixpanel shows up as already connected in ChatGPT, with no sign-in or approval screen.
+Not if the plugin's policy for their role is **Installed for workspace**. Mixpanel then shows up as already connected in ChatGPT, with no sign-in or approval screen. With **Available to install**, each member installs the plugin once, and it connects without a sign-in or approval screen.
 
 #### What can ChatGPT access in Mixpanel on a member's behalf?
 
