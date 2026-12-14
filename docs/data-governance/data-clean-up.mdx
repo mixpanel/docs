@@ -187,7 +187,7 @@ A Drop Filter targets a specific event, narrowed by one or more property values.
 
 You can combine multiple criteria within a single filter to target precisely the events you want to drop.
 
-Only events matching the event name _and_ the specified property values will be dropped. Fore more details, refer to [Dropping a full event](/docs/data-governance/data-clean-up#dropping-a-full-event).
+Only events matching the event name _and_ the specified property values will be dropped. For more details, refer to [Dropping a full event](/docs/data-governance/data-clean-up#dropping-a-full-event).
 <Note>
   Drop filters are evaluated before Mixpanel enriches incoming events with properties it computes server-side, such as [geolocation properties](/docs/tracking-best-practices/geolocation) derived from the IP address (`mp_country_code`, `$city`, `$region`). A drop filter can't match these IP-derived values, so those events are still ingested. Filter on properties your implementation sends with the event instead, including geolocation properties you [set manually](/docs/tracking-best-practices/geolocation#define-geolocation-properties).
 </Note>
