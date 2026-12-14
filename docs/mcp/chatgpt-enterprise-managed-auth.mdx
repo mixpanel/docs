@@ -6,12 +6,6 @@ description: "Connect ChatGPT to the Mixpanel MCP Server for everyone in your or
 
 Enterprise-managed connections let admins connect ChatGPT to the [Mixpanel MCP Server](/docs/mcp) for every member at once. Members don't sign in or approve anything. A ChatGPT workspace admin and a Mixpanel organization admin set it up once, and an Okta admin joins if you use Okta as the issuer. Mixpanel still checks each person's project and data access on every request. For how this works and which AI agents are supported, see [Enterprise-managed connections](/docs/mcp/enterprise-managed-auth).
 
-Without managed authorization, each member connects the Mixpanel plugin in ChatGPT and approves access themselves. With managed authorization, there is no approval step. When a member uses Mixpanel in ChatGPT, the issuer (OpenAI or Okta) vouches for the member's identity and sends Mixpanel their email address. Mixpanel matches that email to a user in your organization and authorizes ChatGPT to act as that user.
-
-Each connection lasts up to one hour. After that, ChatGPT gets a new authorization from the issuer. If the member has lost access by then, the new connection fails.
-
-If a member belongs to more than one Mixpanel organization, the connection works the same way a normal Mixpanel sign-in does: the member can reach any project they already have access to, including projects in other organizations.
-
 ## Before you begin
 
 * Admin access for each role in your chosen path. One person can hold more than one role. See [Choose your setup](#choose-your-setup).
