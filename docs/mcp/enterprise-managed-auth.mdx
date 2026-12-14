@@ -1,0 +1,49 @@
+---
+title: "Enterprise-managed connections for Mixpanel MCP"
+sidebarTitle: "Enterprise Managed Authentication"
+description: "Connect AI agents such as Claude and ChatGPT to the Mixpanel MCP Server for everyone in your organization at once."
+---
+
+Enterprise-managed connections let admins connect an AI agent to the [Mixpanel MCP Server](/docs/mcp) for every member at once. Members don't sign in to Mixpanel or approve the connection. Mixpanel still checks each person's project and data access on every request.
+
+## How it works
+
+Without managed authorization, each member signs in to Mixpanel from the AI agent and approves access. With managed authorization, an issuer that your organization trusts vouches for the member instead:
+
+1. When a member uses Mixpanel in the AI agent, the issuer sends Mixpanel a signed statement with the member's email address.
+2. Mixpanel checks that it trusts the issuer, that the email domain is verified on your organization, and that a member of your organization has that email.
+3. Mixpanel authorizes the AI agent to act as that member, with the permissions they already have.
+
+Each connection lasts up to one hour. After that, the AI agent gets a new authorization from the issuer. If the member has lost access by then, the new connection fails.
+
+## Supported AI agents
+
+| AI agent | Issuer options | Setup guide |
+| - | - | - |
+| Claude | Claude or Okta | [Set up enterprise-managed connections for Claude](/docs/mcp/claude-enterprise-managed-auth) |
+| ChatGPT | OpenAI or Okta | [Set up enterprise-managed connections for ChatGPT](/docs/mcp/chatgpt-enterprise-managed-auth) |
+
+With the AI agent's own company as the issuer, setup is quicker, but the issuer confirms only that the person is a current member of your workspace or organization with that email address. It doesn't apply your identity provider's sign-in and MFA rules, or Mixpanel's own sign-in rules, including [Mixpanel SSO](/docs/access-security/single-sign-on). Use Okta as the issuer if you need those rules applied.
+
+## What you need in Mixpanel
+
+* MCP enabled for your Mixpanel organization. See [Permissions and access](/docs/mcp#permissions--access).
+* A [claimed email domain](/docs/access-security/single-sign-on#claim-a-domain) on your Mixpanel organization, for the domain your members use in the AI agent.
+* Matching emails. Each member's email in the AI agent must match their Mixpanel email. Mixpanel compares the full address and ignores only letter case, so aliases and plus-addresses don't match.
+* A Mixpanel organization admin to add the issuer under **Organization Settings** → **Access Security** → **AI Agent Access**. If you use Okta, the same tab lists the values your Okta admin needs, under **Values for your identity provider**.
+
+Each setup guide lists the requirements for that AI agent, such as its plan and supported regions.
+
+## Use Okta with more than one AI agent
+
+One Mixpanel MCP app in Okta and one Okta issuer on the **AI Agent Access** tab serve every AI agent. Each AI agent has its own client ID and its own connection in Okta, so you add a connection for each AI agent you enable.
+
+## Verify and audit connections
+
+Each connection is recorded as an `mcp_client.authorized` entry in the [audit log](/docs/access-security/audit-log) of every Mixpanel organization the member belongs to. Because connections last up to an hour, you'll see a new entry roughly every hour while a member is actively using Mixpanel in an AI agent.
+
+## Remove access
+
+To stop a member's access right away, remove them from your Mixpanel organization. A connection that's already active can keep working for up to an hour, so removing them only from the issuer isn't enough.
+
+To stop trusting an issuer, turn it off on the **AI Agent Access** tab. New connections from that issuer stop, and active ones expire within an hour. Each setup guide explains how to turn off managed authorization in the AI agent itself.
