@@ -11,9 +11,9 @@ Each request should be sent to the regional host for your project's data residen
 
 | Residency | Base URL |
 | --- | --- |
-| US (default) | `https://data.mixpanel.com/api/2.0/export` |
-| EU | `https://data-eu.mixpanel.com/api/2.0/export` |
-| India | `https://data-in.mixpanel.com/api/2.0/export` |
+| US (default) | `https://data.mixpanel.com/api/2.0` |
+| EU | `https://data-eu.mixpanel.com/api/2.0` |
+| India | `https://data-in.mixpanel.com/api/2.0` |
 
 Please note that deduplication is not applied to raw data exports. If you export events via the API, you may see duplicates. It is recommended to apply deduplication logic (event name, distinct\_id, timestamp, \$insert\_id) to all exported data.
 
