@@ -1,0 +1,72 @@
+{
+  "x-release-date": "2026-12-14T00:00:00Z",
+  "description": "A project's MCP access setting was changed.",
+  "properties": {
+    "entity_id": {
+      "type": "string"
+    },
+    "entity_name": {
+      "default": "UNSET",
+      "type": "string"
+    },
+    "entity_type": {
+      "const": "project",
+      "default": "project",
+      "type": "string"
+    },
+    "payload": {
+      "properties": {
+        "previous": {
+          "description": "A project's setting for access through the Mixpanel MCP server.",
+          "properties": {
+            "mcp_enabled": {
+              "description": "Whether the project can be used through the Mixpanel MCP server. When the organization's MCP setting is off, MCP stays off for every project.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "mcp_enabled"
+          ],
+          "type": "object"
+        },
+        "current": {
+          "description": "A project's setting for access through the Mixpanel MCP server.",
+          "properties": {
+            "mcp_enabled": {
+              "description": "Whether the project can be used through the Mixpanel MCP server. When the organization's MCP setting is off, MCP stays off for every project.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "mcp_enabled"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "previous",
+        "current"
+      ],
+      "type": "object"
+    },
+    "action": {
+      "const": "mcp_settings_updated",
+      "default": "mcp_settings_updated",
+      "type": "string"
+    },
+    "type": {
+      "const": "project.mcp_settings_updated",
+      "default": "project.mcp_settings_updated",
+      "type": "string"
+    }
+  },
+  "required": [
+    "entity_id",
+    "entity_name",
+    "entity_type",
+    "payload",
+    "action",
+    "type"
+  ],
+  "type": "object"
+}
