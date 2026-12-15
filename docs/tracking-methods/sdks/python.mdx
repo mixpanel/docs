@@ -449,10 +449,8 @@ A few commonly used group methods are highlighted below:
 ## Hierarchical Groups
 
 <Note>
-  [Hierarchical Groups](/docs/data-structure/group-analytics/hierarchical-groups) only applies to projects that have it enabled. On any other project, leave the `hierarchical_groups` option off and use [Group Analytics](#group-analytics) as described above.
+  This section only applies to projects that have [Hierarchical Groups](/docs/data-structure/group-analytics/hierarchical-groups) enabled. It requires Python SDK `5.6.0` or later.
 </Note>
-
-Hierarchical Groups requires version `5.6.0` or later of the Python SDK.
 
 ### Enabling Hierarchical Groups
 
@@ -510,7 +508,17 @@ mp.people_union(user, {'Features Used': ['reports']})
 
 ### Setting Company Profile Properties
 
-A company profile is a group profile whose group key is `$company_id` and whose group ID is the company's ID. The SDK does not add the company for you: every group profile call must also state the company as `meta={'$company_id': company_id}`. For a company profile, this is the same value as the group ID. A call without it raises `CompanyRequiredError`, and a company group ID that differs from it raises `ValueError`.
+A company profile is a group profile with the group key `$company_id` and the company's ID as the group ID.
+
+The SDK does not add the company to group profile calls. Pass it yourself on every call, as `meta={'$company_id': ...}`. For a company profile, the company ID therefore appears twice: once as the group ID and once in `meta`.
+
+| Profile | Group key | Group ID | `$company_id` in `meta` |
+|---|---|---|---|
+| Company | `$company_id` | The company's ID | The same company ID |
+| Custom group | Your key, such as `team_id` | The group's ID | The ID of the company the group belongs to |
+
+- If `$company_id` is missing from `meta`, the call raises `CompanyRequiredError`.
+- If the group key is `$company_id` and the group ID differs from the `meta` value, the call raises `ValueError`.
 
 **Example Usage**
 
@@ -518,17 +526,22 @@ A company profile is a group profile whose group key is `$company_id` and whose 
 mp = Mixpanel('YOUR_PROJECT_TOKEN', hierarchical_groups=True)
 
 # set profile properties for the "acme" company
-mp.group_set('$company_id', 'acme', {
-    '$name': 'Acme Inc.',
-    'Plan': 'Enterprise'
-}, meta={'$company_id': 'acme'})
+mp.group_set(
+    '$company_id',  # group key
+    'acme',         # group ID: the company's ID
+    {               # properties
+        '$name': 'Acme Inc.',
+        'Plan': 'Enterprise'
+    },
+    meta={'$company_id': 'acme'}  # required: must match the group ID
+)
 ```
 
 `group_set()`, `group_set_once()`, `group_union()`, `group_unset()`, `group_remove()`, and `group_delete()` all take `meta` as their last argument.
 
 ### Custom Groups
 
-A custom group, such as a team, belongs to a company. Its profile uses your own group key and group ID, and the call must state the company the group belongs to as `meta={'$company_id': company_id}`, the same way as a company profile.
+A custom group, such as a team, belongs to a company. Use your own group key and group ID, and pass the owning company as `meta={'$company_id': ...}`. Here the two values differ: the group ID identifies the team, and `$company_id` identifies its company. A call without `$company_id` raises `CompanyRequiredError`.
 
 **Example Usage**
 
@@ -536,9 +549,14 @@ A custom group, such as a team, belongs to a company. Its profile uses your own 
 mp = Mixpanel('YOUR_PROJECT_TOKEN', hierarchical_groups=True)
 
 # set profile properties for the "design" team in the "acme" company
-mp.group_set('team_id', 'design', {
-    'Team Size': 12
-}, meta={'$company_id': 'acme'})
+mp.group_set(
+    'team_id',  # group key
+    'design',   # group ID: the team's ID
+    {           # properties
+        'Team Size': 12
+    },
+    meta={'$company_id': 'acme'}  # the company the team belongs to
+)
 ```
 
 ## Privacy-Friendly Tracking

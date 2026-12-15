@@ -202,7 +202,7 @@ mixpanel.close();
 
 On a project with [Hierarchical Groups](/docs/tracking-methods/sdks/java#hierarchical-groups) enabled, call `hierarchicalGroups(true)` on the `LocalFlagsConfig` or `RemoteFlagsConfig` builder. This setting is separate from the `MessageBuilder` setting, so set both. This requires SDK version `1.13.0` or later.
 
-The user context identifies the user with the `$user_id` and `$company_id` keys in place of `distinct_id`. Both values must be non-empty strings. `FlagContext.builder()` builds this context for you from a `MixpanelIdentity`. Use `group()` and `customProperty()` to add groups and custom properties.
+The user context identifies the user with the `$user_id` and `$company_id` keys in place of `distinct_id`. Both values must be non-empty strings. `FlagContext.builder()` builds this context for you from a `MixpanelIdentity`. Use `group()` and `customProperty()` to add groups and custom properties. Add a group for flags whose Variant Assignment Key is a custom group key, such as `team_id`.
 
 ```java
 import com.mixpanel.mixpanelapi.MixpanelAPI;

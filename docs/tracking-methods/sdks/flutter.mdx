@@ -543,7 +543,7 @@ A few commonly used group methods are highlighted below:
 ## Hierarchical Groups
 
 <Note>
-  Only use the methods in this section if your project has [Hierarchical Groups](/docs/data-structure/group-analytics/hierarchical-groups) enabled. The setting is per project, and the SDK must be initialized to match it.
+  This section only applies to projects that have [Hierarchical Groups](/docs/data-structure/group-analytics/hierarchical-groups) enabled.
 </Note>
 
 ### Enabling Hierarchical Groups
@@ -562,11 +562,13 @@ final mixpanel = await Mixpanel.init(
 );
 ```
 
-### Identifying a User and Company
+### Identifying a User and Their Company
 
 Call `.identifyWithIdentity()` with a `MixpanelIdentity` that names both the user and their company. Both IDs are required. `MixpanelIdentity` is exported by `package:mixpanel_flutter/mixpanel_flutter.dart`.
 
 After this call, every event carries `$user_id`, `$company_id`, and `$device_id`. The user and company persist across app restarts.
+
+Call `.getIdentity()` to read the current user ID, company ID, and device ID.
 
 **Example Usage**
 
@@ -592,14 +594,11 @@ mixpanel.track('log out');
 await mixpanel.reset();
 ```
 
-### Storing User Profiles
+### User Profiles in a Company
 
-Use the same `.getPeople()` methods to update the profile of the identified user within their company. Updates made before a user and company are identified are held and sent once `.identifyWithIdentity()` is called.
+Use the `.getPeople()` methods from [Storing User Profiles](#storing-user-profiles) to update the identified user's profile. The profile belongs to the user within their company. Updates made before a user and company are identified are held and sent once `.identifyWithIdentity()` is called.
 
-| Method | Supported |
-| --- | --- |
-| `set()`, `setOnce()`, `unset()`, `union()`, `remove()`, `deleteUser()` | Yes |
-| `increment()`, `append()`, `trackCharge()`, `clearCharges()` | No, the update is dropped |
+The supported methods are `set()`, `setOnce()`, `unset()`, `union()`, `remove()`, and `deleteUser()`.
 
 **Example Usage**
 
@@ -614,7 +613,7 @@ mixpanel.getPeople().union('roles', ['admin']);
 
 ### Company Profile and Custom Groups
 
-Call `.getCompany()` to get the identified user's company as a [`MixpanelGroup`](https://mixpanel.github.io/mixpanel-flutter/mixpanel_flutter/MixpanelGroup-class.html), then set properties on it. It returns a `Future` that completes with `null` if no company is identified. The returned group keeps the company that was identified when you called it.
+Call `.getCompany()` to get the identified user's company as a [`MixpanelGroup`](https://mixpanel.github.io/mixpanel-flutter/mixpanel_flutter/MixpanelGroup-class.html), then set properties on it. It returns a `Future` that completes with `null` if no company is identified. The returned group always refers to the company that was identified at the time you called `.getCompany()`.
 
 To place the user in a custom group under the company, call `.setGroup()` with the group key and a single group ID. Set properties on the custom group with `.getGroup()`. Call `.removeGroup()` to take the user out of the group.
 

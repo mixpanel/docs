@@ -78,9 +78,9 @@ To capture Session Replays in your app, add the [Session Replay SDK](/docs/track
 
 ### Initialize
 
-The examples below use the Mixpanel Swift SDK to supply the project token and the current user. The Mixpanel Swift SDK is optional; if you don't use it, provide your project token and distinct ID directly.
+The examples below use the Mixpanel Swift SDK to supply the project token and the current user. The Mixpanel Swift SDK is optional; if you don't use it, provide your project token and distinct ID directly. See [Prerequisite](/docs/tracking-methods/sdks/swift/swift-replay#prerequisite) for version requirements.
 
-You can pass either the Mixpanel Swift SDK's `identity` or a distinct ID. We recommend `identity` if you are on Mixpanel Swift SDK v7.2.0+ and Session Replay SDK v2.1.0+, as some projects require it (for example, projects with [Hierarchical Groups](/docs/tracking-methods/sdks/swift#hierarchical-groups) enabled). See [Prerequisite](/docs/tracking-methods/sdks/swift/swift-replay#prerequisite) for version requirements.
+You can pass either the Mixpanel Swift SDK's `identity` or a distinct ID. We recommend `identity` if you are on Mixpanel Swift SDK v7.2.0+ and Session Replay SDK v2.1.0+, as some projects require it (for example, projects with [Hierarchical Groups](/docs/tracking-methods/sdks/swift#hierarchical-groups) enabled).
 
 Add the following code to your **SwiftUI** or **UIKit** app.
 
@@ -315,27 +315,26 @@ config.enableSessionReplayOniOS26AndLater = true
 
 #### Identity Management
 
-Pass the current user to the initializer and update it at runtime whenever the user changes. You can pass either the Mixpanel Swift SDK's `identity` or a distinct ID. We recommend `identity` if you are on Mixpanel Swift SDK v7.2.0+ and Session Replay SDK v2.1.0+, as some projects require it (for example, projects with [Hierarchical Groups](/docs/tracking-methods/sdks/swift#hierarchical-groups) enabled).
+Update the current user whenever it changes, using the same option (`identity` or a distinct ID) that you passed in [Initialize](#initialize).
 
-**Identity**
+**With `identity`**
 
 ```swift Swift
 let mixpanel = Mixpanel.mainInstance()
-MPSessionReplay.initialize(token: mixpanel.apiToken, identity: mixpanel.identity)
 
-// when the user logs in or out, pass the new identity once the Mixpanel SDK has it
+// on logout: reset the main SDK, then pass the new identity to Session Replay
 mixpanel.reset {
+    // identity is updated asynchronously, so read it in the completion handler
     MPSessionReplay.getInstance()?.identify(identity: mixpanel.identity)
 }
 ```
 
-**Distinct ID**
+**With a distinct ID**
 
 ```swift Swift
 let mixpanel = Mixpanel.mainInstance()
-MPSessionReplay.initialize(token: mixpanel.apiToken, distinctId: mixpanel.distinctId)
 
-// when the user logs in or out, pass the new distinct ID
+// on logout: reset the main SDK, then pass the new distinct ID to Session Replay
 mixpanel.reset()
 MPSessionReplay.getInstance()?.identify(distinctId: mixpanel.distinctId)
 ```

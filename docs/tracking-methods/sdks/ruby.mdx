@@ -446,10 +446,8 @@ A few commonly used group methods are highlighted below:
 ## Hierarchical Groups
 
 <Note>
-  [Hierarchical Groups](/docs/data-structure/group-analytics/hierarchical-groups) only applies to projects that have it enabled. On any other project, leave the `hierarchical_groups` option off and use [Group Analytics](#group-analytics) as described above.
+  This section only applies to projects that have [Hierarchical Groups](/docs/data-structure/group-analytics/hierarchical-groups) enabled. It requires Ruby SDK `3.6.0` or later.
 </Note>
-
-Hierarchical Groups requires version `3.6.0` or later of the Ruby SDK.
 
 ### Enabling Hierarchical Groups
 
@@ -507,7 +505,17 @@ tracker.people.union(user, { 'Features Used' => ['reports'] })
 
 ### Setting Company Profile Properties
 
-A company profile is a group profile whose group key is `$company_id` and whose group ID is the company's ID. The SDK does not add the company for you: every group profile call must also state the company as `{'$company_id' => company_id}` in the `optional_params` argument. For a company profile, this is the same value as the group ID. A call without it raises `Mixpanel::CompanyRequiredError`, and a company group ID that differs from it raises `Mixpanel::InvalidIdentityError`.
+A company profile is a group profile with the group key `$company_id` and the company's ID as the group ID.
+
+The SDK does not add the company to group profile calls. Pass it yourself on every call, as `{'$company_id' => ...}` in the `optional_params` argument. For a company profile, the company ID therefore appears twice: once as the group ID and once in `optional_params`.
+
+| Profile | Group key | Group ID | `$company_id` in `optional_params` |
+|---|---|---|---|
+| Company | `$company_id` | The company's ID | The same company ID |
+| Custom group | Your key, such as `team_id` | The group's ID | The ID of the company the group belongs to |
+
+- If `$company_id` is missing from `optional_params`, the call raises `Mixpanel::CompanyRequiredError`.
+- If the group key is `$company_id` and the group ID differs from the `optional_params` value, the call raises `Mixpanel::InvalidIdentityError`.
 
 **Example Usage**
 
@@ -515,17 +523,32 @@ A company profile is a group profile whose group key is `$company_id` and whose 
 tracker = Mixpanel::Tracker.new('YOUR_PROJECT_TOKEN', hierarchical_groups: true)
 
 # set profile properties for the "acme" company
-tracker.groups.set('$company_id', 'acme', {
-  '$name' => 'Acme Inc.',
-  'Plan' => 'Enterprise'
-}, nil, { '$company_id' => 'acme' })
+tracker.groups.set(
+  '$company_id',  # group key
+  'acme',         # group ID: the company's ID
+  {               # properties
+    '$name' => 'Acme Inc.',
+    'Plan' => 'Enterprise'
+  },
+  nil,            # ip
+  { '$company_id' => 'acme' }  # required: must match the group ID
+)
 ```
 
-`optional_params` is the fifth argument of `groups.set()`, `groups.set_once()`, `groups.union()`, `groups.remove()`, and `groups.unset()`, after `ip` (pass `nil` for `ip`), and the third argument of `groups.delete_group()`.
+`optional_params` is the last argument of every `groups` method. Where the method has an `ip` argument, it comes after `ip`, so pass `nil` for `ip`:
+
+```ruby
+tracker.groups.set(group_key, group_id, properties, ip, optional_params)
+tracker.groups.set_once(group_key, group_id, properties, ip, optional_params)
+tracker.groups.union(group_key, group_id, properties, ip, optional_params)
+tracker.groups.remove(group_key, group_id, properties, ip, optional_params)
+tracker.groups.unset(group_key, group_id, properties, ip, optional_params)
+tracker.groups.delete_group(group_key, group_id, optional_params)
+```
 
 ### Custom Groups
 
-A custom group, such as a team, belongs to a company. Its profile uses your own group key and group ID, and the call must state the company the group belongs to as `{'$company_id' => company_id}` in the `optional_params` argument, the same way as a company profile.
+A custom group, such as a team, belongs to a company. Use your own group key and group ID, and pass the owning company as `{'$company_id' => ...}` in the `optional_params` argument. Here the two values differ: the group ID identifies the team, and `$company_id` identifies its company. A call without `$company_id` raises `Mixpanel::CompanyRequiredError`.
 
 **Example Usage**
 
@@ -533,9 +556,15 @@ A custom group, such as a team, belongs to a company. Its profile uses your own 
 tracker = Mixpanel::Tracker.new('YOUR_PROJECT_TOKEN', hierarchical_groups: true)
 
 # set profile properties for the "design" team in the "acme" company
-tracker.groups.set('team_id', 'design', {
-  'Team Size' => 12
-}, nil, { '$company_id' => 'acme' })
+tracker.groups.set(
+  'team_id',  # group key
+  'design',   # group ID: the team's ID
+  {           # properties
+    'Team Size' => 12
+  },
+  nil,        # ip
+  { '$company_id' => 'acme' }  # the company the team belongs to
+)
 ```
 
 ## Privacy-Friendly Tracking

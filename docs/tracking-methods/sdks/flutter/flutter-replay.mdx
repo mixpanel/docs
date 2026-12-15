@@ -112,9 +112,9 @@ On iOS and macOS, the SDK's native code installs through Swift Package Manager o
 
 Session Replay requires initializing an instance and wrapping your app with `MixpanelSessionReplayWidget`. The SDK does not use a singleton — store the instance using State, Provider, or whichever state management fits your app.
 
-You can initialize with either the identity from the main Mixpanel SDK or a distinct ID. We recommend the identity if your SDK versions support it, as some projects require it (for example, projects with [Hierarchical Groups](/docs/tracking-methods/sdks/flutter#hierarchical-groups) enabled).
-
 Pass the instance to `MixpanelSessionReplayWidget` to begin capturing. Initialize asynchronously to avoid delaying your app's first frame — the widget handles transitioning from a `null` instance to an initialized one.
+
+You can initialize with either the `identity` from the main Mixpanel SDK or a distinct ID. We recommend the `identity` if your SDK versions support it, as some projects require it (for example, projects with [Hierarchical Groups](/docs/tracking-methods/sdks/flutter#hierarchical-groups) enabled).
 
 ```dart
 import 'package:mixpanel_flutter/mixpanel_flutter.dart';
@@ -417,33 +417,23 @@ options: SessionReplayOptions(
 
 ## Identity Management
 
-Pass the current user to the initializer and update it at runtime whenever the user changes. You can initialize with either the identity from the main Mixpanel SDK or a distinct ID. We recommend the identity if your SDK versions support it, as some projects require it (for example, projects with [Hierarchical Groups](/docs/tracking-methods/sdks/flutter#hierarchical-groups) enabled).
+Update the current user whenever it changes, using the same option (`identity` or a distinct ID) that you passed in [Initialize](#initialize).
 
-**Identity**
+**With `identity`**
 
 ```dart
-final result = await MixpanelSessionReplay.initializeWithIdentity(
-  token: 'YOUR_MIXPANEL_TOKEN',
-  identity: await mixpanel.getIdentity(),
-);
-final sessionReplay = result.instance;
-
-// when the user logs in or out, pass the new identity
+// sessionReplay is the instance returned when you initialized Session Replay
+// on logout: reset the main SDK, then pass the new identity to Session Replay
 await mixpanel.reset();
 sessionReplay?.identifyWithIdentity(await mixpanel.getIdentity());
 ```
 
-**Distinct ID**
+**With a distinct ID**
 
 ```dart
-final result = await MixpanelSessionReplay.initialize(
-  token: 'YOUR_MIXPANEL_TOKEN',
-  distinctId: mixpanel.distinctId,
-);
-final sessionReplay = result.instance;
-
-// when the user logs in or out, pass the new distinct ID
-mixpanel.reset();
+// sessionReplay is the instance returned when you initialized Session Replay
+// on logout: reset the main SDK, then pass the new distinct ID to Session Replay
+await mixpanel.reset();
 sessionReplay?.identify(mixpanel.distinctId);
 ```
 

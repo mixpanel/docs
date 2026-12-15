@@ -394,10 +394,8 @@ $mp->people->set("USER_ID", array(
 ## Hierarchical Groups
 
 <Note>
-  [Hierarchical Groups](/docs/data-structure/group-analytics/hierarchical-groups) only applies to projects that have it enabled. On any other project, leave the `hierarchical_groups` option off and use [Group Analytics](#group-analytics) as described above.
+  This section only applies to projects that have [Hierarchical Groups](/docs/data-structure/group-analytics/hierarchical-groups) enabled. It requires PHP SDK `2.12.0` or later.
 </Note>
-
-Hierarchical Groups requires version `2.12.0` or later of the PHP SDK.
 
 ### Enabling Hierarchical Groups
 
@@ -462,9 +460,9 @@ $mp->trackWithIdentity("Report Viewed", array(
 
 ### Setting User Profile Properties
 
-Pass a `MixpanelIdentity` to the `people` methods in place of the distinct\_id. The profile belongs to the user within their company, so the identity needs both a `user_id` and a `company_id`.
+Pass the same `MixpanelIdentity` to the `people` methods in place of the distinct\_id. The profile belongs to the user within their company, so the identity needs both a `user_id` and a `company_id`.
 
-The supported methods are `people->set()`, `people->setOnce()`, `people->remove()`, `people->append()` with an array of values, and `people->deleteUser()`.
+The supported methods are `people->set()`, `people->setOnce()`, `people->remove()`, `people->append()`, and `people->deleteUser()`. Call `people->append()` with an array of values.
 
 **Example Usage**
 
@@ -496,7 +494,19 @@ $mp->people->append($user, "Features Used", array("reports"));
 
 ### Setting Company Profile Properties
 
-A company profile is a group profile whose group key is `$company_id` and whose group ID is the company's ID. The SDK does not add the company for you: every group profile call must also state the company as `array('$company_id' => $company_id)` in the last argument. For a company profile, this is the same value as the group ID. A call without it throws `LogicException`, and a company group ID that differs from it throws `InvalidArgumentException`.
+Group profiles are updated with the `$mp->group` methods, such as `$mp->group->set()`.
+
+A company profile is a group profile with the group key `$company_id` and the company's ID as the group ID.
+
+The SDK does not add the company to group profile calls. Pass it yourself on every call, as `array('$company_id' => ...)` in the last argument, `$modifiers`. For a company profile, the company ID therefore appears twice: once as the group ID and once in `$modifiers`.
+
+| Profile | Group key | Group ID | `$company_id` in `$modifiers` |
+|---|---|---|---|
+| Company | `$company_id` | The company's ID | The same company ID |
+| Custom group | Your key, such as `team_id` | The group's ID | The ID of the company the group belongs to |
+
+- If `$company_id` is missing from `$modifiers`, the call throws `LogicException`.
+- If the group key is `$company_id` and the group ID differs from the `$modifiers` value, the call throws `InvalidArgumentException`.
 
 **Example Usage**
 
@@ -511,26 +521,46 @@ $mp = Mixpanel::getInstance("YOUR_PROJECT_TOKEN", array(
 ));
 
 // set profile properties for the "acme" company
-$mp->group->set('$company_id', "acme", array(
-    '$name' => "Acme Inc.",
-    'Plan'  => "Enterprise"
-), false, array('$company_id' => "acme"));
+$mp->group->set(
+    '$company_id',  // group key
+    "acme",         // group ID: the company's ID
+    array(          // properties
+        '$name' => "Acme Inc.",
+        'Plan'  => "Enterprise"
+    ),
+    false,          // $ignore_time
+    array('$company_id' => "acme")  // required: must match the group ID
+);
 ?>
 ```
 
-The company is passed after the `$ignore_time` argument: it is the fifth argument of `group->set()`, `group->setOnce()`, and `group->remove()`, the sixth argument of `group->union()`, and the fourth argument of `group->deleteGroup()`.
+`$modifiers` is the last argument of every `group` method. It comes after `$ignore_time`, so pass `false` for `$ignore_time`:
+
+```php
+$mp->group->set($group_key, $group_id, $props, $ignore_time, $modifiers);
+$mp->group->setOnce($group_key, $group_id, $props, $ignore_time, $modifiers);
+$mp->group->remove($group_key, $group_id, $props, $ignore_time, $modifiers);
+$mp->group->union($group_key, $group_id, $prop, $val, $ignore_time, $modifiers);
+$mp->group->deleteGroup($group_key, $group_id, $ignore_time, $modifiers);
+```
 
 ### Custom Groups
 
-A custom group, such as a team, belongs to a company. Its profile uses your own group key and group ID, and the call must state the company the group belongs to as `array('$company_id' => $company_id)` in the last argument, the same way as a company profile.
+A custom group, such as a team, belongs to a company. Use your own group key and group ID, and pass the owning company as `array('$company_id' => ...)` in the last argument, `$modifiers`. Here the two values differ: the group ID identifies the team, and `$company_id` identifies its company. A call without `$company_id` throws `LogicException`.
 
 **Example Usage**
 
 ```php
 // set profile properties for the "design" team in the "acme" company
-$mp->group->set("team_id", "design", array(
-    'Team Size' => 12
-), false, array('$company_id' => "acme"));
+$mp->group->set(
+    "team_id",  // group key
+    "design",   // group ID: the team's ID
+    array(      // properties
+        'Team Size' => 12
+    ),
+    false,      // $ignore_time
+    array('$company_id' => "acme")  // the company the team belongs to
+);
 ```
 
 ## Debug Mode

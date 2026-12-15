@@ -724,7 +724,7 @@ A few commonly used group methods are highlighted below:
 
 ### Enabling Hierarchical Groups
 
-Set `hierarchicalGroups: true` in `MixpanelOptions` when you initialize the SDK. The option defaults to `false`. Set it to match your project from the first launch of your app; it is not meant to be changed for an existing install.
+Set `hierarchicalGroups: true` in `MixpanelOptions` when you initialize the SDK. The option defaults to `false` and can't be changed after initialization. Use the same value in every release of your app; don't switch it for users who already have the app installed.
 
 ```swift Swift
 import Mixpanel
@@ -736,9 +736,9 @@ let options = MixpanelOptions(
 Mixpanel.initialize(options: options)
 ```
 
-### Identifying a User with Their Company
+### Identifying a User and Their Company
 
-Call `identify(identity:completion:)` with a `MixpanelIdentity` that names both the user and their company. This is typically at account registration and at log in. Both IDs are stored and persist across app restarts until the next identify or `reset()`.
+Call `identify(identity:completion:)` with a `MixpanelIdentity` that names both the user and their company. Call it when the user registers or logs in. Both IDs are stored and persist across app restarts until the next identify or `reset()`.
 
 ```swift Swift
 /// upon sign in, identify the user and the company they belong to
@@ -752,12 +752,12 @@ Mixpanel.mainInstance().track(event: "sign in")
 
 Events tracked before identify are attributed to the device, as they are on any other project.
 
-Identify completes in the background. To read the new identity, use the completion handler and the `identity` property, which returns the current user ID, company ID, and device ID.
+`identify` runs asynchronously. To read the identity right after identifying, read the `identity` property inside the completion handler. It returns the current user ID, company ID, and device ID.
 
 ```swift Swift
 let mixpanel = Mixpanel.mainInstance()
 mixpanel.identify(identity: MixpanelIdentity(userId: "user_123", companyId: "acme")) {
-    /// MixpanelIdentity(userId=user_123, companyId=acme, deviceId=...)
+    /// userId: "user_123", companyId: "acme", deviceId: "..."
     print(mixpanel.identity)
 }
 ```
@@ -773,9 +773,9 @@ Mixpanel.mainInstance().reset()
 
 ### User Profiles in a Company
 
-Use the same `people` methods to update the profile of the identified user in their company.
+Use the `people` methods from [Storing User Profiles](#storing-user-profiles) to update the identified user's profile. The profile belongs to the user within their company.
 
-The supported operations are `set`, `setOnce`, `unset`, `union`, `remove`, and `deleteUser`. `increment`, `append`, `trackCharge`, and `clearCharges` are not supported with hierarchical groups and are dropped.
+The supported operations are `set`, `setOnce`, `unset`, `union`, `remove`, and `deleteUser`.
 
 ```swift Swift
 let mixpanel = Mixpanel.mainInstance()
@@ -814,7 +814,7 @@ mixpanel.identify(identity: MixpanelIdentity(userId: "user_123", companyId: "acm
 
 Custom groups, such as a team, belong to the identified company. Call `setGroup(groupKey:groupID:)` to assign the user to a group. The group key is then added to all events moving forward and to the user's profile. A user belongs to one group per group key, so pass a single group ID, not a list.
 
-To set properties on a custom group's profile, call `getGroup(groupKey:groupID:)` and chain a `Group` method. The update is sent for the group within the identified company.
+To set properties on a custom group's profile, call `getGroup(groupKey:groupID:)` and chain a `Group` method. The update applies to that group within the identified company.
 
 ```swift Swift
 let mixpanel = Mixpanel.mainInstance()
@@ -832,7 +832,7 @@ mixpanel.identify(identity: MixpanelIdentity(userId: "user_123", companyId: "acm
 }
 ```
 
-Call `removeGroup(groupKey:groupID:)` to remove the user from a group they belong to.
+Call `removeGroup(groupKey:groupID:)` to remove the user from a group.
 
 ## Autocapture
 

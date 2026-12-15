@@ -156,7 +156,7 @@ mixpanel.remote_flags.trackExposureEvent(flagKey, selectedVariant, userContext);
 
 On a project with [Hierarchical Groups](/docs/tracking-methods/sdks/nodejs#hierarchical-groups) enabled, initialize the SDK with `hierarchical_groups: true`. The local and remote flag providers take this setting from the client. This requires SDK version `v0.26.0` or later.
 
-The user context identifies the user with the `$user_id` and `$company_id` keys in place of `distinct_id`. Both values must be non-empty strings. `MixpanelIdentity.to_flag_context()` builds this context for you. It accepts optional `groups` and `custom_properties`.
+The user context identifies the user with the `$user_id` and `$company_id` keys in place of `distinct_id`. Both values must be non-empty strings. `MixpanelIdentity.to_flag_context()` builds this context for you. It accepts optional `groups` and `custom_properties`. Use `groups` for flags whose Variant Assignment Key is a custom group key, such as `team_id`.
 
 ```javascript
 const Mixpanel = require('mixpanel');

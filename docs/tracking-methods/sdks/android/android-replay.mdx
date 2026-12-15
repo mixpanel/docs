@@ -211,24 +211,20 @@ MPSessionReplayConfig(autoMaskedViews = emptySet())
 
 #### Identity Management
 
-Pass the current user to the initializer and update it at runtime whenever the user changes. You can pass either the Mixpanel Android SDK's `identity` or a distinct ID. We recommend `identity` if you are on Mixpanel Android SDK v8.14.0+ and Session Replay SDK v1.7.0+, as some projects require it (for example, projects with [Hierarchical Groups](/docs/tracking-methods/sdks/android#hierarchical-groups) enabled).
+Update the current user whenever it changes, using the same option (`identity` or a distinct ID) that you passed in [Initialize](#initialize).
 
-**Identity**
+**With `identity`**
 
 ```kotlin
-MPSessionReplay.initialize(this, token, mixpanel.identity)
-
-// when the user logs in or out, pass the new identity
+// on logout: reset the main SDK, then pass the new identity to Session Replay
 mixpanel.reset()
 MPSessionReplay.getInstance()?.identify(mixpanel.identity)
 ```
 
-**Distinct ID**
+**With a distinct ID**
 
 ```kotlin
-MPSessionReplay.initialize(this, token, mixpanel.distinctId)
-
-// when the user logs in or out, pass the new distinct ID
+// on logout: reset the main SDK, then pass the new distinct ID to Session Replay
 mixpanel.reset()
 MPSessionReplay.getInstance()?.identify(distinctId = mixpanel.distinctId)
 ```

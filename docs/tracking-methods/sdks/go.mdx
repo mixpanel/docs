@@ -523,7 +523,7 @@ A few commonly used group methods are highlighted below:
 ## Hierarchical Groups
 
 <Note>
-  Hierarchical Groups only applies to projects that have [Hierarchical Groups](/docs/data-structure/group-analytics/hierarchical-groups) enabled. It requires Go SDK `v2.4.0` or later.
+  This section only applies to projects that have [Hierarchical Groups](/docs/data-structure/group-analytics/hierarchical-groups) enabled. It requires Go SDK `v2.4.0` or later.
 </Note>
 
 ### Enabling Hierarchical Groups
@@ -537,9 +537,7 @@ mp := mixpanel.NewApiClient("YOUR_PROJECT_TOKEN", mixpanel.HierarchicalGroups())
 
 ### Sending Events for a User in a Company
 
-Describe the user with a `mixpanel.MixpanelIdentity` that has a `UserID` and a `CompanyID`. Create the event with `NewIdentityEvent()`, then send it with `Track()` or `Import()`. The SDK sends the IDs as the `$user_id` and `$company_id` event properties.
-
-`NewIdentityEvent()` returns an error when the identity cannot be used.
+Create a `mixpanel.MixpanelIdentity` with the user's `UserID` and `CompanyID`. Build the event with `NewIdentityEvent()`, then send it with `Track()` or `Import()`. The SDK sends the IDs as the `$user_id` and `$company_id` event properties.
 
 **Example Usage**
 
@@ -559,6 +557,9 @@ if err != nil {
 }
 
 err = mp.Track(ctx, []*mixpanel.Event{event})
+if err != nil {
+	return err
+}
 ```
 
 ### Setting User Profile Properties
@@ -571,8 +572,6 @@ Use the `ByIdentity` people methods to update the user's profile within the comp
 - `PeopleRemoveListPropertyByIdentity()`
 - `PeopleDeletePropertyByIdentity()`
 - `PeopleDeleteProfileByIdentity()`
-
-`PeopleIncrement()` and `PeopleAppendListProperty()` are not supported and return `ErrUnsupportedHierarchicalOperation`.
 
 **Example Usage**
 
@@ -587,14 +586,30 @@ err := mp.PeopleSetByIdentity(ctx, user, map[string]any{
 	"name": "sam",
 	"plan": "premium",
 })
+if err != nil {
+	return err
+}
 
 // remove the "plan" property
 err = mp.PeopleDeletePropertyByIdentity(ctx, user, []string{"plan"})
+if err != nil {
+	return err
+}
 ```
 
 ### Setting Company Profile Properties
 
-A company profile is a group profile whose group key is `$company_id` and whose group ID is the company's ID. The SDK does not add the company for you: every group profile call must also state the company as `map[string]any{"$company_id": companyID}` in the `modifiers` argument of the `WithModifiers` form of each group method. For a company profile, this is the same value as the group ID. A call without it returns `ErrCompanyRequired`, and a company group ID that differs from it returns `ErrInvalidIdentity`.
+A company profile is a group profile with the group key `$company_id` and the company's ID as the group ID.
+
+The SDK does not add the company to group profile calls. Use the `WithModifiers` variant of each group method, such as `GroupSetWithModifiers()`, and pass the company in its `modifiers` argument, as `map[string]any{"$company_id": ...}`. For a company profile, the company ID therefore appears twice: once as the group ID and once in `modifiers`.
+
+| Profile | Group key | Group ID | `$company_id` in `modifiers` |
+|---|---|---|---|
+| Company | `$company_id` | The company's ID | The same company ID |
+| Custom group | Your key, such as `team_id` | The group's ID | The ID of the company the group belongs to |
+
+- If `$company_id` is missing from `modifiers`, the call returns `ErrCompanyRequired`.
+- If the group key is `$company_id` and the group ID differs from the `modifiers` value, the call returns `ErrInvalidIdentity`.
 
 **Example Usage**
 
@@ -603,17 +618,27 @@ ctx := context.Background()
 mp := mixpanel.NewApiClient("YOUR_PROJECT_TOKEN", mixpanel.HierarchicalGroups())
 
 // set "name" and "industry" on the acme company profile
-err := mp.GroupSetWithModifiers(ctx, "$company_id", "acme", map[string]any{
-	"name":     "Acme Inc.",
-	"industry": "Manufacturing",
-}, map[string]any{"$company_id": "acme"})
+err := mp.GroupSetWithModifiers(ctx,
+	"$company_id", // group key
+	"acme",        // group ID: the company's ID
+	map[string]any{ // properties
+		"name":     "Acme Inc.",
+		"industry": "Manufacturing",
+	},
+	map[string]any{"$company_id": "acme"}, // required: must match the group ID
+)
+if err != nil {
+	return err
+}
 ```
 
 The other group methods have the same form: `GroupSetOnceWithModifiers()`, `GroupUnionListPropertyWithModifiers()`, `GroupRemoveListPropertyWithModifiers()`, `GroupDeletePropertyWithModifiers()`, and `GroupDeleteWithModifiers()`.
 
 ### Custom Groups
 
-A custom group, such as a team, belongs to a company. Its profile uses your own group key and group ID, and the call must state the company the group belongs to as `map[string]any{"$company_id": companyID}` in the `modifiers` argument of the `WithModifiers` form of each group method, the same way as a company profile. To attribute an event to the group, send the group key as an event property. To connect a user to the group, set the group key as a property on the user's profile.
+A custom group, such as a team, belongs to a company. Use your own group key and group ID, and pass the owning company as `map[string]any{"$company_id": ...}` in the `modifiers` argument of the `WithModifiers` method. Here the two values differ: the group ID identifies the team, and `$company_id` identifies its company. A call without `$company_id` returns `ErrCompanyRequired`.
+
+To attribute an event to the group, send the group key as an event property. To connect a user to the group, set the group key as a property on the user's profile.
 
 **Example Usage**
 
@@ -631,16 +656,30 @@ if err != nil {
 	return err
 }
 err = mp.Track(ctx, []*mixpanel.Event{event})
+if err != nil {
+	return err
+}
 
 // connect the user to the "platform" team
 err = mp.PeopleSetByIdentity(ctx, user, map[string]any{
 	"team_id": "platform",
 })
+if err != nil {
+	return err
+}
 
 // set "name" on the "platform" team profile in acme
-err = mp.GroupSetWithModifiers(ctx, "team_id", "platform", map[string]any{
-	"name": "Platform",
-}, map[string]any{"$company_id": "acme"})
+err = mp.GroupSetWithModifiers(ctx,
+	"team_id",  // group key
+	"platform", // group ID: the team's ID
+	map[string]any{ // properties
+		"name": "Platform",
+	},
+	map[string]any{"$company_id": "acme"}, // the company the team belongs to
+)
+if err != nil {
+	return err
+}
 ```
 
 ## Privacy-Friendly Tracking
