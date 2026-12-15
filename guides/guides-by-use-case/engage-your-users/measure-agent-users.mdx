@@ -50,7 +50,7 @@ You may see automated traffic described as traditional bots, AI crawlers, and AI
 
 Mixpanel's ingestion APIs classify the user agent of each event and set the following [default event properties](/docs/data-structure/property-reference/default-properties#event-properties):
 
-- `$mp_actor_type` (Actor Type): `agent` for requests from an LLM acting on behalf of a human user (e.g. ChatGPT or Claude Code), `bot` for generic automated traffic such as crawlers and search indexers, and `none` when neither applies.
+- `$mp_actor_type` (Actor Type): `agent` for requests from an LLM acting on behalf of a human user (e.g. ChatGPT or Claude Code), or `bot` for generic automated traffic such as crawlers and search indexers. Events that are neither (likely human or unclassified traffic) don't get this property and appear as `(not set)`.
 - `$mp_actor_name` (Actor Name): the classified identity behind an `agent` or `bot` actor type, such as `GPTBot`, `ClaudeBot`, or `MistralAI-User`. Only present when the actor type is `agent` or `bot`.
 - `$mp_raw_user_agent` (Raw User Agent): the raw user agent associated with the request.
 
@@ -58,7 +58,7 @@ Break down a report by Actor Type to see how much of your traffic comes from AI 
 
 ![Insights Actor Type And Name](/images/insights-actor-type-and-name.png "Insights Actor Type And Name")
 
-To exclude only bots, set the filter to Actor Type is not `bot`. Events tracked before classification was available have no Actor Type and appear as `(not set)`, so excluding `bot` (rather than filtering on `none`) keeps them in your reports. If you already filter automated traffic another way, check whether it removes agents too.
+To exclude only bots, set the filter to Actor Type is not `bot`. Events that aren't classified as `agent` or `bot`, including likely human traffic and events tracked before classification was available, have no Actor Type and appear as `(not set)`, so excluding `bot` keeps them in your reports. If you already filter automated traffic another way, check whether it removes agents too.
 
 If you don't send the end user's user agent as `$mp_raw_user_agent` or `$mp_user_agent`, classification uses the user agent of the request that reached Mixpanel. With server-side tracking, that is your server's HTTP library, so classification can be inaccurate. If you track server-side, forward your end user's raw user agent as `$mp_raw_user_agent` or `$mp_user_agent`. See [Tracking Browser, Device, and OS](/docs/tracking-best-practices/server-side-best-practices#tracking-browser-device-and-os).
 
