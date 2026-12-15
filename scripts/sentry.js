@@ -19,6 +19,15 @@
     Sentry.init({
       // disables session replay by default
       replaysSessionSampleRate: 0,
+      tracesSampleRate: 0.01,
+      // Resource spans (scripts, stylesheets, images, beacons) are most of the span
+      // volume on a static docs site and carry little signal; keep the page-level timings.
+      beforeSendTransaction(event) {
+        event.spans = (event.spans ?? []).filter(
+          (span) => !span.op?.startsWith("resource."),
+        );
+        return event;
+      },
       // Generic network noise (failed/cancelled fetches, offline) that adds no signal.
       ignoreErrors: [
         "Failed to fetch",
