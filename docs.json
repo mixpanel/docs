@@ -4884,6 +4884,22 @@
     {
       "source": "/guides/glossary",
       "destination": "/docs/glossary"
+    },
+    {
+      "source": "/docs/cohort-sync/integrations/hubspot",
+      "destination": "https://mixpanel.com/partners/integrations/partner/hubspot"
+    },
+    {
+      "source": "/docs/cohort-sync/integrations/salesforce",
+      "destination": "/docs/cohort-sync/integrations/salesforce-marketing-cloud"
+    },
+    {
+      "source": "/docs/data-governance/agent-classification",
+      "destination": "/docs/data-governance/data-views-and-classification"
+    },
+    {
+      "source": "/docs/mixpanel-ai/mixpanel-agent",
+      "destination": "/docs/mixpanel-agent"
     }
   ]
 }
