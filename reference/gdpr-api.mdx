@@ -3,19 +3,23 @@ title: Overview
 description: "GDPR and CCPA API (v3) for creating and checking data retrieval and deletion jobs for end-user personal data"
 ---
 
+import RegionalHostNote from "/snippets/regional-host-note.mdx"
+
 ## GDPR and CCPA API (v3)
 
 The following retrieval and deletion API calls are updated for version 3 and are made for GDPR and CCPA compliance.
 
-<Note>
-  Send requests to the host for your project's data residency region. The examples below use the US host; projects with [EU](/docs/privacy/eu-residency) or [India](/docs/privacy/in-residency) data residency must replace `mixpanel.com` with the regional host. On the endpoint reference pages, select the server matching your region.
+## Base URL
 
-  | Residency | Host |
-  | --- | --- |
-  | US (default) | `https://mixpanel.com/api/app` |
-  | EU | `https://eu.mixpanel.com/api/app` |
-  | India | `https://in.mixpanel.com/api/app` |
-</Note>
+<RegionalHostNote />
+
+| Residency | Base URL |
+| --- | --- |
+| US (default) | `https://mixpanel.com/api/app` |
+| EU | `https://eu.mixpanel.com/api/app` |
+| India | `https://in.mixpanel.com/api/app` |
+
+The endpoints and examples below use the US host (`https://mixpanel.com/api/app`). For [EU](/docs/privacy/eu-residency) or [India](/docs/privacy/in-residency) projects, replace `mixpanel.com` with the regional host from the table above.
 
 #### Create Retrieval
 
