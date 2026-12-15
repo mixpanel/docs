@@ -75,12 +75,15 @@
 
   function injectCookiePreferencesLink() {
     if (document.querySelector("." + COOKIE_PREF_LINK_CLASS)) return true;
-    var footer = document.querySelector("footer");
-    if (!footer) return false;
-    var link = document.createElement("a");
+    // Target the footer link whose href is #trustarc-placeholder (set in
+    // docs.json footer.links, Legal) and replace it with a copy that opens
+    // the TrustArc preferences modal.
+    var existing = document.querySelector('footer a[href="#trustarc-placeholder"]');
+    if (!existing) return false;
+    var link = existing.cloneNode(false);
+    link.removeAttribute("target");
+    link.removeAttribute("rel");
     link.className = COOKIE_PREF_LINK_CLASS;
-    link.href = "#";
-    link.textContent = "Your Privacy Rights";
     link.addEventListener("click", function (event) {
       event.preventDefault();
       if (
@@ -93,7 +96,7 @@
         console.warn("[trustarc] Preferences manager not loaded — check that the current origin is on the cmId allowlist.");
       }
     });
-    footer.appendChild(link);
+    existing.replaceWith(link);
     return true;
   }
 })();

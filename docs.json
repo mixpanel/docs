@@ -1384,7 +1384,7 @@
           { "label": "Terms of use", "href": "https://mixpanel.com/legal/terms-of-use/" },
           { "label": "Privacy policy", "href": "https://mixpanel.com/legal/privacy-policy/" },
           { "label": "Security", "href": "https://mixpanel.com/legal/security-overview/" },
-          { "label": "Your privacy rights", "href": "https://mixpanel.com/legal/your-privacy-rights/" }
+          { "label": "Your privacy rights", "href": "#trustarc-placeholder" }
         ]
       }
     ]
