@@ -8,4 +8,4 @@ This endpoint returns the variant assignments for enabled flags within a Mixpane
 
 This endpoint returns a map from all feature flags that are provisioned within a Mixpanel project to the variant that the current user context is assigned to.
 
-This endpoint is rate limited to 500 requests per minute per IP address.
+This endpoint is rate limited to 500 requests per minute per IP address. This limit applies only to client-side SDKs. It doesn't apply to server-side SDKs, whether they use remote or local evaluation.

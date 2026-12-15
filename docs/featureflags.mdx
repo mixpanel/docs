@@ -293,7 +293,7 @@ NOTE: Cohort membership is refreshed every 2 hours when targeting anything aside
 
 **Rate limits**
 
-The `/flags` endpoint is rate limited to 500 requests per minute per IP address.
+The `/flags` endpoint is rate limited to 500 requests per minute per IP address. This limit applies only to client-side SDKs. It doesn't apply to server-side SDKs, whether they use remote or local evaluation.
 
 ## Implementation
 
