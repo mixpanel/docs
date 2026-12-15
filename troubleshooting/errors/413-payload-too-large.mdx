@@ -3,6 +3,8 @@ title: 413 Payload Too Large
 description: "Mixpanel's request and event size limits, why gzip does not raise them, and how to batch imports so they stay under the cap"
 ---
 
+import { limits } from "/snippets/utils/limits.mdx"
+
 A `413` means the request body exceeded Mixpanel's size limit. Split the batch and send it again.
 
 ## What the Response Looks Like
@@ -41,7 +43,7 @@ The 2,000-event cap and the 10MB cap apply independently. A batch of 2,000 unusu
 
 Each event must be smaller than 1MB of uncompressed JSON. This is a per-event validation requirement, so an oversized event may be reported in `failed_records` on a [400](/troubleshooting/errors/400-bad-request) rather than as a 413. Oversized events usually come from embedding a large payload in a property — a JSON blob stored as a string, a base64 attachment, or full page HTML.
 
-Strings over 255 characters are truncated rather than rejected, so ordinary long text does not cause a 413 on its own.
+Strings over {limits.string} bytes (see [value limits](/docs/data-structure/property-reference/data-type)) are truncated rather than rejected, so ordinary long text does not cause a 413 on its own.
 
 ## How to Fix It
 

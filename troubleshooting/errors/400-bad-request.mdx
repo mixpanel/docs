@@ -3,6 +3,8 @@ title: 400 Bad Request
 description: "Why Mixpanel's /import endpoint rejects events with a 400, how to read the failed_records response, and how to correct each validation error"
 ---
 
+import { limits } from "/snippets/utils/limits.mdx"
+
 `/import` returns a `400` when one or more events in the batch fail validation. Mixpanel still ingests the events that passed, so a `400` is a partial success rather than a total rejection.
 
 ## What the Response Looks Like
@@ -48,7 +50,7 @@ If you are backfilling history through `/track` rather than `/import`, note that
 
 ### Event Too Large
 
-Each event must be under 1MB of uncompressed JSON. Strings longer than 255 characters are truncated rather than rejected, so a long URL or free-text field will not cause a 400 on its own.
+Each event must be under 1MB of uncompressed JSON. Strings longer than {limits.string} bytes (see [value limits](/docs/data-structure/property-reference/data-type)) are truncated rather than rejected, so a long URL or free-text field will not cause a 400 on its own.
 
 ## How to Fix It
 
