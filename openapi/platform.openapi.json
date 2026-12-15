@@ -395,7 +395,8 @@
                     "custom_property": "#/components/schemas/CreateCustomPropertyDataDefinitionRequest",
                     "event": "#/components/schemas/CreateEventDataDefinitionRequest",
                     "event_property": "#/components/schemas/CreateEventPropertyDataDefinitionRequest",
-                    "metric": "#/components/schemas/CreateMetricDataDefinitionRequest"
+                    "metric": "#/components/schemas/CreateMetricDataDefinitionRequest",
+                    "user_property": "#/components/schemas/CreateUserPropertyDataDefinitionRequest"
                   },
                   "propertyName": "type"
                 },
@@ -405,6 +406,9 @@
                   },
                   {
                     "$ref": "#/components/schemas/CreateEventPropertyDataDefinitionRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/CreateUserPropertyDataDefinitionRequest"
                   },
                   {
                     "$ref": "#/components/schemas/CreateCustomEventDataDefinitionRequest"
@@ -1535,7 +1539,8 @@
                     "custom_property": "#/components/schemas/CreateCustomPropertyDataDefinitionRequest",
                     "event": "#/components/schemas/CreateEventDataDefinitionRequest",
                     "event_property": "#/components/schemas/CreateEventPropertyDataDefinitionRequest",
-                    "metric": "#/components/schemas/CreateMetricDataDefinitionRequest"
+                    "metric": "#/components/schemas/CreateMetricDataDefinitionRequest",
+                    "user_property": "#/components/schemas/CreateUserPropertyDataDefinitionRequest"
                   },
                   "propertyName": "type"
                 },
@@ -1545,6 +1550,9 @@
                   },
                   {
                     "$ref": "#/components/schemas/CreateEventPropertyDataDefinitionRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/CreateUserPropertyDataDefinitionRequest"
                   },
                   {
                     "$ref": "#/components/schemas/CreateCustomEventDataDefinitionRequest"
@@ -7755,6 +7763,70 @@
           "definition"
         ],
         "title": "CreateMetricDataDefinitionRequest",
+        "type": "object"
+      },
+      "CreateUserPropertyDataDefinitionRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "maxLength": 255,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "tags": {
+            "description": "The definition's tag names.",
+            "items": {
+              "maxLength": 175,
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          },
+          "owners": {
+            "items": {
+              "$ref": "#/components/schemas/DataDefinitionOwnerRef"
+            },
+            "title": "Owners",
+            "type": "array"
+          },
+          "display_name": {
+            "anyOf": [
+              {
+                "maxLength": 255,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The name shown in the UI.",
+            "title": "Display Name"
+          },
+          "type": {
+            "const": "user_property",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "type"
+        ],
+        "title": "CreateUserPropertyDataDefinitionRequest",
         "type": "object"
       },
       "DataDefinitionOwnerRef": {
