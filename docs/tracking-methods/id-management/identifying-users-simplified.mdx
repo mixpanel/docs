@@ -4,7 +4,7 @@ title: Identifying Users (Simplified)
 description: "Identify users and link pre-login and post-login activity for projects on the Simplified ID Merge API, using $device_id and $user_id"
 related:
   - /docs/tracking-methods/id-management
-  - /docs/quickstart/identify-users
+  - /docs/overview/identify-users
   - /docs/data-structure/user-profiles
 ---
 
@@ -57,6 +57,8 @@ Calling `identify(<user_id>)` sets the `user_id` value passed to the identify fu
 If an event contains a `$user_id`, the value of the `$user_id` will be set as the `distinct_id` for that event.
 
 **When a `$user_id` and `$device_id` are present in the same event for the first time, a mapping is created to merge the `$user_id` and `$device_id` values together, forming an identity cluster.** Any data sent with a `distinct_id` set to any of the values in an ID cluster will be attributed back to the same user in Mixpanel.
+
+Each `$device_id` can be mapped to only one `$user_id`. If an event's `$device_id` is already mapped to a different `$user_id`, no new mapping is created (see the [FAQ](#faq)).
 
 ## Client-side Identity Management
 
@@ -147,7 +149,9 @@ Let's walk through a few user flows where ID Merge is useful, and when to call `
    | 2 | D1 | U1 | U1 | Links D1 ⇒ U1 |
    | 3 | D2 |  | _~~\$device:D2~~_ ⇒ **U2** | Retroactively updated |
    | 4 | D2 |  | _~~\$device:D2~~_ ⇒ **U2** | Retroactively updated |
-   | 5 | D2 | U2 | U2 | Links D2 ⇒ U2, D1, D2, and U1 are inside one ID cluster |
+   | 5 | D2 | U2 | U2 | Links D2 ⇒ U2. D2 and U2 are inside one ID cluster, separate from U1's cluster (D1, U1) |
+
+   Each cluster has one `$user_id`. After `.reset()`, a new user on the same device starts a new cluster and does not merge with the previous user's.
 
 ## Server-side Identity Management
 
@@ -248,6 +252,12 @@ It is possible to set user profile properties for unidentified users by sending 
 **Is it possible to merge two `$user_id`s?**
 
 It is not possible to merge 2 `$user_id`s together using the Simplified API. We don't recommend doing this in general, as it adds complexity to your identity resolution strategy. Instead, we recommend having a single, unchanging `$user_id` for each user and pointing all other IDs for that user to that single `$user_id`.
+
+**What happens if a `$device_id` is already mapped to a different `$user_id`?**
+
+When an event includes both a `$device_id` and a `$user_id`, but that `$device_id` is already mapped to a different `$user_id`, Mixpanel doesn't merge them and sets the `$identity_failure_reason` property (Identity Failure Reason) to `errAnonDistinctIdAssignedAlready`. The existing `$device_id` to `$user_id` mapping is left unchanged, and the event is attributed to the `$user_id` sent with it.
+
+To find affected events, filter or break down your events by Identity Failure Reason. For guidance on shared devices, see [Multiple Users, One Device](#multiple-users-one-device).
 
 **How should I link identified IDs from 3rd-party systems?**
 

@@ -4,7 +4,6 @@ description: "Decide whether to move from Legacy ID Management or Original ID Me
 related:
   - /docs/tracking-methods/id-management
   - /docs/tracking-methods/id-management/identifying-users-simplified
-  - /docs/tracking-methods/id-management/identifying-users-original
 ---
 
 ## Overview
@@ -318,7 +317,7 @@ The following guide outlines the steps required to set up the new Mixpanel proje
    - Creating or granting [service accounts](/reference/service-accounts) access to this project
    - Configuring [session settings](/docs/features/sessions)
 
-   Note that the new project comes with newly generated project token, API secret, and new sets of service account credentials (if you had created new service account in the new project). Replace the project token in your implementations with the new ones to start sending data to this new project. Ensure that any backend scripts using API secret or service accounts are updated as well.
+   Note that the new project comes with newly generated project token and new sets of service account credentials (if you had created new service account in the new project). Replace the project token in your implementations with the new ones to start sending data to this new project. Ensure that any backend scripts using service accounts are updated as well.
 
 ### Populating Data into New Project
 
@@ -326,7 +325,7 @@ This process typically involves populating both the live data and historical dat
 
 #### Sending Live Data
 
-Update your tech stack with the new project’s token, API secret, and service accounts credentials to redirect data to the new project.
+Update your tech stack with the new project’s token and service accounts credentials to redirect data to the new project.
 
 1. Mixpanel <b>[Client-Side SDK](/docs/tracking-methods/choosing-the-right-method#client-side-tracking)</b> integration:
 
@@ -356,14 +355,14 @@ Update your tech stack with the new project’s token, API secret, and service a
 
 3. <b>Customer Data Platform (CDP)</b> integration:
 
-   - Ensure that your CDP is updated with new Mixpanel project token or API secret.
+   - Ensure that your CDP is updated with new Mixpanel project token.
    - Check the [CDP's support for Simplified ID Merge](/docs/tracking-methods/id-management#third-party-integration-support).
 
 <br />
 
 4. Other <b>3rd-party Platforms</b> integration:
 
-   If you are sending events from 3rd-party platforms (i.e. attribution and messaging tools), make sure to update the Mixpanel project token (or API secret) and ensure that 3rd-party events sent to Mixpanel are compatible with Simplified ID Merge. Refer to this [section](/docs/tracking-methods/id-management/identifying-users-simplified) for more information.
+   If you are sending events from 3rd-party platforms (i.e. attribution and messaging tools), make sure to update the Mixpanel project token and ensure that 3rd-party events sent to Mixpanel are compatible with Simplified ID Merge. Refer to this [section](/docs/tracking-methods/id-management/identifying-users-simplified) for more information.
 
 <br />
 
@@ -450,7 +449,7 @@ As part of creating the new Simplified ID Merge project, you would also need to 
 
 3. <b>Boards & Reports</b>
 
-   Move Board: Mixpanel provides a [Move Board](/docs/boards/move-boards) feature that allows you to directly [transfer Boards between projects](/changelogs/2023-07-27-move) preserving reports, filters, and text annotations.
+   Move Board: Mixpanel provides a [Move Board](/docs/boards/move-boards) feature that allows you to directly [transfer Boards between projects](/changelogs#2023-07-27) preserving reports, filters, and text annotations.
 
    Before you move any Board, it's important to note the following:
 

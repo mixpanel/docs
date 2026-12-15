@@ -36,7 +36,7 @@ Since Mixpanel computes sessions dynamically at query, you can change this defin
 
 ## Use Cases
 
-These use cases assume that you're tracking an event for each page a user views. You can do this automatically with our [Javascript SDK](/docs/quickstart/install-mixpanel?sdk=javascript) or using a CDP like Segment.
+These use cases assume that you're tracking an event for each page a user views. You can do this automatically with our [Javascript SDK](/docs/overview/install-mixpanel?sdk=javascript) or using a CDP like Segment.
 
 To make these examples more interesting, we're using our own tracking on our [documentation site](/docs/what-is-mixpanel).
 
@@ -65,6 +65,13 @@ Now we see a bi-modal distribution -- 70% of users spend less than a minute on t
 ### What are the average number of pages visited per session?
 
 You can do this by dividing the number of Page View events by the number of Session Start events, with a formula.
+
+1. In an [Insights](/docs/reports/insights) report, add your Page View event as metric A aggregated by Total Events and the Session Start event as metric B aggregated as Uniques.
+2. Click the **Metrics** button, then select **Formula**.
+3. Enter `A / B`.
+4. Optional: [hide metrics A and B](/docs/reports/insights#hide-a-metric-within-a-report) so the chart shows only the formula.
+
+See [Formulas](/docs/reports/insights#formulas) for more details.
 
 <Frame>
   ![](/images/pages-per-session.png)

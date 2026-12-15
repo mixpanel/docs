@@ -101,6 +101,7 @@
                   "event",
                   "custom_event",
                   "event_property",
+                  "user_property",
                   "custom_property",
                   "metric",
                   "behavior",
@@ -126,30 +127,47 @@
                   "type": "null"
                 }
               ],
-              "description": "Only properties of this event.",
+              "description": "Only event properties of this event. Other types are excluded.",
               "title": "Event Name"
             },
             "required": false,
-            "description": "Only properties of this event."
+            "description": "Only event properties of this event. Other types are excluded."
           },
           {
             "in": "query",
-            "name": "status",
+            "name": "hidden",
             "schema": {
-              "description": "Only definitions with one of these statuses.",
-              "items": {
-                "enum": [
-                  "visible",
-                  "hidden",
-                  "blocked"
-                ],
-                "type": "string"
-              },
-              "title": "Status",
-              "type": "array"
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "`true`: only hidden definitions. `false`: only those not hidden, including every definition of a type that cannot be hidden. Omit for both. Types that can be hidden: `event`, `custom_event`, `event_property`, `user_property`.",
+              "title": "Hidden"
             },
             "required": false,
-            "description": "Only definitions with one of these statuses."
+            "description": "`true`: only hidden definitions. `false`: only those not hidden, including every definition of a type that cannot be hidden. Omit for both. Types that can be hidden: `event`, `custom_event`, `event_property`, `user_property`."
+          },
+          {
+            "in": "query",
+            "name": "blocked",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "`true`: only blocked definitions. `false`: only those not blocked, including every definition of a type that cannot be blocked. Omit for both. Types that can be blocked: `event`, `event_property`.",
+              "title": "Blocked"
+            },
+            "required": false,
+            "description": "`true`: only blocked definitions. `false`: only those not blocked, including every definition of a type that cannot be blocked. Omit for both. Types that can be blocked: `event`, `event_property`."
           },
           {
             "in": "query",
@@ -157,6 +175,8 @@
             "schema": {
               "description": "Only definitions carrying one of these tags.",
               "items": {
+                "maxLength": 175,
+                "minLength": 1,
                 "type": "string"
               },
               "title": "Tag",
@@ -209,11 +229,11 @@
                   "type": "null"
                 }
               ],
-              "description": "Whether the definition has a description.",
+              "description": "`true`: only definitions with a description. `false`: only those without one. Omit for both.",
               "title": "Has Description"
             },
             "required": false,
-            "description": "Whether the definition has a description."
+            "description": "`true`: only definitions with a description. `false`: only those without one. Omit for both."
           },
           {
             "in": "query",
@@ -227,11 +247,11 @@
                   "type": "null"
                 }
               ],
-              "description": "Whether the definition has an owner.",
+              "description": "`true`: only definitions with at least one owner. `false`: only those without one. Omit for both.",
               "title": "Has Owner"
             },
             "required": false,
-            "description": "Whether the definition has an owner."
+            "description": "`true`: only definitions with at least one owner. `false`: only those without one. Omit for both."
           },
           {
             "in": "query",
@@ -245,11 +265,11 @@
                   "type": "null"
                 }
               ],
-              "description": "Whether the definition is verified.",
+              "description": "`true`: only verified definitions. `false`: only unverified ones. Omit for both.",
               "title": "Verified"
             },
             "required": false,
-            "description": "Whether the definition is verified."
+            "description": "`true`: only verified definitions. `false`: only unverified ones. Omit for both."
           },
           {
             "$ref": "#/components/parameters/ProjectIdPathParameter"
@@ -285,11 +305,7 @@
           {
             "ServiceAccountAuth": []
           }
-        ],
-        "x-release-stage": "closed-beta",
-        "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>"
-        }
+        ]
       },
       "post": {
         "operationId": "create_project_data_definition",
@@ -317,15 +333,22 @@
                       "cohort": "#/components/schemas/CohortDataDefinitionResponse",
                       "custom_event": "#/components/schemas/CustomEventDataDefinitionResponse",
                       "custom_property": "#/components/schemas/CustomPropertyDataDefinitionResponse",
-                      "event": "#/components/schemas/DataDefinitionWithoutBodyResponse",
-                      "event_property": "#/components/schemas/DataDefinitionWithoutBodyResponse",
-                      "metric": "#/components/schemas/MetricDataDefinitionResponse"
+                      "event": "#/components/schemas/EventDataDefinitionResponse",
+                      "event_property": "#/components/schemas/EventPropertyDataDefinitionResponse",
+                      "metric": "#/components/schemas/MetricDataDefinitionResponse",
+                      "user_property": "#/components/schemas/UserPropertyDataDefinitionResponse"
                     },
                     "propertyName": "type"
                   },
                   "oneOf": [
                     {
-                      "$ref": "#/components/schemas/DataDefinitionWithoutBodyResponse"
+                      "$ref": "#/components/schemas/EventDataDefinitionResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/EventPropertyDataDefinitionResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/UserPropertyDataDefinitionResponse"
                     },
                     {
                       "$ref": "#/components/schemas/CustomEventDataDefinitionResponse"
@@ -370,15 +393,22 @@
                     "cohort": "#/components/schemas/CreateCohortDataDefinitionRequest",
                     "custom_event": "#/components/schemas/CreateCustomEventDataDefinitionRequest",
                     "custom_property": "#/components/schemas/CreateCustomPropertyDataDefinitionRequest",
-                    "event": "#/components/schemas/CreateDataDefinitionWithoutBodyRequest",
-                    "event_property": "#/components/schemas/CreateDataDefinitionWithoutBodyRequest",
-                    "metric": "#/components/schemas/CreateMetricDataDefinitionRequest"
+                    "event": "#/components/schemas/CreateEventDataDefinitionRequest",
+                    "event_property": "#/components/schemas/CreateEventPropertyDataDefinitionRequest",
+                    "metric": "#/components/schemas/CreateMetricDataDefinitionRequest",
+                    "user_property": "#/components/schemas/CreateUserPropertyDataDefinitionRequest"
                   },
                   "propertyName": "type"
                 },
                 "oneOf": [
                   {
-                    "$ref": "#/components/schemas/CreateDataDefinitionWithoutBodyRequest"
+                    "$ref": "#/components/schemas/CreateEventDataDefinitionRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/CreateEventPropertyDataDefinitionRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/CreateUserPropertyDataDefinitionRequest"
                   },
                   {
                     "$ref": "#/components/schemas/CreateCustomEventDataDefinitionRequest"
@@ -414,9 +444,8 @@
           "Owner",
           "Admin"
         ],
-        "x-release-stage": "closed-beta",
         "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>\n\n<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge> <Badge size=\"sm\">Admin</Badge></p>\n  </div>\n</div>"
+          "content": "<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge> <Badge size=\"sm\">Admin</Badge></p>\n  </div>\n</div>"
         }
       }
     },
@@ -480,9 +509,8 @@
         "x-roles": [
           "Owner"
         ],
-        "x-release-stage": "closed-beta",
         "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>\n\n<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">merge_events_properties</Badge> <Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge></p>\n  </div>\n</div>"
+          "content": "<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">merge_events_properties</Badge> <Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge></p>\n  </div>\n</div>"
         }
       }
     },
@@ -546,9 +574,8 @@
         "x-roles": [
           "Owner"
         ],
-        "x-release-stage": "closed-beta",
         "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>\n\n<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">merge_events_properties</Badge> <Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge></p>\n  </div>\n</div>"
+          "content": "<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">merge_events_properties</Badge> <Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge></p>\n  </div>\n</div>"
         }
       }
     },
@@ -585,15 +612,22 @@
                       "cohort": "#/components/schemas/CohortDataDefinitionResponse",
                       "custom_event": "#/components/schemas/CustomEventDataDefinitionResponse",
                       "custom_property": "#/components/schemas/CustomPropertyDataDefinitionResponse",
-                      "event": "#/components/schemas/DataDefinitionWithoutBodyResponse",
-                      "event_property": "#/components/schemas/DataDefinitionWithoutBodyResponse",
-                      "metric": "#/components/schemas/MetricDataDefinitionResponse"
+                      "event": "#/components/schemas/EventDataDefinitionResponse",
+                      "event_property": "#/components/schemas/EventPropertyDataDefinitionResponse",
+                      "metric": "#/components/schemas/MetricDataDefinitionResponse",
+                      "user_property": "#/components/schemas/UserPropertyDataDefinitionResponse"
                     },
                     "propertyName": "type"
                   },
                   "oneOf": [
                     {
-                      "$ref": "#/components/schemas/DataDefinitionWithoutBodyResponse"
+                      "$ref": "#/components/schemas/EventDataDefinitionResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/EventPropertyDataDefinitionResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/UserPropertyDataDefinitionResponse"
                     },
                     {
                       "$ref": "#/components/schemas/CustomEventDataDefinitionResponse"
@@ -632,11 +666,7 @@
           {
             "ServiceAccountAuth": []
           }
-        ],
-        "x-release-stage": "closed-beta",
-        "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>"
-        }
+        ]
       },
       "delete": {
         "operationId": "delete_project_data_definition",
@@ -676,7 +706,7 @@
             "$ref": "#/components/responses/Error"
           }
         },
-        "description": "Delete one of the project's saved data definitions. Observed events and properties can't\nbe deleted.",
+        "description": "Delete one of the project's saved data definitions. Deleting an event or event property\nresets its definition: the name stays listed while it has tracked data. An event with\nevent-specific property definitions needs them deleted first. A\ndefinition flagged sensitive, dropped, or merged can't be deleted.",
         "tags": [
           "Projects",
           "Data Definitions"
@@ -685,11 +715,7 @@
           {
             "ServiceAccountAuth": []
           }
-        ],
-        "x-release-stage": "closed-beta",
-        "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>"
-        }
+        ]
       },
       "patch": {
         "operationId": "patch_project_data_definition",
@@ -723,15 +749,22 @@
                       "cohort": "#/components/schemas/CohortDataDefinitionResponse",
                       "custom_event": "#/components/schemas/CustomEventDataDefinitionResponse",
                       "custom_property": "#/components/schemas/CustomPropertyDataDefinitionResponse",
-                      "event": "#/components/schemas/DataDefinitionWithoutBodyResponse",
-                      "event_property": "#/components/schemas/DataDefinitionWithoutBodyResponse",
-                      "metric": "#/components/schemas/MetricDataDefinitionResponse"
+                      "event": "#/components/schemas/EventDataDefinitionResponse",
+                      "event_property": "#/components/schemas/EventPropertyDataDefinitionResponse",
+                      "metric": "#/components/schemas/MetricDataDefinitionResponse",
+                      "user_property": "#/components/schemas/UserPropertyDataDefinitionResponse"
                     },
                     "propertyName": "type"
                   },
                   "oneOf": [
                     {
-                      "$ref": "#/components/schemas/DataDefinitionWithoutBodyResponse"
+                      "$ref": "#/components/schemas/EventDataDefinitionResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/EventPropertyDataDefinitionResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/UserPropertyDataDefinitionResponse"
                     },
                     {
                       "$ref": "#/components/schemas/CustomEventDataDefinitionResponse"
@@ -780,11 +813,7 @@
           {
             "ServiceAccountAuth": []
           }
-        ],
-        "x-release-stage": "closed-beta",
-        "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>"
-        }
+        ]
       }
     },
     "/v1/projects/{project_id}/data-definition-tags": {
@@ -890,11 +919,7 @@
           {
             "ServiceAccountAuth": []
           }
-        ],
-        "x-release-stage": "closed-beta",
-        "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>"
-        }
+        ]
       },
       "post": {
         "operationId": "create_project_data_definition_tag",
@@ -955,9 +980,8 @@
           "Owner",
           "Admin"
         ],
-        "x-release-stage": "closed-beta",
         "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>\n\n<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge> <Badge size=\"sm\">Admin</Badge></p>\n  </div>\n</div>"
+          "content": "<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge> <Badge size=\"sm\">Admin</Badge></p>\n  </div>\n</div>"
         }
       }
     },
@@ -1009,11 +1033,7 @@
           {
             "ServiceAccountAuth": []
           }
-        ],
-        "x-release-stage": "closed-beta",
-        "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>"
-        }
+        ]
       },
       "patch": {
         "operationId": "rename_project_data_definition_tag",
@@ -1080,9 +1100,8 @@
           "Owner",
           "Admin"
         ],
-        "x-release-stage": "closed-beta",
         "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>\n\n<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge> <Badge size=\"sm\">Admin</Badge></p>\n  </div>\n</div>"
+          "content": "<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge> <Badge size=\"sm\">Admin</Badge></p>\n  </div>\n</div>"
         }
       },
       "delete": {
@@ -1140,9 +1159,8 @@
           "Owner",
           "Admin"
         ],
-        "x-release-stage": "closed-beta",
         "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>\n\n<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge> <Badge size=\"sm\">Admin</Badge></p>\n  </div>\n</div>"
+          "content": "<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge> <Badge size=\"sm\">Admin</Badge></p>\n  </div>\n</div>"
         }
       }
     },
@@ -1227,6 +1245,7 @@
                   "event",
                   "custom_event",
                   "event_property",
+                  "user_property",
                   "custom_property",
                   "metric",
                   "behavior",
@@ -1252,30 +1271,47 @@
                   "type": "null"
                 }
               ],
-              "description": "Only properties of this event.",
+              "description": "Only event properties of this event. Other types are excluded.",
               "title": "Event Name"
             },
             "required": false,
-            "description": "Only properties of this event."
+            "description": "Only event properties of this event. Other types are excluded."
           },
           {
             "in": "query",
-            "name": "status",
+            "name": "hidden",
             "schema": {
-              "description": "Only definitions with one of these statuses.",
-              "items": {
-                "enum": [
-                  "visible",
-                  "hidden",
-                  "blocked"
-                ],
-                "type": "string"
-              },
-              "title": "Status",
-              "type": "array"
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "`true`: only hidden definitions. `false`: only those not hidden, including every definition of a type that cannot be hidden. Omit for both. Types that can be hidden: `event`, `custom_event`, `event_property`, `user_property`.",
+              "title": "Hidden"
             },
             "required": false,
-            "description": "Only definitions with one of these statuses."
+            "description": "`true`: only hidden definitions. `false`: only those not hidden, including every definition of a type that cannot be hidden. Omit for both. Types that can be hidden: `event`, `custom_event`, `event_property`, `user_property`."
+          },
+          {
+            "in": "query",
+            "name": "blocked",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "`true`: only blocked definitions. `false`: only those not blocked, including every definition of a type that cannot be blocked. Omit for both. Types that can be blocked: `event`, `event_property`.",
+              "title": "Blocked"
+            },
+            "required": false,
+            "description": "`true`: only blocked definitions. `false`: only those not blocked, including every definition of a type that cannot be blocked. Omit for both. Types that can be blocked: `event`, `event_property`."
           },
           {
             "in": "query",
@@ -1283,6 +1319,8 @@
             "schema": {
               "description": "Only definitions carrying one of these tags.",
               "items": {
+                "maxLength": 175,
+                "minLength": 1,
                 "type": "string"
               },
               "title": "Tag",
@@ -1335,11 +1373,11 @@
                   "type": "null"
                 }
               ],
-              "description": "Whether the definition has a description.",
+              "description": "`true`: only definitions with a description. `false`: only those without one. Omit for both.",
               "title": "Has Description"
             },
             "required": false,
-            "description": "Whether the definition has a description."
+            "description": "`true`: only definitions with a description. `false`: only those without one. Omit for both."
           },
           {
             "in": "query",
@@ -1353,11 +1391,11 @@
                   "type": "null"
                 }
               ],
-              "description": "Whether the definition has an owner.",
+              "description": "`true`: only definitions with at least one owner. `false`: only those without one. Omit for both.",
               "title": "Has Owner"
             },
             "required": false,
-            "description": "Whether the definition has an owner."
+            "description": "`true`: only definitions with at least one owner. `false`: only those without one. Omit for both."
           },
           {
             "in": "query",
@@ -1371,11 +1409,11 @@
                   "type": "null"
                 }
               ],
-              "description": "Whether the definition is verified.",
+              "description": "`true`: only verified definitions. `false`: only unverified ones. Omit for both.",
               "title": "Verified"
             },
             "required": false,
-            "description": "Whether the definition is verified."
+            "description": "`true`: only verified definitions. `false`: only unverified ones. Omit for both."
           },
           {
             "$ref": "#/components/parameters/WorkspaceIdPathParameter"
@@ -1411,11 +1449,7 @@
           {
             "ServiceAccountAuth": []
           }
-        ],
-        "x-release-stage": "closed-beta",
-        "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>"
-        }
+        ]
       },
       "post": {
         "operationId": "create_workspace_data_definition",
@@ -1443,15 +1477,22 @@
                       "cohort": "#/components/schemas/CohortDataDefinitionResponse",
                       "custom_event": "#/components/schemas/CustomEventDataDefinitionResponse",
                       "custom_property": "#/components/schemas/CustomPropertyDataDefinitionResponse",
-                      "event": "#/components/schemas/DataDefinitionWithoutBodyResponse",
-                      "event_property": "#/components/schemas/DataDefinitionWithoutBodyResponse",
-                      "metric": "#/components/schemas/MetricDataDefinitionResponse"
+                      "event": "#/components/schemas/EventDataDefinitionResponse",
+                      "event_property": "#/components/schemas/EventPropertyDataDefinitionResponse",
+                      "metric": "#/components/schemas/MetricDataDefinitionResponse",
+                      "user_property": "#/components/schemas/UserPropertyDataDefinitionResponse"
                     },
                     "propertyName": "type"
                   },
                   "oneOf": [
                     {
-                      "$ref": "#/components/schemas/DataDefinitionWithoutBodyResponse"
+                      "$ref": "#/components/schemas/EventDataDefinitionResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/EventPropertyDataDefinitionResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/UserPropertyDataDefinitionResponse"
                     },
                     {
                       "$ref": "#/components/schemas/CustomEventDataDefinitionResponse"
@@ -1496,15 +1537,22 @@
                     "cohort": "#/components/schemas/CreateCohortDataDefinitionRequest",
                     "custom_event": "#/components/schemas/CreateCustomEventDataDefinitionRequest",
                     "custom_property": "#/components/schemas/CreateCustomPropertyDataDefinitionRequest",
-                    "event": "#/components/schemas/CreateDataDefinitionWithoutBodyRequest",
-                    "event_property": "#/components/schemas/CreateDataDefinitionWithoutBodyRequest",
-                    "metric": "#/components/schemas/CreateMetricDataDefinitionRequest"
+                    "event": "#/components/schemas/CreateEventDataDefinitionRequest",
+                    "event_property": "#/components/schemas/CreateEventPropertyDataDefinitionRequest",
+                    "metric": "#/components/schemas/CreateMetricDataDefinitionRequest",
+                    "user_property": "#/components/schemas/CreateUserPropertyDataDefinitionRequest"
                   },
                   "propertyName": "type"
                 },
                 "oneOf": [
                   {
-                    "$ref": "#/components/schemas/CreateDataDefinitionWithoutBodyRequest"
+                    "$ref": "#/components/schemas/CreateEventDataDefinitionRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/CreateEventPropertyDataDefinitionRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/CreateUserPropertyDataDefinitionRequest"
                   },
                   {
                     "$ref": "#/components/schemas/CreateCustomEventDataDefinitionRequest"
@@ -1533,9 +1581,15 @@
             "ServiceAccountAuth": []
           }
         ],
-        "x-release-stage": "closed-beta",
+        "x-permissions": [
+          "write_data_definitions"
+        ],
+        "x-roles": [
+          "Owner",
+          "Admin"
+        ],
         "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>"
+          "content": "<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge> <Badge size=\"sm\">Admin</Badge></p>\n  </div>\n</div>"
         }
       }
     },
@@ -1592,9 +1646,15 @@
             "ServiceAccountAuth": []
           }
         ],
-        "x-release-stage": "closed-beta",
+        "x-permissions": [
+          "merge_events_properties",
+          "write_data_definitions"
+        ],
+        "x-roles": [
+          "Owner"
+        ],
         "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>"
+          "content": "<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">merge_events_properties</Badge> <Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge></p>\n  </div>\n</div>"
         }
       }
     },
@@ -1651,9 +1711,15 @@
             "ServiceAccountAuth": []
           }
         ],
-        "x-release-stage": "closed-beta",
+        "x-permissions": [
+          "merge_events_properties",
+          "write_data_definitions"
+        ],
+        "x-roles": [
+          "Owner"
+        ],
         "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>"
+          "content": "<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">merge_events_properties</Badge> <Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge></p>\n  </div>\n</div>"
         }
       }
     },
@@ -1690,15 +1756,22 @@
                       "cohort": "#/components/schemas/CohortDataDefinitionResponse",
                       "custom_event": "#/components/schemas/CustomEventDataDefinitionResponse",
                       "custom_property": "#/components/schemas/CustomPropertyDataDefinitionResponse",
-                      "event": "#/components/schemas/DataDefinitionWithoutBodyResponse",
-                      "event_property": "#/components/schemas/DataDefinitionWithoutBodyResponse",
-                      "metric": "#/components/schemas/MetricDataDefinitionResponse"
+                      "event": "#/components/schemas/EventDataDefinitionResponse",
+                      "event_property": "#/components/schemas/EventPropertyDataDefinitionResponse",
+                      "metric": "#/components/schemas/MetricDataDefinitionResponse",
+                      "user_property": "#/components/schemas/UserPropertyDataDefinitionResponse"
                     },
                     "propertyName": "type"
                   },
                   "oneOf": [
                     {
-                      "$ref": "#/components/schemas/DataDefinitionWithoutBodyResponse"
+                      "$ref": "#/components/schemas/EventDataDefinitionResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/EventPropertyDataDefinitionResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/UserPropertyDataDefinitionResponse"
                     },
                     {
                       "$ref": "#/components/schemas/CustomEventDataDefinitionResponse"
@@ -1737,11 +1810,7 @@
           {
             "ServiceAccountAuth": []
           }
-        ],
-        "x-release-stage": "closed-beta",
-        "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>"
-        }
+        ]
       },
       "delete": {
         "operationId": "delete_workspace_data_definition",
@@ -1781,7 +1850,7 @@
             "$ref": "#/components/responses/Error"
           }
         },
-        "description": "Delete one of the workspace project's saved data definitions. Observed events and properties\ncan't be deleted.",
+        "description": "Delete one of the workspace project's saved data definitions. Deleting an event or event\nproperty resets its definition: the name stays listed while it has tracked data. An event\nwith event-specific property definitions needs them deleted first. A\ndefinition flagged sensitive, dropped, or merged can't be deleted.",
         "tags": [
           "Workspaces",
           "Data Definitions"
@@ -1790,11 +1859,7 @@
           {
             "ServiceAccountAuth": []
           }
-        ],
-        "x-release-stage": "closed-beta",
-        "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>"
-        }
+        ]
       },
       "patch": {
         "operationId": "patch_workspace_data_definition",
@@ -1828,15 +1893,22 @@
                       "cohort": "#/components/schemas/CohortDataDefinitionResponse",
                       "custom_event": "#/components/schemas/CustomEventDataDefinitionResponse",
                       "custom_property": "#/components/schemas/CustomPropertyDataDefinitionResponse",
-                      "event": "#/components/schemas/DataDefinitionWithoutBodyResponse",
-                      "event_property": "#/components/schemas/DataDefinitionWithoutBodyResponse",
-                      "metric": "#/components/schemas/MetricDataDefinitionResponse"
+                      "event": "#/components/schemas/EventDataDefinitionResponse",
+                      "event_property": "#/components/schemas/EventPropertyDataDefinitionResponse",
+                      "metric": "#/components/schemas/MetricDataDefinitionResponse",
+                      "user_property": "#/components/schemas/UserPropertyDataDefinitionResponse"
                     },
                     "propertyName": "type"
                   },
                   "oneOf": [
                     {
-                      "$ref": "#/components/schemas/DataDefinitionWithoutBodyResponse"
+                      "$ref": "#/components/schemas/EventDataDefinitionResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/EventPropertyDataDefinitionResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/UserPropertyDataDefinitionResponse"
                     },
                     {
                       "$ref": "#/components/schemas/CustomEventDataDefinitionResponse"
@@ -1885,11 +1957,7 @@
           {
             "ServiceAccountAuth": []
           }
-        ],
-        "x-release-stage": "closed-beta",
-        "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>"
-        }
+        ]
       }
     },
     "/v1/workspaces/{workspace_id}/data-definition-tags": {
@@ -1995,11 +2063,7 @@
           {
             "ServiceAccountAuth": []
           }
-        ],
-        "x-release-stage": "closed-beta",
-        "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>"
-        }
+        ]
       },
       "post": {
         "operationId": "create_workspace_data_definition_tag",
@@ -2053,9 +2117,15 @@
             "ServiceAccountAuth": []
           }
         ],
-        "x-release-stage": "closed-beta",
+        "x-permissions": [
+          "write_data_definitions"
+        ],
+        "x-roles": [
+          "Owner",
+          "Admin"
+        ],
         "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>"
+          "content": "<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge> <Badge size=\"sm\">Admin</Badge></p>\n  </div>\n</div>"
         }
       }
     },
@@ -2107,11 +2177,7 @@
           {
             "ServiceAccountAuth": []
           }
-        ],
-        "x-release-stage": "closed-beta",
-        "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>"
-        }
+        ]
       },
       "patch": {
         "operationId": "rename_workspace_data_definition_tag",
@@ -2171,9 +2237,15 @@
             "ServiceAccountAuth": []
           }
         ],
-        "x-release-stage": "closed-beta",
+        "x-permissions": [
+          "write_data_definitions"
+        ],
+        "x-roles": [
+          "Owner",
+          "Admin"
+        ],
         "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>"
+          "content": "<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge> <Badge size=\"sm\">Admin</Badge></p>\n  </div>\n</div>"
         }
       },
       "delete": {
@@ -2224,9 +2296,15 @@
             "ServiceAccountAuth": []
           }
         ],
-        "x-release-stage": "closed-beta",
+        "x-permissions": [
+          "write_data_definitions"
+        ],
+        "x-roles": [
+          "Owner",
+          "Admin"
+        ],
         "x-mint": {
-          "content": "<Warning>\n  <b>Closed Beta</b><br />\n  Available to a limited set of invited customers. Contact your account team to join.\n  The request and response contract may change before general availability (GA).\n</Warning>"
+          "content": "<div class=\"pb-3\">\n  <h4 class=\"font-bold w-full border-b pb-2.5\">Permissions</h4>\n  <div class=\"prose-sm\">\n    <p>The permissions required to access this endpoint. See <a href=\"https://docs.mixpanel.com/reference/permissions\">Permissions Reference</a> for what each role grants.</p>\n    <p><b>Required Permissions: </b><Badge size=\"sm\" className=\"font-mono\">write_data_definitions</Badge></p>\n    <p><b>Granted By Role: </b><Badge size=\"sm\">Owner</Badge> <Badge size=\"sm\">Admin</Badge></p>\n  </div>\n</div>"
         }
       }
     },
@@ -2344,7 +2422,6 @@
   "components": {
     "schemas": {
       "CursorPaginationResponse": {
-        "additionalProperties": false,
         "description": "Response model for cursor-based pagination, containing the cursors for the next and previous pages.",
         "properties": {
           "previous_cursor": {
@@ -2373,6 +2450,66 @@
           }
         },
         "title": "CursorPaginationResponse",
+        "type": "object"
+      },
+      "ServiceAccountActorSummary": {
+        "properties": {
+          "type": {
+            "const": "service_account",
+            "description": "The actor is a service account.",
+            "title": "Type",
+            "type": "string"
+          },
+          "id": {
+            "description": "The service account's user ID.",
+            "title": "Id",
+            "type": "string"
+          },
+          "display_name": {
+            "description": "The service account's username.",
+            "title": "Display Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "display_name"
+        ],
+        "title": "ServiceAccountActorSummary",
+        "type": "object"
+      },
+      "UserActorSummary": {
+        "properties": {
+          "type": {
+            "const": "user",
+            "description": "The actor is a person.",
+            "title": "Type",
+            "type": "string"
+          },
+          "id": {
+            "description": "The actor's user ID.",
+            "title": "Id",
+            "type": "string"
+          },
+          "display_name": {
+            "description": "The actor's full name, or email when no name is set.",
+            "title": "Display Name",
+            "type": "string"
+          },
+          "email": {
+            "description": "The actor's email address.",
+            "title": "Email",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "display_name",
+          "email"
+        ],
+        "title": "UserActorSummary",
         "type": "object"
       },
       "AuditLog": {
@@ -2688,7 +2825,6 @@
         "type": "object"
       },
       "BehaviorBetween": {
-        "additionalProperties": false,
         "properties": {
           "type": {
             "const": "between",
@@ -2737,7 +2873,6 @@
         "type": "object"
       },
       "BehaviorCriterion": {
-        "additionalProperties": false,
         "description": "A user matches when their measurement of the event over the date range compares as\n``operator`` to ``values``. A count that `is equal to` 0 matches users who did not do\nthe event.",
         "properties": {
           "event": {
@@ -2839,33 +2974,8 @@
             "type": "string"
           },
           "name": {
-            "description": "The definition's name.",
             "title": "Name",
             "type": "string"
-          },
-          "event_name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The parent event of an event property.",
-            "title": "Event Name"
-          },
-          "display_name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The name shown in the UI.",
-            "title": "Display Name"
           },
           "description": {
             "anyOf": [
@@ -2876,12 +2986,34 @@
                 "type": "null"
               }
             ],
-            "description": "The definition's description.",
             "title": "Description"
           },
-          "status": {
-            "$ref": "#/components/schemas/EntityStatus",
-            "description": "Whether the definition is visible, hidden, or blocked."
+          "tags": {
+            "description": "The definition's tag names.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          },
+          "owners": {
+            "items": {
+              "$ref": "#/components/schemas/DataDefinitionOwner"
+            },
+            "title": "Owners",
+            "type": "array"
+          },
+          "created_at": {
+            "description": "When the definition was created.",
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "When the definition was last updated.",
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
           },
           "verified": {
             "description": "Whether the definition is verified.",
@@ -2904,69 +3036,31 @@
           "last_verified_by": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/DataDefinitionVerifier"
+                "discriminator": {
+                  "mapping": {
+                    "service_account": "#/components/schemas/ServiceAccountActorSummary",
+                    "user": "#/components/schemas/UserActorSummary"
+                  },
+                  "propertyName": "type"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/UserActorSummary"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ServiceAccountActorSummary"
+                  }
+                ]
               },
               {
                 "type": "null"
               }
             ],
-            "description": "Who last verified the definition."
-          },
-          "tags": {
-            "description": "The definition's tag names.",
-            "items": {
-              "type": "string"
-            },
-            "title": "Tags",
-            "type": "array"
-          },
-          "owners": {
-            "description": "The definition's owners.",
-            "items": {
-              "$ref": "#/components/schemas/DataDefinitionOwner"
-            },
-            "title": "Owners",
-            "type": "array"
-          },
-          "merged_into": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/DataDefinitionSummary"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The definition this one is merged into."
-          },
-          "first_tracked_at": {
-            "anyOf": [
-              {
-                "format": "date-time",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "When data for the definition was first seen.",
-            "title": "First Tracked At"
-          },
-          "created_at": {
-            "description": "When the definition was created.",
-            "format": "date-time",
-            "title": "Created At",
-            "type": "string"
-          },
-          "updated_at": {
-            "description": "When the definition was last updated.",
-            "format": "date-time",
-            "title": "Updated At",
-            "type": "string"
+            "description": "Who last verified the definition. Null if it was never verified or the verifier is no longer in the organization.",
+            "title": "Last Verified By"
           },
           "type": {
             "const": "behavior",
-            "description": "The kind of definition.",
             "title": "Type",
             "type": "string"
           },
@@ -3005,19 +3099,14 @@
         "required": [
           "id",
           "name",
-          "event_name",
-          "display_name",
           "description",
-          "status",
+          "tags",
+          "owners",
+          "created_at",
+          "updated_at",
           "verified",
           "last_verified_at",
           "last_verified_by",
-          "tags",
-          "owners",
-          "merged_into",
-          "first_tracked_at",
-          "created_at",
-          "updated_at",
           "type",
           "definition"
         ],
@@ -3025,7 +3114,6 @@
         "type": "object"
       },
       "BehaviorEventCount": {
-        "additionalProperties": false,
         "properties": {
           "type": {
             "const": "count",
@@ -3040,7 +3128,6 @@
         "type": "object"
       },
       "BehaviorInTheLast": {
-        "additionalProperties": false,
         "properties": {
           "type": {
             "const": "in_the_last",
@@ -3066,7 +3153,6 @@
         "type": "object"
       },
       "BehaviorPropertyStatistic": {
-        "additionalProperties": false,
         "properties": {
           "type": {
             "const": "property",
@@ -3126,7 +3212,6 @@
         "type": "object"
       },
       "BehaviorSince": {
-        "additionalProperties": false,
         "properties": {
           "type": {
             "const": "since",
@@ -3171,7 +3256,6 @@
         "type": "string"
       },
       "CohortCountMeasurement": {
-        "additionalProperties": false,
         "properties": {
           "type": {
             "const": "count",
@@ -3207,33 +3291,8 @@
             "type": "string"
           },
           "name": {
-            "description": "The definition's name.",
             "title": "Name",
             "type": "string"
-          },
-          "event_name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The parent event of an event property.",
-            "title": "Event Name"
-          },
-          "display_name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The name shown in the UI.",
-            "title": "Display Name"
           },
           "description": {
             "anyOf": [
@@ -3244,12 +3303,34 @@
                 "type": "null"
               }
             ],
-            "description": "The definition's description.",
             "title": "Description"
           },
-          "status": {
-            "$ref": "#/components/schemas/EntityStatus",
-            "description": "Whether the definition is visible, hidden, or blocked."
+          "tags": {
+            "description": "The definition's tag names.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          },
+          "owners": {
+            "items": {
+              "$ref": "#/components/schemas/DataDefinitionOwner"
+            },
+            "title": "Owners",
+            "type": "array"
+          },
+          "created_at": {
+            "description": "When the definition was created.",
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "When the definition was last updated.",
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
           },
           "verified": {
             "description": "Whether the definition is verified.",
@@ -3272,69 +3353,31 @@
           "last_verified_by": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/DataDefinitionVerifier"
+                "discriminator": {
+                  "mapping": {
+                    "service_account": "#/components/schemas/ServiceAccountActorSummary",
+                    "user": "#/components/schemas/UserActorSummary"
+                  },
+                  "propertyName": "type"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/UserActorSummary"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ServiceAccountActorSummary"
+                  }
+                ]
               },
               {
                 "type": "null"
               }
             ],
-            "description": "Who last verified the definition."
-          },
-          "tags": {
-            "description": "The definition's tag names.",
-            "items": {
-              "type": "string"
-            },
-            "title": "Tags",
-            "type": "array"
-          },
-          "owners": {
-            "description": "The definition's owners.",
-            "items": {
-              "$ref": "#/components/schemas/DataDefinitionOwner"
-            },
-            "title": "Owners",
-            "type": "array"
-          },
-          "merged_into": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/DataDefinitionSummary"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The definition this one is merged into."
-          },
-          "first_tracked_at": {
-            "anyOf": [
-              {
-                "format": "date-time",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "When data for the definition was first seen.",
-            "title": "First Tracked At"
-          },
-          "created_at": {
-            "description": "When the definition was created.",
-            "format": "date-time",
-            "title": "Created At",
-            "type": "string"
-          },
-          "updated_at": {
-            "description": "When the definition was last updated.",
-            "format": "date-time",
-            "title": "Updated At",
-            "type": "string"
+            "description": "Who last verified the definition. Null if it was never verified or the verifier is no longer in the organization.",
+            "title": "Last Verified By"
           },
           "type": {
             "const": "cohort",
-            "description": "The kind of definition.",
             "title": "Type",
             "type": "string"
           },
@@ -3353,19 +3396,14 @@
         "required": [
           "id",
           "name",
-          "event_name",
-          "display_name",
           "description",
-          "status",
+          "tags",
+          "owners",
+          "created_at",
+          "updated_at",
           "verified",
           "last_verified_at",
           "last_verified_by",
-          "tags",
-          "owners",
-          "merged_into",
-          "first_tracked_at",
-          "created_at",
-          "updated_at",
           "type",
           "definition"
         ],
@@ -3373,7 +3411,6 @@
         "type": "object"
       },
       "CohortDefinition": {
-        "additionalProperties": false,
         "properties": {
           "groups": {
             "items": {
@@ -3399,7 +3436,6 @@
         "type": "object"
       },
       "CohortFilter": {
-        "additionalProperties": false,
         "description": "Keeps users who are, or are not, members of a saved cohort.",
         "properties": {
           "type": {
@@ -3429,7 +3465,6 @@
         "type": "object"
       },
       "CohortGroup": {
-        "additionalProperties": false,
         "description": "Users who match the group's filters and its behaviors.",
         "properties": {
           "cohort_id": {
@@ -3449,24 +3484,19 @@
             "default": [],
             "description": "Profile property and cohort membership filters.",
             "items": {
-              "description": "Set `type` to `property` to filter on a property value, or `cohort` to filter on cohort membership. Set `type` to `first_time` to keep only the first time each user did the event.",
               "discriminator": {
                 "mapping": {
                   "cohort": "#/components/schemas/CohortFilter",
-                  "first_time": "#/components/schemas/FirstTimeFilter",
-                  "property": "#/components/schemas/PropertyFilter"
+                  "property": "#/components/schemas/CohortGroupPropertyFilter"
                 },
                 "propertyName": "type"
               },
               "oneOf": [
                 {
-                  "$ref": "#/components/schemas/PropertyFilter"
+                  "$ref": "#/components/schemas/CohortGroupPropertyFilter"
                 },
                 {
                   "$ref": "#/components/schemas/CohortFilter"
-                },
-                {
-                  "$ref": "#/components/schemas/FirstTimeFilter"
                 }
               ]
             },
@@ -3501,8 +3531,147 @@
         "title": "CohortGroup",
         "type": "object"
       },
+      "CohortGroupPropertyFilter": {
+        "properties": {
+          "type": {
+            "const": "property",
+            "title": "Type",
+            "type": "string"
+          },
+          "property": {
+            "discriminator": {
+              "mapping": {
+                "profile": "#/components/schemas/ProfileProperty",
+                "profile_custom": "#/components/schemas/ProfileCustomProperty"
+              },
+              "propertyName": "source"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ProfileProperty"
+              },
+              {
+                "$ref": "#/components/schemas/ProfileCustomProperty"
+              }
+            ],
+            "title": "Property"
+          },
+          "operator": {
+            "description": "The comparison to apply. Which operators are valid depends on the property's `type`. The datetime operators apply to datetime properties only.",
+            "enum": [
+              "is set",
+              "is not set",
+              "equals",
+              "does not equal",
+              "contains",
+              "does not contain",
+              "is equal to",
+              "is not equal to",
+              "is greater than",
+              "is at least",
+              "is less than",
+              "is at most",
+              "is between",
+              "is not between",
+              "is true",
+              "is false",
+              "is on",
+              "is not on",
+              "is before",
+              "is on or after",
+              "is in the last",
+              "is not in the last",
+              "is before the last",
+              "is in the next"
+            ],
+            "title": "Operator",
+            "type": "string"
+          },
+          "values": {
+            "anyOf": [
+              {
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "boolean"
+                    }
+                  ]
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Operands. Omitted for `is set`, `is not set`, `is true`, `is false`; exactly two for `is between` / `is not between`; one for `contains`, `does not contain` and the other number operators; one or more for `equals` / `does not equal`, any of which may match. For a datetime property: one calendar date for `is on`, `is not on`; one date or timestamp for `is before`, `is on or after`; two dates or two timestamps (not one of each), both inclusive, for `is between` / `is not between`; one whole number of at least 1 for the relative operators. A date is `YYYY-MM-DD` or `YYYY-MM-DDTHH:mm`, in the project's timezone.",
+            "title": "Values"
+          },
+          "list_match": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ListMatch"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "For list-valued properties, and for lookup columns whose join key is list-valued (`join_key.is_list`). Defaults to `any`."
+          },
+          "list_item_match": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ListMatch"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "For `list[object]` properties whose `list_item` is list-valued: whether any or all elements of each object's list must pass. Defaults to `any`. `list_match` quantifies over the objects."
+          },
+          "keep_only_matching": {
+            "default": false,
+            "description": "For list-valued properties with `list_match: any`: drop the list elements that did not match instead of keeping the whole list. Not supported for lookup properties.",
+            "title": "Keep Only Matching",
+            "type": "boolean"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "enum": [
+                  "minute",
+                  "hour",
+                  "day",
+                  "week",
+                  "month"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The unit of the window of a relative datetime operator (`is in the last`, `is not in the last`, `is before the last`, `is in the next`). Required for those, and not allowed for any other operator.",
+            "title": "Unit"
+          }
+        },
+        "required": [
+          "type",
+          "property",
+          "operator"
+        ],
+        "title": "CohortGroupPropertyFilter",
+        "type": "object"
+      },
       "CohortMetric": {
-        "additionalProperties": false,
         "properties": {
           "display_name": {
             "anyOf": [
@@ -3536,6 +3705,7 @@
           },
           "type": {
             "const": "cohort",
+            "description": "Set `type` to `event` to measure events, `funnel` for conversion through ordered steps, `retention` for how often users return after a start event, `cohort` for the members of a saved cohort, or `formula` to combine other metrics in this request.",
             "title": "Type",
             "type": "string"
           },
@@ -3586,7 +3756,6 @@
         "type": "string"
       },
       "ConversionWindow": {
-        "additionalProperties": false,
         "description": "How long after the first step an entity has to complete the funnel.",
         "properties": {
           "value": {
@@ -3621,7 +3790,6 @@
         "type": "string"
       },
       "CustomEvent": {
-        "additionalProperties": false,
         "properties": {
           "filters": {
             "default": [],
@@ -3686,33 +3854,8 @@
             "type": "string"
           },
           "name": {
-            "description": "The definition's name.",
             "title": "Name",
             "type": "string"
-          },
-          "event_name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The parent event of an event property.",
-            "title": "Event Name"
-          },
-          "display_name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The name shown in the UI.",
-            "title": "Display Name"
           },
           "description": {
             "anyOf": [
@@ -3723,12 +3866,34 @@
                 "type": "null"
               }
             ],
-            "description": "The definition's description.",
             "title": "Description"
           },
-          "status": {
-            "$ref": "#/components/schemas/EntityStatus",
-            "description": "Whether the definition is visible, hidden, or blocked."
+          "tags": {
+            "description": "The definition's tag names.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          },
+          "owners": {
+            "items": {
+              "$ref": "#/components/schemas/DataDefinitionOwner"
+            },
+            "title": "Owners",
+            "type": "array"
+          },
+          "created_at": {
+            "description": "When the definition was created.",
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "When the definition was last updated.",
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
           },
           "verified": {
             "description": "Whether the definition is verified.",
@@ -3751,69 +3916,48 @@
           "last_verified_by": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/DataDefinitionVerifier"
+                "discriminator": {
+                  "mapping": {
+                    "service_account": "#/components/schemas/ServiceAccountActorSummary",
+                    "user": "#/components/schemas/UserActorSummary"
+                  },
+                  "propertyName": "type"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/UserActorSummary"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ServiceAccountActorSummary"
+                  }
+                ]
               },
               {
                 "type": "null"
               }
             ],
-            "description": "Who last verified the definition."
+            "description": "Who last verified the definition. Null if it was never verified or the verifier is no longer in the organization.",
+            "title": "Last Verified By"
           },
-          "tags": {
-            "description": "The definition's tag names.",
-            "items": {
-              "type": "string"
-            },
-            "title": "Tags",
-            "type": "array"
+          "hidden": {
+            "description": "Whether the definition is hidden in the UI.",
+            "title": "Hidden",
+            "type": "boolean"
           },
-          "owners": {
-            "description": "The definition's owners.",
-            "items": {
-              "$ref": "#/components/schemas/DataDefinitionOwner"
-            },
-            "title": "Owners",
-            "type": "array"
-          },
-          "merged_into": {
+          "display_name": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/DataDefinitionSummary"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The definition this one is merged into."
-          },
-          "first_tracked_at": {
-            "anyOf": [
-              {
-                "format": "date-time",
                 "type": "string"
               },
               {
                 "type": "null"
               }
             ],
-            "description": "When data for the definition was first seen.",
-            "title": "First Tracked At"
-          },
-          "created_at": {
-            "description": "When the definition was created.",
-            "format": "date-time",
-            "title": "Created At",
-            "type": "string"
-          },
-          "updated_at": {
-            "description": "When the definition was last updated.",
-            "format": "date-time",
-            "title": "Updated At",
-            "type": "string"
+            "description": "The name shown in the UI.",
+            "title": "Display Name"
           },
           "type": {
             "const": "custom_event",
-            "description": "The kind of definition.",
             "title": "Type",
             "type": "string"
           },
@@ -3832,19 +3976,16 @@
         "required": [
           "id",
           "name",
-          "event_name",
-          "display_name",
           "description",
-          "status",
+          "tags",
+          "owners",
+          "created_at",
+          "updated_at",
           "verified",
           "last_verified_at",
           "last_verified_by",
-          "tags",
-          "owners",
-          "merged_into",
-          "first_tracked_at",
-          "created_at",
-          "updated_at",
+          "hidden",
+          "display_name",
           "type",
           "definition"
         ],
@@ -3852,7 +3993,6 @@
         "type": "object"
       },
       "CustomEventDefinition": {
-        "additionalProperties": false,
         "properties": {
           "events": {
             "description": "An event matching any of these counts as the custom event.",
@@ -3892,33 +4032,8 @@
             "type": "string"
           },
           "name": {
-            "description": "The definition's name.",
             "title": "Name",
             "type": "string"
-          },
-          "event_name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The parent event of an event property.",
-            "title": "Event Name"
-          },
-          "display_name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The name shown in the UI.",
-            "title": "Display Name"
           },
           "description": {
             "anyOf": [
@@ -3929,41 +4044,7 @@
                 "type": "null"
               }
             ],
-            "description": "The definition's description.",
             "title": "Description"
-          },
-          "status": {
-            "$ref": "#/components/schemas/EntityStatus",
-            "description": "Whether the definition is visible, hidden, or blocked."
-          },
-          "verified": {
-            "description": "Whether the definition is verified.",
-            "title": "Verified",
-            "type": "boolean"
-          },
-          "last_verified_at": {
-            "anyOf": [
-              {
-                "format": "date-time",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "When the definition was last verified.",
-            "title": "Last Verified At"
-          },
-          "last_verified_by": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/DataDefinitionVerifier"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "Who last verified the definition."
           },
           "tags": {
             "description": "The definition's tag names.",
@@ -3974,36 +4055,11 @@
             "type": "array"
           },
           "owners": {
-            "description": "The definition's owners.",
             "items": {
               "$ref": "#/components/schemas/DataDefinitionOwner"
             },
             "title": "Owners",
             "type": "array"
-          },
-          "merged_into": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/DataDefinitionSummary"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The definition this one is merged into."
-          },
-          "first_tracked_at": {
-            "anyOf": [
-              {
-                "format": "date-time",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "When data for the definition was first seen.",
-            "title": "First Tracked At"
           },
           "created_at": {
             "description": "When the definition was created.",
@@ -4019,7 +4075,6 @@
           },
           "type": {
             "const": "custom_property",
-            "description": "The kind of definition.",
             "title": "Type",
             "type": "string"
           },
@@ -4038,17 +4093,9 @@
         "required": [
           "id",
           "name",
-          "event_name",
-          "display_name",
           "description",
-          "status",
-          "verified",
-          "last_verified_at",
-          "last_verified_by",
           "tags",
           "owners",
-          "merged_into",
-          "first_tracked_at",
           "created_at",
           "updated_at",
           "type",
@@ -4058,7 +4105,6 @@
         "type": "object"
       },
       "CustomPropertyDefinition": {
-        "additionalProperties": false,
         "description": "``formula`` refers to ``properties`` by key. ``is_session_scoped`` computes the value per\nsession.",
         "properties": {
           "source": {
@@ -4122,7 +4168,6 @@
         "type": "object"
       },
       "CustomPropertyEventProperty": {
-        "additionalProperties": false,
         "properties": {
           "type": {
             "$ref": "#/components/schemas/PropertyType"
@@ -4243,12 +4288,10 @@
       "DataDefinitionSummary": {
         "properties": {
           "id": {
-            "description": "The definition's ID.",
             "title": "Id",
             "type": "string"
           },
           "name": {
-            "description": "The definition's name.",
             "title": "Name",
             "type": "string"
           }
@@ -4260,220 +4303,7 @@
         "title": "DataDefinitionSummary",
         "type": "object"
       },
-      "DataDefinitionVerifier": {
-        "properties": {
-          "type": {
-            "$ref": "#/components/schemas/OwnerType",
-            "description": "Whether the verifier is a user or a team."
-          },
-          "id": {
-            "description": "The verifier's user or team ID.",
-            "title": "Id",
-            "type": "string"
-          },
-          "display_name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The verifier's name.",
-            "title": "Display Name"
-          }
-        },
-        "required": [
-          "type",
-          "id",
-          "display_name"
-        ],
-        "title": "DataDefinitionVerifier",
-        "type": "object"
-      },
-      "DataDefinitionWithoutBodyResponse": {
-        "description": "An event or event property, which has no definition body.",
-        "properties": {
-          "id": {
-            "description": "Opaque definition ID, stable across renames.",
-            "title": "Id",
-            "type": "string"
-          },
-          "name": {
-            "description": "The definition's name.",
-            "title": "Name",
-            "type": "string"
-          },
-          "event_name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The parent event of an event property.",
-            "title": "Event Name"
-          },
-          "display_name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The name shown in the UI.",
-            "title": "Display Name"
-          },
-          "description": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The definition's description.",
-            "title": "Description"
-          },
-          "status": {
-            "$ref": "#/components/schemas/EntityStatus",
-            "description": "Whether the definition is visible, hidden, or blocked."
-          },
-          "verified": {
-            "description": "Whether the definition is verified.",
-            "title": "Verified",
-            "type": "boolean"
-          },
-          "last_verified_at": {
-            "anyOf": [
-              {
-                "format": "date-time",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "When the definition was last verified.",
-            "title": "Last Verified At"
-          },
-          "last_verified_by": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/DataDefinitionVerifier"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "Who last verified the definition."
-          },
-          "tags": {
-            "description": "The definition's tag names.",
-            "items": {
-              "type": "string"
-            },
-            "title": "Tags",
-            "type": "array"
-          },
-          "owners": {
-            "description": "The definition's owners.",
-            "items": {
-              "$ref": "#/components/schemas/DataDefinitionOwner"
-            },
-            "title": "Owners",
-            "type": "array"
-          },
-          "merged_into": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/DataDefinitionSummary"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The definition this one is merged into."
-          },
-          "first_tracked_at": {
-            "anyOf": [
-              {
-                "format": "date-time",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "When data for the definition was first seen.",
-            "title": "First Tracked At"
-          },
-          "created_at": {
-            "description": "When the definition was created.",
-            "format": "date-time",
-            "title": "Created At",
-            "type": "string"
-          },
-          "updated_at": {
-            "description": "When the definition was last updated.",
-            "format": "date-time",
-            "title": "Updated At",
-            "type": "string"
-          },
-          "type": {
-            "description": "The kind of definition.",
-            "enum": [
-              "event",
-              "event_property"
-            ],
-            "title": "Type",
-            "type": "string"
-          },
-          "definition": {
-            "description": "Always null for this kind of definition.",
-            "title": "Definition",
-            "type": "null"
-          }
-        },
-        "required": [
-          "id",
-          "name",
-          "event_name",
-          "display_name",
-          "description",
-          "status",
-          "verified",
-          "last_verified_at",
-          "last_verified_by",
-          "tags",
-          "owners",
-          "merged_into",
-          "first_tracked_at",
-          "created_at",
-          "updated_at",
-          "type",
-          "definition"
-        ],
-        "title": "DataDefinitionWithoutBodyResponse",
-        "type": "object"
-      },
-      "EntityStatus": {
-        "enum": [
-          "visible",
-          "hidden",
-          "blocked"
-        ],
-        "title": "EntityStatus",
-        "type": "string"
-      },
       "Event": {
-        "additionalProperties": false,
         "properties": {
           "filters": {
             "default": [],
@@ -4530,7 +4360,6 @@
         "type": "object"
       },
       "EventBehavior": {
-        "additionalProperties": false,
         "properties": {
           "type": {
             "const": "event",
@@ -4570,7 +4399,6 @@
         "type": "object"
       },
       "EventCountMeasurement": {
-        "additionalProperties": false,
         "description": "Counts matching events, sessions, or users.",
         "properties": {
           "type": {
@@ -4607,8 +4435,7 @@
         "type": "object"
       },
       "EventCustomJoinKey": {
-        "additionalProperties": false,
-        "description": "A saved event custom property a lookup table is attached to.",
+        "description": "A saved event custom property a lookup table is attached to.\n\nThe query reads whether it is list-valued from the saved custom property.",
         "properties": {
           "source": {
             "const": "event_custom",
@@ -4630,7 +4457,6 @@
         "type": "object"
       },
       "EventCustomProperty": {
-        "additionalProperties": false,
         "description": "A saved custom property computed on the event, by id.",
         "properties": {
           "type": {
@@ -4684,8 +4510,187 @@
         "title": "EventCustomProperty",
         "type": "object"
       },
+      "EventDataDefinitionResponse": {
+        "properties": {
+          "id": {
+            "description": "Opaque definition ID, stable across renames.",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "tags": {
+            "description": "The definition's tag names.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          },
+          "owners": {
+            "items": {
+              "$ref": "#/components/schemas/DataDefinitionOwner"
+            },
+            "title": "Owners",
+            "type": "array"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the definition was created. Null if the event or property has no stored definition.",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the definition was last updated. Null if the event or property has no stored definition.",
+            "title": "Updated At"
+          },
+          "verified": {
+            "description": "Whether the definition is verified.",
+            "title": "Verified",
+            "type": "boolean"
+          },
+          "last_verified_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the definition was last verified.",
+            "title": "Last Verified At"
+          },
+          "last_verified_by": {
+            "anyOf": [
+              {
+                "discriminator": {
+                  "mapping": {
+                    "service_account": "#/components/schemas/ServiceAccountActorSummary",
+                    "user": "#/components/schemas/UserActorSummary"
+                  },
+                  "propertyName": "type"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/UserActorSummary"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ServiceAccountActorSummary"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Who last verified the definition. Null if it was never verified or the verifier is no longer in the organization.",
+            "title": "Last Verified By"
+          },
+          "blocked": {
+            "description": "Whether the definition's incoming data is dropped at ingest.",
+            "title": "Blocked",
+            "type": "boolean"
+          },
+          "hidden": {
+            "description": "Whether the definition is hidden in the UI.",
+            "title": "Hidden",
+            "type": "boolean"
+          },
+          "merged_into": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DataDefinitionSummary"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The definition this one is merged into."
+          },
+          "display_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The name shown in the UI.",
+            "title": "Display Name"
+          },
+          "type": {
+            "const": "event",
+            "title": "Type",
+            "type": "string"
+          },
+          "first_tracked_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When data for the event was first seen.",
+            "title": "First Tracked At"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "description",
+          "tags",
+          "owners",
+          "created_at",
+          "updated_at",
+          "verified",
+          "last_verified_at",
+          "last_verified_by",
+          "blocked",
+          "hidden",
+          "merged_into",
+          "display_name",
+          "type",
+          "first_tracked_at"
+        ],
+        "title": "EventDataDefinitionResponse",
+        "type": "object"
+      },
       "EventFrequencyPerUserMeasurement": {
-        "additionalProperties": false,
         "description": "A statistic over how many matching events each user performed.",
         "properties": {
           "type": {
@@ -4744,7 +4749,6 @@
         "type": "object"
       },
       "EventJoinKey": {
-        "additionalProperties": false,
         "description": "An event property a lookup table is attached to.",
         "properties": {
           "source": {
@@ -4758,6 +4762,12 @@
             "minLength": 1,
             "title": "Name",
             "type": "string"
+          },
+          "is_list": {
+            "default": false,
+            "description": "Set to true when the property is list-valued. Each element of the list is looked up in the lookup table, and a filter matches the looked-up values by `list_match`.",
+            "title": "Is List",
+            "type": "boolean"
           }
         },
         "required": [
@@ -4768,7 +4778,6 @@
         "type": "object"
       },
       "EventMetric": {
-        "additionalProperties": false,
         "properties": {
           "display_name": {
             "anyOf": [
@@ -4818,6 +4827,7 @@
           },
           "type": {
             "const": "event",
+            "description": "Set `type` to `event` to measure events, `funnel` for conversion through ordered steps, `retention` for how often users return after a start event, `cohort` for the members of a saved cohort, or `formula` to combine other metrics in this request.",
             "title": "Type",
             "type": "string"
           },
@@ -4854,7 +4864,6 @@
         "type": "object"
       },
       "EventProperty": {
-        "additionalProperties": false,
         "description": "A property recorded on the event.",
         "properties": {
           "type": {
@@ -4908,8 +4917,186 @@
         "title": "EventProperty",
         "type": "object"
       },
+      "EventPropertyDataDefinitionResponse": {
+        "properties": {
+          "id": {
+            "description": "Opaque definition ID, stable across renames.",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "tags": {
+            "description": "The definition's tag names.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          },
+          "owners": {
+            "items": {
+              "$ref": "#/components/schemas/DataDefinitionOwner"
+            },
+            "title": "Owners",
+            "type": "array"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the definition was created. Null if the event or property has no stored definition.",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the definition was last updated. Null if the event or property has no stored definition.",
+            "title": "Updated At"
+          },
+          "verified": {
+            "description": "Whether the definition is verified.",
+            "title": "Verified",
+            "type": "boolean"
+          },
+          "last_verified_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the definition was last verified.",
+            "title": "Last Verified At"
+          },
+          "last_verified_by": {
+            "anyOf": [
+              {
+                "discriminator": {
+                  "mapping": {
+                    "service_account": "#/components/schemas/ServiceAccountActorSummary",
+                    "user": "#/components/schemas/UserActorSummary"
+                  },
+                  "propertyName": "type"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/UserActorSummary"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ServiceAccountActorSummary"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Who last verified the definition. Null if it was never verified or the verifier is no longer in the organization.",
+            "title": "Last Verified By"
+          },
+          "blocked": {
+            "description": "Whether the definition's incoming data is dropped at ingest.",
+            "title": "Blocked",
+            "type": "boolean"
+          },
+          "hidden": {
+            "description": "Whether the definition is hidden in the UI.",
+            "title": "Hidden",
+            "type": "boolean"
+          },
+          "merged_into": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DataDefinitionSummary"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The definition this one is merged into."
+          },
+          "display_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The name shown in the UI.",
+            "title": "Display Name"
+          },
+          "type": {
+            "const": "event_property",
+            "title": "Type",
+            "type": "string"
+          },
+          "event_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The event the property belongs to. Null for a property of every event.",
+            "title": "Event Name"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "description",
+          "tags",
+          "owners",
+          "created_at",
+          "updated_at",
+          "verified",
+          "last_verified_at",
+          "last_verified_by",
+          "blocked",
+          "hidden",
+          "merged_into",
+          "display_name",
+          "type",
+          "event_name"
+        ],
+        "title": "EventPropertyDataDefinitionResponse",
+        "type": "object"
+      },
       "EventPropertyMeasurement": {
-        "additionalProperties": false,
         "description": "A statistic over a property's values across all matching events.\n\nEvery calculation except `distinct_count` needs a number property.",
         "properties": {
           "type": {
@@ -5001,7 +5188,6 @@
         "type": "object"
       },
       "EventPropertyPerUserMeasurement": {
-        "additionalProperties": false,
         "description": "Aggregates a property for each user, then a statistic across users.\n\n`per_user` other than `distinct_count` needs a number property.",
         "properties": {
           "type": {
@@ -5106,7 +5292,6 @@
         "type": "object"
       },
       "FirstTimeFilter": {
-        "additionalProperties": false,
         "description": "Keeps only the first time each user did the event.",
         "properties": {
           "type": {
@@ -5122,10 +5307,10 @@
         "type": "object"
       },
       "FormulaMetric": {
-        "additionalProperties": false,
         "properties": {
           "type": {
             "const": "formula",
+            "description": "Set `type` to `event` to measure events, `funnel` for conversion through ordered steps, `retention` for how often users return after a start event, `cohort` for the members of a saved cohort, or `formula` to combine other metrics in this request.",
             "title": "Type",
             "type": "string"
           },
@@ -5172,7 +5357,6 @@
         "type": "object"
       },
       "FunnelBehavior": {
-        "additionalProperties": false,
         "properties": {
           "type": {
             "const": "funnel",
@@ -5274,7 +5458,6 @@
         "type": "object"
       },
       "FunnelConversionRateMeasurement": {
-        "additionalProperties": false,
         "description": "The share of entities that complete the funnel, counted per `calculation`.",
         "properties": {
           "type": {
@@ -5318,7 +5501,6 @@
         "type": "object"
       },
       "FunnelCountMeasurement": {
-        "additionalProperties": false,
         "description": "Counts the entities, events, or sessions that complete the funnel.",
         "properties": {
           "type": {
@@ -5362,7 +5544,6 @@
         "type": "object"
       },
       "FunnelExclusion": {
-        "additionalProperties": false,
         "description": "An event that drops a user from the funnel when it happens between two steps.",
         "properties": {
           "event": {
@@ -5406,7 +5587,6 @@
         "type": "object"
       },
       "FunnelMetric": {
-        "additionalProperties": false,
         "properties": {
           "display_name": {
             "anyOf": [
@@ -5456,6 +5636,7 @@
           },
           "type": {
             "const": "funnel",
+            "description": "Set `type` to `event` to measure events, `funnel` for conversion through ordered steps, `retention` for how often users return after a start event, `cohort` for the members of a saved cohort, or `formula` to combine other metrics in this request.",
             "title": "Type",
             "type": "string"
           },
@@ -5563,7 +5744,6 @@
         "type": "string"
       },
       "FunnelPropertyMeasurement": {
-        "additionalProperties": false,
         "description": "The sum of a number property over the last-step event of each conversion.",
         "properties": {
           "type": {
@@ -5634,7 +5814,6 @@
         "type": "object"
       },
       "FunnelStep": {
-        "additionalProperties": false,
         "properties": {
           "event": {
             "description": "Set `event_type` to `event` for an event tracked into the project, or `custom_event` for a saved custom event.",
@@ -5698,7 +5877,6 @@
         "type": "object"
       },
       "FunnelTimeToConvertMeasurement": {
-        "additionalProperties": false,
         "description": "A statistic over how long converting entities took, in seconds.",
         "properties": {
           "type": {
@@ -5767,15 +5945,22 @@
                   "cohort": "#/components/schemas/CohortDataDefinitionResponse",
                   "custom_event": "#/components/schemas/CustomEventDataDefinitionResponse",
                   "custom_property": "#/components/schemas/CustomPropertyDataDefinitionResponse",
-                  "event": "#/components/schemas/DataDefinitionWithoutBodyResponse",
-                  "event_property": "#/components/schemas/DataDefinitionWithoutBodyResponse",
-                  "metric": "#/components/schemas/MetricDataDefinitionResponse"
+                  "event": "#/components/schemas/EventDataDefinitionResponse",
+                  "event_property": "#/components/schemas/EventPropertyDataDefinitionResponse",
+                  "metric": "#/components/schemas/MetricDataDefinitionResponse",
+                  "user_property": "#/components/schemas/UserPropertyDataDefinitionResponse"
                 },
                 "propertyName": "type"
               },
               "oneOf": [
                 {
-                  "$ref": "#/components/schemas/DataDefinitionWithoutBodyResponse"
+                  "$ref": "#/components/schemas/EventDataDefinitionResponse"
+                },
+                {
+                  "$ref": "#/components/schemas/EventPropertyDataDefinitionResponse"
+                },
+                {
+                  "$ref": "#/components/schemas/UserPropertyDataDefinitionResponse"
                 },
                 {
                   "$ref": "#/components/schemas/CustomEventDataDefinitionResponse"
@@ -5810,7 +5995,6 @@
         "type": "object"
       },
       "ListItem": {
-        "additionalProperties": false,
         "description": "Reads one primitive key out of each object in a `list[object]` property,\nso the list can be filtered or broken down like a `list[<type>]`.\n\n`key_path` is the path from the object root to the leaf value: `[\"sku\"]` for a\ntop-level key, `[\"details\", \"sku\"]` for a nested one.",
         "properties": {
           "key_path": {
@@ -5864,7 +6048,6 @@
         "type": "string"
       },
       "LookupProperty": {
-        "additionalProperties": false,
         "description": "A column of a lookup table, reached through the property it is joined on.\n\nThe table is not named: each join key maps to at most one lookup table, and\na column name alone is ambiguous across tables. Group profiles are not\nlookup tables; their properties are `profile` properties with a `group_key`.",
         "properties": {
           "type": {
@@ -5955,33 +6138,8 @@
             "type": "string"
           },
           "name": {
-            "description": "The definition's name.",
             "title": "Name",
             "type": "string"
-          },
-          "event_name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The parent event of an event property.",
-            "title": "Event Name"
-          },
-          "display_name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The name shown in the UI.",
-            "title": "Display Name"
           },
           "description": {
             "anyOf": [
@@ -5992,12 +6150,34 @@
                 "type": "null"
               }
             ],
-            "description": "The definition's description.",
             "title": "Description"
           },
-          "status": {
-            "$ref": "#/components/schemas/EntityStatus",
-            "description": "Whether the definition is visible, hidden, or blocked."
+          "tags": {
+            "description": "The definition's tag names.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          },
+          "owners": {
+            "items": {
+              "$ref": "#/components/schemas/DataDefinitionOwner"
+            },
+            "title": "Owners",
+            "type": "array"
+          },
+          "created_at": {
+            "description": "When the definition was created.",
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "When the definition was last updated.",
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
           },
           "verified": {
             "description": "Whether the definition is verified.",
@@ -6020,69 +6200,31 @@
           "last_verified_by": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/DataDefinitionVerifier"
+                "discriminator": {
+                  "mapping": {
+                    "service_account": "#/components/schemas/ServiceAccountActorSummary",
+                    "user": "#/components/schemas/UserActorSummary"
+                  },
+                  "propertyName": "type"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/UserActorSummary"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ServiceAccountActorSummary"
+                  }
+                ]
               },
               {
                 "type": "null"
               }
             ],
-            "description": "Who last verified the definition."
-          },
-          "tags": {
-            "description": "The definition's tag names.",
-            "items": {
-              "type": "string"
-            },
-            "title": "Tags",
-            "type": "array"
-          },
-          "owners": {
-            "description": "The definition's owners.",
-            "items": {
-              "$ref": "#/components/schemas/DataDefinitionOwner"
-            },
-            "title": "Owners",
-            "type": "array"
-          },
-          "merged_into": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/DataDefinitionSummary"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The definition this one is merged into."
-          },
-          "first_tracked_at": {
-            "anyOf": [
-              {
-                "format": "date-time",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "When data for the definition was first seen.",
-            "title": "First Tracked At"
-          },
-          "created_at": {
-            "description": "When the definition was created.",
-            "format": "date-time",
-            "title": "Created At",
-            "type": "string"
-          },
-          "updated_at": {
-            "description": "When the definition was last updated.",
-            "format": "date-time",
-            "title": "Updated At",
-            "type": "string"
+            "description": "Who last verified the definition. Null if it was never verified or the verifier is no longer in the organization.",
+            "title": "Last Verified By"
           },
           "type": {
             "const": "metric",
-            "description": "The kind of definition.",
             "title": "Type",
             "type": "string"
           },
@@ -6138,19 +6280,14 @@
         "required": [
           "id",
           "name",
-          "event_name",
-          "display_name",
           "description",
-          "status",
+          "tags",
+          "owners",
+          "created_at",
+          "updated_at",
           "verified",
           "last_verified_at",
           "last_verified_by",
-          "tags",
-          "owners",
-          "merged_into",
-          "first_tracked_at",
-          "created_at",
-          "updated_at",
           "type",
           "definition"
         ],
@@ -6189,8 +6326,7 @@
         "type": "string"
       },
       "ProfileCustomJoinKey": {
-        "additionalProperties": false,
-        "description": "A saved user profile custom property a lookup table is attached to.\n\nA `profile_custom` join key always means the `$user_id` profile.",
+        "description": "A saved user profile custom property a lookup table is attached to.\n\nA `profile_custom` join key always means the `$user_id` profile. The query\nreads whether it is list-valued from the saved custom property.",
         "properties": {
           "source": {
             "const": "profile_custom",
@@ -6212,7 +6348,6 @@
         "type": "object"
       },
       "ProfileCustomProperty": {
-        "additionalProperties": false,
         "description": "A saved custom property computed on a user or group profile, by id.\n\n`group_key` names which profile, as for `profile` properties.",
         "properties": {
           "type": {
@@ -6274,7 +6409,6 @@
         "type": "object"
       },
       "ProfileJoinKey": {
-        "additionalProperties": false,
         "description": "A user profile property a lookup table is attached to.\n\nA `profile` join key always means the `$user_id` profile.",
         "properties": {
           "source": {
@@ -6288,6 +6422,12 @@
             "minLength": 1,
             "title": "Name",
             "type": "string"
+          },
+          "is_list": {
+            "default": false,
+            "description": "Set to true when the property is list-valued. Each element of the list is looked up in the lookup table, and a filter matches the looked-up values by `list_match`.",
+            "title": "Is List",
+            "type": "boolean"
           }
         },
         "required": [
@@ -6298,7 +6438,6 @@
         "type": "object"
       },
       "ProfileProperty": {
-        "additionalProperties": false,
         "description": "A property on a user profile or a group profile (company, organization,\n...), read as of query time.\n\n`group_key` names which profile.",
         "properties": {
           "type": {
@@ -6360,8 +6499,7 @@
         "type": "object"
       },
       "PropertyFilter": {
-        "additionalProperties": false,
-        "description": "Filters events or profiles by a property value.",
+        "description": "Filters events or profiles by a property value, including datetime properties.",
         "properties": {
           "type": {
             "const": "property",
@@ -6400,7 +6538,35 @@
             "title": "Property"
           },
           "operator": {
-            "$ref": "#/components/schemas/Operator"
+            "description": "The comparison to apply. Which operators are valid depends on the property's `type`. The datetime operators apply to datetime properties only.",
+            "enum": [
+              "is set",
+              "is not set",
+              "equals",
+              "does not equal",
+              "contains",
+              "does not contain",
+              "is equal to",
+              "is not equal to",
+              "is greater than",
+              "is at least",
+              "is less than",
+              "is at most",
+              "is between",
+              "is not between",
+              "is true",
+              "is false",
+              "is on",
+              "is not on",
+              "is before",
+              "is on or after",
+              "is in the last",
+              "is not in the last",
+              "is before the last",
+              "is in the next"
+            ],
+            "title": "Operator",
+            "type": "string"
           },
           "values": {
             "anyOf": [
@@ -6427,7 +6593,7 @@
                 "type": "null"
               }
             ],
-            "description": "Operands. Omitted for `is set`, `is not set`, `is true`, `is false`; exactly two for `is between` / `is not between`; one for `contains`, `does not contain` and the other number operators; one or more for `equals` / `does not equal`, any of which may match.",
+            "description": "Operands. Omitted for `is set`, `is not set`, `is true`, `is false`; exactly two for `is between` / `is not between`; one for `contains`, `does not contain` and the other number operators; one or more for `equals` / `does not equal`, any of which may match. For a datetime property: one calendar date for `is on`, `is not on`; one date or timestamp for `is before`, `is on or after`; two dates or two timestamps (not one of each), both inclusive, for `is between` / `is not between`; one whole number of at least 1 for the relative operators. A date is `YYYY-MM-DD` or `YYYY-MM-DDTHH:mm`, in the project's timezone.",
             "title": "Values"
           },
           "list_match": {
@@ -6439,7 +6605,7 @@
                 "type": "null"
               }
             ],
-            "description": "For list-valued properties, and for lookup columns whose join key is list-valued. Defaults to `any`."
+            "description": "For list-valued properties, and for lookup columns whose join key is list-valued (`join_key.is_list`). Defaults to `any`."
           },
           "list_item_match": {
             "anyOf": [
@@ -6454,9 +6620,28 @@
           },
           "keep_only_matching": {
             "default": false,
-            "description": "For list-valued properties with `list_match: any`: drop the list elements that did not match instead of keeping the whole list.",
+            "description": "For list-valued properties with `list_match: any`: drop the list elements that did not match instead of keeping the whole list. Not supported for lookup properties.",
             "title": "Keep Only Matching",
             "type": "boolean"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "enum": [
+                  "minute",
+                  "hour",
+                  "day",
+                  "week",
+                  "month"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The unit of the window of a relative datetime operator (`is in the last`, `is not in the last`, `is before the last`, `is in the next`). Required for those, and not allowed for any other operator.",
+            "title": "Unit"
           }
         },
         "required": [
@@ -6485,7 +6670,6 @@
         "type": "string"
       },
       "RetentionBehavior": {
-        "additionalProperties": false,
         "properties": {
           "type": {
             "const": "retention",
@@ -6578,7 +6762,6 @@
         "type": "object"
       },
       "RetentionCountMeasurement": {
-        "additionalProperties": false,
         "description": "Counts the entities retained in the bucket.",
         "properties": {
           "type": {
@@ -6628,7 +6811,6 @@
         "type": "string"
       },
       "RetentionMetric": {
-        "additionalProperties": false,
         "properties": {
           "display_name": {
             "anyOf": [
@@ -6674,6 +6856,7 @@
           },
           "type": {
             "const": "retention",
+            "description": "Set `type` to `event` to measure events, `funnel` for conversion through ordered steps, `retention` for how often users return after a start event, `cohort` for the members of a saved cohort, or `formula` to combine other metrics in this request.",
             "title": "Type",
             "type": "string"
           },
@@ -6770,7 +6953,6 @@
         "type": "object"
       },
       "RetentionPropertyMeasurement": {
-        "additionalProperties": false,
         "description": "A number property over the cohort's return events in the bucket: `sum` adds it\nup, `average` is the mean of each cohort member's sum, counting members who did not\nreturn as 0.",
         "properties": {
           "type": {
@@ -6844,7 +7026,6 @@
         "type": "object"
       },
       "RetentionRateMeasurement": {
-        "additionalProperties": false,
         "description": "The share of entities that did the start event and returned in the bucket.",
         "properties": {
           "type": {
@@ -6886,7 +7067,6 @@
         "type": "string"
       },
       "RollingAverage": {
-        "additionalProperties": false,
         "description": "A rolling average over a number of time buckets. The request must set\n`time.unit`, which sizes each bucket.",
         "properties": {
           "size": {
@@ -6902,7 +7082,6 @@
         "type": "object"
       },
       "SavedMetric": {
-        "additionalProperties": false,
         "description": "A saved metric, as an input to a formula.",
         "properties": {
           "type": {
@@ -6948,28 +7127,16 @@
         "title": "TimeUnit",
         "type": "string"
       },
-      "CreateBehaviorDataDefinitionRequest": {
-        "additionalProperties": false,
+      "UserPropertyDataDefinitionResponse": {
         "properties": {
-          "name": {
-            "description": "The definition's name.",
-            "maxLength": 255,
-            "minLength": 1,
-            "title": "Name",
+          "id": {
+            "description": "Opaque definition ID, stable across renames.",
+            "title": "Id",
             "type": "string"
           },
-          "event_name": {
-            "anyOf": [
-              {
-                "maxLength": 255,
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The parent event of an event property.",
-            "title": "Event Name"
+          "name": {
+            "title": "Name",
+            "type": "string"
           },
           "description": {
             "anyOf": [
@@ -6980,10 +7147,144 @@
                 "type": "null"
               }
             ],
-            "description": "The definition's description.",
             "title": "Description"
           },
+          "tags": {
+            "description": "The definition's tag names.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          },
+          "owners": {
+            "items": {
+              "$ref": "#/components/schemas/DataDefinitionOwner"
+            },
+            "title": "Owners",
+            "type": "array"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the definition was created. Null if the event or property has no stored definition.",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the definition was last updated. Null if the event or property has no stored definition.",
+            "title": "Updated At"
+          },
+          "verified": {
+            "description": "Whether the definition is verified.",
+            "title": "Verified",
+            "type": "boolean"
+          },
+          "last_verified_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the definition was last verified.",
+            "title": "Last Verified At"
+          },
+          "last_verified_by": {
+            "anyOf": [
+              {
+                "discriminator": {
+                  "mapping": {
+                    "service_account": "#/components/schemas/ServiceAccountActorSummary",
+                    "user": "#/components/schemas/UserActorSummary"
+                  },
+                  "propertyName": "type"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/UserActorSummary"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ServiceAccountActorSummary"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Who last verified the definition. Null if it was never verified or the verifier is no longer in the organization.",
+            "title": "Last Verified By"
+          },
+          "hidden": {
+            "description": "Whether the definition is hidden in the UI.",
+            "title": "Hidden",
+            "type": "boolean"
+          },
           "display_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The name shown in the UI.",
+            "title": "Display Name"
+          },
+          "type": {
+            "const": "user_property",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "description",
+          "tags",
+          "owners",
+          "created_at",
+          "updated_at",
+          "verified",
+          "last_verified_at",
+          "last_verified_by",
+          "hidden",
+          "display_name",
+          "type"
+        ],
+        "title": "UserPropertyDataDefinitionResponse",
+        "type": "object"
+      },
+      "CreateBehaviorDataDefinitionRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "description": {
             "anyOf": [
               {
                 "maxLength": 255,
@@ -6993,8 +7294,7 @@
                 "type": "null"
               }
             ],
-            "description": "The name shown in the UI.",
-            "title": "Display Name"
+            "title": "Description"
           },
           "tags": {
             "description": "The definition's tag names.",
@@ -7007,16 +7307,14 @@
             "type": "array"
           },
           "owners": {
-            "description": "The definition's owners.",
             "items": {
-              "$ref": "#/components/schemas/OwnerRef"
+              "$ref": "#/components/schemas/DataDefinitionOwnerRef"
             },
             "title": "Owners",
             "type": "array"
           },
           "type": {
             "const": "behavior",
-            "description": "The kind of definition.",
             "title": "Type",
             "type": "string"
           },
@@ -7056,40 +7354,14 @@
         "additionalProperties": false,
         "properties": {
           "name": {
-            "description": "The definition's name.",
             "maxLength": 255,
             "minLength": 1,
             "title": "Name",
             "type": "string"
           },
-          "event_name": {
-            "anyOf": [
-              {
-                "maxLength": 255,
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The parent event of an event property.",
-            "title": "Event Name"
-          },
           "description": {
             "anyOf": [
               {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The definition's description.",
-            "title": "Description"
-          },
-          "display_name": {
-            "anyOf": [
-              {
                 "maxLength": 255,
                 "type": "string"
               },
@@ -7097,8 +7369,7 @@
                 "type": "null"
               }
             ],
-            "description": "The name shown in the UI.",
-            "title": "Display Name"
+            "title": "Description"
           },
           "tags": {
             "description": "The definition's tag names.",
@@ -7111,16 +7382,14 @@
             "type": "array"
           },
           "owners": {
-            "description": "The definition's owners.",
             "items": {
-              "$ref": "#/components/schemas/OwnerRef"
+              "$ref": "#/components/schemas/DataDefinitionOwnerRef"
             },
             "title": "Owners",
             "type": "array"
           },
           "type": {
             "const": "cohort",
-            "description": "The kind of definition.",
             "title": "Type",
             "type": "string"
           },
@@ -7141,13 +7410,12 @@
         "additionalProperties": false,
         "properties": {
           "name": {
-            "description": "The definition's name.",
             "maxLength": 255,
             "minLength": 1,
             "title": "Name",
             "type": "string"
           },
-          "event_name": {
+          "description": {
             "anyOf": [
               {
                 "maxLength": 255,
@@ -7157,20 +7425,24 @@
                 "type": "null"
               }
             ],
-            "description": "The parent event of an event property.",
-            "title": "Event Name"
-          },
-          "description": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The definition's description.",
             "title": "Description"
+          },
+          "tags": {
+            "description": "The definition's tag names.",
+            "items": {
+              "maxLength": 175,
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          },
+          "owners": {
+            "items": {
+              "$ref": "#/components/schemas/DataDefinitionOwnerRef"
+            },
+            "title": "Owners",
+            "type": "array"
           },
           "display_name": {
             "anyOf": [
@@ -7185,27 +7457,8 @@
             "description": "The name shown in the UI.",
             "title": "Display Name"
           },
-          "tags": {
-            "description": "The definition's tag names.",
-            "items": {
-              "maxLength": 175,
-              "minLength": 1,
-              "type": "string"
-            },
-            "title": "Tags",
-            "type": "array"
-          },
-          "owners": {
-            "description": "The definition's owners.",
-            "items": {
-              "$ref": "#/components/schemas/OwnerRef"
-            },
-            "title": "Owners",
-            "type": "array"
-          },
           "type": {
             "const": "custom_event",
-            "description": "The kind of definition.",
             "title": "Type",
             "type": "string"
           },
@@ -7226,40 +7479,14 @@
         "additionalProperties": false,
         "properties": {
           "name": {
-            "description": "The definition's name.",
             "maxLength": 255,
             "minLength": 1,
             "title": "Name",
             "type": "string"
           },
-          "event_name": {
-            "anyOf": [
-              {
-                "maxLength": 255,
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The parent event of an event property.",
-            "title": "Event Name"
-          },
           "description": {
             "anyOf": [
               {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The definition's description.",
-            "title": "Description"
-          },
-          "display_name": {
-            "anyOf": [
-              {
                 "maxLength": 255,
                 "type": "string"
               },
@@ -7267,8 +7494,7 @@
                 "type": "null"
               }
             ],
-            "description": "The name shown in the UI.",
-            "title": "Display Name"
+            "title": "Description"
           },
           "tags": {
             "description": "The definition's tag names.",
@@ -7281,16 +7507,14 @@
             "type": "array"
           },
           "owners": {
-            "description": "The definition's owners.",
             "items": {
-              "$ref": "#/components/schemas/OwnerRef"
+              "$ref": "#/components/schemas/DataDefinitionOwnerRef"
             },
             "title": "Owners",
             "type": "array"
           },
           "type": {
             "const": "custom_property",
-            "description": "The kind of definition.",
             "title": "Type",
             "type": "string"
           },
@@ -7307,18 +7531,16 @@
         "title": "CreateCustomPropertyDataDefinitionRequest",
         "type": "object"
       },
-      "CreateDataDefinitionWithoutBodyRequest": {
+      "CreateEventDataDefinitionRequest": {
         "additionalProperties": false,
-        "description": "An event or event property, which has no definition body.",
         "properties": {
           "name": {
-            "description": "The definition's name.",
             "maxLength": 255,
             "minLength": 1,
             "title": "Name",
             "type": "string"
           },
-          "event_name": {
+          "description": {
             "anyOf": [
               {
                 "maxLength": 255,
@@ -7328,20 +7550,24 @@
                 "type": "null"
               }
             ],
-            "description": "The parent event of an event property.",
-            "title": "Event Name"
-          },
-          "description": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The definition's description.",
             "title": "Description"
+          },
+          "tags": {
+            "description": "The definition's tag names.",
+            "items": {
+              "maxLength": 175,
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          },
+          "owners": {
+            "items": {
+              "$ref": "#/components/schemas/DataDefinitionOwnerRef"
+            },
+            "title": "Owners",
+            "type": "array"
           },
           "display_name": {
             "anyOf": [
@@ -7356,30 +7582,8 @@
             "description": "The name shown in the UI.",
             "title": "Display Name"
           },
-          "tags": {
-            "description": "The definition's tag names.",
-            "items": {
-              "maxLength": 175,
-              "minLength": 1,
-              "type": "string"
-            },
-            "title": "Tags",
-            "type": "array"
-          },
-          "owners": {
-            "description": "The definition's owners.",
-            "items": {
-              "$ref": "#/components/schemas/OwnerRef"
-            },
-            "title": "Owners",
-            "type": "array"
-          },
           "type": {
-            "description": "The kind of definition.",
-            "enum": [
-              "event",
-              "event_property"
-            ],
+            "const": "event",
             "title": "Type",
             "type": "string"
           }
@@ -7388,20 +7592,19 @@
           "name",
           "type"
         ],
-        "title": "CreateDataDefinitionWithoutBodyRequest",
+        "title": "CreateEventDataDefinitionRequest",
         "type": "object"
       },
-      "CreateMetricDataDefinitionRequest": {
+      "CreateEventPropertyDataDefinitionRequest": {
         "additionalProperties": false,
         "properties": {
           "name": {
-            "description": "The definition's name.",
             "maxLength": 255,
             "minLength": 1,
             "title": "Name",
             "type": "string"
           },
-          "event_name": {
+          "description": {
             "anyOf": [
               {
                 "maxLength": 255,
@@ -7411,20 +7614,24 @@
                 "type": "null"
               }
             ],
-            "description": "The parent event of an event property.",
-            "title": "Event Name"
-          },
-          "description": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The definition's description.",
             "title": "Description"
+          },
+          "tags": {
+            "description": "The definition's tag names.",
+            "items": {
+              "maxLength": 175,
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          },
+          "owners": {
+            "items": {
+              "$ref": "#/components/schemas/DataDefinitionOwnerRef"
+            },
+            "title": "Owners",
+            "type": "array"
           },
           "display_name": {
             "anyOf": [
@@ -7439,6 +7646,54 @@
             "description": "The name shown in the UI.",
             "title": "Display Name"
           },
+          "type": {
+            "const": "event_property",
+            "title": "Type",
+            "type": "string"
+          },
+          "event_name": {
+            "anyOf": [
+              {
+                "maxLength": 255,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The event the property belongs to. Omit for a property of every event.",
+            "title": "Event Name"
+          }
+        },
+        "required": [
+          "name",
+          "type"
+        ],
+        "title": "CreateEventPropertyDataDefinitionRequest",
+        "type": "object"
+      },
+      "CreateMetricDataDefinitionRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "maxLength": 255,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
           "tags": {
             "description": "The definition's tag names.",
             "items": {
@@ -7450,16 +7705,14 @@
             "type": "array"
           },
           "owners": {
-            "description": "The definition's owners.",
             "items": {
-              "$ref": "#/components/schemas/OwnerRef"
+              "$ref": "#/components/schemas/DataDefinitionOwnerRef"
             },
             "title": "Owners",
             "type": "array"
           },
           "type": {
             "const": "metric",
-            "description": "The kind of definition.",
             "title": "Type",
             "type": "string"
           },
@@ -7512,13 +7765,79 @@
         "title": "CreateMetricDataDefinitionRequest",
         "type": "object"
       },
-      "OwnerRef": {
+      "CreateUserPropertyDataDefinitionRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "maxLength": 255,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "tags": {
+            "description": "The definition's tag names.",
+            "items": {
+              "maxLength": 175,
+              "minLength": 1,
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          },
+          "owners": {
+            "items": {
+              "$ref": "#/components/schemas/DataDefinitionOwnerRef"
+            },
+            "title": "Owners",
+            "type": "array"
+          },
+          "display_name": {
+            "anyOf": [
+              {
+                "maxLength": 255,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The name shown in the UI.",
+            "title": "Display Name"
+          },
+          "type": {
+            "const": "user_property",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "type"
+        ],
+        "title": "CreateUserPropertyDataDefinitionRequest",
+        "type": "object"
+      },
+      "DataDefinitionOwnerRef": {
         "additionalProperties": false,
         "properties": {
           "type": {
-            "$ref": "#/components/schemas/OwnerType"
+            "$ref": "#/components/schemas/OwnerType",
+            "description": "Whether the owner is a user or a team."
           },
           "id": {
+            "description": "The owner's user or team ID.",
             "maxLength": 64,
             "minLength": 1,
             "title": "Id",
@@ -7529,22 +7848,19 @@
           "type",
           "id"
         ],
-        "title": "OwnerRef",
+        "title": "DataDefinitionOwnerRef",
         "type": "object"
       },
       "DataDefinitionRef": {
         "properties": {
           "type": {
-            "$ref": "#/components/schemas/EntityType",
-            "description": "The kind of definition."
+            "$ref": "#/components/schemas/EntityType"
           },
           "id": {
-            "description": "The definition's ID.",
             "title": "Id",
             "type": "string"
           },
           "name": {
-            "description": "The definition's name.",
             "title": "Name",
             "type": "string"
           }
@@ -7562,6 +7878,7 @@
           "event",
           "custom_event",
           "event_property",
+          "user_property",
           "custom_property",
           "metric",
           "behavior",
@@ -7594,7 +7911,7 @@
       },
       "MergeDataDefinitionRequest": {
         "additionalProperties": false,
-        "description": "Fold ``sources`` into ``canonical``, all of one ``type``. Exactly one merge per request.",
+        "description": "Fold `sources` into `canonical`, all of one `type`. Exactly one merge per request.",
         "properties": {
           "type": {
             "description": "The kind of definition to merge.",
@@ -7731,28 +8048,6 @@
         "title": "CollectionOperation",
         "type": "string"
       },
-      "DataDefinitionOwnerRef": {
-        "additionalProperties": false,
-        "properties": {
-          "type": {
-            "$ref": "#/components/schemas/OwnerType",
-            "description": "Whether the owner is a user or a team."
-          },
-          "id": {
-            "description": "The owner's user or team ID.",
-            "maxLength": 64,
-            "minLength": 1,
-            "title": "Id",
-            "type": "string"
-          }
-        },
-        "required": [
-          "type",
-          "id"
-        ],
-        "title": "DataDefinitionOwnerRef",
-        "type": "object"
-      },
       "DataDefinitionOwnersPatch": {
         "additionalProperties": false,
         "properties": {
@@ -7761,7 +8056,6 @@
             "description": "Add the owners, replace the definition's owners with them, or remove them."
           },
           "values": {
-            "description": "The owners.",
             "items": {
               "$ref": "#/components/schemas/DataDefinitionOwnerRef"
             },
@@ -7805,9 +8099,93 @@
         "additionalProperties": false,
         "description": "The fields to write on the definition. A field left out is unchanged.",
         "properties": {
+          "name": {
+            "description": "The definition's new name. Only for these types: `custom_event`, `custom_property`, `metric`, `behavior`, `cohort`.",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "definition": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CustomEventDefinition"
+              },
+              {
+                "$ref": "#/components/schemas/CustomPropertyDefinition"
+              },
+              {
+                "description": "Set `type` to `event` for events counted as they happen, `funnel` for ordered steps, or `retention` for a start event and a return event.",
+                "discriminator": {
+                  "mapping": {
+                    "event": "#/components/schemas/EventBehavior",
+                    "funnel": "#/components/schemas/FunnelBehavior",
+                    "retention": "#/components/schemas/RetentionBehavior"
+                  },
+                  "propertyName": "type"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/EventBehavior"
+                  },
+                  {
+                    "$ref": "#/components/schemas/FunnelBehavior"
+                  },
+                  {
+                    "$ref": "#/components/schemas/RetentionBehavior"
+                  }
+                ]
+              },
+              {
+                "description": "One metric, or a formula's inputs followed by the formula, which refers to each input by its `display_name`.",
+                "items": {
+                  "description": "Set `type` to `event`, `funnel`, `retention`, `cohort`, or `formula` for a metric defined inline, or `saved_metric` for a saved metric.",
+                  "discriminator": {
+                    "mapping": {
+                      "cohort": "#/components/schemas/CohortMetric",
+                      "event": "#/components/schemas/EventMetric",
+                      "formula": "#/components/schemas/FormulaMetric",
+                      "funnel": "#/components/schemas/FunnelMetric",
+                      "retention": "#/components/schemas/RetentionMetric",
+                      "saved_metric": "#/components/schemas/SavedMetric"
+                    },
+                    "propertyName": "type"
+                  },
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/EventMetric"
+                    },
+                    {
+                      "$ref": "#/components/schemas/FunnelMetric"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RetentionMetric"
+                    },
+                    {
+                      "$ref": "#/components/schemas/CohortMetric"
+                    },
+                    {
+                      "$ref": "#/components/schemas/FormulaMetric"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SavedMetric"
+                    }
+                  ]
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              {
+                "$ref": "#/components/schemas/CohortDefinition"
+              }
+            ],
+            "description": "Replaces the definition's whole body. Only for these types: `custom_event`, `custom_property`, `metric`, `behavior`, `cohort`.",
+            "title": "Definition"
+          },
           "description": {
             "anyOf": [
               {
+                "maxLength": 255,
                 "type": "string"
               },
               {
@@ -7827,7 +8205,7 @@
                 "type": "null"
               }
             ],
-            "description": "The name shown in the UI. `null` clears it.",
+            "description": "The name shown in the UI. `null` clears it. Only for these types: `event`, `custom_event`, `event_property`, `user_property`.",
             "title": "Display Name"
           },
           "tags": {
@@ -7839,17 +8217,17 @@
             "description": "Change the definition's owners."
           },
           "hidden": {
-            "description": "Hide the definition.",
+            "description": "Hide or unhide the definition. Only for these types: `event`, `custom_event`, `event_property`, `user_property`.",
             "title": "Hidden",
             "type": "boolean"
           },
           "blocked": {
-            "description": "Block the definition, which drops its incoming data at ingest.",
+            "description": "Block or unblock the definition. Blocking drops its incoming data at ingest. Only for these types: `event`, `event_property`.",
             "title": "Blocked",
             "type": "boolean"
           },
           "verified": {
-            "description": "Verify the definition.",
+            "description": "Verify the definition. Only for these types: `event`, `custom_event`, `event_property`, `user_property`, `metric`, `behavior`, `cohort`.",
             "title": "Verified",
             "type": "boolean"
           }
@@ -7860,12 +8238,10 @@
       "DataDefinitionTagResponse": {
         "properties": {
           "id": {
-            "description": "The tag's ID.",
             "title": "Id",
             "type": "string"
           },
           "name": {
-            "description": "The tag's name.",
             "title": "Name",
             "type": "string"
           },
@@ -7925,6 +8301,7 @@
       },
       "UpdateDataDefinitionTagRequest": {
         "additionalProperties": false,
+        "description": "The fields to write on the tag. A field left out is unchanged.",
         "properties": {
           "name": {
             "description": "The tag's new name. Unique within the project.",
@@ -7934,9 +8311,6 @@
             "type": "string"
           }
         },
-        "required": [
-          "name"
-        ],
         "title": "UpdateDataDefinitionTagRequest",
         "type": "object"
       },

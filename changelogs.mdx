@@ -10,6 +10,250 @@ Get all the latest updates in your inbox.
 
 <SubscribeButtonWithModal />
 
+<Update label="2026-12-10">
+  ## Agent Intelligence: Send LiteLLM traces to Mixpanel (Beta)
+
+  LiteLLM v1.113.0 and later includes a Mixpanel callback that sends OpenTelemetry traces to Agent Intelligence. With this update, you can:
+
+  - **Set up the callback:** Add `mixpanel` to your LiteLLM callbacks and configure your project token and region.
+  - **Connect traces to product analytics:** Send a user ID with each request so Mixpanel can associate spans with that user.
+  - **Route teams and keys to separate projects:** Send a LiteLLM team's or key's traces to its own Mixpanel project and region.
+  - **Choose whether to capture content:** Prompts and completions aren't sent by default; you can opt in.
+
+  Agent Intelligence is in public beta and available to every Mixpanel account.
+
+  [Learn more →](/docs/agent-intelligence#c-send-traces-from-litellm)
+</Update>
+
+<Update label="2026-12-09">
+  ## Agent Intelligence is now in Public Beta
+
+  Agent Intelligence is now in public beta, and every Mixpanel account has access. Most agent tools stop at observability or help you build a better agent. Agent Intelligence ties each agent conversation to the same user as the rest of your product data, so you can measure how your agent changes user behavior and whether it drives the outcomes you care about. With this update, you can:
+
+  - **Measure agent impact on user outcomes:** Build funnels, retention reports, and cohorts that compare users who engage with your agent against users who don't.
+  - **Weigh value against cost:** Compare conversion, retention, or revenue against agent spend, broken down by agent or model.
+  - **Find and fix failing conversations:** Read every turn and span, see which step errored, and check whether failures cost you conversions.
+  - **Test changes to your agent:** Run experiments on models, prompts, and tools, with cost and error rate as metrics alongside your product KPIs.
+  - **Ask in plain language:** Mixpanel Agent and the Mixpanel MCP server can run Usage reports and read conversation transcripts for you.
+
+  To get started, send your agent's OpenTelemetry traces to your Mixpanel project. There is no extra charge for access to Agent Intelligence. Ingested spans count toward your event volume.
+
+  [Learn more →](/docs/agent-intelligence)
+</Update>
+
+<Update label="2026-12-03">
+  ## Agent Classification: Analyze AI agent and bot traffic
+
+  AI agents and bots use your product alongside people, but their events looked like everyone else's in Mixpanel. That made it hard to see what this traffic does, or to keep unwanted bot events out of your project.
+
+  Agent Classification is now generally available. Mixpanel classifies the user agent behind each event, so you can analyze agent and bot traffic across all of your events. With this update, you can:
+
+  - **See the user agent behind each event:** The raw user agent is available as the event property `$mp_raw_user_agent`. Mixpanel infers it from the request automatically, and you can set it yourself to override it.
+  - **Break down agent and bot traffic:** Events from a detected agent or bot are labelled with Actor Type (`$mp_actor_type`, either `agent` or `bot`), Actor Name (`$mp_actor_name`, such as `GPTBot` or `ClaudeBot`), and Automation Provider (`$mp_automation_provider`). Events that aren't flagged as either are treated as human.
+  - **Drop bot traffic:** Turn on **Drop bot traffic** under Bot management in [Data Rules](/docs/data-governance/data-rules#bot-management) to drop events labelled `bot` automatically. Agent events are kept, so you can still analyze them.
+
+  To exclude bots or agents from a report, filter on Actor Type is not `bot` or `agent`. Don't filter on Actor Type equals `none`: events tracked before classification was available show `(not set)` and would be left out.
+
+  If you track server-side, forward your end user's user agent as `$mp_raw_user_agent`. Otherwise, Mixpanel classifies your server's user agent instead. See [Tracking Browser, Device, and OS](/docs/tracking-best-practices/server-side-best-practices#tracking-browser-device-and-os).
+
+  To compare how agents and people use your product, see [Measure how AI agents use your product](/guides/guides-by-use-case/engage-your-users/measure-agent-users).
+
+  [Learn more →](/docs/tracking-best-practices/bot-traffic#identify-ai-agent-and-bot-traffic)
+</Update>
+
+<Update label="2026-12-03">
+  ## Platform API: Manage Lexicon data definitions programmatically
+
+  There was no public API that covered every type of Lexicon definition, so teams and AI agents that wanted to manage definitions in code had to work around it.
+
+  Data Definitions endpoints in the Platform API are now generally available for all projects. They give you a managed, structured contract for reading and writing your Lexicon definitions. With this update, you can:
+
+  - **Create, read, update, and delete definitions:** Manage events, event properties, custom events, custom properties, cohorts, metrics, and behaviors.
+  - **Plan your Lexicon before you send data:** Create definitions for events and properties you plan to track before any data is ingested.
+  - **Connect with standard HTTPS requests:** Authenticate with [service account](/reference/service-accounts) credentials. No MCP connection is required, so an AI agent can manage definitions with only a service account and an HTTPS request.
+  - **Build your own tooling:** Build custom views and workflows on the same endpoints, with [Lexicon](/docs/data-governance/lexicon) as the single source of truth.
+
+  [Learn more →](/reference/platform-api)
+</Update>
+
+<Update label="2026-12-01">
+  ## Feature Flags: Flag exposure events outside experiments no longer count toward Monthly Events
+
+  On event-based plans, exposure events from Mixpanel feature flags that aren't running an experiment, such as feature gates and dynamic configs, no longer count toward your Monthly Events. The change applies to usage from December 1, 2026 onward and needs no change to your implementation.
+
+  The exclusion covers the `$experiment_started` events that Mixpanel's flags SDKs track for a feature gate, a dynamic config, or a flag whose experiment has ended. Exposure events from flags running an experiment are metered as MEU rather than Monthly Events. This change doesn't apply to exposure events from third-party flagging tools or in-house systems, which are still metered as MEU.
+
+  Applies to organizations on event-based plans that use Mixpanel Feature Flags. MTU plans already exclude `$experiment_started` from MTU.
+
+  For example, rolling out a feature gate to all of your users no longer adds to your event usage. [Learn more →](/docs/featureflags#do-flag-exposure-events-count-toward-my-monthly-events)
+</Update>
+
+<Update label="2026-11-30">
+  ## Navigate Mixpanel faster with the command palette
+
+  Press ⌘K or Ctrl+K, or click **Search** in the sidebar to open the command palette. Type to find a page, setting, project, or saved report and go straight to it.
+
+  With this update, you can:
+
+  - **Go to any page:** Jump to pages in the sidebar, Lexicon, and settings, including individual settings tabs such as two-factor authentication and invoice preferences.
+  - **Find saved content:** See search results in the same list, with owners, view counts, and recently viewed items.
+  - **Switch projects:** Open any project you have access to.
+  - **Run actions:** Create new content from the **Create New** menu, open Mixpanel Agent, undo and redo, and export or share the report you're viewing.
+  - **Link to a settings tab:** Each settings tab has its own URL, so you can bookmark it or share it with a teammate.
+
+  The command palette is available on all plans. Open it and type "two-factor" to go straight to two-factor authentication settings.
+</Update>
+
+<Update label="2026-11-25">
+  ## Ingestion API /import: 403 response for data sent to the wrong Data Residency Server
+
+  Starting **December 14, 2026**, the Ingestion API `/import` endpoint will return a `403` response code when you send data to an ingestion server that doesn't match your project's data residency.
+
+  You choose a project's data residency (US, EU, or IN) when you create the project.
+  Each residency has its own Ingestion API Server URL for the /import endpoint:
+
+  | Data residency | Ingestion API /import URL|
+  | :- | :- |
+  | US | `api.mixpanel.com/import` |
+  | EU | `api-eu.mixpanel.com/import` |
+  | IN | `api-in.mixpanel.com/import` |
+
+  As before, data sent to the wrong residency server isn't ingested. For example, events sent to `api.mixpanel.com` for an EU project don't reach that project. Until now, nothing in the response told you why, so a misconfigured implementation was easy to miss. The `403` makes it visible right away.
+
+  - **What's changing:** Only the response. Data sent to the wrong residency server still isn't ingested, just like before.
+  - **Who's affected:** Implementations that send data to a server that doesn't match the project's data residency will now see a `403` response code. If your data already reaches your project, nothing changes for you.
+  - **What to do:** If you see a `403`, check your project's residency under **Project Settings → Data Residency**, then make sure your SDK, proxy, or partner integration sends to the matching server. See the setup steps for [EU](/docs/privacy/eu-residency) and [IN](/docs/privacy/in-residency) projects.
+
+  <Note>
+    **EU projects with an extended forwarding timeline:** A small number of EU projects still have US-to-EU data forwarding under an extended timeline. While forwarding is active, these EU projects won't get a `403` for data sent to `api.mixpanel.com`. Once their extension ends, they'll get the `403` too. If we notified you about an extension, update your implementation to `api-eu.mixpanel.com` before it ends. See the [US-to-EU forwarding notice](#2026-02-20) for the timeline.
+  </Note>
+
+  [Learn more →](/reference/import-events)
+</Update>
+
+<Update label="2026-11-23">
+  ## Lexicon: Preview and undo AI-filled metadata
+
+  Fill in the blanks previously applied AI-generated display names and descriptions across your whole project in one click, with no review step or undo.
+
+  You can now review and edit every suggestion before it is saved, and remove AI-written values later with one click. With this update, you can:
+
+  - **Preview before you apply:** From Lexicon → Tidy Up → Fill in the blanks, a preview shows each suggested display name and description before anything is saved. Edit any suggestion, or clear it to skip it. Display names that break your naming rules are flagged with a warning.
+  - **Undo previous fills:** Remove every display name and description written by Mixpanel AI in one click. Fields you edited in the preview are kept.
+  - **Spot AI-written values:** A sparkle icon marks AI-written values in the events table, the sidebar, and event details, so you can see what to review.
+
+  [Learn more →](/docs/data-governance/ai-powered-data-governance#automated-metadata-enrichment)
+</Update>
+
+<Update label="2026-11-20">
+  ## MCP Server: Plan your events in Mixpanel with tracking plans
+
+  You can now save tracking plans in Mixpanel through the Mixpanel MCP Server. Ask your AI assistant to design the events for a new feature, then save them as a tracking plan. The events and their properties appear in Lexicon right away, before your developers write any tracking code.
+
+  With this update, you can:
+
+  - **Document events before they ship:** Events and properties that aren't in Lexicon yet are added with a Planned status, along with their descriptions and data types.
+  - **Track implementation progress:** Ask which events and properties in a plan Mixpanel is receiving. Planned events and properties change to Live when Mixpanel starts to receive them.
+  - **Keep plans up to date:** Rename a plan, add or remove events, and update event descriptions and properties. Removing an event or deleting a plan doesn't change Lexicon or the data you send.
+
+  For the MCP tools, see [MCP Server tools](/docs/mcp#available-tools).
+
+  Tracking plans are available to all Mixpanel customers through the Mixpanel MCP Server. To create, update, or delete a tracking plan, you need an admin or owner project role, or a custom role with the Edit Metadata permission.
+
+  For example, ask "Which events in the Checkout Redesign tracking plan haven't been received yet?"
+
+  [Learn more →](/docs/data-governance/tracking-plans)
+</Update>
+
+<Update label="2026-11-18">
+  ## Insights: Expected Range
+
+  It was hard to tell whether a change in an Insights chart was normal or worth a closer look. You could only see a metric’s normal range while setting up an anomaly alert, and you couldn’t save it or change the dates.
+
+  Now you can add Expected Range to Insights line charts. Mixpanel looks at the metric’s past data to estimate where it should be, shows that as a shaded band, and highlights any point that falls outside it. With this update, you can:
+
+  - **Turn it on from Compare:** Select **Expected Range** from the **Compare** menu on Insights line charts.
+  - **Monitor key metrics on a board:** Expected Range saves with the report and appears on its board card. Put your most important metrics on one board to see quickly if anything looks off.
+  - **Find out what changed:** When a point falls outside the range, open [Root Cause Analysis](/docs/root-cause-analysis) to see what’s driving it.
+
+  Expected Range only covers past dates. It doesn’t forecast future values yet.
+
+  [Learn more →](/docs/reports/insights#expected-range-comparisons)
+</Update>
+
+<Update label="2026-11-18">
+  ## Agent Intelligence: Ask about your agents from Mixpanel Agent and MCP (Beta)
+
+  You can now ask Mixpanel Agent, or any AI client connected to the Mixpanel MCP server, about the AI agents you track with Agent Intelligence. Both read the same Usage reports and conversations you see in Agent Intelligence, so the answers match the pages.
+
+  With this update, you can:
+
+  - **Run Usage reports:** Get cost, errors, run duration, and the other reports on the **Usage** page, for the date range, filters, and breakdowns you choose.
+  - **Find conversations:** List conversations sorted by latest activity, cost, turns, tool calls, or tokens, and filter by any span attribute, such as agent, model, or tool.
+  - **Read a transcript:** Read one conversation turn by turn, including the user's messages, the agent's tool calls, its answers, and any failures.
+  - **Search and sort conversations:** Search and sort the list on the **Conversations** page.
+
+  For the MCP tools, see [MCP Server tools](/docs/mcp#available-tools).
+
+  These tools are available to organizations with Agent Intelligence, which is in beta. [Request access to Agent Intelligence](https://mxpnl.notion.site/93631162c3994cd1b274f0a6b439add4).
+
+  For example, ask "How much did our agents cost last week, broken down by model?"
+
+  [Learn more →](/docs/agent-intelligence#ask-an-ai-assistant-about-your-agents)
+</Update>
+
+<Update label="2026-11-16">
+  ## Real-Time Event Streams (Open Beta)
+
+  Real-Time Event Streams are now in open beta. Every organization on the latest Growth plans or on any Enterprise plan has access to a free volume of event streaming via a custom webhook. Send your highest-intent behavioral signals to your own systems within seconds and use them to drive more personalized product experiences. With this update, you can:
+
+  - Stream events to any HTTPS endpoint you control, with your own authentication
+  - Choose which events to stream and narrow them with property filters
+  - Shape the outbound payload with a Liquid template
+  - Rely on at-least-once delivery with automatic retries, targeting p50 delivery within 60 seconds of ingestion
+
+  Included streaming volume by plan to get started:
+
+  - **Latest Growth plans:** 50K events streamed per month
+  - **Enterprise plans:** 1M events streamed per month
+
+  If your streamed volume exceeds your plan's limit, all Streams are disabled. You can re-enable your stream once the limit resets.
+
+  [Learn more →](/docs/real-time-event-streams/overview)
+</Update>
+
+<Update label="2026-11-16">
+  ## Event list and object properties now hold slightly less data
+
+  Event properties that hold a list or an object still have an [8KB size limit](/docs/data-structure/property-reference/data-type). Each text value in them now counts for one extra byte toward that limit.
+
+  For most data this makes little difference: a list of 50-character strings, for example, keeps 151 items instead of 154. Lists and objects of many very short strings are affected most. Anything past the limit is dropped, starting from the last item.
+
+  - **Who's affected:** Only event properties with large lists or objects. Most projects won't notice a difference. User profile properties don't change.
+  - **What to do:** If you send large arrays or nested objects on events, keep them comfortably under 8KB, or split them across several properties.
+
+  [Learn more →](/docs/data-structure/property-reference/data-type)
+</Update>
+
+<Update label="2026-11-12">
+  ## Web Experiments (Open Beta)
+
+  Web Experiments launched in private beta in September, so teams had to request access before they could run a website A/B test without code.
+
+  Web Experiments are now in open beta for every Mixpanel customer. Build variants on your live site in the visual editor and launch them without a code deploy. With this update, you can:
+
+  - Change text, colors, CSS, classes, and attributes on your page, or hide elements
+  - Describe a change to Mixpanel Agent and approve the edits it proposes
+  - Preview each variant on your live page before you launch
+  - Limit who can launch web experiments with the Launch Web Experiments permission
+
+  The Chrome extension that runs the visual editor is now called Mixpanel. It still includes the Data Inspector for checking the events your site sends to Mixpanel in real time. Install or update it from the [Chrome Web Store](https://chromewebstore.google.com/detail/mixpanel/camknfenboildigjgpmhojlcnejppooh).
+
+  Setup is a one-time JavaScript snippet on your site plus the extension. During beta, Web Experiments work best on static and marketing sites.
+
+  [Learn more →](/docs/experiments/no-code-experiments)
+</Update>
+
 <Update label="2026-11-09">
   ## Unlimited saved reports on every plan
 
@@ -49,6 +293,20 @@ Get all the latest updates in your inbox.
   Managed authorization (also called Enterprise Managed Auth) is in Beta on all Mixpanel plans, including Free. It requires a Claude Team or Enterprise plan. Your Mixpanel organization also needs MCP enabled and a claimed email domain that matches the emails members use in Claude.
 
   [Learn more →](/docs/mcp/claude-enterprise-managed-auth)
+</Update>
+
+<Update label="2026-10-29">
+  ## Rate Limiting for Web App Queries
+
+  We've rolled out rate limiting for queries made from the Mixpanel web app, including reports and boards. This helps protect query capacity so performance stays consistent for everyone, even during heavy usage.
+
+  **What you might notice**
+
+  If there's a large burst of query activity in your project (for example, many people loading multiple boards at the same time, or loading boards with a large number of reports), some reports may briefly show an error. This is temporary. Wait about a minute, refresh, and your reports will load as usual.
+
+  **What's not changing**
+
+  This doesn't affect the [Query API](/reference/query-api). Requests to the public Query API endpoints aren't affected by this update.
 </Update>
 
 <Update label="2026-10-28">
@@ -2269,7 +2527,7 @@ Get all the latest updates in your inbox.
 
   ---
 
-  We have also deprecated the Revenue App as of Dec. 31, 2024. Thanks to our recently released [Revenue Analytics](/changelogs/2024-10-08-revenue-analytics), you can rebuild this report (and more) and save anything you create to dashboards. This [help document](/docs/features/revenue-analytics#metrics-definitions) guides you through step-by-step.
+  We have also deprecated the Revenue App as of Dec. 31, 2024. Thanks to our recently released [Revenue Analytics](/changelogs#2024-10-08), you can rebuild this report (and more) and save anything you create to dashboards. This [help document](/docs/features/revenue-analytics#metrics-definitions) guides you through step-by-step.
 
   \*Requires ingesting revenue data from [Data Warehouse Connectors](/docs/tracking-methods/warehouse-connectors).
 </Update>
@@ -2784,7 +3042,7 @@ Get all the latest updates in your inbox.
     ![changelog Image](/images/benchmarks-changelog.png)
   </Frame>
 
-  Find out what good versus great performance looks like and put your own performance in perspective. Try out our new Company KPIs template to see how your key metrics in 2023 directly measure up to those of your peers. Simply click "New board", select "Use a Template", and pick the Company KPIs template - Benchmarks 2024 edition. After inputting your signup and value moment events, you'll see your last year's growth, retention, stickiness, and engagement metrics next to your industry's benchmarks. Use these to shape your product plans and visions for 2024. You can also download the [Benchmarks report](https://mixpanel.com/benchmarks/)to explore product benchmarks by industry. From layoffs in the Tech space, to a surge in mobile users in Gaming, to consumer trends in Ecommerce, 2023 performance varied greatly. We examined data from over 7,500 companies to understand what growth, retention, engagement, and marketing metrics looked like last year across six key industries.
+  Find out what good versus great performance looks like and put your own performance in perspective. Try out our new Company KPIs template to see how your key metrics in 2023 directly measure up to those of your peers. Simply click "New board", select "Use a Template", and pick the Company KPIs template - Benchmarks 2024 edition. After inputting your signup and value moment events, you'll see your last year's growth, retention, stickiness, and engagement metrics next to your industry's benchmarks. Use these to shape your product plans and visions for 2024. You can also download the [Benchmarks report](https://mixpanel.com/content/benchmarks-2026)to explore product benchmarks by industry. From layoffs in the Tech space, to a surge in mobile users in Gaming, to consumer trends in Ecommerce, 2023 performance varied greatly. We examined data from over 7,500 companies to understand what growth, retention, engagement, and marketing metrics looked like last year across six key industries.
 </Update>
 
 <Update label="2024-03-05">
@@ -2925,7 +3183,7 @@ Get all the latest updates in your inbox.
 
   [Link to Demo](https://www.loom.com/share/0284fcd216c74397966996fbb558b053)
 
-  We’ve expanded the amount of funnel metrics you can set an [Alert](/changelogs/2023-03-29-custom-alerts) on so you can have full coverage into knowing whether your product is running smoothly:
+  We’ve expanded the amount of funnel metrics you can set an [Alert](/changelogs#2023-03-29) on so you can have full coverage into knowing whether your product is running smoothly:
 
   - Conversion Rate
   - Unique Converting Users
@@ -2934,7 +3192,7 @@ Get all the latest updates in your inbox.
   - Sum of a property
   - The metrics above, but for specific step ranges in a funnel
 
-  When your funnel metric is visualized as a line chart, it is also possible to use our [Anomaly Detection](/changelogs/2023-05-05-anomaly-detection-and-root-cause-analysis) feature.
+  When your funnel metric is visualized as a line chart, it is also possible to use our [Anomaly Detection](/changelogs#2023-05-05) feature.
 </Update>
 
 <Update label="2024-02-27">
@@ -3801,8 +4059,6 @@ Get all the latest updates in your inbox.
   A few ideas to get started on collaborating with data:
 
   Add OKRs to your team hub Embed success metrics in your PRDs Check in on metrics progress for your weekly syncs
-
-  Check out more use cases in [our blog](https://mixpanel.com/blog/introducing-embeddable-reports/).
 </Update>
 
 <Update label="2023-01-23">
@@ -3855,7 +4111,7 @@ Get all the latest updates in your inbox.
 <Update label="2022-12-01">
   ## Mixed Improvements in Mixpanel
 
-  [Perfecting Mixpanel’s workflows are a top priority for us](https://mixpanel.com/blog/mixpanel-product-polish-updates-user-friction/), and that’s why our customers appreciate our best-in-class design when answering their everyday product questions. We take pride in focusing on the small, but vital incremental improvements that help Mixpanel become faster, more intuitive, and an overall joyous experience for our users.
+  Perfecting Mixpanel’s workflows are a top priority for us, and that’s why our customers appreciate our best-in-class design when answering their everyday product questions. We take pride in focusing on the small, but vital incremental improvements that help Mixpanel become faster, more intuitive, and an overall joyous experience for our users.
 
   This month, we’re introducing our **Mixed Improvements**: updates that enhance Mixpanel’s workflows and upgrade your product analytics experience.
 

@@ -16,7 +16,7 @@ By default, Session Replay is disabled and will not be loaded into your applicat
 
 ## Prerequisite
 
-You are a Mixpanel customer and have the latest version of the Mixpanel Javascript SDK installed (minimum supported version is [`v2.50.0`](https://github.com/mixpanel/mixpanel-js/releases/tag/v2.50.0)). If not, please follow [this doc](/docs/quickstart/install-mixpanel) to install the SDK.
+You are a Mixpanel customer and have the latest version of the Mixpanel Javascript SDK installed (minimum supported version is [`v2.50.0`](https://github.com/mixpanel/mixpanel-js/releases/tag/v2.50.0)). If not, please follow [this doc](/docs/overview/install-mixpanel) to install the SDK.
 
 ## Data Residency
 
@@ -135,7 +135,7 @@ mixpanel.stop_session_recording();
 | We only want to record certain types of users (e.g. Free plan users only) | Using your application code, determine if current user meets the criteria of users you wish to capture. If they do, then call `mixpanel.start_session_recording()` to force recording on |
 | We only want to record users utilizing certain features | When user is about to access the feature you wish to capture replays for, call `mixpanel.start_session_recording()` to force recording on |
 
-#### Cross-Origin iFrame Recording (Requires minimum SDK version: 2.76)
+#### Cross-Origin iFrame Recording (Requires minimum SDK version: 2.77)
 
 Session Replay captures content from cross-origin iframes embedded within your page, delivering a unified replay experience across parent pages and embedded third-party content. To enable this feature, you must explicitly allowlist domains using record\_allowed\_iframe\_origins for security purposes.
 
@@ -309,7 +309,7 @@ Network recording uses two complementary mechanisms:
 ## Remote Configuration
 
 <Note>
-  Available only for customers with a paid session replay add-on. Requires version 2.74.0
+  Available in JavaScript SDK version `2.74.0` and later. Requires a paid Session Replay add-on.
 </Note>
 
 By setting `remote_settings_mode` you can quickly set SDK options for your project in Mixpanel under `Settings > Organization Settings > Session Replay`.
@@ -654,7 +654,7 @@ Along with other data, the SDK respects all Do Not Track (DNT) settings as well 
 
 ### Retention
 
-User replays are stored for 30 days after the time of ingestion by default. Customers with the custom volumes of Session Replay can customize this value between 7 and 365 days as an additional paid add-on.
+User replays are stored for 30 days after the time of ingestion by default. Customers on our [Enterprise plan](https://mixpanel.com/pricing/) can customize this retention period between 7 days and 360 days.
 
 ### Browser Storage
 

@@ -56,7 +56,7 @@ Either way, keep reading: The sections below explain what's happening and what y
 Pick a handful of events to start with, and write them down so your team can build from them.
 
 <Info>
-  Using an AI coding agent? [Install with AI](/docs/quickstart/install-with-ai) can suggest your first events from your code, starting with a sign-up and your most important action. If you want a complete plan, it can draft one too. You can use it in place of picking your events yourself.
+  Using an AI coding agent? [Install with AI](/docs/install-with-ai) can suggest your first events from your code, starting with a sign-up and your most important action. If you want a complete plan, it can draft one too. You can use it in place of picking your events yourself.
 </Info>
 
 ### Decide what to measure
@@ -150,7 +150,7 @@ List the events you picked and the properties you want on each, in one place you
 Send your events to a development project and check them there, so mistakes never touch your real data.
 
 <Info>
-  Using an AI coding agent? Create your development project first, since you'll need its project token. Then [Install with AI](/docs/quickstart/install-with-ai) can do much of the rest of this section. It picks the right SDK, adds tracking and identity to your code, and checks that events arrive. You'll still deploy the changes to your testing environment.
+  Using an AI coding agent? Create your development project first, since you'll need its project token. Then [Install with AI](/docs/install-with-ai) can do much of the rest of this section. It picks the right SDK, adds tracking and identity to your code, and checks that events arrive. You'll still deploy the changes to your testing environment.
 </Info>
 
 ### Create development and production projects
@@ -202,7 +202,7 @@ No events showing? [Sending Data FAQ](/troubleshooting/sending-data)
 Move the same tracking to production and confirm it holds up with real users. Launch here means going live in production. Rolling Mixpanel out to your team comes later.
 
 <Info>
-  Used [Install with AI](/docs/quickstart/install-with-ai)? You'll still launch to production through your usual release process. Review the code your agent wrote before you deploy it.
+  Used [Install with AI](/docs/install-with-ai)? You'll still launch to production through your usual release process. Review the code your agent wrote before you deploy it.
 </Info>
 
 ### Switch to your production project
@@ -224,6 +224,32 @@ Review the code, deploy it through your usual release process, then compare what
 ### Watch for problems
 
 Set up alerts so you hear about drops or spikes before your team does. [Alerts](/docs/features/alerts) · [Data Volume Monitoring](/docs/data-governance/data-volume-monitoring)
+
+## Set up other Mixpanel products
+
+Some Mixpanel products need their own setup, even after your events are flowing. If your team is adding any of these, start here. Each one builds on the tracking you already have.
+
+<CardGroup cols={2}>
+  <Card title="Session Replay" icon="circle-play" href="/docs/session-replay" cta="Learn more">
+    Watch replays of real sessions, so you can see why people drop off, not just where.
+  </Card>
+
+  <Card title="Feature Flags" icon="toggle-on" href="/docs/featureflags" cta="Learn more">
+    Ship a feature to some of your users first, and roll it back without a deploy.
+  </Card>
+
+  <Card title="Experiments" icon="flask" href="/docs/experiments" cta="Learn more">
+    Measure how a change affects your metrics, so you can decide which version to roll out.
+  </Card>
+
+  <Card title="Metric Trees" icon="sitemap" href="/docs/metric_tree" cta="Learn more">
+    Map how your input metrics connect to your top business outcomes, using live data.
+  </Card>
+
+  <Card title="Data Pipelines" icon="database" href="/docs/data-pipelines" cta="Learn more">
+    Export your Mixpanel data to a cloud storage bucket or data warehouse, so you can analyze it with SQL in your own environment.
+  </Card>
+</CardGroup>
 
 ## Learn more
 

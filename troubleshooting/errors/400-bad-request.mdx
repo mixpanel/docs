@@ -3,7 +3,7 @@ title: 400 Bad Request
 description: "Why Mixpanel's /import endpoint rejects events with a 400, how to read the failed_records response, and how to correct each validation error"
 ---
 
-`/import` returns a 400 when one or more events in the batch fail validation. Mixpanel still ingests the events that passed, so a 400 is a partial success rather than a total rejection.
+`/import` returns a `400` when one or more events in the batch fail validation. Mixpanel still ingests the events that passed, so a `400` is a partial success rather than a total rejection.
 
 ## What the Response Looks Like
 

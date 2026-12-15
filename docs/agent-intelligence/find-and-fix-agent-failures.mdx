@@ -29,7 +29,7 @@ By the end of this guide, you can:
 
 You need:
 
-- A Mixpanel project with access to Agent Intelligence. To request access, see [Agent Intelligence](/docs/agent-intelligence).
+- A Mixpanel project. Agent Intelligence is in public beta and available to every account. See [Agent Intelligence](/docs/agent-intelligence).
 - An agent that sends traces with OpenTelemetry. See the requirements in [Agent Intelligence](/docs/agent-intelligence#before-you-start).
 - An outcome event already tracked in your project, such as `Issue Resolved`. You use it in Stage 4.
 
@@ -86,7 +86,7 @@ To see where the agent struggles, start with the numbers, then read the conversa
     Open **Conversations**. The list doesn't have an error column, so filter to the spans you're looking for:
 
     - To find errors, filter **AI Status Code** (`$mp_ai_status_code`) equals `STATUS_CODE_ERROR`. To find one tool's errors, also filter `gen_ai.tool.name`.
-    - To find slow or costly conversations, sort by **Duration**, **Cost**, **Tokens**, or **Turns**.
+    - To find long or costly conversations, sort by **Cost**, **Turns**, **Tools Called**, or **Tokens**.
 
     A conversation is listed when one of its spans matches every filter. You can also start from an Insights chart of `$mp_ai_span`: click a data point and select **View Conversations**.
   </Step>
