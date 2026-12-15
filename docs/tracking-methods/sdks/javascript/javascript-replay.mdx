@@ -135,7 +135,7 @@ mixpanel.stop_session_recording();
 | We only want to record certain types of users (e.g. Free plan users only) | Using your application code, determine if current user meets the criteria of users you wish to capture. If they do, then call `mixpanel.start_session_recording()` to force recording on |
 | We only want to record users utilizing certain features | When user is about to access the feature you wish to capture replays for, call `mixpanel.start_session_recording()` to force recording on |
 
-#### Cross-Origin iFrame Recording (Requires minimum SDK version: 2.76)
+#### Cross-Origin iFrame Recording (Requires minimum SDK version: 2.77)
 
 Session Replay captures content from cross-origin iframes embedded within your page, delivering a unified replay experience across parent pages and embedded third-party content. To enable this feature, you must explicitly allowlist domains using record\_allowed\_iframe\_origins for security purposes.
 
