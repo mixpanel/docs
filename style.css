@@ -64,19 +64,6 @@ ul.contains-task-list > li.task-list-item:before {
   color: #e2e1e6;
 }
 
-.mxp-cookie-preferences-link {
-  display: inline-block;
-  margin-left: 1rem;
-  font-size: 0.875rem;
-  color: inherit;
-  opacity: 0.7;
-  text-decoration: none;
-}
-
-.mxp-cookie-preferences-link:hover {
-  opacity: 1;
-}
-
 /* Changelog subscribe button + modal. Mintlify's Tailwind build ships a fixed
    utility subset that omits arbitrary-value (e.g. from-[#7856ff]), gradient,
    and backdrop utilities, so the brand styles are defined here instead. */
