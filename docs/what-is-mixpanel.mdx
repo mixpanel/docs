@@ -1,6 +1,6 @@
 ---
 title: "What is Mixpanel?"
-description: "An introduction to Mixpanel product analytics and its three core concepts: events, users, and properties"
+description: "An introduction to Mixpanel, its features, and what you can do with them."
 related:
   - /docs/what-to-track
   - /docs/data-structure/concepts
@@ -8,64 +8,64 @@ related:
 
 import { ExtendedButton } from "/snippets/ExtendedButton/ExtendedButton.jsx";
 
-Mixpanel will help you better understand your customers and answer questions about your product. It enables you to track how users engage with your product and analyze this data with interactive reports that let you query and visualize the results with just a few clicks.
+Mixpanel is a product intelligence platform for understanding how people and agents use your product. Track their behavior, test changes, and watch sessions to find where to improve.
 
-Mixpanel is built on three key concepts: [**Events**](#events), [**Users**](#users), and [**Properties**](#properties).
+## How Mixpanel works
 
-<Frame>
-  <iframe src="https://www.youtube-nocookie.com/embed/sRQCfmvh3vg" frameBorder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowFullScreen />
-</Frame>
+Data flows into Mixpanel from your product and your other tools. Your team analyzes it in reports and with AI, then uses what it learns to ship and measure product changes.
 
-## Concepts
+### Where your data comes from
 
-Before you get started, you should know three Mixpanel concepts:
+Mixpanel takes in data from:
 
-- **Events** are actions that happen in your product
-- **Users** are the people who use your product
-- **Properties** are the attributes of your users and events
+- **Your app**: events sent from your web, mobile, or server code by the [Mixpanel SDKs](/docs/tracking-methods/sdks), including clicks and page views that [Autocapture](/docs/tracking-methods/autocapture) collects automatically on the web.
+- **Your data warehouse**: tables in BigQuery, Snowflake, Databricks, or Redshift, synced by [Warehouse Connectors](/docs/tracking-methods/warehouse-connectors).
+- **Other tools**: data from Segment, RudderStack, mParticle, Stripe, and other [integrations](/docs/tracking-methods/integrations).
+- **User sessions**: recordings of what users see and do, captured by [Session Replay](/docs/session-replay).
 
-### Events
+Mixpanel uses events, users, and properties to describe product activity. See [Core concepts](/docs/concepts/how-tracking-works).
 
-An event is a data point that represents an interaction between a user and your product. Events can be a wide range of interactions.
+### How you analyze it
 
-Imagine you run a cafe where customers can purchase a coffee via an app. Each purchase is an event that can be tracked in Mixpanel.
+You answer questions about your data without writing SQL:
 
-<Frame>
-  ![image](/images/event-1.svg)
-</Frame>
+- **Reports**: measure usage in [Insights](/docs/reports/insights), conversion in [Funnels](/docs/reports/funnels), paths in [Flows](/docs/reports/flows), and return visits in [Retention](/docs/reports/retention). Collect reports on [Boards](/docs/boards) to share with your team.
+- **Mixpanel AI**: ask questions in plain language with [Mixpanel Agent](/docs/mixpanel-agent), or query Mixpanel from Claude, ChatGPT, or Cursor through the [Mixpanel MCP Server](/docs/mcp).
+- **Replays and heatmaps**: watch the sessions behind a metric with [Session Replay](/docs/session-replay) and [Heatmaps](/docs/session-replay/heatmaps).
+- **Goals**: map how your product metrics drive company goals with [Metric Trees](/docs/metric_tree), an Enterprise add-on.
 
-### Users
+Break down report results by the event or user properties available in that report, and group users into [cohorts](/docs/users/cohorts) by what they did or who they are.
 
-On the other side of an event is a user — the specific individual who completed an interaction with your product.
+### What you can do with it
 
-Each user has a unique identifier that you can use to track their activity. This identifier can be an email address, a username, or a unique ID. Mixpanel uses a unique ID to identify users.
+Mixpanel connects what you learn to what you ship:
 
-<Frame>
-  ![image](/images/events-and-users.svg)
-</Frame>
+- **Ship and test changes**: roll out features gradually with [Feature Flags](/docs/featureflags), and measure their impact with [Experiments](/docs/experiments).
+- **Get notified**: set [Alerts](/docs/features/alerts) on the metrics you care about.
+- **Reach users in other tools**: send cohorts to marketing and ad platforms with [Cohort Sync](/docs/cohort-sync), and export your data to your warehouse with [Data Pipelines](/docs/data-pipelines).
 
-### Properties
+## Next steps
 
-You can track additional information about **users** and **events**. These details are called **properties**.
+Start by planning the first events you want to track. It takes about five minutes and shows you what you need before you install.
 
-An **Event Property** describes an event. For a coffee purchase, the event would be _Purchased Item_ and the event properties could be _type_ (in this case a Coffee) and _price_ (in this case \$2.50).
+<ExtendedButton title="Plan your tracked events" link="/docs/what-to-track" />
 
-<Frame>
-  ![image](/images/event.svg)
-</Frame>
+#### Already know what you want to track?
 
-A **User Property** describes a User. This could be their name, email, age, etc.
+If you already know which events you want to track, skip planning and install Mixpanel. To have your AI coding agent do the install, see [Install with AI](/docs/install-with-ai).
 
-<Frame>
-  ![image](/images/user-profile.svg)
-</Frame>
+<ExtendedButton title="Install Mixpanel" link="/docs/overview/install-mixpanel" />
 
-Properties allow you to create groups of users (aka [cohorts](/docs/users/cohorts)) and also enable you to filter for certain events or users. These powerful features make it easy to identify trends and new customer insights.
+Ready to roll out Mixpanel to your team? Follow [Set up Mixpanel](/docs/set-up-mixpanel).
 
-## Next Steps
+## Learn more
 
-Now that you understand the basics, **we recommend planning the first events you would like to track**. This will help you understand what you need to get started. Choosing these events should take no more than 5 minutes.
+To go deeper on a topic:
 
-#### Already Know What You Want to Track?
+- [Events and properties](/docs/data-structure/events-and-properties): how events and their properties work, with naming conventions, super properties, and best practices for structuring them.
+- [Lexicon](/docs/data-governance/lexicon): describe your events and properties in a shared data dictionary.
+- [Roles and permissions](/docs/orgs-and-projects/roles-and-permissions): manage organization and project roles, invite users, and control what each account can access.
+- [Warehouse Connectors](/docs/tracking-methods/warehouse-connectors): sync data from your data warehouse into Mixpanel.
+- The continuous innovation loop: how teams use Mixpanel to observe, analyze, decide, and act.
 
-If you already know the events you want to track, you can skip planning and start by installing Mixpanel.
+To find the docs for every Mixpanel product, go to the docs home.
