@@ -801,7 +801,7 @@ Discard Novelty Effects leaves out each user's metric events for a set period af
 - **Exposures aren't affected.** Every exposed user still counts toward the exposure count, the sample size, and the [Sample Ratio Mismatch](#sample-ratio-mismatch-srm) check.
 - **Metric values only count events after the discard period.** For counts and conversion rates, every exposed user still counts in the denominator, so absolute values read lower than they would without the setting. For example, a conversion rate counts users who converted after their discard period, divided by all exposed users. Averages and other value metrics only use users with an observed value, so they can move in either direction, because early events are removed. The comparison between variants is what stays valid.
 - **Funnels and retention:** For funnel metrics, a user counts toward their variant if at least one funnel step they reached happened after their discard period. For retention metrics, the user's first (birth) event must happen after the discard period.
-- **Users exposed near the end of the experiment:** If a user's discard period hasn't ended by the experiment's end date (or by today, for a running experiment), they count as exposed but contribute no metric events. If the experiment has run for less than the discard period, metric values will be close to zero.
+- **Users exposed near the end of the experiment:** If a user's discard period hasn't ended by the experiment's end date (or by today, for a running experiment), they count as exposed but contribute no metric events. If the experiment has run for less than the discard period, metric values may be 0 or missing.
 
 **When to use Discard Novelty Effects:**
 
