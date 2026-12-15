@@ -530,6 +530,8 @@ Since this is a server-side tracking library where you have control of the serve
 
 Route data to Mixpanel's EU servers by using the [`EuResidency`](https://pkg.go.dev/github.com/mixpanel/mixpanel-go#EuResidency) option during the library initialization.
 
+Learn more about [EU Data Residency](/docs/privacy/eu-residency).
+
 ```go
 ctx := context.Background()
 
@@ -540,6 +542,8 @@ mp := mixpanel.NewApiClient("YOUR_PROJECT_TOKEN", mixpanel.EuResidency())
 ### IN Data Residency
 
 Route data to Mixpanel's IN servers by using the [`InResidency`](https://github.com/mixpanel/mixpanel-go/blob/2d7b4a098b47064e7ae5874472368e8699232a96/mixpanel.go#L138) option during the library initialization.
+
+Learn more about [India Data Residency](/docs/privacy/in-residency).
 
 ```go
 ctx := context.Background()
