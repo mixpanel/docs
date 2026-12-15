@@ -5,7 +5,6 @@ description: "Use this API to send batches of events from your servers to Mixpan
 ---
 
 import StringByteLimitNote from "/snippets/string-byte-limit-note.mdx"
-import { limits } from "/snippets/utils/limits.mdx"
 
 Use this API to send batches of events from your servers to Mixpanel.
 
@@ -218,7 +217,7 @@ If you are an enterprise customer and require a higher limit for a 1-time backfi
 
 `$insert_id` is required on all events. This makes it safe to retry `/import` requests. If your events don't already have a unique ID (eg: a UUID/GUID), we recommend computing a hash of some set of properties that make the event semantically unique (eg: distinct\_id \+ timestamp \+ some other property) and using the first 36 characters of that hash as the \$insert\_id.
 
-We truncate strings down to {limits.string} bytes.
+We truncate strings down to {{stringLimit}} bytes.
 
 <StringByteLimitNote />
 

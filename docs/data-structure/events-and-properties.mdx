@@ -9,7 +9,6 @@ related:
 ---
 
 import StringByteLimitNote from "/snippets/string-byte-limit-note.mdx"
-import { limits } from "/snippets/utils/limits.mdx"
 
 ## Overview
 
@@ -93,7 +92,7 @@ We have a soft limit of 5000 distinct event names. If you send more event names,
 
 Each event must be smaller than 1MB of uncompressed JSON; larger events are rejected. See [event size limits](/reference/track-event#limits) for details.
 
-Each event can have up to 255 properties. Event property names/values can be at most {limits.string} bytes in length (longer names are truncated). Event property values are limited based on data type, refer to these limits under [Supported Data Types](/docs/data-structure/property-reference/data-type).
+Each event can have up to 255 properties. Event property names/values can be at most {{stringLimit}} bytes in length (longer names are truncated). Event property values are limited based on data type, refer to these limits under [Supported Data Types](/docs/data-structure/property-reference/data-type).
 
 <StringByteLimitNote />
 
