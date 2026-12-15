@@ -64,7 +64,7 @@ This recipe takes a one-time copy of a whole project: events, user profiles, and
     Create a [service account](/reference/service-accounts) with access to the project, or use your [project secret](/reference/project-secret). With a service account, include `project_id` in every request. If your project has [classified data](/docs/data-governance/data-views-and-classification#data-classification), the service account needs permission to access it. See [Raw Event Export authentication](/reference/raw-data-export-api-authentication).
   </Step>
   <Step title="Pick your server">
-    For the Raw Event Export API, use `data.mixpanel.com` for most projects. Use `data-eu.mixpanel.com` if your project is in EU Data Residency, or `data-in.mixpanel.com` for India Data Residency.
+    For the Raw Event Export API, use `data.mixpanel.com` for most projects. Use `data-eu.mixpanel.com` if your project is in [EU Data Residency](/docs/privacy/eu-residency), or `data-in.mixpanel.com` for [India Data Residency](/docs/privacy/in-residency).
 
     ```bash
     # Set this to the server for your project's region.
