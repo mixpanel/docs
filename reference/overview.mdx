@@ -3,46 +3,56 @@ title: Overview
 description: "Overview of Mixpanel's APIs for ingesting, querying, and exporting data and managing metadata"
 ---
 
+import RegionalHostNote from "/snippets/regional-host-note.mdx"
+
 Mixpanel supports API endpoints that can query, export, and import data as well as manipulate Mixpanel metadata (such as data definitions).
+
+## API endpoints
 
 The API endpoints are organized by the function that they support. The API structure is as follows:
 
-### [**Ingestion API**](/reference/ingestion-api)
+### Ingestion API
 
-Use the Ingestion API to get your data into Mixpanel. This includes live events, historical imports, and user profile data.
+Use the [Ingestion API](/reference/ingestion-api) to get your data into Mixpanel. This includes live events, historical imports, and user profile data.
 
-### [**Query API**](/reference/query-api)
+### Query API
 
-Use the Query API to get the same calculated data that powers Mixpanel's web application. This includes Insights, Funnels, Retention, and custom JQL Queries.
+Use the [Query API](/reference/query-api) to get the same calculated data that powers Mixpanel's web application. This includes Insights, Funnels, Retention, and custom JQL Queries.
 
-### [**Raw Data Export API**](/reference/raw-data-export-api)
+### Raw Data Export API
 
-Use the Raw Data Export API endpoint to obtain your event data. This API supports direct download or uploading to a cloud bucket.
+Use the [Raw Data Export API](/reference/raw-data-export-api) endpoint to obtain your event data. This API supports direct download or uploading to a cloud bucket.
 
-### [**Data Pipelines API**](/reference/overview-2)
+### Data Pipelines API
 
-Use the Data Pipelines API to export Mixpanel data to your own Data Warehouse. Mixpanel’s Data Pipelines product removes the need to build complex connectors, maintain exporting code, and apply ad-hoc data transformations.
+Use the [Data Pipelines API](/reference/overview-2) to export Mixpanel data to your own Data Warehouse. Mixpanel’s Data Pipelines product removes the need to build complex connectors, maintain exporting code, and apply ad-hoc data transformations.
 
-### [**Lexicon Schemas API**](/reference/lexicon-schemas-api)
+### Lexicon Schemas API
 
-Use the Schemas API to manage your data definitions in Lexicon and Data Audit
+Use the [Schemas API](/reference/lexicon-schemas-api) to manage your data definitions in Lexicon and Data Audit
 
-### [**GDPR API**](/reference/gdpr-api)
+### GDPR API
 
-The retrieval and deletion API calls are updated for version 3 and are made for GDPR and CCPA compliance.
+Use the [GDPR API](/reference/gdpr-api) for GDPR and CCPA compliance. The retrieval and deletion API calls are updated for version 3.
 
-### [**Warehouse Connectors API**](/reference/warehouse-connectors-api)
+### Warehouse Connectors API
 
-Use the Warehouse Connectors API to manually run a warehouse imports.
+Use the [Warehouse Connectors API](/reference/warehouse-connectors-api) to manually run a warehouse imports.
 
-### [**Feature Flags API**](/reference/feature-flags-api)
+### Feature Flags API
 
-Use the Feature Flags API to assign your users to variants for experiments, rollout, and releases.
+Use the [Feature Flags API](/reference/feature-flags-api) to assign your users to variants for experiments, rollout, and releases.
 
-### [**Platform API**](/reference/platform-api)
+### Platform API
 
-Use the Platform API to manage your Mixpanel organizations, projects, and their configuration programmatically.
+Use the [Platform API](/reference/platform-api) to manage your Mixpanel organizations, projects, and their configuration programmatically.
 
-<Warning>
-  **TLS 1.0 and 1.1 Deprecation:** Starting April 2026, Mixpanel APIs will no longer accept connections using TLS 1.0 and 1.1 protocols. Please ensure your integrations are configured to use TLS 1.2 or higher. For more details, see the [TLS Deprecation Notice](/changelogs#2026-02-26).
-</Warning>
+## Regional hosts
+
+<RegionalHostNote />
+
+## Deprecations
+
+### TLS 1.0 and 1.1
+
+**TLS 1.0 and 1.1 Deprecation:** Starting April 2026, Mixpanel APIs will no longer accept connections using TLS 1.0 and 1.1 protocols. Please ensure your integrations are configured to use TLS 1.2 or higher. For more details, see the [TLS Deprecation Notice](/changelogs#2026-02-26).

@@ -3,17 +3,9 @@ title: Overview
 description: "Query calculated report results programmatically from Mixpanel"
 ---
 
+import RegionalHostNote from "/snippets/regional-host-note.mdx"
+
 The Query API allows you to obtain the same calculated and formatted results that you see from a report in our web app.
-
-## Base URL
-
-Each request should be sent to the regional host for your project's data residency — [EU](/docs/privacy/eu-residency) or [India](/docs/privacy/in-residency).
-
-| Residency | Base URL |
-| --- | --- |
-| US (default) | `https://mixpanel.com/api/query` |
-| EU | `https://eu.mixpanel.com/api/query` |
-| India | `https://in.mixpanel.com/api/query` |
 
 The query endpoints should serve as the starting point for exporting user information from Mixpanel. This is done through the /engage endpoint. See the Export section for information on exporting event data.
 
@@ -24,3 +16,13 @@ The Mixpanel Query API endpoints can:
 - Return an activity/event stream for a user.
 - Return a cohort of users.
 - And more!
+
+## Base URL
+
+<RegionalHostNote />
+
+| Residency | Base URL |
+| --- | --- |
+| US (default) | `https://mixpanel.com/api/query` |
+| EU | `https://eu.mixpanel.com/api/query` |
+| India | `https://in.mixpanel.com/api/query` |

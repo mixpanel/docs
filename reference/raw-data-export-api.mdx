@@ -3,17 +3,9 @@ title: Overview
 description: "The Mixpanel Export Data APIs allow you to export your raw data either manually or through a pipeline"
 ---
 
+import RegionalHostNote from "/snippets/regional-host-note.mdx"
+
 The Mixpanel Export Data APIs allow you to export your raw data either manually or through a pipeline.
-
-## Base URL
-
-Each request should be sent to the regional host for your project's data residency — [EU](/docs/privacy/eu-residency) or [India](/docs/privacy/in-residency).
-
-| Residency | Base URL |
-| --- | --- |
-| US (default) | `https://data.mixpanel.com/api/2.0` |
-| EU | `https://data-eu.mixpanel.com/api/2.0` |
-| India | `https://data-in.mixpanel.com/api/2.0` |
 
 Please note that deduplication is not applied to raw data exports. If you export events via the API, you may see duplicates. It is recommended to apply deduplication logic (event name, distinct\_id, timestamp, \$insert\_id) to all exported data.
 
@@ -22,3 +14,13 @@ Example usage:
 - If you receive a spike of 10K events but notice that only a few users contributed to it and would like to compare the data to another source.
 - If you are exporting events from one project and importing them into another.
 - If you are doing some very custom analysis Mixpanel cannot currently do. If this is the case, please [contact support](https://mixpanel.com/get-support) so we can either improve our product or possibly show you how you can perform this analysis within Mixpanel.
+
+## Base URL
+
+<RegionalHostNote />
+
+| Residency | Base URL |
+| --- | --- |
+| US (default) | `https://data.mixpanel.com/api/2.0` |
+| EU | `https://data-eu.mixpanel.com/api/2.0` |
+| India | `https://data-in.mixpanel.com/api/2.0` |
