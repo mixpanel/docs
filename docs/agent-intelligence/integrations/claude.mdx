@@ -79,6 +79,8 @@ curl https://api.anthropic.com/v1/messages \
   }'
 ```
 
+`max_tokens` is not a placeholder. It caps how many tokens Claude can generate in the reply, and Claude cuts the reply off when it hits that limit. Set it to the length your use case needs.
+
 Each request sends these spans:
 
 | Span | What it is | Useful properties |
