@@ -17,6 +17,8 @@ The Platform API is how you manage your Mixpanel account programmatically. Where
 | EU | `https://platform-eu.mixpanel.com` |
 | India | `https://platform-in.mixpanel.com` |
 
+All Platform API paths begin with `/v1`, for example `/v1/organizations/{organization_id}/...`.
+
 ## Authentication
 
 The Platform API authenticates with [service accounts](/reference/service-accounts) only. Pass the service account's username and secret as HTTP Basic Auth credentials on every request. No other credential type — project token, project secret, or session cookie — is accepted.
