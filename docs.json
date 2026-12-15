@@ -1311,23 +1311,7 @@
       }
     ],
     "global": {
-      "anchors": [
-        {
-          "anchor": "About Us",
-          "href": "https://mixpanel.com/about",
-          "icon": "circle-question"
-        },
-        {
-          "anchor": "Community",
-          "href": "https://community.mixpanel.com/",
-          "icon": "users"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mixpanel.com/blog",
-          "icon": "newspaper"
-        }
-      ]
+      "anchors": []
     }
   },
   "logo": {
@@ -1355,9 +1339,55 @@
   "footer": {
     "socials": {
       "x": "https://x.com/mixpanel",
+      "linkedin": "https://www.linkedin.com/company/mixpanel-inc-/",
+      "youtube": "https://www.youtube.com/@MixpanelAnalytics",
       "github": "https://github.com/mixpanel",
-      "linkedin": "https://www.linkedin.com/company/mixpanel-inc-/"
-    }
+      "instagram": "https://www.instagram.com/mixpanel/"
+    },
+    "links": [
+      {
+        "header": "Explore",
+        "items": [
+          { "label": "Pricing", "href": "https://mixpanel.com/pricing/" },
+          { "label": "Mixpanel AI", "href": "https://mixpanel.com/ai/" },
+          { "label": "Integrations", "href": "https://mixpanel.com/integrations/" },
+          { "label": "Customer stories", "href": "https://mixpanel.com/customers/" },
+          { "label": "Startup program", "href": "https://mixpanel.com/startups/" }
+        ]
+      },
+      {
+        "header": "Resources",
+        "items": [
+          { "label": "Mixpanel University", "href": "https://university.mixpanel.com/student/catalog" },
+          { "label": "Changelog", "href": "https://docs.mixpanel.com/changelogs" },
+          { "label": "Blog", "href": "https://mixpanel.com/blog/" },
+          { "label": "Events & webinars", "href": "https://mixpanel.com/events/" },
+          { "label": "Template gallery", "href": "https://mixpanel.com/template-gallery" },
+          { "label": "Community", "href": "https://community.mixpanel.com/" },
+          { "label": "Contact support", "href": "https://mixpanel.com/get-support/" },
+          { "label": "System status", "href": "https://www.mixpanelstatus.com/" },
+          { "label": "llms.txt", "href": "https://docs.mixpanel.com/llms.txt" }
+        ]
+      },
+      {
+        "header": "Company",
+        "items": [
+          { "label": "About us", "href": "https://mixpanel.com/about" },
+          { "label": "Careers", "href": "https://mixpanel.com/jobs/" },
+          { "label": "Partners", "href": "https://mixpanel.com/partners/" },
+          { "label": "Contact sales", "href": "https://mixpanel.com/contact-us/sales/" }
+        ]
+      },
+      {
+        "header": "Legal",
+        "items": [
+          { "label": "Terms of use", "href": "https://mixpanel.com/legal/terms-of-use/" },
+          { "label": "Privacy policy", "href": "https://mixpanel.com/legal/privacy-policy/" },
+          { "label": "Security", "href": "https://mixpanel.com/legal/security-overview/" },
+          { "label": "Your privacy rights", "href": "https://mixpanel.com/legal/your-privacy-rights/" }
+        ]
+      }
+    ]
   },
   "redirects": [
     {
