@@ -3,10 +3,22 @@ title: Overview
 description: "The Annotations API lets you manage your annotations programmatically"
 ---
 
-The Annotations API lets you manage your annotations programmatically. Annotations are text descriptions tied to a time that will show up in reports such as Insights to let users know something meaningful occurred at that time. You can use this API to get a list of your project's annotations, edit them, create them or delete them.
+import RegionalHostNote from "/snippets/regional-host-note.mdx"
+
+The Annotations API lets you manage your [annotations](/docs/features/annotations) programmatically. Annotations are text descriptions tied to a time that will show up in reports such as Insights to let users know something meaningful occurred at that time. You can use this API to get a list of your project's annotations, edit them, create them or delete them.
 
 <Note>
   **Roles & Permissions**
 
   To modify annotations (create, delete, or edit), you or the Service Account being used must have the role of at least Analyst.
 </Note>
+
+## Base URL
+
+<RegionalHostNote />
+
+| Residency | Base URL |
+| --- | --- |
+| US (default) | `https://mixpanel.com/api/app` |
+| EU | `https://eu.mixpanel.com/api/app` |
+| India | `https://in.mixpanel.com/api/app` |

@@ -934,6 +934,7 @@
           {
             "group": "IDENTITY API",
             "pages": [
+              "reference/identity-api",
               {
                 "group": "Identities",
                 "pages": [
@@ -1279,6 +1280,7 @@
           {
             "group": "EXPERIMENTS API",
             "pages": [
+              "reference/experiments-api",
               {
                 "group": "Experiment Management",
                 "pages": [
