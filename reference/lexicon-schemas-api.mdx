@@ -3,6 +3,8 @@ title: Overview
 description: "Sync your internal data dictionary or tracking plan with Mixpanel using Schemas"
 ---
 
+import RegionalHostNote from "/snippets/regional-host-note.mdx"
+
 Sync your internal data dictionary or tracking plan with Mixpanel using Schemas. A Schema is used to describe the data you are sending to Mixpanel and represents an individual entry into your data dictionary. Schemas that you upload will be used to populate Lexicon and provide additional context for your data across the query UI. A Schema represents a single entity (usually an event) and is defined with json-schema.
 
 <Note>
@@ -31,6 +33,16 @@ Sync your internal data dictionary or tracking plan with Mixpanel using Schemas.
 
   As mentioned above, the Lexicon Schemas API is unlikely to return all of the data you see in Lexicon. If you want all of the data, you can do a CSV export from the Lexicon UI. The resulting CSV will contain events and properties that have associated schemas and events and properties that were sent in the last 30 days even if they do not have associated schemas.
 </Note>
+
+## Base URL
+
+<RegionalHostNote />
+
+| Residency | Base URL |
+| --- | --- |
+| US (default) | `https://mixpanel.com/api/app` |
+| EU | `https://eu.mixpanel.com/api/app` |
+| India | `https://in.mixpanel.com/api/app` |
 
 ## Example
 
