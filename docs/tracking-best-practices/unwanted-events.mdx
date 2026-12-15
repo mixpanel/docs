@@ -60,7 +60,7 @@ A proxy is a server you run that receives events from your site or app and forwa
 
 The documented setup forwards requests as they arrive, including the token your client sends. To hide the token, you need a custom proxy that adds the token itself, which the documented setup doesn't do. Because you run the proxy, you can add your own checks before it forwards a request, such as requiring a signed-in session. Those checks are your own implementation, and this guide doesn't cover how to build them.
 
-If your project uses EU or India data residency, point the proxy at your region's host, `api-eu.mixpanel.com` or `api-in.mixpanel.com`. Events sent to the wrong region aren't ingested.
+If your project uses [EU](/docs/privacy/eu-residency) or [India](/docs/privacy/in-residency) data residency, point the proxy at your region's host, `api-eu.mixpanel.com` or `api-in.mixpanel.com`. Events sent to the wrong region aren't ingested.
 
 Note: Mixpanel also offers First-Party Domains, which point a subdomain you own at Mixpanel without a proxy server of your own. This feature is designed to reduce the impact of ad blockers. It does not hide your project token or let you add your own checks, so for that you need a custom proxy. See [First-Party Domains](/docs/tracking-methods/first-party-domains) and the [pricing page](https://mixpanel.com/pricing/) for availability.
 
