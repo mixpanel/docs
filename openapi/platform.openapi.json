@@ -105,7 +105,8 @@
                   "custom_property",
                   "metric",
                   "behavior",
-                  "cohort"
+                  "cohort",
+                  "lookup_table"
                 ],
                 "type": "string"
               },
@@ -335,6 +336,7 @@
                       "custom_property": "#/components/schemas/CustomPropertyDataDefinitionResponse",
                       "event": "#/components/schemas/EventDataDefinitionResponse",
                       "event_property": "#/components/schemas/EventPropertyDataDefinitionResponse",
+                      "lookup_table": "#/components/schemas/LookupTableDataDefinitionResponse",
                       "metric": "#/components/schemas/MetricDataDefinitionResponse",
                       "user_property": "#/components/schemas/UserPropertyDataDefinitionResponse"
                     },
@@ -364,6 +366,9 @@
                     },
                     {
                       "$ref": "#/components/schemas/CohortDataDefinitionResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/LookupTableDataDefinitionResponse"
                     }
                   ],
                   "title": "Response"
@@ -614,6 +619,7 @@
                       "custom_property": "#/components/schemas/CustomPropertyDataDefinitionResponse",
                       "event": "#/components/schemas/EventDataDefinitionResponse",
                       "event_property": "#/components/schemas/EventPropertyDataDefinitionResponse",
+                      "lookup_table": "#/components/schemas/LookupTableDataDefinitionResponse",
                       "metric": "#/components/schemas/MetricDataDefinitionResponse",
                       "user_property": "#/components/schemas/UserPropertyDataDefinitionResponse"
                     },
@@ -643,6 +649,9 @@
                     },
                     {
                       "$ref": "#/components/schemas/CohortDataDefinitionResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/LookupTableDataDefinitionResponse"
                     }
                   ],
                   "title": "Response"
@@ -751,6 +760,7 @@
                       "custom_property": "#/components/schemas/CustomPropertyDataDefinitionResponse",
                       "event": "#/components/schemas/EventDataDefinitionResponse",
                       "event_property": "#/components/schemas/EventPropertyDataDefinitionResponse",
+                      "lookup_table": "#/components/schemas/LookupTableDataDefinitionResponse",
                       "metric": "#/components/schemas/MetricDataDefinitionResponse",
                       "user_property": "#/components/schemas/UserPropertyDataDefinitionResponse"
                     },
@@ -780,6 +790,9 @@
                     },
                     {
                       "$ref": "#/components/schemas/CohortDataDefinitionResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/LookupTableDataDefinitionResponse"
                     }
                   ],
                   "title": "Response"
@@ -1249,7 +1262,8 @@
                   "custom_property",
                   "metric",
                   "behavior",
-                  "cohort"
+                  "cohort",
+                  "lookup_table"
                 ],
                 "type": "string"
               },
@@ -1479,6 +1493,7 @@
                       "custom_property": "#/components/schemas/CustomPropertyDataDefinitionResponse",
                       "event": "#/components/schemas/EventDataDefinitionResponse",
                       "event_property": "#/components/schemas/EventPropertyDataDefinitionResponse",
+                      "lookup_table": "#/components/schemas/LookupTableDataDefinitionResponse",
                       "metric": "#/components/schemas/MetricDataDefinitionResponse",
                       "user_property": "#/components/schemas/UserPropertyDataDefinitionResponse"
                     },
@@ -1508,6 +1523,9 @@
                     },
                     {
                       "$ref": "#/components/schemas/CohortDataDefinitionResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/LookupTableDataDefinitionResponse"
                     }
                   ],
                   "title": "Response"
@@ -1758,6 +1776,7 @@
                       "custom_property": "#/components/schemas/CustomPropertyDataDefinitionResponse",
                       "event": "#/components/schemas/EventDataDefinitionResponse",
                       "event_property": "#/components/schemas/EventPropertyDataDefinitionResponse",
+                      "lookup_table": "#/components/schemas/LookupTableDataDefinitionResponse",
                       "metric": "#/components/schemas/MetricDataDefinitionResponse",
                       "user_property": "#/components/schemas/UserPropertyDataDefinitionResponse"
                     },
@@ -1787,6 +1806,9 @@
                     },
                     {
                       "$ref": "#/components/schemas/CohortDataDefinitionResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/LookupTableDataDefinitionResponse"
                     }
                   ],
                   "title": "Response"
@@ -1895,6 +1917,7 @@
                       "custom_property": "#/components/schemas/CustomPropertyDataDefinitionResponse",
                       "event": "#/components/schemas/EventDataDefinitionResponse",
                       "event_property": "#/components/schemas/EventPropertyDataDefinitionResponse",
+                      "lookup_table": "#/components/schemas/LookupTableDataDefinitionResponse",
                       "metric": "#/components/schemas/MetricDataDefinitionResponse",
                       "user_property": "#/components/schemas/UserPropertyDataDefinitionResponse"
                     },
@@ -1924,6 +1947,9 @@
                     },
                     {
                       "$ref": "#/components/schemas/CohortDataDefinitionResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/LookupTableDataDefinitionResponse"
                     }
                   ],
                   "title": "Response"
@@ -5947,6 +5973,7 @@
                   "custom_property": "#/components/schemas/CustomPropertyDataDefinitionResponse",
                   "event": "#/components/schemas/EventDataDefinitionResponse",
                   "event_property": "#/components/schemas/EventPropertyDataDefinitionResponse",
+                  "lookup_table": "#/components/schemas/LookupTableDataDefinitionResponse",
                   "metric": "#/components/schemas/MetricDataDefinitionResponse",
                   "user_property": "#/components/schemas/UserPropertyDataDefinitionResponse"
                 },
@@ -5976,6 +6003,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/CohortDataDefinitionResponse"
+                },
+                {
+                  "$ref": "#/components/schemas/LookupTableDataDefinitionResponse"
                 }
               ]
             },
@@ -6128,6 +6158,74 @@
           "column"
         ],
         "title": "LookupProperty",
+        "type": "object"
+      },
+      "LookupTableDataDefinitionResponse": {
+        "properties": {
+          "id": {
+            "description": "Opaque definition ID, stable across renames.",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "tags": {
+            "description": "The definition's tag names.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          },
+          "owners": {
+            "items": {
+              "$ref": "#/components/schemas/DataDefinitionOwner"
+            },
+            "title": "Owners",
+            "type": "array"
+          },
+          "created_at": {
+            "description": "When the definition was created.",
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "When the definition was last updated.",
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "type": {
+            "const": "lookup_table",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "description",
+          "tags",
+          "owners",
+          "created_at",
+          "updated_at",
+          "type"
+        ],
+        "title": "LookupTableDataDefinitionResponse",
         "type": "object"
       },
       "MetricDataDefinitionResponse": {
@@ -7882,7 +7980,8 @@
           "custom_property",
           "metric",
           "behavior",
-          "cohort"
+          "cohort",
+          "lookup_table"
         ],
         "title": "EntityType",
         "type": "string"
