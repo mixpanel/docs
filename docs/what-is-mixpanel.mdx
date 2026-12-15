@@ -3,12 +3,16 @@ title: "What is Mixpanel?"
 description: "An introduction to Mixpanel, its features, and what you can do with them."
 related:
   - /docs/what-to-track
-  - /docs/data-structure/concepts
+  - /docs/concepts/how-tracking-works
+  - /docs/install-with-ai
+  - /docs/tracking-methods/choosing-the-right-method
 ---
 
 import { ExtendedButton } from "/snippets/ExtendedButton/ExtendedButton.jsx";
 
-Mixpanel is a product intelligence platform for understanding how people and agents use your product. Track their behavior, test changes, and watch sessions to find where to improve.
+Mixpanel is a product intelligence platform for understanding how people and agents use your product. 
+
+Track their behavior, test changes, and watch sessions to find where to improve.
 
 ## How Mixpanel works
 
@@ -23,7 +27,7 @@ Mixpanel takes in data from:
 - **Other tools**: data from Segment, RudderStack, mParticle, Stripe, and other [integrations](/docs/tracking-methods/integrations).
 - **User sessions**: recordings of what users see and do, captured by [Session Replay](/docs/session-replay).
 
-Mixpanel uses events, users, and properties to describe product activity. See [Core concepts](/docs/concepts/how-tracking-works).
+Mixpanel uses events, users, and properties to describe product activity. See [How tracking works](/docs/concepts/how-tracking-works).
 
 ### How you analyze it
 
@@ -32,7 +36,7 @@ You answer questions about your data without writing SQL:
 - **Reports**: measure usage in [Insights](/docs/reports/insights), conversion in [Funnels](/docs/reports/funnels), paths in [Flows](/docs/reports/flows), and return visits in [Retention](/docs/reports/retention). Collect reports on [Boards](/docs/boards) to share with your team.
 - **Mixpanel AI**: ask questions in plain language with [Mixpanel Agent](/docs/mixpanel-agent), or query Mixpanel from Claude, ChatGPT, or Cursor through the [Mixpanel MCP Server](/docs/mcp).
 - **Replays and heatmaps**: watch the sessions behind a metric with [Session Replay](/docs/session-replay) and [Heatmaps](/docs/session-replay/heatmaps).
-- **Goals**: map how your product metrics drive company goals with [Metric Trees](/docs/metric_tree), an Enterprise add-on.
+- **Goals**: map how your product metrics drive company goals with [Metric Trees](/docs/metric_tree).
 
 Break down report results by the event or user properties available in that report, and group users into [cohorts](/docs/users/cohorts) by what they did or who they are.
 
@@ -52,7 +56,7 @@ Start by planning the first events you want to track. It takes about five minute
 
 #### Already know what you want to track?
 
-If you already know which events you want to track, skip planning and install Mixpanel. To have your AI coding agent do the install, see [Install with AI](/docs/install-with-ai).
+If you already know which events you want to track, skip planning. To have your AI coding agent do the install, see [Install with AI](/docs/install-with-ai).
 
 <ExtendedButton title="Install Mixpanel" link="/docs/overview/install-mixpanel" />
 
@@ -62,10 +66,8 @@ Ready to roll out Mixpanel to your team? Follow [Set up Mixpanel](/docs/set-up-m
 
 To go deeper on a topic:
 
-- [Events and properties](/docs/data-structure/events-and-properties): how events and their properties work, with naming conventions, super properties, and best practices for structuring them.
-- [Lexicon](/docs/data-governance/lexicon): describe your events and properties in a shared data dictionary.
-- [Roles and permissions](/docs/orgs-and-projects/roles-and-permissions): manage organization and project roles, invite users, and control what each account can access.
-- [Warehouse Connectors](/docs/tracking-methods/warehouse-connectors): sync data from your data warehouse into Mixpanel.
-- The continuous innovation loop: how teams use Mixpanel to observe, analyze, decide, and act.
-
-To find the docs for every Mixpanel product, go to the docs home.
+- **[Events and properties](/docs/data-structure/events-and-properties)**: how events and their properties work, with naming conventions, super properties, and best practices for structuring them.
+- **[Lexicon](/docs/data-governance/lexicon)**: describe your events and properties in a shared data dictionary.
+- **[Roles and permissions](/docs/orgs-and-projects/roles-and-permissions)**: manage organization and project roles, invite users, and control what each account can access.
+- **[Warehouse Connectors](/docs/tracking-methods/warehouse-connectors)**: sync data from your data warehouse into Mixpanel.
+- **[The continuous innovation loop](/guides/guides-by-topic/continuous-innovation)**: how teams use Mixpanel to observe, analyze, decide, and act.
