@@ -401,8 +401,8 @@
                     "group": "Slack Integrations",
                     "root": "docs/features/slack-integration",
                     "pages": [
-                      "docs/features/slack-alerts-and-unfurls",
-                      "docs/features/slack-agent"
+                      "docs/features/slack-integration/mixpanel-app",
+                      "docs/features/slack-integration/mixpanel-agent"
                     ]
                   },
                   "docs/features/warehouse-metrics"
