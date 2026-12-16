@@ -60,7 +60,7 @@ The tradeoff: Verified Mode puts the burden of verification on admins, and its p
 
 ## What you can do with Mixpanel Agent
 
-Mixpanel Agent gives you four capabilities. They're designed to work together, but each one stands on its own.
+Mixpanel Agent gives you five capabilities. They're designed to work together, but each one stands on its own.
 
 | Capability | What it replaces | Best for |
 | :-- | :-- | :-- |
@@ -68,8 +68,9 @@ Mixpanel Agent gives you four capabilities. They're designed to work together, b
 | **RCA Agent** | 2–3 hours of manual segment slicing | PMs and analysts investigating a metric shift |
 | **KPI Agent** | Weekly manual metric reporting | Anyone accountable for a specific number |
 | **Experiments Agent** | Hours of manual setup and result interpretation | PMs and engineers running A/B tests |
+| **Mixpanel Agent in Slack** | Pasting a data question into a Slack thread and waiting for an analyst to reply | Teams that discuss metrics together in Slack channels |
 
-They map to four distinct moments in how you work with data: getting an answer, explaining a change, staying close to a metric, and running experiments with confidence.
+They map to five distinct moments in how you work with data: getting an answer, explaining a change, staying close to a metric, running experiments with confidence, and discussing data with your team in Slack.
 
 **The full loop in practice:** A stakeholder asks for a view of onboarding performance after a recent flow change. Someone asks Mixpanel Agent to build it — it's ready in minutes. The PM notices activation dropped 8% and triggers RCA, which traces it to a new onboarding variant. The team pauses the variant and uses the Experiments Agent to interpret the results and roll back. The PM then sets up the KPI Agent on activation rate to watch the recovery.
 
@@ -374,6 +375,27 @@ The PM sends the summary to the VP instead of the raw stats table. The decision 
 
 ---
 
+## Mixpanel Agent in Slack
+
+Mixpanel Agent works where your team already talks about data. Tag it in a Slack channel and anyone in the channel can ask a data question, and the answer stays in the same conversation.
+
+### When to use it
+
+- A teammate asks a metric question in Slack and you want the answer in the channel, not in a DM
+- A metric change is being discussed in a channel and the team wants a root cause analysis without leaving Slack
+- You're discussing an experiment in Slack and want recommendations posted alongside the discussion
+
+### How to use it
+
+- **Ask in a channel.** Tag the Mixpanel Agent in a message to ask a data question. Your team can follow the answer and ask follow-ups in the same place.
+- **Run root cause analysis in-thread.** Ask the Agent why a metric changed, and the investigation and its findings appear in the thread.
+- **Get experiment recommendations in-thread.** Ask about an experiment, and the recommendations post in the thread.
+- **Receive proactive alerts in the channel.** Alerts from the Agent post where the related conversation happens.
+
+Answers use your own Mixpanel access, so each person connects their own Mixpanel account first. See [Mixpanel Agent in Slack](/docs/features/slack-integration#mixpanel-agent-in-slack) for setup.
+
+---
+
 ## Migrating your existing workflows
 
 Mixpanel Agent doesn't replace how you think about your data. It replaces the mechanical work between the question and the answer — and it makes some workflows practical that historically weren't.
@@ -389,6 +411,7 @@ Mixpanel Agent doesn't replace how you think about your data. It replaces the me
 | Manually interpret experiment results and write up a recommendation | Experiments Agent | Ask the Agent to summarize. It returns a verdict, key numbers, and a ship/kill recommendation in plain language. |
 | Ask an analyst or data scientist to review each experiment config before launch | Experiments Agent | The Agent sizes the experiment from your own baseline data and flags misconfigurations before launch, so review is a check rather than a bottleneck. |
 | Look up what SRM or pre-experiment bias means when a health check fires | Experiments Agent | Ask it. It names the affected metrics, ranks the likely causes, and tells you whether the failure is actually a problem. |
+| Paste a data question into a Slack thread and wait for an analyst to reply | Mixpanel Agent in Slack | Tag the Agent in the channel. The answer, and any root cause analysis or experiment recommendation, lands in the same thread. |
 
 Those are direct replacements — workflows you're already running that an agent handles better. But there's a second category worth considering: things that weren't practical before because the effort was too high relative to the value, so teams either skipped them or did them infrequently. Agents change that calculus.
 
@@ -417,11 +440,11 @@ Those are direct replacements — workflows you're already running that an agent
 
 ## Quick reference
 
-|  | Ask Mixpanel Agent | RCA Agent | KPI Agent | Experiments Agent |
-| :-- | :-- | :-- | :-- | :-- |
-| **Trigger** | On-demand | On-demand | Scheduled | On-demand |
-| **Scope** | Any question or build request | Single metric shift | Single metric | Experiment setup, pre-launch checks, health checks, results, rollout |
-| **Output** | Answer or multi-chart board | Generated RCA board | Personalized digest | Guided conversation \+ actions |
-| **Delivery** | In-product | In-product | Slack or email | In-product |
-| **Best for** | Getting answers fast | Explaining what changed | Staying close to a KPI | Designing and reading experiments without statistical expertise |
-| **Uses Business Context** | Yes | Yes | Coming soon | Yes |
+|  | Ask Mixpanel Agent | RCA Agent | KPI Agent | Experiments Agent | Mixpanel Agent in Slack |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| **Trigger** | On-demand | On-demand | Scheduled | On-demand | On-demand (tag in a channel) and proactive alerts |
+| **Scope** | Any question or build request | Single metric shift | Single metric | Experiment setup, pre-launch checks, health checks, results, rollout | Questions asked in a channel, plus RCA and experiment recommendations |
+| **Output** | Answer or multi-chart board | Generated RCA board | Personalized digest | Guided conversation \+ actions | Answer, plus in-thread RCA or recommendations |
+| **Delivery** | In-product | In-product | Slack or email | In-product | Slack channel and thread |
+| **Best for** | Getting answers fast | Explaining what changed | Staying close to a KPI | Designing and reading experiments without statistical expertise | Teams discussing data together in Slack |
+| **Uses Business Context** | Yes | Yes | Coming soon | Yes | Yes |
