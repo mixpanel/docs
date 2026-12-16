@@ -715,7 +715,7 @@
             "$ref": "#/components/responses/Error"
           }
         },
-        "description": "Delete one of the project's saved data definitions. Deleting an event or event property\nresets its definition: the name stays listed while it has tracked data. An event with\nevent-specific property definitions needs them deleted first. A\ndefinition flagged sensitive, dropped, or merged can't be deleted.",
+        "description": "Delete one of the project's saved data definitions. Deleting an event, event property, or\nuser property resets its definition: the name stays listed while it has tracked data. An\nevent with event-specific property definitions needs them deleted first. A definition flagged\nsensitive, dropped, or merged can't be deleted.",
         "tags": [
           "Projects",
           "Data Definitions"
