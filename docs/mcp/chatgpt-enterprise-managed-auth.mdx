@@ -182,13 +182,13 @@ Members connect automatically only if they can use the Mixpanel plugin. On the p
 | **Installed for workspace** | The plugin is installed for role members. Only an admin can uninstall it. |
 | **Disabled** | Role members can't use the plugin. |
 
-When the plugin is installed for members, they connect to Mixpanel with no action on their part. Otherwise each member installs the plugin once. It then connects through managed authorization, with no sign-in or consent screen.
+For members in the roles you chose under **Choose roles**, when the plugin is installed for them, they connect to Mixpanel with no action on their part. Otherwise each member installs the plugin once, and it then connects through managed authorization, with no sign-in or consent screen. Members outside those roles connect to Mixpanel themselves.
 
 ## Verify the connection
 
 Before you announce the change, ask two or three members to open ChatGPT and run a request that uses Mixpanel.
 
-If the plugin is installed for them, members should see Mixpanel already connected in ChatGPT, with no sign-in or consent screen. Otherwise they install the plugin first, and it connects without a sign-in or consent screen.
+Choose members from the roles that connect automatically. If the plugin is installed for them, they should see Mixpanel already connected in ChatGPT, with no sign-in or consent screen. Otherwise they install the plugin first, and it connects without a sign-in or consent screen.
 
 To confirm on the Mixpanel side, check the [audit log](/docs/access-security/audit-log) for an `mcp_client.authorized` entry. Each connection is recorded in the audit log of every Mixpanel organization the member belongs to. Because connections last up to an hour, you'll see a new entry roughly every hour while a member is actively using Mixpanel in ChatGPT.
 
@@ -232,7 +232,7 @@ To stop trusting the issuer entirely, also turn it off on Mixpanel's **AI Agent 
 
 #### Do members need to do anything?
 
-Not if the plugin is installed for them. Mixpanel then shows up as already connected in ChatGPT, with no sign-in or approval screen. Otherwise each member installs the plugin once, and it connects without a sign-in or approval screen.
+Not if they are in a role that connects automatically and the plugin is installed for them. Mixpanel then shows up as already connected in ChatGPT, with no sign-in or approval screen. If the plugin isn't installed for them, each member installs it once, and it connects without a sign-in or approval screen. Members outside the roles you chose connect to Mixpanel themselves.
 
 #### What can ChatGPT access in Mixpanel on a member's behalf?
 
