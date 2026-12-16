@@ -84,7 +84,7 @@ If the region is still a placeholder, ask me before writing code.
 - Header: `Authorization: Basic base64("<PROJECT_TOKEN>:")`. Note the trailing colon. Build it in code with the standard library.
 - Spans without a `user.id` attribute are dropped. Its value must equal the Mixpanel `distinct_id` for that user.
 - Spans over 1MB (uncompressed JSON) are dropped. Custom string properties are truncated to 255 bytes.
-- Cost is calculated from `gen_ai.request.model` (exact string match) and the token attributes. `gen_ai.usage.input_tokens` must INCLUDE cache-read and cache-write tokens.
+- By default, cost comes from `gen_ai.request.model` and the token attributes, unless the span supplies a nonnegative `$mp_ai_cost_usd`. A project-wide custom cost formula can also change how cost is calculated. `gen_ai.usage.input_tokens` must INCLUDE cache-read and cache-write tokens.
 
 ## Phase 1: Investigate, then STOP
 Don't change any code yet. Find out:
@@ -159,7 +159,7 @@ Token gotchas:
 - Anthropic's `input_tokens` EXCLUDES cache tokens. Add `cache_creation_input_tokens` + `cache_read_input_tokens` to it.
 - OpenAI streaming returns no usage unless `stream_options: {"include_usage": true}` is set. Set the usage attributes after the stream finishes, before the span ends.
 - Cache writes go in `gen_ai.usage.cache_write.input_tokens`. If the SDK reports them as `gen_ai.usage.cache_creation.input_tokens` or (Vercel AI SDK) `cacheWriteTokens`, map them to that name, or cache-write cost is left out.
-- Model strings must be the exact provider model ID, or the cost shows as $0. Cost is keyed on `gen_ai.request.model`, so behind LiteLLM or another gateway, set it to the underlying provider model ID, not the gateway's alias.
+- Built-in rates are keyed on `gen_ai.request.model`. Behind LiteLLM or another gateway, use the provider model ID to match a published rate, or configure a custom price for the alias. You can also send `$mp_ai_cost_usd` on a span if you already know its cost.
 Message content (`gen_ai.input.messages` / `gen_ai.output.messages`, JSON strings): put it behind a flag that's OFF by default. Make sure it lands as span attributes, not log events (we only export traces). Truncate it so spans stay well under 1MB.
 - Semconv message shape: `[{"role": "user", "parts": [{"type": "text", "content": "..."}]}]`.
 - The `invoke_agent` root span must carry the user's prompt in `gen_ai.input.messages` and the final reply in `gen_ai.output.messages`, or the transcript can be missing them.
@@ -176,7 +176,7 @@ Turn `MIXPANEL_AI_TRACING_ENABLED` on in the environment you test in. It default
 4. curl a single test span to the regional endpoint and get a 2xx. Use the test project if one was provided; otherwise use `user.id = "mp-ai-test"` so it's easy to find and exclude.
 5. Run a real 2+ turn conversation that includes a tool call and one forced error. Check the debug/console output: each turn is its own trace, all turns share a conversation ID, tokens and model are filled in, and the error is marked.
 6. All existing tests pass.
-7. Confirm the test conversation in Mixpanel with the MCP tools `List-Agent-Intelligence-Conversations` and `Get-Agent-Intelligence-Conversation`. Check that it shows the user, model, token counts, and a cost above $0. A $0 cost passes only if the model has no published rate; list it under Known gaps. If the Mixpanel MCP server isn't connected, list these checks for me to do by hand.
+7. Confirm the test conversation in Mixpanel with the MCP tools `List-Agent-Intelligence-Conversations` and `Get-Agent-Intelligence-Conversation`. Check that it shows the user, model, token counts, and expected cost. If cost is $0, check the model's rate or supplied span cost and list any unpriced models under Known gaps. If the Mixpanel MCP server isn't connected, list these checks for me to do by hand.
 
 ## Final report
 - Path taken (A or B) and why
@@ -277,6 +277,7 @@ Any attribute Mixpanel does not set itself arrives as a property with the same n
 | `gen_ai.usage.input_tokens` / `gen_ai.usage.output_tokens` | Token volume and cost per model | Number |
 | `gen_ai.usage.cache_read.input_tokens` | Prompt-cache hit rate | Number |
 | `gen_ai.usage.cache_write.input_tokens` | Cache writes | Number |
+| `$mp_ai_cost_usd` | Cost you supply for this span, in USD. See [Configure model prices](#configure-model-prices) | Number |
 | `gen_ai.input.messages` / `gen_ai.output.messages` | Readable prompts and responses in the conversation view. Put the user's prompt and the final reply on the turn's root span | String (JSON) |
 | `gen_ai.tool.name` | Which tools run, and how often | String |
 | `gen_ai.tool.call.arguments` / `gen_ai.tool.call.result` | Tool input and output in the conversation view | String |
@@ -451,6 +452,28 @@ Span level data is rolled up to Conversation and Turns levels for analysis. See 
 
 Use the filters and date range at the top to narrow to one agent, model, or cohort. Every attribute you sent in Steps 3 and 4 is available here.
 
+### Configure model prices
+
+Mixpanel estimates model cost from token usage and published rates. If spans without a supplied cost use an unpriced model in your selected date range, **Agent Intelligence → Usage** shows a banner where you can add a price. You can also see the banner in an Insights report that uses AI cost, or in Conversations when the cost column is visible. The banner is available only in the **All Project Data** view.
+
+1. Select **Add Model Prices** on the banner to open the custom property editor.
+2. For each model, replace the placeholders with your input, output, cache-read, and cache-write prices in USD per million tokens. The model name must match `gen_ai.request.model` on your spans.
+3. Select **Apply** to create the property, or **Save** to update an existing one. Mixpanel saves the formula as the project-wide `$mp_ai_cost_usd` custom event property. If you can't edit or share the property, ask its owner or a project admin for help.
+
+A formula newly created through **Add Model Prices** uses your prices for the models you specify and Mixpanel's built-in rates for other models. A span without a supplied cost whose model has neither rate contributes $0. Pricing is calculated when you run a query, so changing the formula can also change the cost shown for past spans. Older or hand-edited formulas may have different fallback behavior; adding models preserves the existing formula for other models.
+
+To override a model that already has a built-in price, add a condition for it in a project-wide [custom event property](/docs/features/custom-properties) named `$mp_ai_cost_usd`. Check the formula's fallback and supplied-cost logic before saving it.
+
+**Send a cost on a span:** If your instrumentation already knows a span's cost, set the numeric OTLP span attribute `$mp_ai_cost_usd` to the amount in USD. For example:
+
+```typescript
+span.setAttribute("$mp_ai_cost_usd", 0.0025);
+```
+
+The built-in calculation and a formula newly created through **Add Model Prices** use a nonnegative supplied value, including 0, before calculating cost from token rates. In those formulas, a negative value falls back to token-based pricing. A project-wide custom formula replaces the built-in calculation, so an older or hand-edited formula may not preserve the supplied value. Check its logic if you rely on per-span costs. A zero cost can appear as unavailable in the conversation's span view. Cost reports sum span costs, so sending the same cost on a parent and child span can count it twice.
+
+The unpriced-model banner checks only spans without a supplied cost. A span with a negative cost can be excluded from that check even though the built-in calculation falls back to token-based pricing, so send a nonnegative value.
+
 ### Dig into conversations
 
 **Conversations** lists every conversation in your project, sorted by conversations with the newest activity. Each row shows key details of the conversation such a number of turns and total cost.
@@ -533,7 +556,7 @@ Mixpanel automatically computes key conversation-level data from spans up by `tr
   </Accordion>
 
   <Accordion title="How is LLM cost data determined">
-    `$mp_ai_cost_usd` is the estimated USD cost of a model call, available on `$mp_ai_span` events. It's calculated using the following span attributes:
+    `$mp_ai_cost_usd` is the USD cost of a span, available on `$mp_ai_span` events. When a span doesn't supply a usable cost, the built-in estimate uses these attributes:
 
     | Property | Role |
     | :-- | :-- |
@@ -548,13 +571,13 @@ Mixpanel automatically computes key conversation-level data from spans up by `tr
 
     Cache tokens are priced separately, not at the full input rate. `gen_ai.usage.input_tokens` includes both cache-read and cache-write tokens. Both counts are subtracted from the input total; the remainder is charged the full input rate, cache-read tokens are charged the cache-read rate, and cache-write tokens the cache-write rate.
 
-    **Historical prices are preserved.** Cost is calculated when you run a query, not stored on the event. When a provider changes a model's price, `genai-prices` records the date the new price took effect. Each span is priced using the rate in effect on the date of its `$time`, so spans before the change keep the old rate and spans on or after it use the new rate. A report that spans a price change shows the correct cost for each period. When Mixpanel updates the library, the new rates apply to all history on your next query. There's no need to re-send data.
+    **Built-in historical prices:** The estimate is calculated when you run a query. When a provider changes a model's price, `genai-prices` records the date the new price took effect. Each span is priced using the rate in effect on the date of its `$time`, so spans before the change keep the old rate and spans on or after it use the new rate. When Mixpanel updates the library, the rates apply to all history on your next query. There's no need to re-send data. A supplied span cost is stored on the event instead.
 
     Rates are matched by day. Pricing that varies within a day, such as off-peak discounts, isn't reflected; the model's standard rate applies.
 
-    **Models without a published rate:** Cost will show as \$0. Model names must match exactly. Break a report down by `gen_ai.request.model` to spot unpriced calls.
+    **Models without a published rate:** A span contributes \$0 unless you supply a cost or configure a price. Break a report down by `gen_ai.request.model` to spot unpriced calls.
 
-    Note: These are list-price estimates and won't match a provider invoice exactly. Negotiated rates, discounts, and non-token charges aren't reflected.
+    Built-in rates are list-price estimates and won't match a provider invoice exactly. To use negotiated rates or a cost you calculate yourself, see [Configure model prices](#configure-model-prices).
   </Accordion>
 
   <Accordion title="How can I control the volume of spans sent to Mixpanel?">

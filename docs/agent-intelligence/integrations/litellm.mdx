@@ -99,7 +99,7 @@ To join the proxy spans to an existing application trace, send its W3C `tracepar
 
 ## Name models after the provider's model ID
 
-By default, Mixpanel estimates cost from the model name and token usage when it has a matching rate. LiteLLM sends the `model_name` from your proxy config. Use a recognized provider model ID, such as `claude-haiku-5-5` or `gpt-4o`, so Mixpanel can price it. A custom alias like `fast-model` may not match a rate, leaving the cost unpriced. A stored or custom cost property can also be used.
+By default, Mixpanel estimates cost from the model name and token usage when it has a matching rate. LiteLLM sends the `model_name` from your proxy config. Use a recognized provider model ID, such as `claude-haiku-5-5` or `gpt-4o`, so Mixpanel can price it. A custom alias like `fast-model` may not match a rate, leaving the cost unpriced. To set a price for an alias or send a cost on a span, see [Configure model prices](/docs/agent-intelligence#configure-model-prices).
 
 ```yaml
 model_list:
@@ -136,7 +136,7 @@ A request can produce a trace with spans such as:
 | `route <model>` | LiteLLM choosing a deployment | |
 | `chat <model>` | The call to the model provider | `gen_ai.request.model`, `gen_ai.provider.name`, token usage, `gen_ai.input.messages` and `gen_ai.output.messages` (with content capture on) |
 
-A failed provider call sets `$mp_ai_status_code` to `STATUS_CODE_ERROR` on the `chat` span, so it appears in Agent Intelligence's error counts. LiteLLM's own cost calculation arrives as `litellm.cost.total` and the other `litellm.cost.*` properties.
+A failed provider call sets `$mp_ai_status_code` to `STATUS_CODE_ERROR` on the `chat` span, so it appears in Agent Intelligence's error counts. LiteLLM's own cost calculation arrives as `litellm.cost.total` and the other `litellm.cost.*` properties. Mixpanel doesn't automatically map these properties to `$mp_ai_cost_usd`.
 
 ## Verify
 
@@ -150,5 +150,5 @@ A failed provider call sets `$mp_ai_status_code` to `STATUS_CODE_ERROR` on the `
 | Nothing appears in Mixpanel | Check that the callback is enabled, `LITELLM_OTEL_V2=true`, the project token is configured, and your requests send a user ID. A successful ingestion response alone does not mean spans without a user ID were retained. |
 | Some spans are missing | Check that a propagated `traceparent` is sampled and that the spans have a user ID. |
 | Requests don't appear on the **Conversations** page | Send a session ID with each request and use the same ID for requests in the same conversation. |
-| Cost is missing | Check that `model_list` uses a model ID with a supported rate, or configure a custom cost property. |
+| Cost is missing | Check that `model_list` uses a model ID with a supported rate, or [configure a custom price](/docs/agent-intelligence#configure-model-prices). |
 | No prompts or replies in conversations | Set `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=span_only`. |
