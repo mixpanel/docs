@@ -68,6 +68,31 @@ Test SSO by logging in with a non-admin account before you [require SSO](/docs/a
 - Encrypted assertions.
 - Metadata files. Mixpanel has no SP metadata to import into your IdP, and doesn't accept an IdP metadata .xml file. Enter the values above by hand.
 
+### Provisioning users with SCIM (optional)
+
+<Warning>
+  SCIM with IdPs other than Okta, OneLogin, and Microsoft Entra ID isn't an official integration. Test with a few users before rolling it out.
+</Warning>
+
+Mixpanel's SCIM API works with any SCIM 2.0 client. Check the [pricing page](https://mixpanel.com/pricing/) for plan availability. In your IdP's provisioning settings, enter:
+
+| Field | Value |
+| --- | --- |
+| Base URL (Tenant URL) | `https://mixpanel.com/api/app/scim/v2` |
+| Authentication | Bearer token. Generate it in **Organization Settings** > **Access Security** > **SCIM**. It's shown only once. |
+| Username | The user's email address on a claimed domain |
+
+- Users join as Members. Set organization roles in Mixpanel.
+- Groups map to the Mixpanel Team with the same name. If none exists, SCIM creates an empty Team.
+- Turn on [IdP Managed Access](/docs/access-security/single-sign-on#idp-managed-access) when you use SCIM.
+
+<Note>
+  Deactivating and deleting a user through SCIM work differently. Many IdPs let you choose which one happens when a user is unassigned.
+
+  - **Deactivate** (`active=false`): the user can't sign in to Mixpanel, but keeps their organization and Team memberships. Reactivating them restores access.
+  - **Delete**: permanently deletes the user's Mixpanel account. This can't be undone. Use it when the user should lose Mixpanel access entirely, for example when they leave the company.
+</Note>
+
 ### Troubleshooting
 
 <AccordionGroup>
