@@ -112,6 +112,17 @@
               ],
               "default": null
             },
+            "hash_salt": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
             "ruleset": {
               "additionalProperties": true,
               "type": "object"
@@ -217,6 +228,17 @@
               "anyOf": [
                 {
                   "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "hash_salt": {
+              "anyOf": [
+                {
+                  "type": "string"
                 },
                 {
                   "type": "null"
