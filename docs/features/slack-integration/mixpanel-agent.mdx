@@ -14,8 +14,8 @@ You can tag the [Mixpanel Agent](/docs/mixpanel-agent) in a Slack channel so you
 ## Set up the Mixpanel Agent in Slack
 
 1. AI features must be [enabled](/docs/mixpanel-agent#enable-mixpanel-agent) for your Mixpanel organization.
-2. A Slack workspace admin installs the [Mixpanel Agent app](https://agent-app.mixpanel.com/slack/direct_install). This is separate from the Mixpanel app used for alerts and link unfurling.
-3. Invite `@Mixpanel Agent` to the channels where you want to use it.
+2. Someone with permission to install apps in your Slack workspace installs the [Mixpanel Agent app](https://agent-app.mixpanel.com/slack/direct_install). Slack's own settings decide who can install. This is separate from the Mixpanel app used for alerts and link unfurling.
+3. Invite `@Mixpanel Agent` to the channels where you want to use it. People can also DM `@Mixpanel Agent`.
 4. Each person runs `/mixpanel connect` once to sign in with their Mixpanel account.
 
 ## Using the Mixpanel Agent in Slack
@@ -25,8 +25,9 @@ The Agent works inside Slack threads and channels in these ways:
 - **Ask questions in a channel.** Tag the Mixpanel Agent in a message to ask a data question. Teammates in the channel can follow the answer and ask follow-up questions.
 - **Root cause analysis runs in-thread.** When you ask the Agent to investigate a change, the investigation and its findings appear in the same Slack thread.
 - **Experiment recommendations appear in-thread.** When you ask about an experiment, the Agent's recommendations post in the thread.
-- **Proactive alerts post where the conversation is.** Alerts from the Agent appear in the Slack channel where the related work happens.
 
 ## Permissions
 
 Results come from your own Mixpanel access. Each person connects their own Mixpanel account, so the Agent only uses data that person can access. This is the same per-user model used for link unfurling in the [Mixpanel app for Slack](/docs/features/slack-integration/mixpanel-app#permissions).
+
+This is a separate connection. Connecting the Mixpanel app for Slack, which handles alerts and unfurls, doesn't connect the Agent, and connecting the Agent doesn't connect the Mixpanel app.
