@@ -229,7 +229,7 @@ Mixpanel supports [EU](/docs/privacy/eu-residency) and [India](/docs/privacy/in-
     ##### Install the SDK
 
     ```shell Go
-    go get github.com/mixpanel/mixpanel-go
+    go get github.com/mixpanel/mixpanel-go/v2
     ```
 
     ##### Configure the SDK
@@ -240,12 +240,10 @@ Mixpanel supports [EU](/docs/privacy/eu-residency) and [India](/docs/privacy/in-
     package main
     
     import (
-    	"context"
-    	"github.com/mixpanel/mixpanel-go"
+    	"github.com/mixpanel/mixpanel-go/v2"
     )
     
     func main() {
-    ctx := context.Background()
     mp := mixpanel.NewApiClient("YOUR_TOKEN")
     }
     ```
@@ -319,7 +317,7 @@ Mixpanel supports [EU](/docs/privacy/eu-residency) and [India](/docs/privacy/in-
     <dependency>
       <groupId>com.mixpanel</groupId>
       <artifactId>mixpanel-java</artifactId>
-      <version>1.4.4</version>
+      <version>1.5.2</version>
     </dependency>
     ```
 
@@ -335,7 +333,7 @@ Mixpanel supports [EU](/docs/privacy/eu-residency) and [India](/docs/privacy/in-
     // Set up an instance of MixpanelAPI
     MixpanelAPI mixpanel = new MixpanelAPI();
     
-    MessageBuilder messageBuilder = new MessageBuilder('YOUR_TOKEN');
+    MessageBuilder messageBuilder = new MessageBuilder("YOUR_TOKEN");
     ```
 
     US projects use the SDK's default host and need no change. For an EU or India project, pass the regional endpoints to `MixpanelAPI`:
