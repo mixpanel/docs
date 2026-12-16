@@ -410,6 +410,7 @@
                   {
                     "group": "Integrations",
                     "pages": [
+                      "docs/agent-intelligence/integrations/claude",
                       "docs/agent-intelligence/integrations/litellm"
                     ]
                   }
@@ -928,6 +929,7 @@
           {
             "group": "IDENTITY API",
             "pages": [
+              "reference/identity-api",
               {
                 "group": "Identities",
                 "pages": [
@@ -1273,6 +1275,7 @@
           {
             "group": "EXPERIMENTS API",
             "pages": [
+              "reference/experiments-api",
               {
                 "group": "Experiment Management",
                 "pages": [
@@ -4884,6 +4887,22 @@
     {
       "source": "/guides/glossary",
       "destination": "/docs/glossary"
+    },
+    {
+      "source": "/docs/cohort-sync/integrations/hubspot",
+      "destination": "https://mixpanel.com/partners/integrations/partner/hubspot"
+    },
+    {
+      "source": "/docs/cohort-sync/integrations/salesforce",
+      "destination": "/docs/cohort-sync/integrations/salesforce-marketing-cloud"
+    },
+    {
+      "source": "/docs/data-governance/agent-classification",
+      "destination": "/docs/data-governance/data-views-and-classification"
+    },
+    {
+      "source": "/docs/mixpanel-ai/mixpanel-agent",
+      "destination": "/docs/mixpanel-agent"
     }
   ]
 }
