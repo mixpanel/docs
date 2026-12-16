@@ -1,5 +1,5 @@
 ---
-title: Slack Integration
+title: Slack Integrations
 description: "Connect Mixpanel to your Slack workspace to help share reports with your colleagues faster"
 related:
   - /docs/features/alerts
@@ -42,7 +42,14 @@ Once you've set up the integration, Mixpanel links pasted in Slack will unfurl. 
 
 ## Mixpanel Agent in Slack
 
-Once the integration is enabled, you can tag the [Mixpanel Agent](/docs/mixpanel-agent) in a Slack channel so your team can look at data together. Ask a data question in the channel, and everyone in the conversation sees the same answer.
+You can tag the [Mixpanel Agent](/docs/mixpanel-agent) in a Slack channel so your team can look at data together. Ask a data question in the channel, and everyone in the conversation sees the same answer.
+
+To set up the Mixpanel Agent in Slack:
+
+1. A Slack workspace admin installs the [Mixpanel Agent app](https://agent-app.mixpanel.com/slack/direct_install). This is separate from the Mixpanel app used for alerts and link unfurling.
+2. Invite @Mixpanel Agent to the channels where you want to use it.
+3. Each person runs `/mixpanel connect` once to sign in with their Mixpanel account.
+4. AI features must be enabled for your Mixpanel organization.
 
 The Agent also works inside Slack threads and channels in these ways:
 
