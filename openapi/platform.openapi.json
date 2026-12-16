@@ -8199,7 +8199,7 @@
         "description": "The fields to write on the definition. A field left out is unchanged.",
         "properties": {
           "name": {
-            "description": "The definition's new name. Only for these types: `custom_event`, `custom_property`, `metric`, `behavior`, `cohort`.",
+            "description": "The definition's new name. Only for these types: `custom_event`, `custom_property`, `metric`, `behavior`, `cohort`, `lookup_table`.",
             "maxLength": 255,
             "minLength": 1,
             "title": "Name",
