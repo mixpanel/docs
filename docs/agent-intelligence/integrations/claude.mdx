@@ -31,28 +31,6 @@ You need:
 
 To send different Claude workspaces to different Mixpanel projects, add a destination for each project.
 
-<Accordion title="Set up a custom destination">
-  If you use **Custom** as the provider, encode your project token followed by a colon:
-
-  ```bash
-  echo -n "YOUR_PROJECT_TOKEN:" | base64
-  ```
-
-  Fill in the destination using the host for your project's data residency region: `ingestion-us.mixpanel.com`, `ingestion-eu.mixpanel.com` ([EU](/docs/privacy/eu-residency)), or `ingestion-in.mixpanel.com` ([India](/docs/privacy/in-residency)).
-
-  | Field | Value |
-  | :-- | :-- |
-  | **Name** | For example, `Mixpanel Agent Intelligence` |
-  | **OTLP endpoint URL** | `https://ingestion-us.mixpanel.com` |
-  | **Request headers** | `Authorization`: `Basic <the encoded project token>` |
-  | **Span content** | **Full content** or **Metadata only** |
-  | **Workspaces** | The Claude workspaces to send to this Mixpanel project |
-  | **Traces endpoint URL** (under **Advanced** in the Traces section) | `https://ingestion-us.mixpanel.com/v1/ai/otel/traces` |
-  | **Maximum content size in MB** (under **Advanced** in the Traces section) | Leave the default |
-
-  Click **Add destination**.
-</Accordion>
-
 ## Identify your users
 
 Mixpanel ties every span to a user and drops spans that have no `user.id`. Claude sets `user.id` from the W3C `baggage` header of each request: send `baggage: user.id=<your user's ID>` to include it on that request's spans.
@@ -196,7 +174,7 @@ The Console's **Send test** button sends a span without a `user.id`. It checks t
 
 | Problem | What to check |
 | :-- | :-- |
-| **Delivery** shows **Failing** | The **Traces endpoint URL** under **Advanced** in the Traces section is `https://<region host>/v1/ai/otel/traces`. The `Authorization` value is `Basic ` followed by `base64("<project token>:")`, with the trailing colon and no newline. |
+| **Delivery** shows **Failing** | Confirm the destination uses the correct Mixpanel project token and region. |
 | **Delivery** is **Healthy**, but nothing appears in Mixpanel | Your requests send `baggage: user.id=…`, and the ID isn't an email address. Check the other cases in [Identify your users](#identify-your-users) where Claude omits the ID. |
 | A Managed Agents conversation shows fewer turns than messages | Send each message from a new trace. See [Managed Agents with the SDK](#managed-agents-with-the-sdk). |
 | No prompts or replies in conversations | The destination's **Span content** is **Full content**. |
