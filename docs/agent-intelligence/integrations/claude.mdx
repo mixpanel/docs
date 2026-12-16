@@ -29,7 +29,7 @@ You need:
 3. Choose the Claude workspaces to send to this project. Under **Span content**, choose **Full content** to read prompts, replies, and tool content in Mixpanel, or **Metadata only** to exclude them. Metadata can still include names and descriptions of agents and tools.
 4. Click **Add destination**. The destination's page opens, where you can use **Send test** to check the connection.
 
-To send different Claude workspaces to different Mixpanel projects, add a destination for each project.
+To send different Claude workspaces to different Mixpanel projects, add a destination for each project. To edit a destination, open it from the Claude Console's **OpenTelemetry** settings. If it isn't listed, set the workspace filter to **All**.
 
 ## Identify your users
 
@@ -78,7 +78,7 @@ Messages API requests count toward users, tokens, and cost on **Agent Intelligen
 
 ## Claude Managed Agents
 
-Send the `baggage` header on the request that creates the session and on every request that sends the session a message or tool result:
+Send the `baggage` header on the request that creates the session and on every request that sends the session a message or tool result. A tool result can start another turn, so include the same user ID on the request that sends it:
 
 ```bash
 SESSION_ID=$(curl -s https://api.anthropic.com/v1/sessions \
