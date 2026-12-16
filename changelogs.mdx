@@ -17,7 +17,7 @@ Get all the latest updates in your inbox.
 
   - **Find unpriced models:** See a banner in Agent Intelligence and Insights when spans without a supplied cost use models missing prices.
   - **Set your prices:** Add input, output, cache-read, and cache-write rates in USD per million tokens. New formulas use Mixpanel's built-in rates for other models.
-  - **Use a cost from your instrumentation:** Send `$mp_ai_cost_usd` on a span to use its supplied cost instead of a token-based estimate with the built-in or a newly created formula.
+  - **Use a cost from your instrumentation:** Send a nonnegative `$mp_ai_cost_usd` on a span to use it instead of a token-based estimate with the built-in or a newly created formula.
 
   [Learn more →](/docs/agent-intelligence#configure-model-prices)
 </Update>

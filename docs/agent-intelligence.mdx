@@ -454,7 +454,7 @@ Use the filters and date range at the top to narrow to one agent, model, or coho
 
 ### Configure model prices
 
-Mixpanel estimates model cost from token usage and published rates. If spans without a supplied cost use an unpriced model in your selected date range, **Agent Intelligence → Usage** shows a banner where you can add a price. You can also see the banner in an Insights report that uses AI cost, or in Conversations when the cost column is visible. The banner doesn't appear in workspaces that restrict data.
+Mixpanel estimates model cost from token usage and published rates. If spans without a supplied cost use an unpriced model in your selected date range, **Agent Intelligence → Usage** shows a banner where you can add a price. You can also see the banner in an Insights report that uses AI cost, or in Conversations when the cost column is visible. The banner is available only in the **All Project Data** view.
 
 1. Select **Add Model Prices** on the banner to open the custom property editor.
 2. For each model, replace the placeholders with your input, output, cache-read, and cache-write prices in USD per million tokens. The model name must match `gen_ai.request.model` on your spans.
