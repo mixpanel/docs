@@ -4,6 +4,8 @@ openapi: /openapi/ingestion.openapi.yaml POST /import
 description: "Use this API to send batches of events from your servers to Mixpanel"
 ---
 
+import StringByteLimitNote from "/snippets/string-byte-limit-note.mdx"
+
 Use this API to send batches of events from your servers to Mixpanel.
 
 ## Request Format
@@ -215,7 +217,11 @@ If you are an enterprise customer and require a higher limit for a 1-time backfi
 
 `$insert_id` is required on all events. This makes it safe to retry `/import` requests. If your events don't already have a unique ID (eg: a UUID/GUID), we recommend computing a hash of some set of properties that make the event semantically unique (eg: distinct\_id \+ timestamp \+ some other property) and using the first 36 characters of that hash as the \$insert\_id.
 
-We truncate all strings down to 255 characters. Here's what we recommend for the various cases in which this typically happens:
+We truncate strings down to {{stringLimit}} bytes.
+
+<StringByteLimitNote />
+
+Here's what we recommend for the various cases in which this typically happens:
 
 - URLs: We recommend parsing the URL and tracking its individual components (host, path, url params) as properties. This is more useful in analysis, as you can segment events by hostname or a particular URL parameter.
 - JSON encoded strings: Sometimes a long string may be a JSON object encoded as a string. We recommend parsing the JSON and flattening it into properties to send with the event. This is similarly much more useful in analysis, as you can filter or breakdown by any key within the JSON.
