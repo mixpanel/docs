@@ -10,6 +10,18 @@ Get all the latest updates in your inbox.
 
 <SubscribeButtonWithModal />
 
+<Update label="2026-12-16">
+  ## Agent Intelligence: Add custom model prices
+
+  When Mixpanel doesn't have a price for a model, you can add your own rates and include those spans in your cost analysis. With this update, you can:
+
+  - **Find unpriced models:** See a banner in Agent Intelligence and Insights when spans without a supplied cost use models missing prices.
+  - **Set your prices:** Add input, output, cache-read, and cache-write rates in USD per million tokens. New formulas use Mixpanel's built-in rates for other models.
+  - **Use a cost from your instrumentation:** Send `$mp_ai_cost_usd` on a span to use its supplied cost instead of a token-based estimate with the built-in or a newly created formula.
+
+  [Learn more →](/docs/agent-intelligence#configure-model-prices)
+</Update>
+
 <Update label="2026-12-10">
   ## Agent Intelligence: Send LiteLLM traces to Mixpanel (Beta)
 
