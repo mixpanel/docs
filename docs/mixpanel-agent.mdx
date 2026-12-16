@@ -141,6 +141,29 @@ Access more options for managing chats from the chat header, including:
   ![2026 07 16 15 12 54](/images/2026-07-16_15-12-54.png)
 </Frame>
 
+## Memory
+
+Mixpanel Agent remembers what you told it in earlier conversations, so you don't have to repeat yourself when you start a new chat.
+
+After a conversation, the Agent summarizes the facts that would meaningfully change your future conversations with it, such as:
+
+- Definitions of your metrics and terms, for example that "triage SLA" means a 30-day window
+- Causes you identified for a change in your data
+- Known problems with your data
+- Questions that can't be answered from your data
+
+In later conversations, the Agent recalls these memories when they're relevant to your question. It leaves out one-off details that only applied to an earlier question.
+
+Memory is personal. The Agent recalls only what you told it, never what your teammates told it.
+
+To remove what the Agent remembered from a conversation, delete that chat (see [Chat History](#chat-history)). Memories that go unused for 30 days are deleted automatically.
+
+Memory is available wherever Mixpanel Agent is. Owners and Admins can turn off Mixpanel AI features, including memory, in **AI Settings**.
+
+### Memory in MCP clients
+
+If you connect an AI client to the [Mixpanel MCP server](/docs/mcp), it can recall your Mixpanel Agent memories with the `Recall-Context` tool. The tool requires the `context` OAuth scope. If you connected before the tool was available, disconnect and reconnect the Mixpanel connector to grant it.
+
 ## Security & Privacy
 
 Mixpanel’s AI is built with privacy-by-design principles. For details:
@@ -152,7 +175,7 @@ Mixpanel’s AI is built with privacy-by-design principles. For details:
 
 **1. What AI models does it use?**<br />The Mixpanel Agent is powered by Claude.
 
-**2. How can I influence what Mixpanel Agent surfaces?**<br />Adding Organization and Project [Business Context](/docs/business-context). Saving [Metrics and Behaviors](/docs/features/saved-metrics-and-behaviors). [Verifying Data](/docs/data-governance/lexicon#verify-data). The Agent uses all this context you provide to craft the best response for your prompt.
+**2. How can I influence what Mixpanel Agent surfaces?**<br />Adding Organization and Project [Business Context](/docs/business-context). Saving [Metrics and Behaviors](/docs/features/saved-metrics-and-behaviors). [Verifying Data](/docs/data-governance/lexicon#verify-data). Telling the Agent your definitions in a chat, which it [remembers](#memory) in later conversations. The Agent uses all this context you provide to craft the best response for your prompt.
 
 **3. How do I share feedback or request new capabilities?**<br />Use the feedback buttons inside the Agent experience to share what's working, what's missing, or what you'd like to see. We're actively building. Your feedback directly shapes the roadmap.
 
