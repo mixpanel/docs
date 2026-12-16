@@ -12,9 +12,7 @@ Set up a destination in the Claude Console once, then follow the section for eac
 - [Claude Managed Agents](#claude-managed-agents)
 - [Anthropic SDK](#anthropic-sdk)
 
-<Note>
-  OpenTelemetry export from the Claude API is in beta at Anthropic. See Anthropic's [OpenTelemetry docs](https://platform.claude.com/docs/en/manage-claude/opentelemetry) and [span reference](https://platform.claude.com/docs/en/api/opentelemetry/spans).
-</Note>
+For more about Claude's traces, see Anthropic's [OpenTelemetry overview](https://platform.claude.com/docs/en/manage-claude/opentelemetry) and [span reference](https://platform.claude.com/docs/en/api/opentelemetry/spans).
 
 ## Before you start
 
@@ -26,38 +24,21 @@ You need:
 
 ## Connect Claude to Mixpanel
 
-1. Encode your project token followed by a colon:
+1. Open [Add destination](https://platform.claude.com/settings/opentelemetry/new?provider=mixpanel) in the Claude Console. **Mixpanel** is selected as the provider.
+2. Select your Mixpanel project's region and enter its project token.
+3. Choose the Claude workspaces to send to this project. Under **Span content**, choose **Full content** to read prompts, replies, and tool content in Mixpanel, or **Metadata only** to exclude them. Metadata can still include names and descriptions of agents and tools.
+4. Click **Add destination**. The destination's page opens, where you can use **Send test** to check the connection.
 
-   ```bash
-   echo -n "YOUR_PROJECT_TOKEN:" | base64
-   ```
-
-2. In the Claude Console, open your organization's **OpenTelemetry** settings and click **Add destination**.
-3. Fill in the destination. Use the host for your project's data residency region: `ingestion-us.mixpanel.com`, `ingestion-eu.mixpanel.com` ([EU](/docs/privacy/eu-residency)), or `ingestion-in.mixpanel.com` ([India](/docs/privacy/in-residency)).
-
-   | Field | Value |
-   | :-- | :-- |
-   | **Provider** | Custom |
-   | **Name** | For example, `Mixpanel Agent Intelligence` |
-   | **OTLP endpoint URL** | `https://ingestion-us.mixpanel.com` |
-   | **Request headers** | `Authorization`: `Basic <the value from step 1>` |
-   | **Span content** | **Full content** to read prompts and replies in Mixpanel, or **Metadata only** to send no message text |
-   | **Workspaces** | The Claude workspaces to send to this Mixpanel project |
-   | **Traces endpoint URL** (under **Advanced** in the Traces section) | `https://ingestion-us.mixpanel.com/v1/ai/otel/traces` |
-   | **Maximum content size in MB** (under **Advanced** in the Traces section) | Leave the default |
-
-4. Click **Add destination**.
-
-To send different Claude workspaces to different Mixpanel projects, add a destination for each project.
+To send different Claude workspaces to different Mixpanel projects, add a destination for each project. To edit a destination, open it from the Claude Console's **OpenTelemetry** settings. If it isn't listed, set the workspace filter to **All**.
 
 ## Identify your users
 
-Mixpanel ties every span to a user and drops spans that have no `user.id`. Claude sets `user.id` from the W3C `baggage` header of each request: send `baggage: user.id=<your user's ID>`, and Claude adds `user.id` to that request's spans and every span under it.
+Mixpanel ties every span to a user and drops spans that have no `user.id`. Claude sets `user.id` from the W3C `baggage` header of each request: send `baggage: user.id=<your user's ID>` to include it on that request's spans.
 
 Set `user.id` to the user's `distinct_id` in Mixpanel, so Claude activity joins the rest of that user's events.
 
 <Warning>
-  Claude drops a `user.id` that contains an email address, so those spans never reach Mixpanel.
+  Claude omits `user.id` when it contains an email address, for Message Batch requests, for organizations with data-handling restrictions such as HIPAA or FERPA, and for Managed Agents turns whose messages have different user IDs. Mixpanel drops spans without `user.id`, so they don't appear in your project.
 </Warning>
 
 Each section below shows where to send the header.
@@ -91,9 +72,13 @@ Each request sends these spans:
 
 Messages API requests count toward users, tokens, and cost on **Agent Intelligence → Usage** and in your Mixpanel reports. They don't appear on the **Conversations** page.
 
+<Note>
+  Request spans such as `anthropic.messages.create` can repeat token counts on `anthropic.model_request` spans. Mixpanel doesn't currently filter these spans by provider, so the Usage page can overstate estimated cost, and reports that sum both spans can double-count tokens and cost. See Anthropic's [token counting guidance](https://platform.claude.com/docs/en/manage-claude/opentelemetry#count-tokens) when building your own reports. Span-based totals can include tokens that aren't billed.
+</Note>
+
 ## Claude Managed Agents
 
-Send the `baggage` header on the request that creates the session and on every request that sends the session a message:
+Send the `baggage` header on the request that creates the session and on every request that sends the session a message or tool result. A tool result can start another turn, so include the same user ID on the request that sends it:
 
 ```bash
 SESSION_ID=$(curl -s https://api.anthropic.com/v1/sessions \
@@ -180,7 +165,7 @@ def send_user_message(session_id, user_id, text):
 ## Verify
 
 1. Send a request with the `baggage` header, in a Claude workspace that the destination covers.
-2. In the Claude Console's **OpenTelemetry** settings, check that the destination's **Delivery** column shows **Healthy**.
+2. In the Claude Console's **OpenTelemetry** settings, open the destination and check that **Delivery** shows **Healthy**. If the destination isn't listed, set the workspace filter to **All**.
 3. In Mixpanel, open **Agent Intelligence → Conversations** to find a Managed Agents session, or **Agent Intelligence → Usage** to see Messages API requests.
 
 The Console's **Send test** button sends a span without a `user.id`. It checks that the Console can reach Mixpanel, but the test span doesn't appear in your project.
@@ -189,8 +174,8 @@ The Console's **Send test** button sends a span without a `user.id`. It checks t
 
 | Problem | What to check |
 | :-- | :-- |
-| **Delivery** shows **Failing** | The **Traces endpoint URL** under **Advanced** in the Traces section is `https://<region host>/v1/ai/otel/traces`. The `Authorization` value is `Basic ` followed by `base64("<project token>:")`, with the trailing colon and no newline. |
-| **Delivery** is **Healthy**, but nothing appears in Mixpanel | Your requests send `baggage: user.id=…`, and the ID isn't an email address. |
+| **Delivery** shows **Failing** | Confirm the destination uses the correct Mixpanel project token and region. |
+| **Delivery** is **Healthy**, but nothing appears in Mixpanel | Your requests send `baggage: user.id=…`, and the ID isn't an email address. Check the other cases in [Identify your users](#identify-your-users) where Claude omits the ID. |
 | A Managed Agents conversation shows fewer turns than messages | Send each message from a new trace. See [Managed Agents with the SDK](#managed-agents-with-the-sdk). |
 | No prompts or replies in conversations | The destination's **Span content** is **Full content**. |
 
