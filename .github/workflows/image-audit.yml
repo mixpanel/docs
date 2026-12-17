@@ -1,0 +1,51 @@
+name: Image audit
+
+# Monthly check for image files that no tracked file references.
+# Runs scripts/audit_unused_images.py. When unused images are found, opens a
+# new issue titled "Unused images found (N)" on each run; it does not update
+# or dedupe earlier issues. Never deletes files or opens PRs.
+
+on:
+  schedule:
+    - cron: "0 0 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  image-audit:
+    name: Audit unused images
+    if: github.repository == 'mixpanel/docs' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      # The script uses only the Python standard library and the git CLI,
+      # both of which ship on ubuntu-latest, so no setup or install step.
+      - name: Find unused images
+        id: audit
+        run: python3 scripts/audit_unused_images.py
+
+      - name: Open an issue (if unused images found)
+        if: steps.audit.outputs.status == 'found'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          COUNT: ${{ steps.audit.outputs.count }}
+        run: |
+          {
+            echo "Found $COUNT image files that no tracked file references."
+            echo
+            echo "Once deleted, run \`mintlify broken-links\` to verify that all references were truly unused."
+            echo
+            sed 's/.*/- `&`/' unused-images.txt
+          } > issue-body.md
+          title="Unused images found ($COUNT)"
+          gh issue create --title "$title" --body-file issue-body.md
