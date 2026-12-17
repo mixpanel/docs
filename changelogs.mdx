@@ -10,6 +10,22 @@ Get all the latest updates in your inbox.
 
 <SubscribeButtonWithModal />
 
+<Update label="2026-12-17">
+  ## MCP Server: Auto-connect ChatGPT users with managed authorization (Beta)
+
+  Admins can now connect ChatGPT to the [Mixpanel MCP Server](/docs/mcp) for many members at once. Members in the roles you choose connect to Mixpanel without signing in or approving access. With this update:
+
+  - **One-time setup:** A ChatGPT workspace admin and a Mixpanel organization admin connect the two. In ChatGPT, go to **Workspace settings** → **Plugins** → **Mixpanel** and select **Set up** on the **Managed authorization** banner. In Mixpanel, go to **Organization Settings** → **Access Security** → **AI Agent Access**.
+  - **Choose the issuer:** Use OpenAI as the issuer for the quickest setup. If your workspace signs in with Okta SSO, you can use Okta instead, so its sign-in and MFA rules apply and you choose which users get access.
+  - **Choose who connects automatically:** Connect everyone with access to the Mixpanel plugin, or, on ChatGPT Enterprise, only specific roles. Members outside those roles connect to Mixpanel themselves.
+  - **Your permissions stay the same:** ChatGPT acts as each member, and Mixpanel checks their project and data access on every request. Managed authorization grants no extra access.
+  - **Every connection is audited:** Each connection appears in the [audit log](/docs/access-security/audit-log) as an `mcp_client.authorized` entry.
+
+  Managed authorization (also called Enterprise Managed Auth) is in Beta on all Mixpanel plans, including Free. It requires a ChatGPT Business or Enterprise workspace, and members need access to the Mixpanel plugin. Only Mixpanel projects in the US region are supported. Your Mixpanel organization also needs MCP enabled and a claimed email domain that matches the emails members use in ChatGPT.
+
+  [Learn more →](/docs/mcp/chatgpt-enterprise-managed-auth)
+</Update>
+
 <Update label="2026-12-16">
   ## Agent Intelligence: Send Claude Platform traces to Mixpanel
 
