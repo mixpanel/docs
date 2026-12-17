@@ -244,6 +244,7 @@
                     "root": "docs/tracking-methods/id-management",
                     "pages": [
                       "docs/tracking-methods/id-management/identifying-users-simplified",
+                      "docs/tracking-methods/id-management/identifying-users-original",
                       "docs/tracking-methods/id-management/migrating-to-simplified-id-merge-system"
                     ]
                   },
@@ -2383,6 +2384,10 @@
     },
     {
       "source": "/docs/quickstart/connect-your-data",
+      "destination": "/docs/overview/install-mixpanel"
+    },
+    {
+      "source": "/docs/overview/tips-and-tricks",
       "destination": "/docs/overview/install-mixpanel"
     },
     {
