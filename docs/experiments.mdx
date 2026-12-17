@@ -336,7 +336,15 @@ Statistical significance (p-value) helps you determine whether your experiment r
 
 #### How Mixpanel Calculates Results
 
-How Mixpanel evaluates your experiment depends on two things: the [experiment model type](#experiment-model-types) you selected, and the type of each metric. The Frequentist and Sequential models compute p-values and confidence intervals; the Bayesian model computes a probability that each variant beats control.
+How Mixpanel evaluates your experiment depends on two things: the [experiment model type](#experiment-model-types) you selected, and the type of each metric. 
+
+To view how Mixpanel calculates each result, use the **Computation** tab when hovering over a metric.
+
+<Frame>
+  ![image](/images/computation-tab-metrics-screenshot.png)
+</Frame>
+
+The Frequentist and Sequential models compute p-values and confidence intervals; the Bayesian model computes a probability that each variant beats control.
 
 ##### Frequentist and Sequential
 
@@ -1047,10 +1055,6 @@ Once the experiment is ready to review, you can choose to 'End Analysis'. Use th
 - **Ship Variant (any of the variants)**: You had a statistically significant result. You have made a decision to ship a variant to all users. NOTE: Shipping variant here is just a log; it does not actually trigger rolling out the feature flag unless you are using [Mixpanel feature flags](/docs/featureflags).
 - **Ship None**: You may not have had any statistically significant results, or even if you have statistically significant results, the lift is not sufficient to warrant a change in user experience. You decide not to ship the change.
 - **Defer Decision**: You may have a direction you want to go, but need to sync with other stakeholders before confirming the decision. This is an example where you might defer a decision and come back at a later date and log the final decision.
-
-### Find past experiments and decisions
-
-Every decision can include a written explanation. [Mixpanel Agent](/guides/mixpanel-agent#experiments-agent) can read the recorded decision and notes when you ask about a specific experiment. When Agent sets up a new experiment, it first checks for past experiments with a similar hypothesis, metrics or feature flag, so you can see how similar tests turned out.
 
 ### Experiment Management
 
