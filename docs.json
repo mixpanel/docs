@@ -55,8 +55,7 @@
     "metatags": {
       "canonical": "https://docs.mixpanel.com",
       "og:locale": "en_US",
-      "twitter:site": "@mixpanel",
-      "robots": "index, follow"
+      "twitter:site": "@mixpanel"
     },
     "organization": {
       "id": "https://mixpanel.com/#organization",
