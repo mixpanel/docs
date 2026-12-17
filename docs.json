@@ -444,7 +444,9 @@
                 "group": "MCP Server",
                 "root": "docs/mcp",
                 "pages": [
-                  "docs/mcp/claude-enterprise-managed-auth"
+                  "docs/mcp/enterprise-managed-auth",
+                  "docs/mcp/claude-enterprise-managed-auth",
+                  "docs/mcp/chatgpt-enterprise-managed-auth"
                 ]
               },
               "docs/mixpanel-headless",
