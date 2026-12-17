@@ -2397,6 +2397,14 @@
       "destination": "/docs/overview/install-mixpanel"
     },
     {
+      "source": "/docs/overview/connect-your-data",
+      "destination": "/docs/overview/install-mixpanel"
+    },
+    {
+      "source": "/docs/overview/company-analytics",
+      "destination": "/docs/data-structure/group-analytics"
+    },
+    {
       "source": "/docs/quickstart/track-events",
       "destination": "/docs/overview/capture-events/track-events"
     },
