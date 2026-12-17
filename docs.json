@@ -75,7 +75,13 @@
                   "docs/set-up-mixpanel/train-your-team"
                 ]
               },
-              "docs/install-with-ai"
+              "docs/install-with-ai",
+              {
+                "group": "Concepts",
+                "pages": [
+                  "docs/concepts/how-tracking-works"
+                ]
+              }
             ]
           },
           {
