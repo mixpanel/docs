@@ -3,8 +3,8 @@
 //   1. Adds the three TrustArc head scripts (sync, sync, async) if absent.
 //   2. Ensures <div id="consent-banner"></div> exists in the body so the
 //      notice script can mount the banner.
-//   3. Appends a "Cookie Preferences" link to the footer that opens the
-//      TrustArc preferences modal.
+//   3. Replaces the footer link whose href is #trustarc-placeholder with a
+//      copy that opens the TrustArc preferences modal.
 // Each step is idempotent so SPA route changes don't duplicate DOM nodes.
 // Wrapped in an IIFE with `var` so top-level lexical bindings don't
 // collide across re-injected classic <script> tags.
@@ -75,12 +75,15 @@
 
   function injectCookiePreferencesLink() {
     if (document.querySelector("." + COOKIE_PREF_LINK_CLASS)) return true;
-    var footer = document.querySelector("footer");
-    if (!footer) return false;
-    var link = document.createElement("a");
-    link.className = COOKIE_PREF_LINK_CLASS;
-    link.href = "#";
-    link.textContent = "Your Privacy Rights";
+    // Target the footer link whose href is #trustarc-placeholder (set in
+    // docs.json footer.links, Legal) and replace it with a copy that opens
+    // the TrustArc preferences modal.
+    var existing = document.querySelector('footer a[href="#trustarc-placeholder"]');
+    if (!existing) return false;
+    var link = existing.cloneNode(true);
+    link.removeAttribute("target");
+    link.removeAttribute("rel");
+    link.classList.add(COOKIE_PREF_LINK_CLASS);
     link.addEventListener("click", function (event) {
       event.preventDefault();
       if (
@@ -93,7 +96,7 @@
         console.warn("[trustarc] Preferences manager not loaded — check that the current origin is on the cmId allowlist.");
       }
     });
-    footer.appendChild(link);
+    existing.replaceWith(link);
     return true;
   }
 })();
