@@ -67,7 +67,7 @@ The third question shows up right after a launch: a pricing change, a policy upd
 The path depends on what kind of change you're measuring: an ongoing metric you're watching, or a formal test with a ship-or-kill decision at the end.
 
 - **Watching a metric you own?** The [**KPI Agent**](/guides/mixpanel-agent#kpi-agent) delivers a scheduled digest, so you're not manually pulling the number and writing the summary yourself.
-- **Ran a formal test?** The [**Experiments Agent**](/guides/mixpanel-agent#experiments-agent) reads the full experiment or feature flag and returns a plain-language verdict: what happened, whether it's significant, what to do next.
+- **Ran a formal test?** The [**Experiments Agent**](/guides/mixpanel-agent#experiments-agent) reads the full experiment or feature flag and returns a plain-language verdict: what happened, whether it's significant, what to do next. It can also find past experiments with a similar hypothesis, metric or feature flag, so you can see how a similar test was decided.
 
 **In practice:** An engineering team has results from a savings goal flow experiment, but no one's sure whether the lift is worth shipping. Asking the Experiments Agent for a summary returns a clear answer: Conversion increased a few percentage points, both guardrail metrics held, recommendation is to ship. That summary goes straight to the decision-maker.
 

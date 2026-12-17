@@ -18,8 +18,12 @@ Experiments is available for customers on Free, Growth, and Enterprise plans. Us
 | Plan | MEU Allowance | How to Access |
 | --- | --- | --- |
 | Free | 1k MEU per month; unlimited experiments | Switch plans from the [pricing page](https://mixpanel.com/pricing/). |
-| Growth | 5k MEU per month; unlimited experiments | Purchase 10k to 100k MEU per month under Organization Settings \> Plan Details & Billing. |
-| Enterprise | Unlimited MEU; 3 experiments created per project until you purchase Experiments | Purchase Experiments for unlimited experiments, or request a trial — [contact us](https://mixpanel.com/contact-us/sales/) or reach out to your account team. |
+| Growth | 50k MEU per month; unlimited experiments | Usage beyond 50k MEU is billed as additional usage. See the [pricing page](https://mixpanel.com/pricing/) for rates. |
+| Enterprise | 50k MEU per month; unlimited experiments | Usage beyond 50k MEU is billed as additional usage. For a larger allowance, [contact us](https://mixpanel.com/contact-us/sales/) or reach out to your account team. |
+
+<Note>
+  [CUPED](#cuped-controlled-experiment-using-pre-experiment-data), [Winsorization](#winsorization), [Bonferroni Correction](#bonferroni-correction), and [Benjamini-Hochberg Correction](#benjamini-hochberg-correction) are available on Enterprise plans, the Startup Program, and earlier Growth plans. On Free plans and the latest Growth plan, you can't turn them on in an experiment. Experiments that already use them keep running with the same settings.
+</Note>
 
 Every plan includes [Feature Flags](/docs/featureflags) alongside Experiments, with limits on active flags and cohort targeting that vary by plan. See [Feature Flags plan availability](/docs/featureflags#plan-availability) for details.
 
@@ -29,7 +33,7 @@ What happens when you reach your allowance depends on your plan.
 
 On a **Free** plan, Experiments pauses: you can't create, edit, or view experiments until your usage resets at the start of the next calendar month, or you upgrade. Your feature flags keep serving and routing traffic, so what your users see doesn't change — but any experiment you're running stops producing new results for the rest of that month.
 
-On a **Growth** plan, Experiments keeps working and usage beyond your included or purchased MEU is billed as additional usage. Purchasing a larger MEU tier raises the amount included. See [our pricing page](https://mixpanel.com/pricing/) for current rates.
+On a **Growth** or **Enterprise** plan, Experiments keeps working and usage beyond your included or purchased MEU is billed as additional usage. Purchasing a larger MEU tier raises the amount included. See [our pricing page](https://mixpanel.com/pricing/) for current Growth rates, or ask your account team about Enterprise rates.
 
 Track your usage under Organization Settings \> Plan Details & Billing.
 
@@ -72,10 +76,6 @@ Before creating an experiment report, ensure you have:
 - Proper exposure event tracking implemented
 
 ## Setup & Launch Your Experiment
-
-<Warning>
-  On an Enterprise plan without purchased Experiments, creating an experiment uses one of the 3 you get per project, and you can't free it up again from the UI.
-</Warning>
 
 ### Step 1: Select an Experiment
 
@@ -653,6 +653,8 @@ Removing an inter-project connection from the "Other Environments" menu unlinks 
 
 Mixpanel offers several advanced statistical options to help you get more reliable experiment results. These features address common challenges in experimentation: controlling for multiple comparisons, handling outliers, validating experiment setup, and reducing variance to reach significance faster.
 
+CUPED, Winsorization, Bonferroni Correction, and Benjamini-Hochberg Correction depend on your plan. See [Plan Availability](#plan-availability).
+
 ### Methods at a Glance
 
 | Technique | What It Does | When to Use | Actions to Take |
@@ -981,7 +983,7 @@ If not running experiments, below are some rough estimations of MEU's based on t
 We’ve accounted for an MEU to be exposed to up to 30 experiments per month. If the average number of experiment exposure events per MEU is over 30, then the MEUs will be calculated as the total number of exposure events divided by 30.
 
 #### What happens if I go over my included or purchased MEU?
-On a Free plan, Experiments pauses until your usage resets at the start of the next calendar month, or you upgrade. Your feature flags keep serving and routing traffic. On a Growth plan, Experiments keeps working and usage beyond your included or purchased MEU is billed as additional usage; see [our pricing page](https://mixpanel.com/pricing/) for current rates. You can purchase up to 100k MEU per month on Growth; for more, [contact us](https://mixpanel.com/contact-us/sales/) about an Enterprise plan.
+On a Free plan, Experiments pauses until your usage resets at the start of the next calendar month, or you upgrade. Your feature flags keep serving and routing traffic. On a Growth or Enterprise plan, Experiments keeps working and usage beyond your included or purchased MEU is billed as additional usage. See [our pricing page](https://mixpanel.com/pricing/) for current Growth rates, or ask your account team about Enterprise rates. You can purchase up to 100k MEU per month on Growth; for more, [contact us](https://mixpanel.com/contact-us/sales/) about an Enterprise plan.
 
 #### Can I analyze experiments that started before I purchased Experiments volume?
 No. If you purchase Experiments volume, you can only analyze experiments that start on or after your purchase date. Experiments running within your plan's included MEU are not affected by this restriction.
@@ -1045,6 +1047,10 @@ Once the experiment is ready to review, you can choose to 'End Analysis'. Use th
 - **Ship Variant (any of the variants)**: You had a statistically significant result. You have made a decision to ship a variant to all users. NOTE: Shipping variant here is just a log; it does not actually trigger rolling out the feature flag unless you are using [Mixpanel feature flags](/docs/featureflags).
 - **Ship None**: You may not have had any statistically significant results, or even if you have statistically significant results, the lift is not sufficient to warrant a change in user experience. You decide not to ship the change.
 - **Defer Decision**: You may have a direction you want to go, but need to sync with other stakeholders before confirming the decision. This is an example where you might defer a decision and come back at a later date and log the final decision.
+
+### Find past experiments and decisions
+
+Every decision can include a written explanation. [Mixpanel Agent](/guides/mixpanel-agent#experiments-agent) can read the recorded decision and notes when you ask about a specific experiment. When Agent sets up a new experiment, it first checks for past experiments with a similar hypothesis, metrics or feature flag, so you can see how similar tests turned out.
 
 ### Experiment Management
 
