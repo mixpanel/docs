@@ -96,6 +96,18 @@
                       }
                     ],
                     "default": null
+                  },
+                  "run_id": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Identifier of the AI run a failed orchestration node started. Absent for nodes that start no AI run, and for nodes that failed before starting one."
                   }
                 },
                 "required": [
