@@ -3,17 +3,21 @@ title: Overview
 description: "Manage Mixpanel organizations, projects, and their resources programmatically with the Platform API: regional base URLs, service account auth, and pagination"
 ---
 
+import RegionalHostNote from "/snippets/regional-host-note.mdx"
+
 The Platform API is how you manage your Mixpanel account programmatically. Where the [Ingestion API](/reference/ingestion-api) sends data in and the [Query API](/reference/query-api) reads analysis out, the Platform API operates on the platform itself — the organizations, projects, and the resources and settings inside them.
 
 ## Base URL
 
-Each request should be sent to the regional host for your project's data residency — [EU](/docs/privacy/eu-residency) or [India](/docs/privacy/in-residency) — under the `/v1` base path.
+<RegionalHostNote />
 
 | Residency | Base URL |
 | --- | --- |
-| US (default) | `https://platform-us.mixpanel.com/v1` |
-| EU | `https://platform-eu.mixpanel.com/v1` |
-| India | `https://platform-in.mixpanel.com/v1` |
+| US (default) | `https://platform-us.mixpanel.com` |
+| EU | `https://platform-eu.mixpanel.com` |
+| India | `https://platform-in.mixpanel.com` |
+
+All Platform API paths begin with `/v1`, for example `/v1/organizations/{organization_id}/...`.
 
 ## Authentication
 

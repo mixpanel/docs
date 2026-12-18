@@ -179,7 +179,7 @@ mParticle.logEvent(
 
 By default, mParticle does not have a way to map audiences to Mixpanel. Instead, you can forward an audience to Mixpanel by creating a profile property for users and then creating a cohort with that property. Here are the steps below:
 
-1. Add an Audience Output under `Data Platform > Setup > Audience`. This is similar to creating your output, where you need to add your project token and match your data residency to your project.
+1. Add an Audience Output under `Data Platform > Setup > Audience`. This is similar to creating your output, where you need to add your project token and match your data residency ([EU](/docs/privacy/eu-residency) or [India](/docs/privacy/in-residency)) to your project.
 2. Create an Audience (if none exist) under `Segmentation > Audiences` and specify your target output.
 3. Activate your connection
 4. Return to `Data Platform > Setup > Audience` and add the connected audience to the Audience Output.
@@ -251,7 +251,7 @@ window.mParticle = {
 
 This could be due to several reasons:
 
-- **Storing data in the EU:** A common issue is that the data in mParticle is enabled to be sent to an EU endpoint, but the Mixpanel data is still being stored outside of the EU. Both endpoints for mParticle and Mixpanel need to point to the EU. Check your Mixpanel data residency in your project settings, and set your mParticle residency under `output configuration > Mixpanel Target Server`.
+- **Storing data in the [EU](/docs/privacy/eu-residency):** A common issue is that the data in mParticle is enabled to be sent to an EU endpoint, but the Mixpanel data is still being stored outside of the EU. Both endpoints for mParticle and Mixpanel need to point to the EU. Check your Mixpanel data residency in your project settings, and set your mParticle residency under `output configuration > Mixpanel Target Server`.
 
 <Frame>
   ![Mixpanel Residency](/images/mixpanel_data_residency.png)

@@ -10,9 +10,6 @@
   "integrations": {
     "gtm": {
       "tagId": "GTM-MRDR9SP"
-    },
-    "mixpanel": {
-      "projectToken": "metrics-1"
     }
   },
   "background": {
@@ -53,9 +50,24 @@
     ]
   },
   "favicon": "/favicon.png",
+  "description": "Official Mixpanel documentation: product analytics guides, SDK and tracking setup, reports, session replay, feature flags, experiments, and API references.",
   "seo": {
     "metatags": {
-      "canonical": "https://docs.mixpanel.com"
+      "canonical": "https://docs.mixpanel.com",
+      "og:locale": "en_US",
+      "twitter:site": "@mixpanel"
+    },
+    "organization": {
+      "id": "https://mixpanel.com/#organization",
+      "name": "Mixpanel",
+      "url": "https://mixpanel.com",
+      "sameAs": [
+        "https://x.com/mixpanel",
+        "https://www.linkedin.com/company/mixpanel-inc-/",
+        "https://www.youtube.com/@MixpanelAnalytics",
+        "https://github.com/mixpanel",
+        "https://www.instagram.com/mixpanel/"
+      ]
     }
   },
   "navigation": {
@@ -78,7 +90,13 @@
                   "docs/set-up-mixpanel/train-your-team"
                 ]
               },
-              "docs/install-with-ai"
+              "docs/install-with-ai",
+              {
+                "group": "Concepts",
+                "pages": [
+                  "docs/concepts/how-tracking-works"
+                ]
+              }
             ]
           },
           {
@@ -409,7 +427,14 @@
                 "tag": "BETA",
                 "root": "docs/agent-intelligence",
                 "pages": [
-                  "docs/agent-intelligence/find-and-fix-agent-failures"
+                  "docs/agent-intelligence/find-and-fix-agent-failures",
+                  {
+                    "group": "Integrations",
+                    "pages": [
+                      "docs/agent-intelligence/integrations/claude",
+                      "docs/agent-intelligence/integrations/litellm"
+                    ]
+                  }
                 ]
               }
             ]
@@ -433,7 +458,9 @@
                 "group": "MCP Server",
                 "root": "docs/mcp",
                 "pages": [
-                  "docs/mcp/claude-enterprise-managed-auth"
+                  "docs/mcp/enterprise-managed-auth",
+                  "docs/mcp/claude-enterprise-managed-auth",
+                  "docs/mcp/chatgpt-enterprise-managed-auth"
                 ]
               },
               "docs/mixpanel-headless",
@@ -483,7 +510,8 @@
                       "docs/access-security/single-sign-on/jumpcloud",
                       "docs/access-security/single-sign-on/okta",
                       "docs/access-security/single-sign-on/shared-sso",
-                      "docs/access-security/single-sign-on/google"
+                      "docs/access-security/single-sign-on/google",
+                      "docs/access-security/single-sign-on/generic-saml"
                     ]
                   },
                   {
@@ -924,6 +952,7 @@
           {
             "group": "IDENTITY API",
             "pages": [
+              "reference/identity-api",
               {
                 "group": "Identities",
                 "pages": [
@@ -1269,6 +1298,7 @@
           {
             "group": "EXPERIMENTS API",
             "pages": [
+              "reference/experiments-api",
               {
                 "group": "Experiment Management",
                 "pages": [
@@ -1308,23 +1338,7 @@
       }
     ],
     "global": {
-      "anchors": [
-        {
-          "anchor": "About Us",
-          "href": "https://mixpanel.com/about",
-          "icon": "circle-question"
-        },
-        {
-          "anchor": "Community",
-          "href": "https://community.mixpanel.com/",
-          "icon": "users"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mixpanel.com/blog",
-          "icon": "newspaper"
-        }
-      ]
+      "anchors": []
     }
   },
   "logo": {
@@ -1352,9 +1366,55 @@
   "footer": {
     "socials": {
       "x": "https://x.com/mixpanel",
+      "linkedin": "https://www.linkedin.com/company/mixpanel-inc-/",
+      "youtube": "https://www.youtube.com/@MixpanelAnalytics",
       "github": "https://github.com/mixpanel",
-      "linkedin": "https://www.linkedin.com/company/mixpanel-inc-/"
-    }
+      "instagram": "https://www.instagram.com/mixpanel/"
+    },
+    "links": [
+      {
+        "header": "Explore",
+        "items": [
+          { "label": "Pricing", "href": "https://mixpanel.com/pricing/" },
+          { "label": "Mixpanel AI", "href": "https://mixpanel.com/ai/" },
+          { "label": "Integrations", "href": "https://mixpanel.com/integrations/" },
+          { "label": "Customer stories", "href": "https://mixpanel.com/customers/" },
+          { "label": "Startup program", "href": "https://mixpanel.com/startups/" }
+        ]
+      },
+      {
+        "header": "Resources",
+        "items": [
+          { "label": "Mixpanel University", "href": "https://university.mixpanel.com/student/catalog" },
+          { "label": "Changelog", "href": "https://docs.mixpanel.com/changelogs" },
+          { "label": "Blog", "href": "https://mixpanel.com/blog/" },
+          { "label": "Events & webinars", "href": "https://mixpanel.com/events/" },
+          { "label": "Template gallery", "href": "https://mixpanel.com/template-gallery" },
+          { "label": "Community", "href": "https://community.mixpanel.com/" },
+          { "label": "Contact support", "href": "https://mixpanel.com/get-support/" },
+          { "label": "System status", "href": "https://www.mixpanelstatus.com/" },
+          { "label": "llms.txt", "href": "https://docs.mixpanel.com/llms.txt" }
+        ]
+      },
+      {
+        "header": "Company",
+        "items": [
+          { "label": "About us", "href": "https://mixpanel.com/about" },
+          { "label": "Careers", "href": "https://mixpanel.com/jobs/" },
+          { "label": "Partners", "href": "https://mixpanel.com/partners/" },
+          { "label": "Contact sales", "href": "https://mixpanel.com/contact-us/sales/" }
+        ]
+      },
+      {
+        "header": "Legal",
+        "items": [
+          { "label": "Terms of use", "href": "https://mixpanel.com/legal/terms-of-use/" },
+          { "label": "Privacy policy", "href": "https://mixpanel.com/legal/privacy-policy/" },
+          { "label": "Security", "href": "https://mixpanel.com/legal/security-overview/" },
+          { "label": "Your privacy rights", "href": "#trustarc-placeholder" }
+        ]
+      }
+    ]
   },
   "redirects": [
     {
@@ -1587,7 +1647,7 @@
     },
     {
       "source": "/developer-docs-redirect/php",
-      "destination": "http://mixpanel.github.io/mixpanel-php/classes/Mixpanel.html"
+      "destination": "https://mixpanel.github.io/mixpanel-php/classes/Mixpanel.html"
     },
     {
       "source": "/developer-docs-redirect/plan-your-implementation",
@@ -2002,10 +2062,6 @@
       "destination": "/docs/what-to-track"
     },
     {
-      "source": "/docs/getting-started/what-should-i-track#how-to-track",
-      "destination": "/docs/what-to-track#we-recommend-server-side-tracking"
-    },
-    {
       "source": "/docs/how-it-works/concepts",
       "destination": "/docs/data-structure/concepts"
     },
@@ -2366,10 +2422,6 @@
       "destination": "/docs/experiments"
     },
     {
-      "source": "/docs/reports/funnels#counting-method",
-      "destination": "/docs/reports/funnels#measurements"
-    },
-    {
       "source": "/docs/reports/overview",
       "destination": "/docs/reports"
     },
@@ -2380,10 +2432,6 @@
     {
       "source": "/docs/search",
       "destination": "/docs/what-is-mixpanel"
-    },
-    {
-      "source": "/docs/session-replay/session-replay-web#server-side-stitching-beta",
-      "destination": "/docs/session-replay#server-side-stitching"
     },
     {
       "source": "/docs/session-replay/session-replay-web",
@@ -2408,10 +2456,6 @@
     {
       "source": "/docs/tracking-methods/data-warehouse",
       "destination": "/docs/tracking-methods/warehouse-connectors"
-    },
-    {
-      "source": "/docs/tracking-methods/data-warehouse#mirror",
-      "destination": "/docs/tracking-methods/warehouse-connectors#mirror"
     },
     {
       "source": "/docs/tracking-methods/data-warehouse/bigquery",
@@ -3071,11 +3115,11 @@
     },
     {
       "source": "/hc/en-us/articles/115004507523-How-is-Mixpanel-different-from-Google-Analytics-",
-      "destination": "https://mixpanel.com/compare-to/google-analytics"
+      "destination": "https://mixpanel.com/compare/google-analytics"
     },
     {
       "source": "/hc/en-us/articles/115004507523*",
-      "destination": "https://mixpanel.com/compare-to/google-analytics"
+      "destination": "https://mixpanel.com/compare/google-analytics"
     },
     {
       "source": "/hc/en-us/articles/115004507543*",
@@ -4896,6 +4940,22 @@
     {
       "source": "/guides/glossary",
       "destination": "/docs/glossary"
+    },
+    {
+      "source": "/docs/cohort-sync/integrations/hubspot",
+      "destination": "https://mixpanel.com/partners/integrations/partner/hubspot"
+    },
+    {
+      "source": "/docs/cohort-sync/integrations/salesforce",
+      "destination": "/docs/cohort-sync/integrations/salesforce-marketing-cloud"
+    },
+    {
+      "source": "/docs/data-governance/agent-classification",
+      "destination": "/docs/data-governance/data-views-and-classification"
+    },
+    {
+      "source": "/docs/mixpanel-ai/mixpanel-agent",
+      "destination": "/docs/mixpanel-agent"
     }
   ]
 }

@@ -51,7 +51,7 @@ paths:
       summary: Query Saved Report
       tags:
       - Insights
-      description: Get data from your Insights reports. The Query API has a rate limit of 60 queries per hour and a maximum
+      description: Get data from your Insights reports. The Query API has a rate limit of 60 queries per minute and 200 queries per hour, and a maximum
         of 5 concurrent queries.
       parameters:
       - in: query
@@ -116,7 +116,7 @@ paths:
       summary: Query Saved Report
       tags:
       - Funnels
-      description: Get data for a funnel. The Query API has a rate limit of 60 queries per hour and a maximum of 5 concurrent
+      description: Get data for a funnel. The Query API has a rate limit of 60 queries per minute and 200 queries per hour, and a maximum of 5 concurrent
         queries.
       parameters:
       - in: query
@@ -647,8 +647,8 @@ paths:
       summary: Query Segmentation Report
       tags:
       - Segmentation
-      description: Get data for an event, segmented and filtered by properties. The Query API has a rate limit of 60 queries
-        per hour and a maximum of 5 concurrent queries.
+      description: Get data for an event, segmented and filtered by properties. The Query API has a rate limit of 60 queries per minute and 200 queries
+        per hour, and a maximum of 5 concurrent queries.
       parameters:
       - in: query
         name: project_id
@@ -758,7 +758,7 @@ paths:
       - Segmentation
       description: 'Get data for an event, segmented and filtered by properties, with values placed into numeric buckets.
 
-        The Query API has a rate limit of 60 queries per hour and a maximum of 5 concurrent queries.'
+        The Query API has a rate limit of 60 queries per minute and 200 queries per hour, and a maximum of 5 concurrent queries.'
       parameters:
       - in: query
         name: project_id
@@ -869,7 +869,7 @@ paths:
       summary: Numerically Sum
       tags:
       - Segmentation
-      description: Sums an expression for events per unit time. The Query API has a rate limit of 60 queries per hour and
+      description: Sums an expression for events per unit time. The Query API has a rate limit of 60 queries per minute and 200 queries per hour, and
         a maximum of 5 concurrent queries.
       parameters:
       - in: query
@@ -939,7 +939,7 @@ paths:
       summary: Numerically Average
       tags:
       - Segmentation
-      description: Averages an expression for events per unit time. The Query API has a rate limit of 60 queries per hour
+      description: Averages an expression for events per unit time. The Query API has a rate limit of 60 queries per minute and 200 queries per hour,
         and a maximum of 5 concurrent queries.
       parameters:
       - in: query
@@ -1014,7 +1014,7 @@ paths:
 
         This endpoint returns the activity feed for specified users.
 
-        **Note:** The Query API has a rate limit of 60 queries per hour and a maximum of 5 concurrent queries.
+        **Note:** The Query API has a rate limit of 60 queries per minute and 200 queries per hour, and a maximum of 5 concurrent queries.
       parameters:
       - in: query
         name: project_id
@@ -1099,7 +1099,7 @@ paths:
         If you''re trying to get a list of users in a cohort, you can use the [`/engage` endpoint with the `filter_by_cohort`
         parameter](/reference/engage-query).
 
-        The Query API has a rate limit of 60 queries per hour and a maximum of 5 concurrent queries.
+        The Query API has a rate limit of 60 queries per minute and 200 queries per hour, and a maximum of 5 concurrent queries.
 
         '
       parameters:
@@ -1304,7 +1304,7 @@ paths:
       - Event Breakdown
       description: 'Get unique, total, or average data for a set of events over N days, weeks, or months.
 
-        The Query API has a rate limit of 60 queries per hour and a maximum of 5 concurrent queries.'
+        The Query API has a rate limit of 60 queries per minute and 200 queries per hour, and a maximum of 5 concurrent queries.'
       parameters:
       - in: query
         name: project_id
@@ -1385,7 +1385,7 @@ paths:
       - Event Breakdown
       description: 'Get the top events for today, with their counts and the normalized percent change from yesterday.
 
-        The Query API has a rate limit of 60 queries per hour and a maximum of 5 concurrent queries.'
+        The Query API has a rate limit of 60 queries per minute and 200 queries per hour, and a maximum of 5 concurrent queries.'
       parameters:
       - in: query
         name: project_id
@@ -1445,8 +1445,8 @@ paths:
       summary: Top Events
       tags:
       - Event Breakdown
-      description: Get a list of the most common events over the last 31 days. The Query API has a rate limit of 60 queries
-        per hour and a maximum of 5 concurrent queries.
+      description: Get a list of the most common events over the last 31 days. The Query API has a rate limit of 60 queries per minute and 200 queries
+        per hour, and a maximum of 5 concurrent queries.
       parameters:
       - in: query
         name: project_id
@@ -1483,7 +1483,7 @@ paths:
       - Event Breakdown
       description: 'Get unique, total, or average data for of a single event and property over days, weeks, or months.
 
-        The Query API has a rate limit of 60 queries per hour and a maximum of 5 concurrent queries.'
+        The Query API has a rate limit of 60 queries per minute and 200 queries per hour, and a maximum of 5 concurrent queries.'
       parameters:
       - in: query
         name: project_id
@@ -1565,7 +1565,7 @@ paths:
       summary: Top Event Properties
       tags:
       - Event Breakdown
-      description: Get the top property names for an event. The Query API has a rate limit of 60 queries per hour and a maximum
+      description: Get the top property names for an event. The Query API has a rate limit of 60 queries per minute and 200 queries per hour, and a maximum
         of 5 concurrent queries.
       parameters:
       - in: query
@@ -1604,7 +1604,7 @@ paths:
       summary: Top Event Property Values
       tags:
       - Event Breakdown
-      description: Get the top values for a property. The Query API has a rate limit of 60 queries per hour and a maximum
+      description: Get the top values for a property. The Query API has a rate limit of 60 queries per minute and 200 queries per hour, and a maximum
         of 5 concurrent queries.
       parameters:
       - in: query
