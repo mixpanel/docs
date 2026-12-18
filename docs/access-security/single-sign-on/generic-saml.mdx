@@ -84,7 +84,7 @@ Mixpanel's SCIM API works with any SCIM 2.0 client. Check the [pricing page](htt
 
 - Users join as Members. Set organization roles in Mixpanel.
 - Groups map to the Mixpanel Team with the same name. If none exists, SCIM creates an empty Team. With [Shared SSO](/docs/access-security/single-sign-on/shared-sso#scim-with-shared-sso), groups map to linked organizations instead.
-- Turn on [IdP Managed Access](/docs/access-security/single-sign-on#idp-managed-access) when you use SCIM. It isn't available with Shared SSO.
+- We recommend also turning on [IdP Managed Access](/docs/access-security/single-sign-on#idp-managed-access), so users assigned to Mixpanel in your IdP can still sign in before SCIM has provisioned them. It isn't available with Shared SSO.
 
 <Note>
   Deactivating and deleting a user through SCIM work differently. Many IdPs let you choose which one happens when a user is unassigned.
