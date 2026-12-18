@@ -35,8 +35,12 @@ Each tool can be connected once per user.
 MCP Connections are off by default. An organization admin or owner must turn them on before anyone can connect a tool.
 
 1. Go to **Settings → Org → AI Settings**.
-2. Make sure **Enable Mixpanel AI** is on. MCP Connections require Mixpanel AI.
-3. Turn on **Connect Your Tools via MCP**.
+2. Under **Mixpanel AI**, make sure **Enable Mixpanel AI Features** is on. MCP Connections require Mixpanel AI.
+3. Turn on **Enable MCP Connectors**.
+
+  <Frame>
+    ![Mixpanel AI Settings](/images/ai-settings-screenshot.png)
+  </Frame>
 
 When this setting is off, members cannot add connections, and Mixpanel Agent does not use any existing connections. Members can still view and delete connections they already have.
 
@@ -68,7 +72,7 @@ The **Connection Status** column on the MCP Connections page checks each connect
 
 - **Connected:** The connection is working.
 - **Disconnected:** The credentials are no longer valid, for example because a token expired or was revoked, or you revoked access in the tool.
-- **Unavailable:** An admin has turned off **Connect Your Tools via MCP** for your organization.
+- **Unavailable:** An admin has turned off **Enable MCP Connectors** for your organization.
 
 To remove a connection, click the trash icon next to it. To reconnect a **Disconnected** tool, click the **Reconnect** button on it.
 
@@ -106,7 +110,7 @@ By default, no. Mixpanel only exposes read tools from connected servers to the A
 
 ### Why are MCP Connections unavailable in my settings?
 
-An organization admin or owner needs to turn on **Connect Your Tools via MCP**, and **Enable Mixpanel AI** must be on. See [Enable MCP Connections for Your Organization](#enable-mcp-connections-for-your-organization).
+An organization admin or owner needs to turn on **Enable MCP Connectors**, and **Enable Mixpanel AI Features** must be on. See [Enable MCP Connections for Your Organization](#enable-mcp-connections-for-your-organization).
 
 ## Notes
 
