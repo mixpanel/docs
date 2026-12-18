@@ -976,6 +976,91 @@ Every click, dead click and rage click event carries:
 
 Install the [Session Replay SDK for Swift](/docs/tracking-methods/sdks/swift/swift-replay) to record replay data. Learn more about [Session Replay](/docs/session-replay) and [implementing Session Replay on iOS](/docs/tracking-methods/sdks/swift/swift-replay).
 
+## App Extensions
+
+You can use the Swift SDK in App Extensions, such as keyboard, share, widget, and Siri intent extensions. The SDK detects that it's running in an extension and changes some of its behavior. The sections below explain what's different and how to set up tracking.
+
+### Initialize in the Extension Entry Point
+
+App Extensions don't have an `AppDelegate`. Initialize Mixpanel in your extension's entry point instead, such as `viewDidLoad()` of your extension's main view controller.
+
+**Example Usage**
+
+```swift Swift
+import Mixpanel
+
+override func viewDidLoad() {
+    super.viewDidLoad()
+    let options = MixpanelOptions(token: "YOUR_PROJECT_TOKEN")
+    Mixpanel.initialize(options: options)
+}
+```
+
+### Features Not Available in Extensions
+
+The following features are turned off when the SDK runs in an App Extension:
+
+- [Legacy automatically tracked events](#legacy-automatically-tracked-events), including App Session (`$ae_session`)
+- [Click autocapture](#click-events), even if you enable it in `autocaptureOptions`
+
+If you need session data from your extension, track your own event, such as "Extension Opened", when the extension starts.
+
+### Flushing Events in Extensions
+
+In an App Extension, the SDK starts a flush after every `track(event:properties:)` and `identify(distinctId:)` call instead of batching events. The system can suspend or end an extension shortly after it finishes its work, so a flush might not complete in time.
+
+For important events, call [`.flush(completion:)`](https://mixpanel.github.io/mixpanel-swift/Classes/MixpanelInstance.html#/s:8Mixpanel0A8InstanceC5flush16performFullFlush10completionySb_yycSgtF) and finish your extension's work inside the completion handler.
+
+**Example Usage**
+
+```swift Swift
+Mixpanel.mainInstance().track(event: "Item Shared")
+
+/// wait for the flush to finish before ending the extension's work
+Mixpanel.mainInstance().flush(completion: {
+    self.extensionContext?.completeRequest(returningItems: [], completionHandler: nil)
+})
+```
+
+### Identity in Extensions
+
+Each App Extension has its own storage, separate from your main app. The extension doesn't share the main app's `distinct_id`, super properties, or event queue, so by default its events are attributed to a different user.
+
+To attribute extension events to the same user, save the user's ID in your main app somewhere both targets can read it, such as a shared [App Group](https://developer.apple.com/documentation/xcode/configuring-app-groups) or a shared Keychain item. Then call [`.identify()`](https://mixpanel.github.io/mixpanel-swift/Classes/MixpanelInstance.html#/s:8Mixpanel0A8InstanceC8identify10distinctId9usePeople10completionySS_SbyycSgtF) with that ID in the extension.
+
+**Example Usage**
+
+```swift Swift
+/// in your main app, after you call identify()
+let appGroup = UserDefaults(suiteName: "group.com.example.yourapp")
+appGroup?.set("12345", forKey: "mixpanel_user_id")
+
+/// in your extension, after initializing Mixpanel
+let appGroup = UserDefaults(suiteName: "group.com.example.yourapp")
+if let userId = appGroup?.string(forKey: "mixpanel_user_id") {
+    Mixpanel.mainInstance().identify(distinctId: userId)
+}
+```
+
+### Distinguish Extension Events in Reports
+
+Mixpanel treats events from an App Extension the same as events from your main app. To tell them apart in reports, set a [super property](#setting-super-properties) when you initialize Mixpanel in the extension.
+
+**Example Usage**
+
+```swift Swift
+/// add "Source" to every event sent from the extension
+let options = MixpanelOptions(
+    token: "YOUR_PROJECT_TOKEN",
+    superProperties: ["Source": "Keyboard Extension"]
+)
+Mixpanel.initialize(options: options)
+```
+
+### Keyboard Extensions
+
+Custom keyboard extensions can't make network requests until the user turns on "Allow Full Access" in Settings. Set `RequestsOpenAccess` to `YES` in your keyboard extension's `Info.plist`. Until the user grants full access, the SDK can't send events. Learn more in Apple's [Configuring open access for a custom keyboard](https://developer.apple.com/documentation/uikit/configuring-open-access-for-a-custom-keyboard).
+
 ## Debugging and Logging
 
 ### Enable SDK logs
