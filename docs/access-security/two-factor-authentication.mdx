@@ -22,13 +22,13 @@ If you are an organization admin, you can enable two-factor authentication by do
 1. In your "Organization Settings", select **Access Security**.
 
 <Frame>
-  ![2FA Access Security Image](/images/2fa_access_security.png)
+  ![Organization Settings sidebar with Access Security highlighted as the place to enable two-factor authentication](/images/org-access-security.png)
 </Frame>
 
 2. In “Two Factor Authentication”, if the icon is gray, click it to enable. If the icon is purple, click it to disable.
 
 <Frame>
-  ![2FA Enable Image](/images/2fa_enable_2fa.png)
+  ![The Two Factor Authentication toggle, which turns 2FA on or off for the organization](/images/2fa-enable-toggle.png)
 </Frame>
 
 When SSO is enabled, Two Factor Authentication **will not be enforced for users required to use SSO**, as authentication will be handled through the IDP directly. However, users who are not required to log in through SSO (just have the option), will need to pass two factor authentication if enabled along with SSO.
@@ -38,7 +38,7 @@ When SSO is enabled, Two Factor Authentication **will not be enforced for users 
 **Note: If you do not have a password because you use Magic Link or Google Sign In, please go to your personal settings to set up your password.**
 
 <Frame>
-  ![2FA Verify Password Image](/images/2fa_verify_password.png)
+  ![Verify Mixpanel password dialog that asks for your current password before 2FA setup](/images/2fa-verify-password.png)
 </Frame>
 
 4. Enter your password and click **Confirm** to finalize changes.
@@ -56,19 +56,19 @@ On their second login, Mixpanel Users will be prompted to set up two-factor auth
 1. In order to set up two-factor authentication via an authentication app, select the authentication app option and ensure you have your preferred authentication app downloaded. We recommend using apps such as Google Authenticator, Authy and Microsoft Authenticator.
 
 <Frame>
-  ![2FA Authentication App 1 Image](/images/2fa_authentication_app1.png)
+  ![Set Up Two-Factor Authentication screen with Authentication App selected over SMS](/images/2fa-method-select.png)
 </Frame>
 
 2. Scan the QR code via your Authentication App in order to complete the setup.
 
 <Frame>
-  ![2FA Authentication App 2 Image](/images/2fa_authentication_app2.png)
+  ![Set Up Authentication App screen with a QR code to scan and a field for the verification code](/images/2fa-qr-code.png)
 </Frame>
 
 If you are unable to scan the QR code, click on “Can’t scan QR code?” This will provide you a two-factor secret to set up your authentication app manually.
 
 <Frame>
-  ![2FA Authentication App 2b Image](/images/2fa_authentication_app2b.png)
+  ![Dialog showing the manual two-factor secret to enter if you can't scan the QR code](/images/2fa-manual-secret.png)
 </Frame>
 
 3. Before you log in into Mixpanel, download or copy your recovery codes. These are essential for you to log in if you happen to lose your phone.
@@ -76,7 +76,7 @@ If you are unable to scan the QR code, click on “Can’t scan QR code?” This
 **Note: This is the only location you can save your recovery codes, please ensure you save them in a safe place.**
 
 <Frame>
-  ![2FA Authentication App 3 Image](/images/2fa_authentication_app3.png)
+  ![Save your Recovery Codes screen with Copy and Download buttons and an acknowledgement checkbox](/images/2fa-recovery-codes.png)
 </Frame>
 
 #### Setup via personal settings page
@@ -86,13 +86,13 @@ An individual user can also set up their two-factor authentication via their per
 1. Go to the settings icon \> personal settings\> your profile, then click on "Set Up Method".
 
 <Frame>
-  ![2FA Personal 1 Image](/images/2fa_personal1.png)
+  ![The Set Up Method button under Two-Factor Authentication in your profile settings](/images/2fa-set-up-method.png)
 </Frame>
 
 2. You will be asked to log out in order to set up two-factor authentication. Log in to Mixpanel and follow the setup process.
 
 <Frame>
-  ![2FA Personal 2 Image](/images/2fa_personal2.png)
+  ![Dialog explaining that you must log out and back in to start two-factor setup](/images/2fa-setup-logout-dialog.png)
 </Frame>
 
 ### Changing your Two-Factor Authentication Method
@@ -106,13 +106,13 @@ Users can switch their method via the following steps:
 1. Go to settings cog \> personal settings\> your profile, then click "**Change Method**".
 
 <Frame>
-  ![2FA Change 1 Image](/images/2fa_change1.png)
+  ![Your Profile settings with the Change Method button in the Two-Factor Authentication section](/images/2fa-change-method.png)
 </Frame>
 
 2. To change your method, log out and log back in to Mixpanel to start the setup process for your new authentication method.
 
 <Frame>
-  ![2FA Change 2 Image](/images/2fa_change2.png)
+  ![Confirmation dialog warning that changing your two-factor method logs you out immediately](/images/2fa-change-method-dialog.png)
 </Frame>
 
 ### Login via backup methods
@@ -128,13 +128,13 @@ If an authentication app is your preferred method of authentication, you can log
 1. Click on “Need help? Use a recovery code to sign in”
 
 <Frame>
-  ![2FA Backup 1 Image](/images/2fa_backup1.png)
+  ![Two-factor login screen with the link to use a recovery code instead of an app code](/images/2fa-login-code.png)
 </Frame>
 
 2. Enter your recovery code and click "Login".
 
 <Frame>
-  ![2FA Backup 2 Image](/images/2fa_backup2.png)
+  ![Enter Recovery Code screen where you paste a one-time recovery code to log in](/images/2fa-recovery-login.png)
 </Frame>
 
 **Note: If you use all your recovery codes, you will be asked to reset your two-factor authentication method on your next login.**

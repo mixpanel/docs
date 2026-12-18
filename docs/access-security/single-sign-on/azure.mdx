@@ -29,7 +29,7 @@ For more information, read [this Microsoft Azure article](https://docs.microsoft
 - **Sign on URL:** Postback URL from Mixpanel ([https://mixpanel.com/security/sso/v2/authorize/?org\_id=YOUR\_ORG\_ID](https://mixpanel.com/security/sso/v2/authorize/?org_id=YOUR_ORG_ID))
 
 <Frame>
-  ![Azure Config 1 Image](/images/azure_config1.png)
+  ![Basic SAML Configuration in Azure, with the entity ID, reply URL and sign on URL](/images/azure-saml-config.png)
 </Frame>
 
 3. Click **Edit** under **User Attributes & Claims** to add the required `email` claim (`firstName` and `lastName` are used for provisioning and optional).
@@ -41,13 +41,13 @@ For more information, read [this Microsoft Azure article](https://docs.microsoft
 | lastName | user.surname |
 
 <Frame>
-  ![Azure Config 2 Image](/images/azure_config2.png)
+  ![Azure additional claims mapping email, first name and last name to user attributes](/images/azure-additional-claims.png)
 </Frame>
 
 4. Make sure to clear out the **Namespace** field as well, or else it won't work!
 
 <Frame>
-  ![Azure Config 3 Image](/images/azure_config3.png)
+  ![Claim settings in Azure, with the Namespace field that must be left empty](/images/azure-claim-namespace.png)
 </Frame>
 
 5. Download the SAML certificate under **SAML Signing Certificate** by clicking **Download** next to the **Certificate (Base64)** field. If you downloaded an .xml file, then you have clicked the wrong button. Make sure it is a **.cer** or **.pem** file. This will be uploaded to Mixpanel in the next step.

@@ -74,25 +74,25 @@ Domains are matched exactly against the part of a user's email address after the
 To claim a domain, click **Access Security** in your Organization Settings.
 
 <Frame>
-  ![SSO Access Security Image](/images/sso_access_security.png)
+  ![Organization Settings with Access Security highlighted and the SSO toggle off until domains are claimed](/images/sso-access-security.png)
 </Frame>
 
 Click **Domain Claiming** in the Access Security menu.
 
 <Frame>
-  ![SSO Domain Claiming Image](/images/sso_domain_claiming.png)
+  ![Access Security page with the Domain Claiming tab highlighted](/images/domain-claiming-tab.png)
 </Frame>
 
 Click **Add a Domain** found in the Domain Claiming sub-menu. You will be prompted to enter your Mixpanel password.
 
 <Frame>
-  ![SSO Add Domain Image](/images/sso_add_domain.png)
+  ![The Domain Claiming tab with the Add a Domain button highlighted](/images/sso-add-domain.png)
 </Frame>
 
 Enter the domain you wish to claim in the pop-up modal. Click **Submit Claim**.
 
 <Frame>
-  ![SSO Submit Claim Image](/images/sso_submit_claim.png)
+  ![Claim a domain dialog where you enter the domain name and select Submit Claim](/images/claim-domain-dialog.png)
 </Frame>
 
 ### Add Verification Token to your DNS
@@ -112,7 +112,7 @@ Verification can take up to 24 hours after you add the TXT record, depending on 
 The claimed domain is listed in the Domain Claiming menu. It will appear as pending until it is successfully verified.
 
 <Frame>
-  ![SSO Check Verification Status Image](/images/sso_check_verification_status.png)
+  ![A pending domain whose status refresh shows a message that it has not been verified yet](/images/domain-verification-status.png)
 </Frame>
 
 It will indicate as verified after Mixpanel verifies the domain.
@@ -122,7 +122,7 @@ It will indicate as verified after Mixpanel verifies the domain.
 You likely will need to provide your IdP with a postback URL. The postback URL is accessible from the **Access Security** menu. To obtain your postback URL, navigate to Access Security in your Organization Settings and toggle on the Single Sign-On button.
 
 <Frame>
-  ![SSO Postback URL Image](/images/sso_postback_url.png)
+  ![SSO setup form with the Postback URL highlighted, to copy into your identity provider](/images/sso-postback-url.png)
 </Frame>
 
 ## Set Up Your IdP
@@ -196,7 +196,7 @@ We recommend enabling IdP Managed Access for most customers.
 Enable the feature in the Access Security tab of your Organization Settings. Toggle on **IDP Managed Access** at the bottom. The toggle is purple when enabled.
 
 <Frame>
-  ![SSO IDP Managed Access Image](/images/sso_idp_managed_access.png)
+  ![The IDP Managed Access setting and toggle, highlighted below the SSO options](/images/idp-managed-access.png)
 </Frame>
 
 ### Just in Time Provisioning
@@ -208,7 +208,7 @@ Users added using the IdP will have first names and last names populated by the 
 To give these provisioned users default access to projects, invite **[All Users in the Organization](/docs/orgs-and-projects/roles-and-permissions#invite-users-to-a-project)** to the project.
 
 <Frame>
-  ![image](/images/sso_jit_all_users_invite.png)
+  ![Invite Users menu with All Users in the Organization selected to grant a role to everyone](/images/invite-all-users.png)
 </Frame>
 
 ## SCIM
@@ -226,7 +226,7 @@ The SCIM menu in the Access Security tab of the Organization Settings lets you g
 </Note>
 
 <Frame>
-  ![SSO SCIM Image](/images/sso_scim.png)
+  ![The SCIM tab with the Generate Token button for provisioning users from your directory](/images/scim-generate-token.png)
 </Frame>
 
 If you wish to revoke your SCIM Provisioning token, you can generate a new one, which will kill the previous token.
@@ -288,7 +288,7 @@ While you can hit the SCIM endpoints directly, the most common use case is auto-
 If you need to remove all of your SSO configuration, you can do so with the "Remove SSO Configuration" button. This option is available if you had previously configured SSO and then disabled SSO. This will clear the settings and SAML certificate, as well as entries that facilitate the SSO process.
 
 <Frame>
-  ![SSO Remove Configuration](/images/sso_remove_config.png)
+  ![The Remove SSO configuration button at the bottom of the SSO settings](/images/remove-sso-config.png)
 </Frame>
 
 <Warning>
