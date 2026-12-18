@@ -13,7 +13,9 @@ Checks performed:
      (e.g. '/guides/mcp/*') can't be checked child by child, since the
      incoming URLs are unknown, so it must at least match one existing page:
      removing or renaming the whole target section fails the check.
-  5. Destinations never use plain 'http://'.
+  5. Destinations never use plain 'http://', and never point at the docs host
+     itself (docs.mixpanel.com) unless it is a non-page file such as /llms.txt.
+     Use a root-relative path so the destination can be validated.
 
 Known violations on main are listed in docs-ci-baseline.json (see
 ci_baseline.py); only new violations fail the check.
@@ -24,8 +26,14 @@ import json
 import os
 import sys
 import glob
+import re
+from urllib.parse import urlparse
 
 from ci_baseline import report
+
+DOCS_HOST = "docs.mixpanel.com"
+# Files on the docs host that aren't pages (e.g. /llms.txt). '.md' is a page.
+NON_PAGE_FILE_RE = re.compile(r"\.(?!md$)[a-z0-9]+$", re.I)
 
 
 def build_file_paths(root: str) -> set[str]:
@@ -115,6 +123,13 @@ def main() -> int:
             if dest.startswith("http://"):
                 all_errors.append(
                     f"docs.json: redirect '{src}' -> '{dest}' uses insecure 'http://' (use https)"
+                )
+            parsed = urlparse(dest)
+            if parsed.hostname == DOCS_HOST and not NON_PAGE_FILE_RE.search(parsed.path):
+                relative = parsed._replace(scheme="", netloc="", path=parsed.path or "/").geturl()
+                all_errors.append(
+                    f"docs.json: redirect '{src}' -> '{dest}' points at the docs host "
+                    f"(use root-relative '{relative}')"
                 )
             continue
 

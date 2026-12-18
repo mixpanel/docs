@@ -107,7 +107,7 @@ def absolute_url_errors(link: str) -> list[str]:
     if parsed.scheme == "http":
         errors.append(f"insecure 'http://' link '{link}' (use https, or a relative path)")
     if parsed.hostname == DOCS_HOST and not NON_PAGE_FILE_RE.search(parsed.path):
-        relative = link.split(DOCS_HOST, 1)[1] or "/"
+        relative = parsed._replace(scheme="", netloc="", path=parsed.path or "/").geturl()
         errors.append(f"absolute link to docs host '{link}' (use root-relative '{relative}')")
     return errors
 
