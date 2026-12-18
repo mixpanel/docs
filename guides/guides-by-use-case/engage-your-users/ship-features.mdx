@@ -2,6 +2,11 @@
 sidebarTitle: Ship Features
 title: How to Safely Ship New Features with Flags
 description: "Feature Flags give your team the power to launch confidently, roll back instantly, and measure success in real time"
+related:
+  - /docs/featureflags
+  - /docs/featureflags/runtime-events
+  - /docs/experiments
+  - /guides/strategic-playbooks/feature-flag-migration-playbook
 ---
 
 Feature Flags give your team the power to launch confidently, roll back instantly, and measure success in real time. Mixpanel integrates feature flagging directly into your analytics—so every rollout is both controlled and measurable.
@@ -10,7 +15,7 @@ Feature Flags give your team the power to launch confidently, roll back instantl
 
 Feature Flags decouple deployment (when code ships) from release (when users see it). This means engineers can deploy at any time, while product teams control when—and to whom—new functionality appears.
 
-Mixpanel's native feature flags integrate directly with your data, so you can track adoption, performance, and impact without additional setup.
+Mixpanel's native feature flags (available as [Feature Gates, Experiments, and Dynamic Configs](/docs/featureflags#types-of-feature-flags)) integrate directly with your data, so you can track adoption, performance, and impact without additional setup.
 
 ---
 
@@ -27,10 +32,14 @@ Steps to take:
     - [JavaScript SDK flags setup →](/docs/tracking-methods/sdks/javascript/javascript-flags)
     - [iOS / Swift SDK flags setup →](/docs/tracking-methods/sdks/swift/swift-flags)
     - [Android SDK flags setup →](/docs/tracking-methods/sdks/android/android-flags)
+
+    Using another platform or a backend language? See the full lists of [client-side SDKs](/docs/featureflags#client-side-sdks) and [server-side SDKs](/docs/featureflags#server-side-sdks) that support flags.
   </Step>
   <Step title="Define fallback variants in code to prevent errors if the flag fails to resolve.">
+    See [Fallback Value](/docs/featureflags#concepts-&-terminology) for how fallbacks are served, and your SDK's flags page for the call syntax.
   </Step>
   <Step title="Verify flag evaluation using QA Testers before releasing to real users.">
+    Learn how to set up [QA Testers](/docs/featureflags#qa-testers).
   </Step>
 </Steps>
 
@@ -50,7 +59,7 @@ With SDK setup complete, decide how to roll out the feature. Use data-driven rol
 Common rollout types:
 
 - **Phased Rollout**: Start with 5–10 % of users, expanding gradually.
-- **Cohort-Based Targeting**: Show the feature to specific segments (e.g. power users or new signups).
+- **Cohort-Based Targeting**: Show the feature to specific segments (e.g. power users or new signups). See [Targeting and Identity Management](/docs/featureflags#targeting-&-identity-management).
 - **Platform Segmentation**: Launch to a single platform (like iOS) before web.
 - **Feature Gate**: Keep a kill switch ready for instant rollback.
 
@@ -73,9 +82,10 @@ Steps to take:
   <Step title="Add a variant and define rollout percentages.">
   </Step>
   <Step title="Target users by cohort or run-time properties.">
-    e.g. `platform = android`
+    e.g. `platform = android`. See [cohorts](/docs/users/cohorts), [run-time properties](/docs/featureflags#runtime-targeting), and [Targeting and Identity Management](/docs/featureflags#targeting-&-identity-management).
   </Step>
   <Step title="Use QA Testers to assign test variants and confirm logic.">
+    See [QA Testers](/docs/featureflags#qa-testers).
   </Step>
   <Step title="Monitor exposure and adoption in real time, adjusting rollout weights as you scale.">
   </Step>
@@ -87,7 +97,7 @@ Steps to take:
 
 ### How it Works
 
-When your app loads, the Mixpanel SDK automatically fetches active flags and evaluates which variant each user should see. Once a variant is displayed, Mixpanel logs an exposure event (`$experiment_started`), allowing you to track adoption and impact immediately in your reports—no manual tagging needed.
+When your app loads, the Mixpanel SDK automatically fetches active flags and evaluates which variant each user should see. Once a variant is displayed, Mixpanel logs an exposure event ([`$experiment_started`](/docs/featureflags#identifying-user-exposures)), allowing you to track adoption and impact immediately in your reports—no manual tagging needed.
 
 <Frame>
   ![Experiments\_and\_FF.png](/images/Experiments_and_FF.png)
@@ -105,6 +115,7 @@ After launch, use Mixpanel analytics to determine whether to expand, iterate, or
 
 - [Insights](/docs/reports/insights): Measure adoption and engagement by variant.
 - [Funnels](/docs/reports/funnels/funnels-overview): Track conversion rates between control and variant users.
+- [Experiments](/docs/experiments#interpret-your-results): Compare variants against success and guardrail metrics. Results appear in the Experiments report once exposure events arrive.
 - [Boards](/docs/boards): Create a shared rollout dashboard with annotations and alerts.
 - [Session Replay](/docs/session-replay): Watch user interactions to diagnose UX issues.
 
@@ -120,8 +131,8 @@ After launch, use Mixpanel analytics to determine whether to expand, iterate, or
 
 Feature flags are powerful, but unmanaged flags become “flag debt.” Maintain hygiene by:
 
-- Assigning an **owner** for each flag.
-- **Auditing** monthly or quarterly.
+- Assigning an **owner** for each flag. Use flag [permissions](/docs/featureflags#permissions) to control who can edit it.
+- **Auditing** monthly or quarterly with the flag's [audit trail](/docs/featureflags#audit-trail).
 - Keeping flags scoped to one use case.
 - **Documenting** rollout intent and success criteria.
 - **Sunsetting** flags once a feature reaches 100 % rollout.
@@ -141,3 +152,9 @@ Feature flags are powerful, but unmanaged flags become “flag debt.” Maintain
 - Govern and clean up flags regularly to prevent confusion and keep your implementation scalable.
 
 📚 **Go deeper:** [Feature Flags overview in Mixpanel Docs](/docs/featureflags)
+
+## Need Help?
+
+- Check the [Feature Flags FAQ](/docs/featureflags#frequently-asked-questions) and [pricing FAQ](/docs/featureflags#feature-flagging-pricing-faq).
+- Moving flags over from another vendor? Follow the [feature flag migration playbook](/guides/strategic-playbooks/feature-flag-migration-playbook).
+- Still stuck? [Contact Mixpanel Support](https://mixpanel.com/get-support). See [Response Times](/docs/response-times) for what to expect.

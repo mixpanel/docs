@@ -630,3 +630,9 @@ Version History goes back 90 days on Free and Growth plans, and 2 years on Enter
 <Note>
 Some actions are not currently shown in Version History, including deleting a report, linking a report to a new board, and moving a report between boards.
 </Note>
+
+## Troubleshooting
+
+### Some reports show an error during a burst of query activity
+
+Reports and boards run queries in the web app, and these are [rate limited per project](/reference/rate-limits#web-app-query-rate-limiting). During a burst of query activity, such as many people loading several boards at once or boards with many reports, some reports may briefly show an error. Wait about a minute, then refresh the page.
