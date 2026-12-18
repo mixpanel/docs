@@ -336,7 +336,15 @@ Statistical significance (p-value) helps you determine whether your experiment r
 
 #### How Mixpanel Calculates Results
 
-How Mixpanel evaluates your experiment depends on two things: the [experiment model type](#experiment-model-types) you selected, and the type of each metric. The Frequentist and Sequential models compute p-values and confidence intervals; the Bayesian model computes a probability that each variant beats control.
+How Mixpanel evaluates your experiment depends on two things: the [experiment model type](#experiment-model-types) you selected, and the type of each metric. 
+
+To view how Mixpanel calculates each result, use the **Computation** tab when hovering over a metric.
+
+<Frame>
+  ![image](/images/computation-tab-metrics-screenshot.png)
+</Frame>
+
+The Frequentist and Sequential models compute p-values and confidence intervals; the Bayesian model computes a probability that each variant beats control.
 
 ##### Frequentist and Sequential
 
