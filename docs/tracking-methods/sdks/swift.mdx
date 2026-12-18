@@ -1006,7 +1006,7 @@ The following are turned off when the SDK runs in an App Extension, whatever you
 
 ### Flushing in Extensions
 
-In an App Extension, the SDK starts a flush after each `track(event:properties:)`, `identify(distinctId:)`, and profile update call, instead of waiting for the flush interval.
+In an App Extension, the SDK starts a flush after each `track(event:properties:)`, `identify(distinctId:)`, and user profile update call, instead of waiting for the flush interval. Group profile updates don't start a flush. They're sent with the next flush.
 
 ### Identity and Storage in Extensions
 
