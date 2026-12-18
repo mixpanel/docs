@@ -6,7 +6,7 @@ description: "Compare agent users with similar customers, work out cost per outc
 
 You shipped an agent, and customers are using it. The usage numbers look fine. What they don't show is whether the agent helped. Did those customers get what they came for, stay, or give up?
 
-![Session Replay of a customer asking a travel agent to find the cheapest flight to Tokyo](/images/assess-agent-session-replay.png "Session Replay of a customer asking a travel agent to find the cheapest flight to Tokyo")
+![Session Replay of a customer asking a travel agent to find the cheapest flight to Tokyo](/images/agent-session-replay.png "Session Replay of a customer asking a travel agent to find the cheapest flight to Tokyo")
 
 If you're a product leader, product manager, or analyst at a company where product usage drives revenue, you can answer that with [Agent Intelligence](/docs/agent-intelligence) and the Mixpanel reports you already use.
 
@@ -70,7 +70,7 @@ Here's how that looks for a few kinds of agent:
 
 When your agent sends a matching user ID, Agent Intelligence ties each conversation to the same customer as the rest of your events, so you can assess the agent on what customers did next, not on how busy it was.
 
-![Funnel from conversation started to task completed](/images/assess-agent-funnel.png "Funnel from conversation started to task completed")
+![Funnel showing drop-off from conversation started to support task completed](/images/agent-task-funnel.png "Funnel from conversation started to task completed")
 
 Three comparisons matter: customers who used the agent against similar customers who didn't, whether agent users come back, and what happens to customers who hit errors.
 
@@ -128,7 +128,7 @@ Randomly assign comparable customers to an agent-offer group or your existing su
 
 Measure task completion over the same period, plus time to resolution, follow-up contacts, and cost per completed task. Agree on the minimum improvement and the guardrails before you look at results.
 
-![Experiment results with a primary metric and guardrail metrics](/images/assess-agent-guardrails.png "Experiment results with a primary metric and guardrail metrics")
+![Experiment guardrail metrics comparing control and treatment, with lift for each metric](/images/experiment-guardrail-metrics.png "Experiment results with a primary metric and guardrail metrics")
 
 [Session Replay](/docs/session-replay) can also show you what customers experienced, including people who opened the agent and left without sending a prompt.
 
