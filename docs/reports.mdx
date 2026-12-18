@@ -32,7 +32,7 @@ The measurement tells the metric how to evaluate the behaviors. Some examples of
 Depending on the behavior, certain measurements may not be possible. For example, you cannot use the conversion rate measurement when the metric only has a single event.  The measurement is selected in the bottom-left area of the metric.
 
 <Frame>
-  ![measurement](/images/report-measurement.png)
+  ![The Measuring menu open, showing options like Unique Users and Total Events](/images/report-measurement.png)
 </Frame>
 
 ## Visualizations
@@ -40,7 +40,7 @@ Depending on the behavior, certain measurements may not be possible. For example
 You can change the type of visualization by clicking the dropdown in the upper right corner of the report. The options available will depend on the type of report that you started with. In this case, we switched to a bar view, allowing us to see the total number of "login" events across the entire time range, broken down by the "Platform" property.
 
 <Frame>
-  ![/Screen\_Shot\_2022-07-11\_at\_3.07.02\_PM.png](/images/Screen_Shot_2022-07-11_at_3.07.02_PM.png)
+  ![The visualization dropdown listing chart types, with Bar selected for a report broken down by platform](/images/report-visualization-menu.png)
 </Frame>
 
 ## Filters
@@ -52,7 +52,7 @@ Filters are used to narrow events or behaviors that qualify for analysis. For ex
 A global filter applies to the entire report. Filter by properties or cohorts by clicking the **Filter** button. This will filter the results of the entire report to show only data with that property or cohort.
 
 <Frame>
-  ![image](/images/global-filter.png)
+  ![The Filter section of an Insights report, where a Browser is Chrome filter applies to the whole report](/images/insights-global-filter.png)
 </Frame>
 
 ### Inline Filters
@@ -62,13 +62,13 @@ An inline filter applies to one particular event in the report.
 Add a filter to your query by clicking on the **…** icon beside an event, profile, cohort, or step.
 
 <Frame>
-  ![image](/images/3e36bd7e-f5b8-462a-890c-bf396ff98f69.png)
+  ![The Add Filter icon beside an event in the query builder](/images/insights-add-filter.png)
 </Frame>
 
 Then, select a property from the drop-down list that appears and specify which values to filter.
 
 <Frame>
-  ![image](/images/c7cce429-3c9c-4759-8ea1-b09345fa0b4e.png)
+  ![Property dropdown in an Insights report, searching for the Platform property](/images/insights-property-search.png)
 </Frame>
 
 In Funnels, filtering a step by a particular property will limit the data you see in the funnel to events with that property value.
@@ -78,7 +78,7 @@ You can choose multiple property filters for each item in your query.
 You can select whether you would like the query to match any of these filters, or all of the filters, by clicking on **and/or** beside the filters.
 
 <Frame>
-  ![image](/images/9e3bcd31-2b12-48d1-b04f-cdda85dd2584.png)
+  ![The And all and Or any menu that sets whether a query matches all filters or any filter](/images/insights-and-or-filters.png)
 </Frame>
 
 ### First Time Ever Filter
@@ -108,7 +108,7 @@ This feature is useful for determining if a group factor, such as browser type, 
 Select the **Breakdown** button, and select the property or cohort you want to break down your results by.
 
 <Frame>
-  ![image](/images/report-breakdown.png)
+  ![The Breakdown control in the query builder, which segments results by a property such as Browser](/images/report-breakdown.png)
 </Frame>
 
 For cohorts, you will be shown groups of users both in and not in the cohort in your results.
@@ -124,7 +124,7 @@ By default, the event menu shows all events, except for [hidden events](/docs/d
 If you organize your events using [tags](/docs/data-governance/lexicon) in Lexicon, the tags will show up as filtering options in the event menu. When you select a tag, a list of events that share the same tag appears:
 
 <Frame>
-  ![/Untitled\_\_1\_.png](/images/Untitled__1_.png)
+  ![The event menu's tag filter, which lists events that share a tag](/images/event-menu-tag-filter.png)
 </Frame>
 
 ## Properties Menu
@@ -143,7 +143,7 @@ You can select the following filtering options to show a subset of the propertie
 - If you set up [Experiments](/docs/experiments), they will appear individually under their respective display names.
 
 <Frame>
-  ![/insights\_properties\_section.png](/insights_properties_section.png)
+  ![The property picker with callouts labeling the Event, User, Computed, Group, Cohorts, and Experiments filters](/images/insights-properties-section.png)
 </Frame>
 
 ### Duplicating Metrics
@@ -152,8 +152,8 @@ To duplicate any metrics or properties in your query, select the inline action m
 
 <Frame>
   <img
-    src="/images/event_options.png"
-    alt="Event Options"
+    src="/images/insights-event-options-menu.png"
+    alt="Metric options menu with Save Metric, Rename, Duplicate, and Remove"
     title="Event Options"
     className="mx-auto"
     style={{ width:"57%" }}
@@ -167,7 +167,7 @@ Determine the time range of a query by clicking on the date range selector. The 
 All dates and times in Mixpanel reflect the project's timezone [(by default, UTC)](/docs/orgs-and-projects/managing-projects#changing-your-timezone). The default for most reports is “Last 30 days” (displayed as "30D"), but there are a variety of preset options, as well as the option to select a custom date range.
 
 <Frame>
-  ![new date rate](/images/new_date_range.png)
+  ![The date range picker with Custom, Fixed, Last, Since, and Period to date options](/images/date-range-picker.png)
 </Frame>
 
 For these date ranges, the output shows results from the last complete days, plus any results from the current incomplete day.
@@ -193,8 +193,8 @@ This option will give you access to a prompt field, where you can type the range
 
 <Frame>
   <img
-    src="/images/date_picker_recently_applied.png"
-    alt="Date Picker Recently Applied"
+    src="/images/date-picker-recent.png"
+    alt="Recently applied tab with a date range text box and a list of past selections"
     title="Date Picker Recently Applied"
     className="mx-auto"
   />
@@ -206,8 +206,8 @@ This option will give you access to a prompt field, where you can type the range
 
 <Frame>
   <img
-    src="/images/date_picker_fixed.png"
-    alt="Date Picker Fixed"
+    src="/images/date-picker-fixed.png"
+    alt="Date picker Fixed tab with start and end date fields and two calendars"
     title="Date Picker Fixed"
     className="mx-auto"
   />
@@ -219,8 +219,8 @@ This option will give you access to a prompt field, where you can type the range
 
 <Frame>
   <img
-    src="/images/date_picker_last.png"
-    alt="Date Picker Last"
+    src="/images/date-picker-last.png"
+    alt="Date picker Last tab with fields for a number of days and an ending point"
     title="Date Picker Last"
     className="mx-auto"
   />
@@ -229,7 +229,7 @@ This option will give you access to a prompt field, where you can type the range
 If needed, you can adjust the desired time window backward by the selected number of days in the "Ending" section. For instance, in the example below, we are still looking at a 2-week window that is shifted 7 days back. 
 
 <Frame>
-  ![Date Picker Last Rolling Window](/images/date_picker_last_rolling_window.png)
+  ![Last tab set to a two-week window ending one week ago, highlighted on the calendar](/images/date-picker-rolling-window.png)
 </Frame>
 
 ### Since
@@ -238,8 +238,8 @@ If needed, you can adjust the desired time window backward by the selected numbe
 
 <Frame>
   <img
-    src="/images/date_picker_since.png"
-    alt="Date Picker Since"
+    src="/images/date-picker-since.png"
+    alt="Since tab with a start date and today as the end, highlighted on the calendar"
     title="Date Picker Since"
     className="mx-auto"
   />
@@ -250,7 +250,7 @@ If needed, you can adjust the desired time window backward by the selected numbe
 This option allows you to select a date range that will update dynamically to fit the current interval - you can choose "Day", "Week", "Month", "Quarter", and "Year". When the boundary of the interval is passed, the date range will automatically update to include only the current interval. For example, if "Month" was selected on June 27, the date range would include Jun 1 - Jun 27. The next month, after June has passed, the date range would include Jul 1 - Jul 8, as shown in the image below.<br />"Period to date" respects the start of the week and start of quarter settings under Project Settings.
 
 <Frame>
-  ![Date Picker Period To Date](/images/date_picker_period_to_date.png)
+  ![Period to date tab set to the current month, highlighting days from the month start to today](/images/date-picker-period-to-date.png)
 </Frame>
 
 ### Previous period
@@ -258,7 +258,7 @@ This option allows you to select a date range that will update dynamically to fi
 Choosing this option allows you to query information tracked only in the selected period: "Day", "Week", "Month", "Quarter", and "Year".
 
 <Frame>
-  ![Date Picker Previous Period](/images/date_picker_previous_period.png)
+  ![Previous period tab set to the previous month, highlighting the full prior month](/images/date-picker-previous-period.png)
 </Frame>
 
 ### Minute Level Granularity
@@ -267,8 +267,8 @@ Enable hourly and minute-level granularity by clicking the "Enable Time Ranges" 
 
 <Frame>
   <img
-    src="/images/date_picker_fixed_time_ranges.png"
-    alt="Date Picker Fixed Time Ranges"
+    src="/images/date-picker-time-ranges.png"
+    alt="Fixed date range with Enable Time Ranges on, showing start and end times"
     title="Date Picker Fixed Time Ranges"
     className="mx-auto"
   />
@@ -279,7 +279,7 @@ Enable hourly and minute-level granularity by clicking the "Enable Time Ranges" 
 To zoom in, click on the graph and drag to highlight a specific window of time in your report. Click **Reset zoom** to return to the previous view.
 
 <Frame>
-  ![zoom (1)](/images/3add64ad-3fea-4d74-a3bf-303fcc1f4d9d.gif)
+  ![Dragging across an Insights line chart to zoom in on a specific window of time](/images/report-zoom-time-window.gif)
 </Frame>
 
 ## Comparisons
@@ -291,13 +291,13 @@ Comparisons allow you to compare metrics or broken-down segments of metrics agai
 'Compare to Past' allows for comparing a metric against itself on a different time period. You are able to compare against the previous day, week, month, quarter, and year. You are also able to choose a custom time comparison window.
 
 <Frame>
-  ![/compare\_to\_past.png](/images/compare_to_past.png)
+  ![Compare menu with Time Period options such as previous day, week, month, quarter, and year](/images/compare-to-past.png)
 </Frame>
 
 By default, Mixpanel will visualize the values for both time periods. If you wish to see the lift of the current time period against the past time period, you can select the "Percent Change over Baseline" option to see the lift of your metric over time.
 
 <Frame>
-  ![/compare\_to\_past\_lift.png](/images/compare_to_past_lift.png)
+  ![Bar chart comparing cities to the previous week, with percent change over baseline selected](/images/compare-to-past-lift.png)
 </Frame>
 
 ### Compare to Segment
@@ -305,7 +305,7 @@ By default, Mixpanel will visualize the values for both time periods. If you wis
 Compare to segment allows you to set a property value as a baseline and see how every other property compares.
 
 <Frame>
-  ![/compare\_to\_segment.png](/images/compare_to_segment.png)
+  ![Compare menu with Segment selected, showing each country's difference from the United Kingdom](/images/compare-to-segment.png)
 </Frame>
 
 ### Compare to Overall
@@ -313,7 +313,7 @@ Compare to segment allows you to set a property value as a baseline and see how 
 'Compare to Overall' allows you to compare each segment value and see what proportion it makes of the overall value.
 
 <Frame>
-  ![/compare\_to\_overall.png](/images/compare_to_overall.png)
+  ![Compare menu with Overall selected, showing each country as a share of the unsegmented total](/images/compare-to-overall-2.png)
 </Frame>
 
 #### Supported Charts
@@ -345,8 +345,8 @@ All reports are saved to a board, which inherits the sharing settings and permis
 
 <Frame>
   <img
-    src="/images/reports_save_to_board.png"
-    alt="Reports Save To Board"
+    src="/images/save-to-board-menu.png"
+    alt="Save to board menu listing boards, with a Save to New Board option"
     title="Reports Save To Board"
     className="mx-auto"
   />
@@ -357,7 +357,7 @@ All reports are saved to a board, which inherits the sharing settings and permis
 Mixpanel allows you to force Properties into another [data type](https://help.mixpanel.com/hc/en-us/articles/115004547063) by using the **"Data Type"** option in the overflow menu for property filters and breakdowns.
 
 <Frame>
-  ![/Kapture\_2022-01-04\_at\_11.38.41.gif](/images/Kapture_2022-01-04_at_11.38.41.gif)
+  ![Animation of changing a property's data type from the overflow menu of a filter or breakdown.](/images/property-data-type-demo.gif)
 </Frame>
 
 Typecasting is helpful when one of your properties is a number but is sent to Mixpanel as a string, and you want to see histogram data for that property. Or if one of your properties is a Unix timestamp and got sent as a number, and you want it to be treated as a date Property instead.
@@ -381,7 +381,7 @@ View Users can help you:
 - Export these users to a CSV file.
 
 <Frame>
-  ![Reports View Users](/images/reports_view_users.gif)
+  ![Insights report where clicking a data point lists the users who performed the event](/images/view-users-chart.gif)
 </Frame>
 
 ## Segment Limits and Ordering
@@ -442,7 +442,7 @@ For multi-segmentation or multi-breakdowns, we define the top N segments based o
 You will see a banner at the top of your report indicating that results were truncated, what limit was applied, and what CSV export limit is available.
 
 <Frame>
-  ![image](/images/Segment_limits.png)
+  ![Banner noting segments are limited to 3,000, with an Export button for up to 50,000 via CSV](/images/segment-limit-banner.png)
 </Frame>
 
 ## Query Time Sampling
@@ -459,8 +459,8 @@ From the report in which you would like to use sampling, click the **lightning 
 
 <Frame>
   <img
-    src="/images/reports_query_time_sampling.png"
-    alt="Reports Query Time Sampling"
+    src="/images/query-time-sampling-banner.png"
+    alt="Report banner and lightning toggle indicating results are sampled at 80% and are approximate"
     title="Reports Query Time Sampling"
     className="mx-auto"
   />
@@ -506,19 +506,19 @@ While this highlights the default server cache behavior, you can always refresh 
 To refresh the query results cache, navigate to the report, click the three dots overflow menu at the top of the report and select **Refresh Data**.
 
 <Frame>
-  ![public/Refresh\_Data\_Report.png](/images/Refresh_Data_Report.png)
+  ![A report's overflow menu with Refresh Data selected and the time since last update.](/images/report-refresh-menu.png)
 </Frame>
 
 To refresh the query results' cache in a board, click the three dots overflow menu at the top of the board and select **Refresh Data**.
 
 <Frame>
-  ![public/Refresh\_Data\_Board.png](/images/Refresh_Data_Board.png)
+  ![A board's overflow menu with Refresh Data selected.](/images/board-refresh-menu.png)
 </Frame>
 
 To refresh the query results' cache in a board card, click the three dots overflow menu at the top of the card and select **Refresh Data**.
 
 <Frame>
-  ![public/Refresh\_Data\_Board\_Card.png](/images/Refresh_Data_Board_Card.png)
+  ![A board card's overflow menu with Refresh Data selected and the time since last update.](/images/board-card-refresh-menu.png)
 </Frame>
 
 ## Find Interesting Segments
@@ -540,7 +540,7 @@ User properties are not yet supported.
 View the top and bottom converting segments in your funnel by clicking the **Find interesting segments** button at the bottom of the segmentation chart.
 
 <Frame>
-  ![/10038188905364](/images/10038188905364.png)
+  ![The Find Interesting Segments button below the funnel chart](/images/funnel-find-segments.png)
 </Frame>
 
 Rather than searching through multiple property breakdowns to find significant data, this feature automatically identifies this data for you. Mixpanel combs through your event properties and cohorts to show you which of those segments convert higher or lower than average, and are therefore statistically significant.
@@ -574,7 +574,7 @@ Mixpanel automatically compares the currently selected date period to the previo
 View the top and bottom converting segments in your retention report by clicking the **Find interesting segments** button at the bottom of the retention chart. This feature is not currently available for Frequency Retention.
 
 <Frame>
-  ![/10037069627156](/images/10037069627156.png)
+  ![The Find Interesting Segments button below the retention table](/images/retention-find-segments.png)
 </Frame>
 
 Rather than searching through multiple segment breakdowns to find significant data, this feature automatically identifies that data for you. Mixpanel combs through your event properties and cohorts and shows you which of those segments retain at a higher or lower rate than average.
@@ -596,7 +596,7 @@ Version History lets you see a log of every saved version of a report, review wh
 Version History is available on Insights, Funnels, Flows, and Retention reports. Open it by clicking the **clock icon** in the top-right corner of a report.
 
 <Frame>
-  ![Version History panel on a report](/images/version-history.png)
+  ![Version History panel on a report, listing the current version and earlier edits](/images/version-history.png)
 </Frame>
 
 ### How versions are created
@@ -618,7 +618,7 @@ Click any previous version to preview it. From the version's overflow menu, you 
 - **Copy link** — copies a link to that version of the report.
 
 <Frame>
-  ![Restore, duplicate, or copy a link to a previous version](/images/version-history-restore.png)
+  ![Version History menu with options to restore, duplicate, or copy a link to a previous version](/images/version-history-restore.png)
 </Frame>
 
 <Note>
