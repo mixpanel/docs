@@ -15,7 +15,7 @@ Checks performed:
      removing or renaming the whole target section fails the check.
   5. Every source is a site-relative path: it starts with '/' and contains no
      spaces, '#' or '?'. Anchors and query strings never match an incoming
-     request, so such a source would silently never redirect.
+     request, so such a source would never redirect.
 
 Known violations on main are listed in docs-ci-baseline.json (see
 ci_baseline.py); only new violations fail the check.
