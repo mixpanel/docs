@@ -24,6 +24,10 @@ Absolute-URL rules (also fail the check):
     files such as /llms.txt. Use a root-relative path instead, so the
     internal link check can validate it.
 
+Image rules:
+  - Every '/images/…' path in a Markdown image ![alt](…) or src="…" attribute
+    must exist as a file in the repo.
+
 Source locations checked:
   - href="…"  attributes (JSX / HTML in MDX)
   - [text](…) Markdown links
@@ -56,6 +60,12 @@ HREF_RE = re.compile(r"""href=["']([^"']+)["']""")
 # [label](url) – skip image links starting with !
 MD_LINK_RE = re.compile(r"(?<!!)\[(?:[^\]]*)\]\(([^)]+)\)")
 
+
+# ![alt](/images/…) stops at a closing paren, angle bracket or quote;
+# src="/images/…" may contain parentheses.
+IMAGE_RE = re.compile(
+    r"""!\[[^\]]*\]\(\s*<?(/images/[^)>"']+)|src=["'](/images/[^"']+)"""
+)
 
 INLINE_CODE_RE = re.compile(r"`[^`\n]*`")
 
@@ -113,6 +123,15 @@ def absolute_url_errors(link: str) -> list[str]:
         relative = parsed._replace(scheme="", netloc="", path=parsed.path or "/").geturl()
         errors.append(f"absolute link to docs host '{link}' (use root-relative '{relative}')")
     return errors
+
+
+def missing_images(content: str, root: str) -> list[str]:
+    """Referenced /images/ paths that don't exist on disk."""
+    return [
+        raw
+        for raw in (m.group(1) or m.group(2) for m in IMAGE_RE.finditer(content))
+        if not os.path.isfile(os.path.join(root, normalise(raw.strip()).lstrip("/")))
+    ]
 
 
 def normalise(link: str) -> str:
@@ -184,6 +203,9 @@ def main() -> int:
 
         with open(path, encoding="utf-8") as fh:
             content = strip_code(fh.read())
+
+        for raw in missing_images(content, root):
+            all_errors.append(f"{rel}: missing image '{raw.strip()}'")
 
         for raw_link in extract_links(content):
             for msg in absolute_url_errors(raw_link):
