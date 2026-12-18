@@ -43,8 +43,8 @@ from urllib.parse import urlparse, unquote
 from ci_baseline import report
 
 DOCS_HOST = "docs.mixpanel.com"
-# Files on the docs host that aren't pages (e.g. /llms.txt). '.md' is a page.
-NON_PAGE_FILE_RE = re.compile(r"\.(?!md$)[a-z0-9]+$", re.I)
+# Files on the docs host that aren't pages (e.g. /llms.txt). ".md" and ".mdx" are pages.
+NON_PAGE_FILE_RE = re.compile(r"\.(?!mdx?$)[a-z0-9]+$", re.I)
 
 EXCLUDED_DIRS = {"snippets", "openapi"}
 
