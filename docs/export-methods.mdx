@@ -20,6 +20,57 @@ To take a full copy of a project, see [Export All Your Data](/docs/export-method
   For GDPR/CCPA-compliant exports, please [see the End User Data Management page](/docs/privacy/end-user-data-management).
 </Note>
 
+## Choose an export method
+
+Choose a method based on where the data needs to go, how much you need, whether you need to automate it, and how comfortable your team is with APIs.
+
+<table>
+  <colgroup>
+    <col width="230" />
+    <col width="228" />
+    <col width="314" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th>**If you need to…**</th>
+      <th>**Use**</th>
+      <th>**Good to know**</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Export a large volume of raw events</td>
+      <td>[<u>Raw Event Export API</u>](https://docs.mixpanel.com/reference/raw-event-export)</td>
+      <td>Returns JSONL. Recommended for high-volume exports. Requires programming.</td>
+    </tr>
+    <tr>
+      <td>Look at a small set of events or profiles quickly</td>
+      <td>CSV export from the Events or Users page</td>
+      <td>Exports the columns shown by default. For events, choose “All event properties” to include every event property. No code needed.</td>
+    </tr>
+    <tr>
+      <td>Export user or group profiles</td>
+      <td>[<u>Engage API</u>](https://docs.mixpanel.com/reference/engage-query)</td>
+      <td>Requires programming.</td>
+    </tr>
+    <tr>
+      <td>Export formatted report results</td>
+      <td>UI export (CSV, PNG, or PDF), or the [<u>Query API</u>](https://docs.mixpanel.com/reference/query-api)</td>
+      <td>The Flows report can't be exported through the API. Availability varies by plan. See [<u>Export All Your Data</u>](https://docs.mixpanel.com/docs/export-methods/export-all-data#plan-availability).</td>
+    </tr>
+    <tr>
+      <td>Keep a warehouse or cloud storage in sync</td>
+      <td>[<u>Data Pipelines</u>](https://docs.mixpanel.com/docs/data-pipelines)</td>
+      <td>Availability varies by plan. See [<u>Export All Your Data</u>](https://docs.mixpanel.com/docs/export-methods/export-all-data#plan-availability).</td>
+    </tr>
+    <tr>
+      <td>Send audiences to other tools</td>
+      <td>[<u>Cohort Syncs</u>](https://docs.mixpanel.com/docs/cohort-sync)</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+
 ## Exporting Events
 
 ### Event Export via API

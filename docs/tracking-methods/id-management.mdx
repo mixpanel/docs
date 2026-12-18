@@ -122,7 +122,7 @@ Once there are any data in your project, your Identity API version cannot be cha
 Customer Data Platform (CDP) integrations may require some configuration to work the Simplified API:
 
 - Segment works out of the box with both the Simplified and Original APIs with no special configurations.
-- Rudderstack has a [connection setting](https://www.rudderstack.com/docs/destinations/streaming-destinations/mixpanel/#connection-settings) that should match the API version configured on your Mixpanel project.
+- Rudderstack has a [connection setting](https://www.rudderstack.com/docs/destinations/streaming-destinations/mixpanel/#connection-settings) that should match the API version configured on your Mixpanel project. It defaults to Original ID Merge, so if your project uses Simplified ID Merge, switch Identity Merge to Simplified ID Merge in RudderStack.
 - mParticle works out of the box with both the Original API, and the Simplified API; when using the Simplified API (for new projects) ensure the "Simplified ID Merge" option is checked in mParticle's connection details
 
 Most other integrations are unaffected by this API change. These integrations are not involved in identity management, they send data to the ID they are given and will work the same way on the Simplified API as they do on the Original API.
