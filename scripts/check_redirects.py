@@ -13,6 +13,9 @@ Checks performed:
      (e.g. '/guides/mcp/*') can't be checked child by child, since the
      incoming URLs are unknown, so it must at least match one existing page:
      removing or renaming the whole target section fails the check.
+  5. Every source is a site-relative path: it starts with '/' and contains no
+     spaces, '#' or '?'. Anchors and query strings never match an incoming
+     request, so such a source would never redirect.
 
 Known violations on main are listed in docs-ci-baseline.json (see
 ci_baseline.py); only new violations fail the check.
@@ -69,6 +72,22 @@ def main() -> int:
 
     for dup in sorted(duplicates):
         all_errors.append(f"docs.json: duplicate redirect source '{dup}'")
+
+    # ── 5. Source format: site-relative, no spaces, '#' or '?' ──────────────
+    for src in sorted(set(sources)):
+        problems = []
+        if not src.startswith("/"):
+            problems.append("must start with '/'")
+        if " " in src:
+            problems.append("must not contain a space")
+        if "#" in src:
+            problems.append("must not contain '#'. Anchor links never reach the server.")
+        if "?" in src:
+            problems.append("must not contain '?'. Redirect sources must contain only a path.")
+        if problems:
+            all_errors.append(
+                f"docs.json: invalid redirect source '{src}' ({'; '.join(problems)})"
+            )
 
     # ── 2. Redirect loops (self-redirects and cycles) ───────────────────────
     dest_by_source = {r.get("source", ""): r.get("destination", "") for r in redirects}
