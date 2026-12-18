@@ -980,7 +980,22 @@ Install the [Session Replay SDK for Swift](/docs/tracking-methods/sdks/swift/swi
 
 The Swift SDK has limited support for App Extensions. When the SDK runs inside an App Extension (its bundle path ends in `.appex`), it changes the behavior described below.
 
-Extensions don't have an `AppDelegate`, so initialize Mixpanel with `Mixpanel.initialize(options:)` in your extension's own code before you track anything.
+Extensions don't have an `AppDelegate`, so initialize Mixpanel in your extension's own code before you track anything, for example in `viewDidLoad()` of your extension's main view controller.
+
+**Example Usage**
+
+```swift Swift
+import Mixpanel
+
+override func viewDidLoad() {
+    super.viewDidLoad()
+    let options = MixpanelOptions(
+        token: "YOUR_PROJECT_TOKEN",
+        useUniqueDistinctId: true  // use the same setting as your main app
+    )
+    Mixpanel.initialize(options: options)
+}
+```
 
 ### Features Not Available in Extensions
 
@@ -997,7 +1012,9 @@ In an App Extension, the SDK starts a flush after each `track(event:properties:)
 
 An App Extension runs in its own container, separate from your main app. The SDK in the extension keeps its own `distinct_id`, super properties, and event queue. Calling `identify(distinctId:)` in your main app doesn't change the `distinct_id` in the extension. The SDK has no option to share its storage between your main app and its extensions.
 
-To send extension events to the same user profile as your main app, call `identify(distinctId:)` in the extension with the same ID your main app uses. Otherwise, events from the extension go to a different user.
+By default, the SDK in the extension generates its own random device ID, so its anonymous `distinct_id` is different from your main app's. If you set [`useUniqueDistinctId`](#using-device-idfv) to `true` in both your main app and the extension, both use the device's IDFV, so they start with the same anonymous `distinct_id`.
+
+To send extension events to the same user profile as your main app, call `identify(distinctId:)` in the extension with the same ID your main app uses. Otherwise, events from the extension stay anonymous.
 
 ### Extension Events in Reports
 
