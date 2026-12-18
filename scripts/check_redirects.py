@@ -83,7 +83,7 @@ def main() -> int:
         if "#" in src:
             problems.append("must not contain '#'. Anchor links never reach the server.")
         if "?" in src:
-            problems.append("must not contain '?'. Query strings never reach the server.")
+            problems.append("must not contain '?'. Redirect sources must contain only a path.")
         if problems:
             all_errors.append(
                 f"docs.json: invalid redirect source '{src}' ({'; '.join(problems)})"
