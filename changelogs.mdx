@@ -3539,7 +3539,7 @@ Get all the latest updates in your inbox.
   In the past, when breaking down an event counted by _Uniques_, you often came across this question: why is the sum of users in segments not equating the the overall uniques? In the below example, unique users is 1760, but sum of users in segments Chrome \+ Firefox \+ all others = 1900. Why don’t these numbers match?
 
   <Frame>
-    ![Before and after: counting each user once per segment makes segment totals match the overall unique count](/images/changelog/unique-count-comparison.png)
+    ![Before and after: counting each user in only one segment makes segment totals match the overall unique count](/images/changelog/unique-count-comparison.png)
   </Frame>
 
   While there are 1,760 unique users who made a purchase, one of those unique users might make a purchase on two different browsers, and so the user gets counted in both the browsers (segments). The focus was on the segment, so you were looking at how many users were part of each segment.
