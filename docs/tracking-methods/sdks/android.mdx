@@ -171,13 +171,21 @@ mixpanel.flush();
 
 **Flush Batch Size**
 
-By default, Mixpanel will flush events immediately if a batch reaches 50 events. Use the [`.setFlushBatchSize()`](https://mixpanel.github.io/mixpanel-android/com/mixpanel/android/mpmetrics/MixpanelAPI.html#setFlushBatchSize\(int\)) method to adjust the batch size limit for flushing.
+By default, the library sends queued data every 60 seconds, when the app moves to the background, and as soon as 40 events, 40 profile updates, or 40 group updates are queued. To change the 40 threshold, set `com.mixpanel.android.MPConfig.BulkUploadLimit` in a `meta-data` entry under the `<application>` of your app's `AndroidManifest.xml`.
+
+```xml Java
+<!-- send as soon as 20 events are queued -->
+<meta-data android:name="com.mixpanel.android.MPConfig.BulkUploadLimit"
+           android:value="20" />
+```
+
+Each flush sends the whole queue, split into requests of up to 50 events by default. Use [`.setFlushBatchSize()`](https://mixpanel.github.io/mixpanel-android/com/mixpanel/android/mpmetrics/MixpanelAPI.html#setFlushBatchSize\(int\)) to change the maximum number of events per request. This doesn't change the 40 threshold or how often the SDK flushes.
 
 **Example Usage**
 
 ```java Java
-// flush if event batch size reaches 100
-mixpanel.setFlushBatchSize(100);
+// send at most 25 events per request
+mixpanel.setFlushBatchSize(25);
 ```
 
 #### Importing Historical Events
@@ -1016,6 +1024,8 @@ mixpanel.track('some_other_event');
 
 Route data to Mixpanel's EU servers by setting the `serverURL` to `https://api-eu.mixpanel.com` during initialization using `MixpanelOptions`.
 
+Learn more about [EU Data Residency](/docs/privacy/eu-residency).
+
 <Note>
   Setting `serverURL` during initialization ensures all requests (events, profiles, and feature flags) use the correct endpoint from the start.
 </Note>
@@ -1050,6 +1060,8 @@ You can also configure endpoints via `<meta-data>` tags in your `AndroidManifest
 ### India Data Residency
 
 Route data to Mixpanel's India servers by setting the `serverURL` to `https://api-in.mixpanel.com` during initialization using `MixpanelOptions`.
+
+Learn more about [India Data Residency](/docs/privacy/in-residency).
 
 <Note>
   Setting `serverURL` during initialization ensures all requests (events, profiles, and feature flags) use the correct endpoint from the start.

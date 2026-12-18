@@ -107,7 +107,7 @@ You can use the Data Deletion tool in these scenarios:
 
 Once you've identified the problematic data, and confirmed you want to delete:
 
-1. Navigate to the **Lexicon \> Data Governance \> Data Drop and Deletion**
+1. Navigate to **Lexicon \> Data Governance \> Data Drop and Deletion**, then open the **Data Deletion** tab
 2. Click ‘Request an Event Deletion’
 3. Select which event you want to delete
 4. Select time range (event time cannot be more than 180 days in the past)
@@ -127,7 +127,7 @@ You may undo Data Deletion requests **for only 7 days after submitting**, after 
   ![image](/images/data-deletion2.png)
 </Frame>
 
-1. Navigate to the **Lexicon \> Data Governance \> Data Drop and Deletion**
+1. Navigate to **Lexicon \> Data Governance \> Data Drop and Deletion**, then open the **Data Deletion** tab
 2. Locate the Deletion request you wish to undo in the table
 3. Click ‘Undo’ button in the Deletion Data column
 
@@ -195,8 +195,7 @@ A Drop Filter targets a specific event, narrowed by one or more property values.
 
 You can combine multiple criteria within a single filter to target precisely the events you want to drop.
 
-Only events matching the event name _and_ the specified property values will be dropped. Filtering by event name alone is not supported with drop filters. To drop a full event by event name with no property filters, go to Lexicon and add a Dropped tag to the event.
-
+Only events matching the event name _and_ the specified property values will be dropped. For more details, refer to [Dropping a full event](/docs/data-governance/data-clean-up#dropping-a-full-event).
 <Note>
   Drop filters are evaluated before Mixpanel enriches incoming events with properties it computes server-side, such as [geolocation properties](/docs/tracking-best-practices/geolocation) derived from the IP address (`mp_country_code`, `$city`, `$region`). A drop filter can't match these IP-derived values, so those events are still ingested. Filter on properties your implementation sends with the event instead, including geolocation properties you [set manually](/docs/tracking-best-practices/geolocation#define-geolocation-properties).
 </Note>
@@ -215,7 +214,7 @@ Only events matching the event name _and_ the specified property values will be 
   ![image](/images/drop-filter-1.png)
 </Frame>
 
-1. Navigate to **Lexicon \> Data Governance \> Data Drop And Deletion**
+1. Navigate to **Lexicon \> Data Governance \> Data Drop and Deletion**
 2. Click **Create Drop Filter**
 3. Select the event you want to drop
 4. Add property \+ value conditions to narrow the filter
@@ -229,7 +228,7 @@ Once saved, the filter takes effect on all newly ingested events. Existing data 
 
 ### Editing or removing a Drop Filter
 
-To stop dropping events, locate the filter in **Lexicon \> Data Governance \> Data Drop And Deletion** and delete it. Events sent after that point will be ingested normally.
+To stop dropping events, locate the filter in **Lexicon \> Data Governance \> Data Drop and Deletion** and delete it. Events sent after that point will be ingested normally.
 
 <Frame>
   ![image](/images/drop-filter-3.png)
@@ -241,7 +240,13 @@ To stop dropping events, locate the filter in **Lexicon \> Data Governance \> Da
 
 ### Dropping a full event
 
-To drop an entire event, locate the event in Lexicon under the **Events** tab. Select the event and under **_Status_** toggle on **_Blocked_**. Fully dropped events have a status of **_Blocked_** on lexicon while events dropped with drop filters have a status of **_Filtered_**
+To drop an entire event:
+
+1. Navigate to **Lexicon \> Events**
+2. Select the event.
+3. Under **_Status_**, toggle on **_Blocked_**. 
+
+Fully dropped events have a status of **_Blocked_** within Lexicon, while events dropped with [drop filters](/docs/data-governance/data-clean-up#3-drop-filters) have a status of **_Filtered_**.
 
 <Note>
   Mixpanel-defined events (those prefixed with `$`, such as `$experiment_started`) can't be dropped, with the sole exception of `$opt_in`. This applies to both drop filters and fully dropping an event in Lexicon (the Block status).

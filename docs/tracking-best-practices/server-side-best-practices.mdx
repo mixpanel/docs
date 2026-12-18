@@ -26,7 +26,7 @@ Parse the user agent using a library for your language and send the browser, dev
 from mixpanel import Mixpanel
 from ua_parser import user_agent_parser
 
-mp = mixpanel.init("YOUR_TOKEN")
+mp = Mixpanel("YOUR_TOKEN")
 
 def track_to_mp(request, event_name, properties):
   parsed = user_agent_parser.Parse(request.headers["User-Agent"])
@@ -62,7 +62,7 @@ from urllib.parse import urlparse
 
 from mixpanel import Mixpanel
 
-mp = mixpanel.init("YOUR_TOKEN")
+mp = Mixpanel("YOUR_TOKEN")
 
 def track_to_mp(request, event_name, properties):
 

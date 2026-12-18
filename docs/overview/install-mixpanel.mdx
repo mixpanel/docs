@@ -229,7 +229,7 @@ Mixpanel supports [EU](/docs/privacy/eu-residency) and [India](/docs/privacy/in-
     ##### Install the SDK
 
     ```shell Go
-    go get github.com/mixpanel/mixpanel-go
+    go get github.com/mixpanel/mixpanel-go/v2
     ```
 
     ##### Configure the SDK
@@ -240,17 +240,15 @@ Mixpanel supports [EU](/docs/privacy/eu-residency) and [India](/docs/privacy/in-
     package main
     
     import (
-    	"context"
-    	"github.com/mixpanel/mixpanel-go"
+    	"github.com/mixpanel/mixpanel-go/v2"
     )
     
     func main() {
-    ctx := context.Background()
     mp := mixpanel.NewApiClient("YOUR_TOKEN")
     }
     ```
 
-    US projects use the SDK's default host and need no change. For an EU or India project, pass the matching residency option:
+    US projects use the SDK's default host and need no change. For an [EU](/docs/privacy/eu-residency) or [India](/docs/privacy/in-residency) project, pass the matching residency option:
 
     <CodeGroup>
 
@@ -319,7 +317,7 @@ Mixpanel supports [EU](/docs/privacy/eu-residency) and [India](/docs/privacy/in-
     <dependency>
       <groupId>com.mixpanel</groupId>
       <artifactId>mixpanel-java</artifactId>
-      <version>1.4.4</version>
+      <version>1.5.2</version>
     </dependency>
     ```
 
@@ -335,7 +333,7 @@ Mixpanel supports [EU](/docs/privacy/eu-residency) and [India](/docs/privacy/in-
     // Set up an instance of MixpanelAPI
     MixpanelAPI mixpanel = new MixpanelAPI();
     
-    MessageBuilder messageBuilder = new MessageBuilder('YOUR_TOKEN');
+    MessageBuilder messageBuilder = new MessageBuilder("YOUR_TOKEN");
     ```
 
     US projects use the SDK's default host and need no change. For an EU or India project, pass the regional endpoints to `MixpanelAPI`:
@@ -654,7 +652,7 @@ Mixpanel supports [EU](/docs/privacy/eu-residency) and [India](/docs/privacy/in-
       ![unity\_screenshots](https://user-images.githubusercontent.com/36679208/152408022-62440f50-04c7-4ff3-b331-02d3d3122c9e.jpg)
     </Frame>
 
-    US projects use the SDK's default host and need no change. For an EU or India project, set **API Host Address** in the same settings menu to `https://api-eu.mixpanel.com/` or `https://api-in.mixpanel.com/`.
+    US projects use the SDK's default host and need no change. For an [EU](/docs/privacy/eu-residency) or [India](/docs/privacy/in-residency) project, set **API Host Address** in the same settings menu to `https://api-eu.mixpanel.com/` or `https://api-in.mixpanel.com/`.
 
     Note: If you prefer to initialize Mixpanel manually, you can select the `Manual Initialization` in the settings and call `Mixpanel.Init()` to initialize.
 
@@ -675,7 +673,7 @@ Mixpanel supports [EU](/docs/privacy/eu-residency) and [India](/docs/privacy/in-
 
     Using the HTTP API does not require an installation. **You're ready to move to the next step.**
 
-    For an EU or India project, send [Ingestion API](/reference/ingestion-api) requests to `api-eu.mixpanel.com` or `api-in.mixpanel.com` instead of `api.mixpanel.com`.
+    For an [EU](/docs/privacy/eu-residency) or [India](/docs/privacy/in-residency) project, send [Ingestion API](/reference/ingestion-api) requests to `api-eu.mixpanel.com` or `api-in.mixpanel.com` instead of `api.mixpanel.com`.
   </Tab>
 </Tabs>
 
