@@ -61,10 +61,11 @@ HREF_RE = re.compile(r"""href=["']([^"']+)["']""")
 MD_LINK_RE = re.compile(r"(?<!!)\[(?:[^\]]*)\]\(([^)]+)\)")
 
 
-# ![alt](/images/…) stops at a closing paren, angle bracket or quote;
-# src="/images/…" may contain parentheses.
+# ![alt](</images/…>) may contain anything but '>'; plain ![alt](/images/…)
+# stops at a closing paren or quote (a title may follow); src="/images/…" may
+# contain parentheses.
 IMAGE_RE = re.compile(
-    r"""!\[[^\]]*\]\(\s*<?(/images/[^)>"']+)|src=["'](/images/[^"']+)"""
+    r"""!\[[^\]]*\]\(\s*(?:<(/images/[^>]+)>|(/images/[^)>"']+))|src=["'](/images/[^"']+)"""
 )
 
 INLINE_CODE_RE = re.compile(r"`[^`\n]*`")
@@ -129,7 +130,7 @@ def missing_images(content: str, root: str) -> list[str]:
     """Referenced /images/ paths that don't exist on disk."""
     return [
         raw
-        for raw in (m.group(1) or m.group(2) for m in IMAGE_RE.finditer(content))
+        for raw in (next(g for g in m.groups() if g) for m in IMAGE_RE.finditer(content))
         if not os.path.isfile(os.path.join(root, normalise(raw.strip()).lstrip("/")))
     ]
 
