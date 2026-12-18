@@ -18,6 +18,12 @@ Rules:
     Markdown at <path>.md, so '/docs/quickstart.md' is valid whenever
     '/docs/quickstart' is.
 
+Absolute-URL rules (also fail the check):
+  - Any plain 'http://' link. Use https, or a root-relative path for pages.
+  - Any link to the docs host itself (docs.mixpanel.com), except non-page
+    files such as /llms.txt. Use a root-relative path instead, so the
+    internal link check can validate it.
+
 Source locations checked:
   - href="…"  attributes (JSX / HTML in MDX)
   - [text](…) Markdown links
@@ -33,6 +39,12 @@ import re
 import sys
 import glob
 from urllib.parse import urlparse, unquote
+
+from ci_baseline import report
+
+DOCS_HOST = "docs.mixpanel.com"
+# Files on the docs host that aren't pages (e.g. /llms.txt). '.md' is a page.
+NON_PAGE_FILE_RE = re.compile(r"\.(?!md$)[a-z0-9]+$", re.I)
 
 EXCLUDED_DIRS = {"snippets", "openapi"}
 
@@ -86,6 +98,18 @@ def is_internal(link: str) -> bool:
     if link.startswith(NON_PAGE_PREFIXES):
         return False
     return True
+
+
+def absolute_url_errors(link: str) -> list[str]:
+    """Policy violations for an absolute link (empty list when fine)."""
+    parsed = urlparse(link)
+    errors: list[str] = []
+    if parsed.scheme == "http":
+        errors.append(f"insecure 'http://' link '{link}' (use https, or a relative path)")
+    if parsed.hostname == DOCS_HOST and not NON_PAGE_FILE_RE.search(parsed.path):
+        relative = link.split(DOCS_HOST, 1)[1] or "/"
+        errors.append(f"absolute link to docs host '{link}' (use root-relative '{relative}')")
+    return errors
 
 
 def normalise(link: str) -> str:
@@ -159,6 +183,8 @@ def main() -> int:
             content = strip_code(fh.read())
 
         for raw_link in extract_links(content):
+            for msg in absolute_url_errors(raw_link):
+                all_errors.append(f"{rel}: {msg}")
             if not is_internal(raw_link):
                 continue
             target = normalise(raw_link)
@@ -178,14 +204,12 @@ def main() -> int:
                 f"{rel}: broken internal link '{raw_link}' → '{target}'"
             )
 
-    if all_errors:
-        print("Links check FAILED:")
-        for err in all_errors:
-            print(f"  {err}")
-        return 1
-
-    print(f"Links check PASSED ({checked} files, {len(valid_paths)} valid paths indexed).")
-    return 0
+    return report(
+        "links",
+        "Links check",
+        sorted(set(all_errors)),
+        f"{checked} files, {len(valid_paths)} valid paths indexed",
+    )
 
 
 if __name__ == "__main__":

@@ -13,6 +13,7 @@ Checks performed:
      (e.g. '/guides/mcp/*') can't be checked child by child, since the
      incoming URLs are unknown, so it must at least match one existing page:
      removing or renaming the whole target section fails the check.
+  5. Destinations never use plain 'http://'.
 
 Known violations on main are listed in docs-ci-baseline.json (see
 ci_baseline.py); only new violations fail the check.
@@ -111,6 +112,10 @@ def main() -> int:
             continue
 
         if dest.startswith("http"):
+            if dest.startswith("http://"):
+                all_errors.append(
+                    f"docs.json: redirect '{src}' -> '{dest}' uses insecure 'http://' (use https)"
+                )
             continue
 
         # Strip anchors and query strings from destination
