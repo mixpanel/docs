@@ -27,7 +27,7 @@ The Conversion Window determines how much time a user has to convert through all
 By default, all customers have 7 days to complete a funnel from the timestamp they perform the Step 1 event. To adjust this conversion window, click on the words 7 **days** in the conversion criteria. You will be able to adjust both the unit of time and the amount.
 
 <Frame>
-  ![/Screen\_Shot\_2021-12-15\_at\_11.12.25\_AM.png](/images/Screen_Shot_2021-12-15_at_11.12.25_AM.png)
+  ![The conversion window popover for a funnel, where you set the time to complete all steps and click Apply](/images/conversion-window-popover.png)
 </Frame>
 
 The maximum amount of time you can choose for the conversion window is 366 days, or otherwise equivalent (12 months, 52 weeks, etc). For session-based conversion windows, the maximum is 12 sessions.
@@ -54,7 +54,7 @@ When **Optimized Re-entry** mode is enabled, we actively evaluate all funnel ent
 If any user funnel entries within the report date range result in a conversion, we count the user as converted.
 
 <Frame>
-  ![image](/images/funnel_reentry.png)
+  ![The Advanced menu in a Funnels report with the Optimized Reentry toggle turned on](/images/funnel-optimized-reentry.png)
 </Frame>
 
 **Scenario 1**
@@ -120,7 +120,7 @@ A step will either appear with a number beside it, indicating where it must fall
 If you have selected any order for your funnel steps, you have the option to select **Top paths** from the drop-down visualization list to view a [Sankey visualization](/docs/reports/flows#sankey-chart) of how your users are performing the steps in your funnel.
 
 <Frame>
-  ![/funnels\_any.png](/images/funnels_any.png)
+  ![An arrow marks the Toggle Any Order icon next to a step in the Funnels query panel](/images/funnel-any-order-step.png)
 </Frame>
 
 ### Hold Property Constant
@@ -139,7 +139,7 @@ The way entry values are determined when "Holding Property Constant" depends on 
 To hold a property constant in your funnel, expand the “Advanced” menu and click “Holding property constant”.
 
 <Frame>
-  ![/funnels\_hold.png](/images/funnels_hold.png)
+  ![The Advanced menu with Holding property constant highlighted, and a tooltip explaining what it does](/images/funnel-hold-property.png)
 </Frame>
 
 ## Exclusion Steps (Exclude users who did…)
@@ -173,7 +173,7 @@ To add an exclusion step in your funnel, expand the “Advanced” menu and clic
 Select an event from the list and choose whether you would like the event to be excluded from all steps or between specific steps. Click the Filter icon beside the step to filter that event by an event or user profile property.
 
 <Frame>
-  ![/exclude\_2.png](/images/exclude_2.png)
+  ![Funnel query with an Exclude Product Added setting between steps 2 and 3](/images/funnel-exclude-step.png)
 </Frame>
 
 ## Saved Funnel Behaviors
@@ -183,7 +183,7 @@ You can save the Funnel Behavior you built and reuse it in other reports. This c
 Select the "..." button in the top right corner of the metric, then click "Save Behavior". Note that saving a behavior and saving a metric are different; a saved behavior consists of the events/Funnels/Retention, while a saved metric consists of the saved behavior and the measurements of the behavior.
 
 <Frame>
-  ![/saved-funnel-behavior1.png](/images/saved-funnel-behavior1.png)
+  ![Funnel's overflow menu with Save Behavior highlighted for reusing the funnel steps](/images/save-behavior-menu.png)
 </Frame>
 
 Learn more about [Saved Metrics and Behaviors](/docs/features/saved-metrics-and-behaviors).
@@ -218,7 +218,7 @@ You can select which step of the funnel you would like to measure. By default, t
 When measuring “Unique Users”, “Total Conversions”, or “Total Sessions”, you can select “Entering Funnel” in order to get a top-of-funnel count. Similarly, if you would like to get the bottom-of-funnel count, you can choose “All Steps”.
 
 <Frame>
-  ![step selection](/images/step-selection.png)
+  ![The Step Selection menu in a funnel, with All Steps selected and step ranges listed](/images/step-selection.png)
 </Frame>
 
 ## Time to Convert
@@ -230,7 +230,7 @@ Time to Convert is a feature within the Funnels report that measures how long it
 You can select a Time to Convert aggregation to see how quickly or slowly your funnel converts. You can see this as a summarized value by selecting “Metric” or “Bar” visualizations, or you can see it as a trend using the “Line” visualization. You can also see the time to convert for a particular chosen step selection. (Note: Our percentiles are calculated using an approximate algorithm, and when this algorithm is run on small/sparse datasets, the results can be non-deterministic, i.e., the results can differ by a small amount across runs.)
 
 <Frame>
-  ![toc\_measurement.png](/images/toc_measurement.png)
+  ![Measuring menu with Time to Convert selected and the Average, Median, and Percentile options shown](/images/ttc-measurement-menu.png)
 </Frame>
 
 ### Time to Convert Breakdown
@@ -242,7 +242,7 @@ Time to Convert works like any other property in that you can filter to a specif
 You can see a distribution of the conversion time to convert by using the 'Time to Convert' breakdown in combination with measuring total conversion. You can also use this to see how other metrics, such as conversion rate, are affected based on how quickly users convert on a particular step range.
 
 <Frame>
-  ![toc\_breakdown.png](/images/toc_breakdown.png)
+  ![Property picker with Computed selected and the Time to Convert property highlighted for a breakdown](/images/ttc-breakdown-property.png)
 </Frame>
 
 ## Property Sum
@@ -254,7 +254,7 @@ This measurement type allows you to visualize a numeric event property through a
 To use this property, select Property Sum from the measurement menu and select a numeric property.
 
 <Frame>
-  ![funnels\_property\_sum.png](/images/funnels_property_sum.png)
+  ![The Measuring menu with Property Sum expanded to choose the cart property and Price to sum](/images/funnel-property-sum.png)
 </Frame>
 
 ## Behavioral Properties
@@ -276,7 +276,7 @@ For example, if a user performs “Step 1 → Step 1 → Step 2”:
 See [here](/docs/features/computed-properties#behavioral-properties) for more information about behavioral properties.
 
 <Frame>
-  ![funnels\_behavioral\_props.png](/images/funnels_behavioral_props.png)
+  ![The Computed property menu, with Frequency per User and Aggregate Property per User highlighted](/images/funnel-computed-properties.png)
 </Frame>
 
 ### Frequency per User
@@ -298,7 +298,7 @@ You can select multiple events at a particular step in a funnel, and Mixpanel wi
 To do this, click on the ”…” menu and select “Event Comparison”
 
 <Frame>
-  ![funnels\_comparison.png](/images/funnels_comparison.png)
+  ![A step's menu in Funnels with Event Comparison highlighted, which compares multiple events in one step](/images/funnel-event-comparison.png)
 </Frame>
 
 ## Breakdowns
@@ -332,7 +332,7 @@ In order to clarify this statistical significance, the segmentation chart shows 
 - \< 0.95 = not statistically significant, indicated in red. This variation in conversion rate is likely driven by random chance.
 
 <Frame>
-  ![funnels\_significance.png](/images/funnels_significance.png)
+  ![The Sig. column, highlighted, shows each UTM Campaign's statistical significance against the others](/images/funnel-significance-column.png)
 </Frame>
 
 Scrolling further down the table takes you to the statistically insignificant segments. If a segment has fewer than 30 samples, the p-value is not shown, as the sample size is too low to detect differences from the overall population. This is indicated by “Insufficient samples”.
@@ -352,7 +352,7 @@ Inline filters allow you to apply event or user property filters to each step of
 Inline filters are performed pre-query. Thus, these filters will impact your funnel's conversion by removing events that don't qualify from consideration of being included in a funnel calculation.
 
 <Frame>
-  ![funnels\_filter1.png](/images/funnels_filter1.png)
+  ![A funnel step with an inline filter applied, limiting the step to events where Browser is Safari](/images/funnel-inline-filter.png)
 </Frame>
 
 Let's illustrate this with some examples.
@@ -362,7 +362,7 @@ Consider a three-step funnel where a user must View Item → Add to Cart → Pur
 As you can see in the activity feed below, this user's first "View Item" event happens more than one hour before they "Add to Cart", so they would drop off after the initial "View Item". As such, the funnel would show one entry with no conversions.
 
 <Frame>
-  ![funnels\_filter2.png](/images/funnels_filter2.png)
+  ![Diagram of a user who enters the funnel on Chrome but fails to convert within the 1-hour window](/images/inline-filter-timeout.png)
 </Frame>
 
 However, if you put an **inline filter on the "View Item" event with "Browser = Safari"**, then users will only enter the funnel with "View Item" events on Safari browsers.
@@ -372,7 +372,7 @@ Below we see the same user's activity stream, where their first "View Item" is w
 They have a second "View Item" that is using Safari, and this event qualifies them to enter into the funnel. Each of their subsequent steps happens within the conversion window, and this user reaches full conversion at the end of the funnel.
 
 <Frame>
-  ![funnels\_filter3.png](/images/funnels_filter3.png)
+  ![Diagram showing the first Chrome event excluded by an inline filter, so the Safari events start the funnel](/images/inline-filter-entry.png)
 </Frame>
 
 If we were to take it further and place an inline filter on each and every step in this funnel, so that all steps must be completed with events where Browser = Safari, then this user would only convert to the second step of "Add to Cart". This is because the "Purchase" event doesn't have a browser set.
@@ -386,7 +386,7 @@ For example, let's use the same three-step funnel where a user must View Item �
 In the below example, the same user's funnel entry would be their first "View Item" event, with a "Browser = Chrome" since this is the first defined property value. When the global filter is applied, the entire entry is filtered out since it doesn't meet the filter criteria. This means the report would show no users entering the funnel at "View Item".
 
 <Frame>
-  ![funnels\_filter4.png](/images/funnels_filter4.png)
+  ![Diagram of a global Safari filter removing the entire funnel entry because its first event was Chrome](/images/global-filter-funnel.png)
 </Frame>
 
 ## Property Attribution
@@ -398,7 +398,7 @@ Event property values can vary from step to step in your funnel. You can choose 
 To access this feature, filter or breakdown by a property in the funnel chart below the query builder. Click on **Step 1** to select either “Last Step Defined”, “First Step Defined”, or a specific step number. Your selected choice will determine which step of your funnel determines the property value for the whole funnel.
 
 <Frame>
-  ![funnels\_attribution1.png](/images/funnels_attribution1.png)
+  ![The Breakdown menu for choosing which funnel step the breakdown property is attributed to](/images/funnel-breakdown-step-menu.png)
 </Frame>
 
 ### "First Step Defined" Attribution and Forwardfilling
@@ -410,7 +410,7 @@ Select **First Step Defined** to attribute the first property value to the whole
 For example, say that the user is shopping on your website and you want to track a funnel from Page View → View Item → Add to Cart → Checkout, with a breakdown on "color". With "First Step Defined", the first color will be applied to the entire funnel, in this case, "red" seen on View Item.
 
 <Frame>
-  ![funnels\_attribution2.png](/images/funnels_attribution2.png)
+  ![Diagram of a funnel where the color property from the View Item step is applied to every step](/images/attribution-step-two.png)
 </Frame>
 
 ### Last Step Defined Attribution
@@ -422,7 +422,7 @@ Select **Last Step Defined** to attribute the last property value to the whole f
 For example, say that the user is shopping on your website and you want to track a funnel from Page View → View Item → Add to Cart → Checkout, with a breakdown on "color". With "Last Step Defined", the last defined color value will be applied to the entire funnel, in this case, "blue" seen on Add to Cart.
 
 <Frame>
-  ![funnels\_attribution3.png](/images/funnels_attribution3.png)
+  ![Diagram of a funnel where the color property from the Add to Cart step is applied to every step](/images/attribution-step-three.png)
 </Frame>
 
 ### Per-Step Attribution

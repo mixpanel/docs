@@ -33,7 +33,7 @@ With Events, you can see a feed of events along with all of their properties com
 The next step to validating your events is to manually trigger some of those events on your own device. After you have fired some events, navigate to Events and search or filter using any user-level information you know is available in the event's raw payload. Search by `$user_id`, `$device_id`, `distinct_id`, or user property values. If you are using Mixpanel's JavaScript SDK, you can use [`mixpanel.get_distinct_id`](https://github.com/mixpanel/mixpanel-js/blob/master/doc/readme.io/javascript-full-api-reference.md#mixpanelget_distinct_id) to return your own distinct\_id in your browser console and copy the distinct\_id value into the Events search bar.
 
 <Frame>
-  ![Events Filter](/images/events-filter.png)
+  ![Events page filtered to All Events where City is San Francisco](/images/events-page-filter.png)
 </Frame>
 
 Once you have identified one of your own events in Events, you can inspect all of the properties that were sent with your event by clicking on \> to expand it. Toggle between the _Your Properties_ and _Mixpanel Properties_ tabs to determine which properties are custom to your Mixpanel implementation and which are sent default by Mixpanel. Toggle _JSON mode_ to view the complete JSON object Mixpanel received from the calls you sent. We recommend checking that:
@@ -46,7 +46,7 @@ Once you have identified one of your own events in Events, you can inspect all o
 To locate your User Profile from Events, click the User icon on the left to view your User Profile.
 
 <Frame>
-  ![View User Profile in Events](/images/view-profile.png)
+  ![Events view with the View Profile tooltip and a user profile panel open beside the event list](/images/view-profile.png)
 </Frame>
 
 ### Debugging with User Profiles
@@ -58,7 +58,7 @@ User Profiles allow you to see the events feed and all user properties for a spe
 3. If user property names are in the correct taxonomy and casing **(Mixpanel is CaSe Sensitive)**
 
 <Frame>
-  ![User Profile](/images/user-profile.png)
+  ![A user profile with an activity feed of the user's recent events](/images/user-profile.png)
 </Frame>
 
 ## Missing or Incomplete Events
@@ -148,7 +148,7 @@ To manually refresh the dropdown cache:
 Your new property or value should now appear without having to wait for it to automatically resurface in the UI.
 
 <Frame>
-  ![Image](/images/dropdown-refresh-button.png)
+  ![Property search with a Refresh option that reloads a new property or value](/images/dropdown-refresh-button.png)
 </Frame>
 
 ### Understanding CORS Errors

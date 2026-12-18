@@ -29,7 +29,7 @@ Mixpanel Group Analysis allows you to select alternative unique identifiers in r
 By default, Mixpanel counts unique users by distinct\_id. Group Analytics allows you to uniquely count events by an alternative identifier, such as company ID, invite ID, or another value shared by a group of individuals with different distinct\_ids. Below you will see an example of an event coming into a project that has `company_id` and `team_id` set up as separate group keys. You will see how, starting with a single event being ingested (on the left), by switching the identifier you're analyzing on, the event can be read with said identifier as the user key to do the analysis on:
 
 <Frame>
-  ![](/images/group_analytics_data_model.png)
+  ![Three event payloads, where the distinct_id is a user, a company, or a team, and company_id is a group key](/images/group-event-payloads.png)
 </Frame>
 
 This allows behavioral analysis from a business or group level, as opposed to an individual level. You can answer questions such as:
@@ -47,7 +47,7 @@ Group Profiles have an activity feed that shows the events performed by users in
 The Group Profile also displays the properties unique to that group - here's an [example](https://mixpanel.com/project/3187769/view/3699049/app/profile#distinct_id=company_id_8889&data_group_id=-1405123841946871899) of it:
 
 <Frame>
-  ![image](/images/group-profile-example.png "Group Profile Example")
+  ![A group profile for a company, with its distinct ID and properties beside an activity feed of events](/images/group-profile-example.png "Group Profile Example")
 </Frame>
 
 To access a group profile:
@@ -56,7 +56,7 @@ To access a group profile:
 2. Click on the group identifier you want to analyze on.
 
 <Frame>
-  ![/group\_analytics\_navigation.png](/images/group_analytics_navigation.png)
+  ![The Users page in the sidebar, with the Company tab selected to view group profiles](/images/users-company-tab.png)
 </Frame>
 
 3. Groups profiles will populate the Users report.
@@ -70,7 +70,7 @@ By default, Metrics aggregates at the user-level. To change the identifier used 
 3. Select a Group. The report will now display results grouped by the newly selected group identifier.
 
 <Frame>
-  ![](/images/saved_behavior_group_identifier.png)
+  ![Group identifier dropdown on a metric, set to User with Company as the other option](/images/group-identifier-menu.png)
 </Frame>
 
 When your [Insights report](/docs/reports/insights) includes multiple Metrics, you can individually toggle the identifier for each one.
@@ -78,13 +78,13 @@ When your [Insights report](/docs/reports/insights) includes multiple Metrics, y
 For example, you can create an Insights report that shows Signups by unique Users and by unique Companies.
 
 <Frame>
-  ![](/images/saved-metrics-and-behaviors11.png)
+  ![Two metrics counting sign ups, one by unique users and one by unique companies](/images/user-company-signups.png)
 </Frame>
 
 Similarly, you can build a report that displays Conversion Rates per User and per Company.
 
 <Frame>
-  ![](/images/saved-metrics-and-behaviors12.png)
+  ![Conversion rate chart comparing user-level and company-level funnels over time](/images/user-company-conversion.png)
 </Frame>
 
 ### B2B Company Analytics
@@ -108,7 +108,7 @@ To access this page, click on Users/ Companies → Company Profile.
 Note: This is only available if you have [set up a B2B Company Key](/docs/data-structure/group-analytics#setup-b2b-company-key), an option available in the Group Analytics package.
 
 <Frame>
-  ![image](/images/B2B_Company_Profiles.webp)
+  ![A company profile page showing weekly active users, power users, and recent users for one company.](/images/company-profile-summary.webp)
 </Frame>
 
 #### Activation Metrics
@@ -120,7 +120,7 @@ For example, a question you may have is 'What is the number of trial accounts th
 We have a computed property in both breakdown and filter, called the **“Number of users who did…”**, available in the Group Analytics add-on, which enables you to answer these types of questions, as it allows you to break down account activity by the number of active users.
 
 <Frame>
-  ![image](/images/B2B_Activation_1.webp)
+  ![The "Number of Users who did..." computed property selected in the breakdown menu under Computed.](/images/computed-users-who-did.webp)
 </Frame>
 
 When using **“Number of users who did…”** as a breakdown, we show you how many downloads came from different types of account health. For example, 605 downloads came from accounts with zero active users. ~1.5 downloads in the last 30 days came from accounts with two active users. Where an “active user” is defined by both the activity (e.g., an event such as document created) and the frequency of the activity (e.g., performing the event ≥1 time).
@@ -130,7 +130,7 @@ In a line chart, we look for activity per interval.
 For example, in the daily chart below, we’re looking for activity qualification per day (i.e., an active user is one who has created at least one document on that day). The chart below shows that on Aug 19th, 35 accounts downloaded a document. Of the 35 accounts, 32 had one active user, 2 had two active users, and 1 had twenty-eight active users. Since most downloads originated from accounts with only one active user, we can conclude there is no correlation between account document download activity and account health.
 
 <Frame>
-  ![image](/images/B2B_Activation_2.webp)
+  ![Daily chart of unique companies broken down by how many users created a document that day.](/images/company-activation-chart.webp)
 </Frame>
 
 ## Losing the Group Analytics Package

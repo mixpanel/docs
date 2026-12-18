@@ -24,7 +24,7 @@ Visit the [Sheets ⇔ Mixpanel Google Workspace Marketplace page](https://worksp
 After installing, you will see the Sheets ⇔ Mixpanel dropdown under "extensions" in any Google Sheet. This module provides two modes, which are exposed in the main menu:
 
 <Frame>
-  ![gsheets-main-menu](/images/gsheets-main-menu.png)
+  ![The Sheets and Mixpanel add-on menu with Sheet to Mixpanel and Mixpanel to Sheet options](/images/sheets-extension-menu.png)
 </Frame>
 
 - **Sheet → Mixpanel:** import event/user/group/table data from the current sheet.
@@ -39,7 +39,7 @@ Each UI has a simple user interface, and is essentially a form you fill out that
 Once you choose the type of data you are importing, you will use the visual mapper to connect the column headers from your sheet to the required fields for the type of mixpanel data you are importing:
 
 <Frame>
-  ![gsheets-mapping](/images/gsheets-mapping.png)
+  ![Column mapping for importing events, matching sheet columns to event name, distinct_id, and time](/images/sheets-column-mapping.png)
 </Frame>
 
 Here is a summary of Mixpanel's [data model](/docs/data-structure/concepts) and [required fields for event data](/docs/data-structure/concepts#anatomy-of-an-event):
@@ -73,7 +73,7 @@ This will replicate the functionality when [exporting a CSV file from the Mixpan
 There are a number of parameters needed to fetch a CSV from mixpanel. The simplest way to gather those parameters is to paste the URL of the report/cohort you wish to sync from your Mixpanel project, and the app should parse for them automatically:
 
 <Frame>
-  ![gsheets-parse](/images/gsheets-parse.gif)
+  ![The Mixpanel to Sheet form, where pasting a project URL fills in the project, workspace, and report IDs](/images/sheets-parse-url.gif)
 </Frame>
 
 In case the URL does not contain all the values you need, the UI requires:
@@ -95,7 +95,7 @@ Next, learn about [runs and syncs](/docs/tracking-methods/integrations/google-sh
 Each UI has a similar user interface for you to input your details with four key actions at the bottom:
 
 <Frame>
-  ![gsheets-four-actions](/images/gsheets-four-actions.png)
+  ![The run, sync, save, and clear buttons, noting that run imports once and sync imports every hour](/images/sheets-action-buttons.png)
 </Frame>
 
 - **Run:** run the current configuration once; results are display in the UI
@@ -108,7 +108,7 @@ You may only have one sync active per sheet at a time. If you are planning to sy
 Once created, syncs will run on an hourly schedule; they can also be manually triggered from the main menu by choosing **Sync Now!**:
 
 <Frame>
-  ![gsheets-sync-now](/images/gsheets-sync-now.png)
+  ![The Sheets and Mixpanel menu with Sync Now, Feedback, and Help options below the import and export items](/images/sheets-sync-now.png)
 </Frame>
 
 <Warning>

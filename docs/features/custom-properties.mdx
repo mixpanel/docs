@@ -21,12 +21,12 @@ Custom properties let you combine existing properties into new properties on the
 <Steps>
   <Step title="Click the plus button to the right of the search bar, then select either “Custom Event Property” or “Custom User Property” to open the property builder">
     <Frame>
-      ![image](/images/1_create_a_custom_property.png)
+      ![The Create menu in the property picker, with options for custom event and user properties](/images/create-custom-property.png)
     </Frame>
   </Step>
   <Step title="Give your property a name">
     <Frame>
-      ![image](/images/2_assign_a_name.png)
+      ![The Create a Custom Property dialog with name and formula fields](/images/create-custom-property-2.png)
     </Frame>
   </Step>
   <Step title="Click the formula bar to start defining the calculations to perform for your property">
@@ -41,7 +41,7 @@ Custom properties let you combine existing properties into new properties on the
     </Note>
 
     <Frame>
-      ![image](/images/98a4e5f0-6b9b-414b-8dfe-feecdb837078.png)
+      ![Create a Custom Property dialog with formula function suggestions in the editor](/images/custom-property-formula-editor.png)
     </Frame>
   </Step>
 </Steps>
@@ -65,7 +65,7 @@ If you're a marketer, using Mixpanel to show the impact of various channels on a
 You can also use the [Channel Classifier](/changelogs#2023-11-16-3) template in custom properties as a starting point.
 
 <Frame>
-  ![image](/images/channel-classifier.png)
+  ![The custom property formula editor with the Channel Classifier template selected from Insert Example](/images/channel-classifier-example.png)
 </Frame>
 
 **Compute Properties Mathematically from Other Properties**
@@ -73,7 +73,7 @@ You can also use the [Channel Classifier](/changelogs#2023-11-16-3) template in 
 If you have an e-commerce app, you can combine "price" and "quantity" properties into a "total price" property as follows:
 
 <Frame>
-  ![image](/images/b514f908-6838-45ff-bdea-feb6969e0340.png)
+  ![Apply a Formula dialog multiplying Price and Quantity into a Total price custom property](/images/total-price-formula.png)
 </Frame>
 
 **Compute the Number of Days Between Two Date Properties**
@@ -83,7 +83,7 @@ Use custom properties to compute the date/time difference between two date prope
 A new custom property can be defined by taking into account the “Created” property and using the following transformation:
 
 <Frame>
-  ![image](/images/3f099385-9b2c-4e5c-9f73-e72a807e133e.png)
+  ![Custom property formula using DATEDIF to count days since the Created property](/images/custom-property-datediff.png)
 </Frame>
 
 **Compare Different Properties**
@@ -97,7 +97,7 @@ A company wants to find out what percentage of purchases are being made by users
 They can create a custom property to determine whether the two country values are the same with this transformation:
 
 <Frame>
-  ![image](/images/c9b2a70a-60d7-4563-9b59-b21d3c5b86cc.png)
+  ![Apply a Formula dialog comparing Signup country with Purchase country to flag mismatches](/images/formula-country-mismatch.png)
 </Frame>
 
 **Extract Domain from Email Address**
@@ -105,7 +105,7 @@ They can create a custom property to determine whether the two country values ar
 Extract the domain of the email from an email address. You can parse out parts of a string after "@" using the SPLIT function:
 
 <Frame>
-  ![image](/images/daf38804-4bfc-40a4-bed2-8d391bd4ebda.png)
+  ![Create a Custom Property dialog with a formula that splits an email to get its domain](/images/custom-property-formula.png)
 </Frame>
 
 **Query a List with an Index**
@@ -115,7 +115,7 @@ Let's say you have a list of recommendations as a property, and you’d like to 
 You can parse out the first delivery ID in a list property with several DeliveryIDs:
 
 <Frame>
-  ![image](/images/7532e7ea-d9cb-44c1-aa8b-48a343ec3d9a.png)
+  ![Formula dialog that takes the first item from a Deliveries list property](/images/custom-property-first-delivery.png)
 </Frame>
 
 The same syntax works with objects.
@@ -170,32 +170,32 @@ In this demonstration, we present an event called **"Purchase Completed"**, whic
 <Steps>
   <Step title="Purchase Completed does not have “Search term”">
     <Frame>
-      ![image](/images/purchase_completed.png)
+      ![Insights report for Purchase Completed with a Search term filter returning no data](/images/purchase-completed-query.png)
     </Frame>
   </Step>
   <Step title="Products Searched does have “Search term”">
     <Frame>
-      ![image](/images/products_searched.png)
+      ![Insights report for Products Searched with a Search term filter and data in the chart](/images/products-searched-query.png)
     </Frame>
   </Step>
   <Step title="Create a custom event property">
     <Frame>
-      ![image](/images/1_create_custom_event_property.png)
+      ![The Create menu with Custom Event Property highlighted in the property picker](/images/create-event-property.png)
     </Frame>
   </Step>
   <Step title="Add a borrowed property">
     <Frame>
-      ![image](/images/2_add_borrowed_property.png)
+      ![The property picker with Borrow Property selected under Computed, shown while editing a custom property](/images/borrow-property-menu.png)
     </Frame>
   </Step>
   <Step title="Select an event to borrow from">
     <Frame>
-      ![image](/images/3_select_products_searched.png)
+      ![Borrow from Event search results showing the Products Searched event](/images/custom-property-borrow-event.png)
     </Frame>
   </Step>
   <Step title="Select the property to borrow">
     <Frame>
-      ![image](/images/4_select_search_terms.png)
+      ![Property search results with Search term highlighted as the property to borrow](/images/custom-property-borrow-property.png)
     </Frame>
   </Step>
 </Steps>
@@ -231,9 +231,9 @@ Some key notes
 
 To use a borrowed property with other [functions](/docs/features/custom-properties#functions), you would need to:
 
-1. Create a custom property with just the borrowed property on its own <img src="/images/borrowed-property.png" alt="image" title="Borrowed Property" />\\
-2. Create a separate custom property using the borrowed property (i.e., the 1st custom property) <img src="/images/borrowed-property-in-custom-property.png" alt="image" title="Borrowed Property in Custom Property" />\\
-3. Here's an example of a [report](https://mixpanel.com/s/1c4Pl9) with _Searched Category_ custom property using _Search term (Products Searched)_ borrowed property <img src="/images/borrowed-property-in-custom-property-report.png" alt="image" title="Borrowed Property in Custom Property Report Example" />\\
+1. Create a custom property with just the borrowed property on its own <img src="/images/borrowed-property.png" alt="Custom property whose formula is only the borrowed Search term property from Products Searched, marked with an arrow" title="Borrowed Property" />\\
+2. Create a separate custom property using the borrowed property (i.e., the 1st custom property) <img src="/images/searched-category-formula.png" alt="Custom property formula that groups the borrowed Search term property into categories, with an arrow at the property" title="Borrowed Property in Custom Property" />\\
+3. Here's an example of a [report](https://mixpanel.com/s/1c4Pl9) with _Searched Category_ custom property using _Search term (Products Searched)_ borrowed property <img src="/images/borrowed-property-report.png" alt="Insights report broken down by the Searched Category custom property and the borrowed Search term property" title="Borrowed Property in Custom Property Report Example" />\\
 
 ## Reference
 

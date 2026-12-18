@@ -30,25 +30,25 @@ This process will require setup on both SFMC and Mixpanel.
 - **Subdomain**
 
 <Frame>
-  ![SFMC 1 Image](/images/sfmc1.png)
+  ![Salesforce installed package page with the client ID, client secret, and base URI underlined](/images/sfmc-installed-package.png)
 </Frame>
 
 2. Navigate to **Audience Builder → Contact Builder → Data Extensions** to Create a New Data Extension.
 
 <Frame>
-  ![SFMC 2 Image](/images/sfmc2.png)
+  ![Create New Data Extension dialog on the Properties step, with a name entered](/images/sfmc-create-data-extension.png)
 </Frame>
 
 3. Create a new **Data Extension** with a primary key of the name **SubscriberKey**. The key type for most use-cases will stay as **Text** and size of 250 characters unless you are selecting email or phone number as the id in which you can find corresponding data types. This field will contain ids that map to the unique user property in Mixpanel.
 
 <Frame>
-  ![SFMC 3 Image](/images/sfmc3.png)
+  ![Attributes step with SubscriberKey as the primary key text field](/images/sfmc-data-extension-attributes.png)
 </Frame>
 
 4. Note the **External Key** (underlined below) for setup on Mixpanel.
 
 <Frame>
-  ![SFMC 4 Image](/images/sfmc4.png)
+  ![Data extension properties with the external key underlined, which Mixpanel needs for setup](/images/sfmc-data-extension-key.png)
 </Frame>
 
 ### Mixpanel Setup
@@ -61,7 +61,7 @@ This process will require setup on both SFMC and Mixpanel.
 - **client\_id**, **client\_secret**, **subdomain**
 
 <Frame>
-  ![SFMC 6 Image](/images/sfmc6.png)
+  ![Set up Salesforce Marketing Cloud dialog with fields for data extension key, subdomain, and credentials](/images/sfmc-connector-setup.png)
 </Frame>
 
 3. The SFMC integration will show a **Connected** tag in the UI once the connection succeeds.
@@ -87,14 +87,14 @@ To export a cohort from Mixpanel to SFMC:
     1. Navigate to **Lexicon**, then select the **Cohorts** tab to view all of your cohorts.
 
     <Frame>
-      ![SFMC 7 Image](/images/sfmc7.png)
+      ![Mixpanel data menu with Cohorts highlighted among Lexicon, Data Audit, Events, and Integrations](/images/mixpanel-data-menu.png)
     </Frame>
 
     2. Select the cohort that you want to export. Click on the three-dot icon on the right side of the cohort.
     3. Click Export to \> SFMC. Select either one-time sync or dynamic sync. Click **Start Sync**.
 
     <Frame>
-      ![SFMC 8 Image](/images/sfmc8.png)
+      ![Cohort's Export to menu with the Salesforce Marketing Cloud destination circled](/images/cohort-export-sfmc.png)
     </Frame>
   </Tab>
 </Tabs>
@@ -116,11 +116,11 @@ In dynamic sync, Mixpanel initiates sync between a cohort and SFMC every 15 minu
 The cohort data will be exported to the SFMC Data Extension that was set up above. New cohorts are added as property fields to the data extension.
 
 <Frame>
-  ![SFMC 9 Image](/images/sfmc9.png)
+  ![Data extension attributes, with the new cohort columns highlighted after a sync](/images/sfmc-cohort-attributes.png)
 </Frame>
 
 Each record in the Data Extension is a user and its properties show the membership of this user in different cohorts.
 
 <Frame>
-  ![SFMC 10 Image](/images/sfmc10.png)
+  ![Data extension Records tab showing each subscriber key with True or False for each synced cohort](/images/sfmc-data-extension-records.png)
 </Frame>

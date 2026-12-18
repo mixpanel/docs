@@ -54,7 +54,7 @@ See our developer guides on implementing Session Replay for these platforms belo
 With UI Controls, teams can manage Session Replay sampling directly from the Mixpanel UI — no code changes or redeployment required. This is available exclusively to customers with the paid Session Replay Add-On. **Changes take effect within an hour.**
 
 <Frame>
-  ![remoteSettingsTab](/images/remoteSettingsTab.png)
+  ![Org settings menu with the Session Replay tab selected at the bottom of the list](/images/session-replay-settings-menu.png)
 </Frame>
 
 ### Prerequisites
@@ -75,7 +75,7 @@ To use UI Controls, your project must meet the following requirements:
 Set a global sampling rate that applies to all SDK initializations. This is the default capture rate before any conditional rules are applied. For example, you might set a baseline of 1% to capture a small portion of all traffic.
 
 <Frame>
-  ![remoteSettingsGlobal](/images/remoteSettingsGlobal.png)
+  ![Global Sampling rule where you pick a project, platforms, and a sampling percentage](/images/global-sampling-settings.png)
 </Frame>
 
 ### Conditional Rules
@@ -89,7 +89,7 @@ For example, you can sample 1% of all sessions globally, but capture 100% of SDK
 </Note>
 
 <Frame>
-  ![remoteSettingsConditional](/images/remoteSettingsConditional.png)
+  ![Conditional Sampling rule that starts recording at a set percentage once a chosen event occurs](/images/conditional-sampling-settings.png)
 </Frame>
 
 ## Entry Points
@@ -119,7 +119,7 @@ Select **Session Replay** from the side navigation in your Mixpanel project. Her
 Click any point on a chart for Event, Funnel, and User Profile, and select "View Replays" to view replays that show that event being fired. From here, you will be taken to our Replay Player.
 
 <Frame>
-  ![replayReportEntry](/images/sr_reports_entry_point.png)
+  ![Chart point menu with View Replays highlighted to open replays of that event](/images/replays-chart-menu.png)
 </Frame>
 
 ### From User Profile Page
@@ -127,13 +127,13 @@ Click any point on a chart for Event, Funnel, and User Profile, and select "View
 In any user's profile page, Click the "View Replays" button to watch replays from that user. From here, you will be taken to our Replay Player.
 
 <Frame>
-  ![replayProfileEntry](/images/sr_users_entry_point.png)
+  ![User profile page with the Watch Replays button above the activity feed](/images/replays-user-profile.png)
 </Frame>
 
 ## Watching Replays
 
 <Frame>
-  ![replayPlayer](/images/sr-player-apr-26-2.png)
+  ![The Replay Player with a recording in the center and the session's event activity listed on the right](/images/replay-player.png)
 </Frame>
 
 The Replay Player has three main areas: the Replay Feed, the Player Area, and the Details Panel.
@@ -212,7 +212,7 @@ Magic Playlists allow you to save playlists of replays based on events or proper
 4. Click **Save**
 
 <Frame>
-  ![Save Playlist button](/images/save-playlist-button.png)
+  ![The Save Playlist button at the top right of the Session Replay view](/images/save-playlist-button.png)
 </Frame>
 
 Once saved, your Magic Playlist will appear as a playlist card on your selected board. Any time new replays meet your saved criteria, they will automatically appear in your playlist. Modifying filters after saving shows unsaved changes — you can **Save** to update or **Save as New** to create a variant.

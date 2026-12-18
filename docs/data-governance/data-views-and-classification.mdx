@@ -43,7 +43,7 @@ Engineering or Product teams working on a specific version can use data views to
 To create a new data view, navigate to the **Data Views** tab in **Project Settings** and click the **\+ Create Data View** button in the top-right of the data views settings. Finally, add a name and description to your data view and click **Save**. Important: the name of the data view **cannot** exceed 255 characters.
 
 <Frame>
-  ![Create Data View](/images/create-data-view.png)
+  ![Create New Data View dialog with name and optional description fields](/images/create-data-view.png)
 </Frame>
 
 Click on your new data view to see an overview of its details, review or update filters, and manage access at the individual or team level.
@@ -53,11 +53,11 @@ Click on your new data view to see an overview of its details, review or update 
 Navigate to **Project Settings** and select **'Data Views'** from the left-hand menu.
 
 <Frame>
-  ![Project Settings](/images/manage-data-view.png)
+  ![Settings menu with an arrow pointing to Project Settings](/images/settings-menu-project.png)
 </Frame>
 
 <Frame>
-  ![Manage Data View Project Settings](/images/manage-data-view-project-settings.png)
+  ![Project Settings sidebar with an arrow pointing to the Data Views item](/images/project-settings-data-views.png)
 </Frame>
 
 #### Default Data View
@@ -67,7 +67,7 @@ All projects have a global data view called “All Project Data”. This data vi
 The “All Project Data” view starts as the default data view of a project for any new users added to the project. You can decide which data view you want to set as default by checking the box next to the workspace's name and selecting **Set Default**.
 
 <Frame>
-  ![Manage Data View Project Settings](/images/set-default-data-view.png)
+  ![Data Views list with a view selected and the Set Default action highlighted](/images/set-default-data-view.png)
 </Frame>
 
 ### Manage Visibility and Editing Controls
@@ -85,7 +85,7 @@ Visibility settings:
 After the Editing Controls and Visibility options are set after creating the data view, they can only be changed by its creator or a Project Owner.
 
 <Frame>
-  ![Data Views Overview](/images/data-view-overview.png)
+  ![Overview tab of a data view showing its name, description, visibility, and URL](/images/data-view-overview.png)
 </Frame>
 
 #### Manage Data View Filters
@@ -93,7 +93,7 @@ After the Editing Controls and Visibility options are set after creating the dat
 Filters determine what data is accessible within a data view.
 
 <Frame>
-  ![Data Views Filters](/images/manage-data-view-filters.png)
+  ![New Data View page with the Filters tab selected and an event exclusion filter highlighted](/images/data-view-filters-tab.png)
 </Frame>
 
 You can apply multiple event, event property, and user profile property filters to a data view. Some property types can't be used in data view filters; see [Data Views Limits](#data-views-limits).
@@ -112,11 +112,11 @@ If you set up your Identity Provider to connect to Mixpanel with Single Sign-On,
 Click on the name of your project in the upper-left corner, and then on "Data View Library". This option allows you to see the data views you have joined, to create new data views, and to join other public views. Private data views that you have not been invited to will not show up here.
 
 <Frame>
-  ![Data View Library Nav](/images/data-view-library.png)
+  ![Project menu with the Data View Library option highlighted](/images/data-view-library.png)
 </Frame>
 
 <Frame>
-  ![Data View Library](/images/data-view-library2.png)
+  ![Data View Library page with your data views and public project data views to join](/images/data-view-library-page.png)
 </Frame>
 
 ### Experience Data Views as a User
@@ -149,7 +149,7 @@ Users who **can't** view classified properties **can** see which specific proper
 
 If a report contains a classified event or property and a user **without** the 'Can View' option tries to open it, they will see the following warning:
 <Frame>
-  ![Sensitive Data Warning](/images/sensitive-data.png)
+  ![Warning shown when a report uses data classified as sensitive that the viewer cannot access](/images/classified-data-warning-2.png)
 </Frame>
 
 Users who cannot view classified data can click on a board's card to access the full report and determine what properties are preventing them from viewing a report.
@@ -158,5 +158,5 @@ Users who cannot view classified data can click on a board's card to access the 
 
 Classified properties won't be visibly different when building a report, but if used by a user without the 'Can View' option enabled, the following warning will be displayed:
 <Frame>
-  ![Analysis Reports Warning](/images/analysis-reports.png)
+  ![Warning shown when a report uses a classified property the viewer can't access](/images/classified-data-warning.png)
 </Frame>

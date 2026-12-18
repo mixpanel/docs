@@ -65,7 +65,7 @@ By default, only the columns that are shown in the UI will be exported. You can 
 Select the option to include “All event properties” if you are interested in all of the event properties.
 
 <Frame>
-  ![image](/images/event-csv-export-settings.png)
+  ![Export Event Table dialog with CSV or JSON type and column options](/images/event-csv-export-settings.png)
 </Frame>
 
 ## Exporting Profiles
@@ -132,7 +132,7 @@ Example: `output_properties=["$last_name", "$email", "Total Spent"]`
 You may export specific cohorts by using the `filter_by_cohort` parameter. You may find the `cohort_id` in the UI next to your cohort or by using the [cohorts-list API](/reference/cohorts-list).
 
 <Frame>
-  ![image](/images/cohort-id-viz.png)
+  ![The Edit Cohort dialog, where the cohort ID appears below the title](/images/cohort-id-location.png)
 </Frame>
 
 #### Group Profile Export via API
@@ -140,7 +140,7 @@ You may export specific cohorts by using the `filter_by_cohort` parameter. You m
 You can also leverage the [Engage API](/reference/engage-query) to export Group Profiles. To do so, provide  the `data_group_id` parameter in your Engage API request. You can find the `data_group_id` for your group keys in your project settings.
 
 <Frame>
-  ![image](/images/data_group_id_project_settings.png)
+  ![Group Keys section of project settings listing the Data Group ID for each group key](/images/group-keys-settings.png)
 </Frame>
 
 ### CSV User Profile Export
@@ -154,7 +154,7 @@ Only the columns shown in the UI will be exported in the CSV. You may modify the
 To export Group Profiles as a CSV, switch the group key to your group of choice by clicking the “Analyze Uniques by” button in the top left of the UI
 
 <Frame>
-  ![image](/images/switch_group_key.png)
+  ![The Analyze Uniques by menu in Users, listing group keys such as Organization and Project](/images/analyze-uniques-menu.png)
 </Frame>
 
 ## Exporting Reports

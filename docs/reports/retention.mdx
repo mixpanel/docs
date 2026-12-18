@@ -11,7 +11,7 @@ related:
 ## Overview
 
 <Frame>
-  ![/Screen\_Shot\_2021-05-27\_at\_7.49.12\_AM.png](/images/Screen_Shot_2021-05-27_at_7.49.12_AM.png)
+  ![Retention curve with a line chart and table of retention by app version over 30 days.](/images/retention-curve-chart.png)
 </Frame>
 
 The Retention report in Mixpanel is designed to assess user engagement over a specified period of time. Retention of your users is critical to achieving product-market fit and sustainable long-term growth, and this report will help you understand how long users continue to come back and find value from your product.
@@ -44,7 +44,7 @@ Building a Retention report follows the same high-level steps as building any ot
 The Retention Behavior is the basic building block of a Retention report. A Retention Behavior is doing an event and then coming back to do another event. In this case, since we want to know retention after signup, choose "Sign Up Completed" in the first event slot. Then, we want to know if users are coming back and using the product, so we choose "Any Event" in the second event slot. At this point, your query should look like this:
 
 <Frame>
-  ![/retention\_beta\_1.png](/images/retention_beta_1.png)
+  ![Retention report showing a retention curve and table of retention rates by day](/images/retention-curve-chart-2.png)
 </Frame>
 
 You can save the Retention Behavior you built and reuse it in other reports. Select the "..." button in the top right corner of the metric, then click "Save Behavior". Note that saving a behavior and saving a metric are different: a saved behavior consists of the events/Funnels/Retention, while a saved metric consists of the saved behavior and the measurements of the behavior.
@@ -63,7 +63,7 @@ There are 4 types of measurement
 - Property Average: Average across users of the sum of properties within the window (e.g., average watch time per user).
 
 <Frame>
-  ![/Updated\_retention\_measurements.png](/images/Updated_retention_measurements.png)
+  ![The Measuring menu in a Retention report, listing Retention Rate, Unique Users, and property options](/images/retention-measuring-menu.png)
 </Frame>
 
 Your Retention Behavior, combined with the measurement, forms a Metric, which you can also save like a Retention Metric.
@@ -73,7 +73,7 @@ Your Retention Behavior, combined with the measurement, forms a Metric, which yo
 Filters exclude unwanted data. In this case, we only care about events performed on the "Chrome" browser. Therefore, add a "Browser" filter, where Browser equals "Chrome". At this point, your query should look like this:
 
 <Frame>
-  ![/Retention\_Filter.png](/images/Retention_Filter.png)
+  ![Retention query with a Browser filter set to Chrome.](/images/retention-filter-browser.png)
 </Frame>
 
 ### Step 4: Choose Breakdowns
@@ -81,7 +81,7 @@ Filters exclude unwanted data. In this case, we only care about events performed
 Breakdowns segment data into groups. In this case, we want to break our report down based on the browser version they are using to Sign Up. Therefore, add a "Browser Version" breakdown. At this point, your query should look like this:
 
 <Frame>
-  ![/Retention\_Breakdown.png](/images/Retention_Breakdown.png)
+  ![Retention query with a Browser Version breakdown added under the Chrome browser filter.](/images/retention-breakdown-version.png)
 </Frame>
 
 ### Step 5: Choose Visualization
@@ -93,7 +93,7 @@ You can visualize your metric in a variety of ways. Mixpanel allows you to choos
 - Metric - see a summary view of your metric
 
 <Frame>
-  ![/retention\_beta\_5.png](/images/retention_beta_5.png)
+  ![Retention report broken down by browser version, with a filter on Chrome](/images/retention-breakdown-curve.png)
 </Frame>
 
 ## Basic Features
@@ -107,7 +107,7 @@ You can visualize your metric in a variety of ways. Mixpanel allows you to choos
 The retention curve chart displays retention data as both a line chart and a table. Data is identical between the two. The line chart provides a visual representation of users becoming inactive over time, while the table provides a heat map to show which groups have the best retention.
 
 <Frame>
-  ![/Screen\_Shot\_2021-05-27\_at\_7.49.12\_AM.png](/images/Screen_Shot_2021-05-27_at_7.49.12_AM.png)
+  ![Retention curve with a line chart and table of retention by app version over 30 days.](/images/retention-curve-chart.png)
 </Frame>
 
 **Incomplete Buckets:** Boxes with an asterisk (\*) indicate that the data is still in flux and not set yet because the time is still ongoing. Hover over a box to see when the last qualifying date for that bucket will occur.
@@ -117,7 +117,7 @@ The retention curve chart displays retention data as both a line chart and a tab
 ### Line chart
 
 <Frame>
-  ![/Retention Line Chart](/images/Retention_Trend.png)
+  ![Retention line chart with the retention groups menu open, starting at "< 1 Day".](/images/retention-groups-menu-2.png)
 </Frame>
 
 Select **Line** from the visualization drop-down list to see how your retention metrics are changing over time. You can see how your retention rate or number of users retained is trending. You can see this trend for any of the retention time unit buckets. You can change between the different time unit buckets (i.e., \< 1 Day, Day 1, Day 2, ...) to see if your retention metrics are improving or declining along your retention curve.
@@ -135,7 +135,7 @@ For example, if you are bucketing based on your "Item Purchased" event and creat
 ### Retention Criteria
 
 <Frame>
-  ![/Updated\_retention\_criteria.png](/images/Updated_retention_criteria.png)
+  ![The four retention criteria: On, On or Before, On or After, and Streak, each with a short definition](/images/retention-criteria-options.png)
 </Frame>
 
 #### 'On or After' time interval
@@ -206,13 +206,13 @@ Typical "exact day" retention buckets don't quite solve for this use case becaus
 **Free trials:** If you want to understand how many users come back to use the product during a 7-day free trial, and also who came back and kept using the product in the 30 days after the free trial is up, you could do something like this:
 
 <Frame>
-  ![Retention 7 30](/images/Retention_7_30.png)
+  ![Custom Retention brackets set to 7 and 30 days to compare free trial and post-trial retention.](/images/retention-free-trial-brackets.png)
 </Frame>
 
 **In between cadences:** Are you somewhere between a DAU or WAU product? You can group daily buckets to understand how your users retain every 3 days (bi-weekly).
 
 <Frame>
-  ![Retention 3 3](/images/Retention_3_3.png)
+  ![Custom Retention brackets of 3 units each, grouping retention into 3-period buckets.](/images/retention-custom-brackets.png)
 </Frame>
 
 #### Setting Custom Brackets
@@ -220,13 +220,13 @@ Typical "exact day" retention buckets don't quite solve for this use case becaus
 First, go into the time unit drop-down in the Retention query builder and select **Custom.**
 
 <Frame>
-  ![Setting Custom Buckets](/images/Retention_Setting_Custom.png)
+  ![Time unit menu in the Retention query builder with Custom as the last option.](/images/retention-time-unit-menu.png)
 </Frame>
 
 Then, select the size of each bracket for the given time unit and click "Apply". In this example, we are selecting the number of days that are in each custom bracket.
 
 <Frame>
-  ![Retention 3 3](/images/Retention_3_3.png)
+  ![Custom Retention dialog where you set the size of each bracket and click Apply.](/images/retention-custom-brackets.png)
 </Frame>
 
 Each of these intervals is its own retention bucket, and if the user does the "come back and did B" event anytime inside that bucket, they are counted as retained. Now I will be able to understand what percent of users come back to play at least one game on any day between day 15 and day 30 from signing up.
@@ -236,13 +236,13 @@ Each of these intervals is its own retention bucket, and if the user does the "c
 You can go into the advanced menu under Retention Criteria to switch the retention mode from the default rolling time windows to calendar-defined time windows. This aligns the retention calculation so that all users entering within a time bucket get calculated together.
 
 <Frame>
-  ![/13599603833876.png](/images/13599603833876.png)
+  ![The retention groups dropdown in the query panel for choosing a time window](/images/retention-groups-menu.png)
 </Frame>
 
 This may be useful in scenarios where you want to check engagement on a strict day basis, OR if you want to check retention of your user base for the entire month, and when they return, regardless of when in the month they first entered or when in the next month they returned.
 
 <Frame>
-  ![/13599765981076.png](/images/13599765981076.png)
+  ![Retention report with a calendar-defined time window, showing the retention curve and table](/images/retention-curve-calendar.png)
 </Frame>
 
 In the above example, we're looking at retention on a calendar week basis.
@@ -299,7 +299,7 @@ You can use the Frequency report to learn how frequently users return to use you
 To generate Frequency reports, click **Reports**, **Retention**, and select the **Frequency** option under the toggle for retention.
 
 <Frame>
-  ![/Screen\_Shot\_2022-07-05\_at\_4.41.04\_PM.png](/images/Screen_Shot_2022-07-05_at_4.41.04_PM.png)
+  ![The Retention dropdown in the query builder with the Frequency option for creating a Frequency report](/images/retention-frequency-toggle.png)
 </Frame>
 
 Mixpanel groups unique users in time-incremented buckets when they first complete an action, and then groups those same users in subsequent buckets when they return and perform the same or different actions.
@@ -331,13 +331,13 @@ When you create an unsegmented retention query (i.e., a retention query that is 
 In other words, we will calculate the retention of each and every cohort based upon the selected birth interval unit (day/week/month cadence that the user performed the A action) and then summarize it into one line by taking the average of all complete buckets. You can see the retention of each interval by expanding the Average Retention column:
 
 <Frame>
-  ![/intervalized\_retention.png](/images/intervalized_retention.png)
+  ![Average Retention row is calculated by averaging each interval cohort's completed time buckets independently.](/images/retention-interval-average.png)
 </Frame>
 
 Segmented queries are now calculated with that same intervalized average method, but for each particular property value or cohort segment. You can now expand any particular segment's name in a retention query to see the retention of each day, week, or month interval within that segment:
 
 <Frame>
-  ![/segemented\_intervalized\_retention.png](/images/segemented_intervalized_retention.png)
+  ![Retention table segmented by city, with one city expanded to show retention for each start date](/images/retention-city-breakdown.png)
 </Frame>
 
 Intervalized averages to segmented retention queries have two key advantages:

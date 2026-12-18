@@ -56,7 +56,7 @@ Mixpanel's ingestion APIs classify the user agent of each event and set the foll
 
 Break down a report by Actor Type to see how much of your traffic comes from AI agents and bots, or by Actor Name to see which ones.
 
-![Insights Actor Type And Name](/images/insights-actor-type-and-name.png "Insights Actor Type And Name")
+![An Insights report breaking down Product Viewed by actor type and actor name, separating agents and bots from other traffic.](/images/insights-actor-type-and-name.png "Insights Actor Type And Name")
 
 To exclude only bots, set the filter to Actor Type is not `bot`. Events that aren't classified as `agent` or `bot`, including likely human traffic and events tracked before classification was available, have no Actor Type and appear as `(not set)`, so excluding `bot` keeps them in your reports. If you already filter automated traffic another way, check whether it removes agents too.
 
@@ -84,7 +84,7 @@ Pick the event that marks success for the task, like Order Completed or Account 
 
 Build a [funnel](/docs/reports/funnels/funnels-overview) from first touch to your success event, then break it down by Actor Type. Look at four things: where each group drops off, how long conversion takes, how much activity each group generates, and which events agents fire that people rarely do, or the other way around. The last one shows you which parts of your product agents lean on most.
 
-![Funnel Actor Type](/images/funnel-actor-type.png "Funnel Actor Type")
+![Funnel broken down by actor type, where agent users convert at 22% and non-agent users at 41%](/images/funnel-actor-type.png "Funnel Actor Type")
 
 Count activity both in total and per user, since the two can tell different stories. A spike in agent activity also affects more than your reports, so it's worth watching how your product holds up.
 
