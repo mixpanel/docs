@@ -4,13 +4,11 @@ sidebarTitle: "Claude Enterprise Managed Authentication"
 description: "Connect Claude to the Mixpanel MCP Server for everyone in your organization at once, using Claude or Okta as the issuer."
 ---
 
-[Enterprise-managed connections](https://support.claude.com/en/articles/15537633-authorize-mcp-connectors-for-your-entire-organization) let admins connect Claude to the [Mixpanel MCP Server](/docs/mcp) for every member at once. Members don't sign in or approve anything. A Claude admin and a Mixpanel organization admin set it up once, and an Okta admin joins if you use Okta as the issuer. Mixpanel still checks each person's project and data access on every request.
+[Enterprise-managed connections](https://support.claude.com/en/articles/15537633-authorize-mcp-connectors-for-your-entire-organization) let admins connect Claude to the [Mixpanel MCP Server](/docs/mcp) for every member at once. Members don't sign in or approve anything. A Claude admin and a Mixpanel organization admin set it up once, and an Okta admin joins if you use Okta as the issuer. Mixpanel still checks each person's project and data access on every request. For how this works and which AI agents are supported, see [Enterprise-managed connections](/docs/mcp/enterprise-managed-auth).
 
-Without managed authorization, the Mixpanel MCP Server asks each member to authorize the connection between Claude and Mixpanel. With managed authorization, there is no approval step. When a member uses Mixpanel in Claude, the issuer (Claude or Okta) vouches for the member's identity and sends Mixpanel their email address. Mixpanel matches that email to a user in your organization and authorizes Claude to act as that user.
-
-Each connection lasts up to one hour. After that, Claude gets a new authorization from the issuer. If the member has lost access by then, the new connection fails.
-
-If a member belongs to more than one Mixpanel organization, the connection works the same way a normal Mixpanel sign-in does: the member can reach any project they already have access to, including projects in other organizations.
+<Callout icon="flask" iconType="regular" color="#5F41CF">
+  **Beta.** Enterprise-managed connections are in Beta and available on all Mixpanel plans, including Free.
+</Callout>
 
 ## Before you begin
 
@@ -44,8 +42,8 @@ With this setup, members are connected to Mixpanel in Claude automatically, with
 | Where | Setting | Value |
 | - | - | - |
 | Claude, **Configuration** tab | **Managed authorization**, **Connect** step | **Claude-issued** |
-| Mixpanel, **Claude Access** tab | **Issuer URL** | The issuer URL shown in Claude |
-| Mixpanel, **Claude Access** tab | **JWKS URL** | Leave blank |
+| Mixpanel, **AI Agent Access** tab | **Issuer URL** | The issuer URL shown in Claude |
+| Mixpanel, **AI Agent Access** tab | **JWKS URL** | Leave blank |
 
 ### Connect Claude and Mixpanel
 
@@ -57,7 +55,7 @@ With this setup, members are connected to Mixpanel in Claude automatically, with
 
 2. **Add the issuer in Mixpanel (Mixpanel organization admin)**
 
-   Go to **Organization Settings** → **Access Security** → **Claude Access** and click **Add Identity Provider**. Paste the issuer URL into **Issuer URL**, leave **JWKS URL** blank, and click **Add**.
+   Go to **Organization Settings** → **Access Security** → **AI Agent Access** and click **Add Identity Provider**. Paste the issuer URL into **Issuer URL**, leave **JWKS URL** blank, and click **Add**.
 
    The issuer appears in the list with the status **Active**.
 
@@ -88,7 +86,7 @@ Okta app integration, SAML 2.0:
 | **Application username** | **Email** |
 | **Do not display application icon to users** (**General** tab) | On |
 
-Mixpanel, **Claude Access** tab:
+Mixpanel, **AI Agent Access** tab:
 
 | Setting | Value |
 | - | - |
@@ -113,7 +111,7 @@ Mixpanel, **Claude Access** tab:
 
 3. **Add the issuer in Mixpanel (Mixpanel organization admin)**
 
-   Go to **Organization Settings** → **Access Security** → **Claude Access** and click **Add Identity Provider**. Enter your Okta org URL in **Issuer URL**, leave **JWKS URL** blank, and click **Add**.
+   Go to **Organization Settings** → **Access Security** → **AI Agent Access** and click **Add Identity Provider**. Enter your Okta org URL in **Issuer URL**, leave **JWKS URL** blank, and click **Add**.
 
    The issuer appears in the list with the status **Active**.
 
@@ -176,7 +174,7 @@ To fully revoke access, confirm the member is removed from the issuer. If you sy
 
 In Claude, open the connector's **Managed authorization** settings and choose **Disable**. Members then connect to Mixpanel themselves.
 
-To stop trusting the issuer entirely, also turn it off on Mixpanel's **Claude Access** tab. New connections stop, and active ones expire within an hour. Turn it back on to resume.
+To stop trusting the issuer entirely, also turn it off on Mixpanel's **AI Agent Access** tab. New connections stop, and active ones expire within an hour. Turn it back on to resume.
 
 ## FAQ
 

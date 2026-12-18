@@ -18,7 +18,7 @@ The Mixpanel Agent has access to a broad set of Mixpanel capabilities and select
 | Capability | What the Agent can do |
 | --- | --- |
 | Report Creation & Editing | Create new Insights, Funnels, Retention, and Flows reports from a description. Adjusts existing report metrics, filters, breakdowns, and time ranges. |
-| Boards Creation & Editing | Create new Boards or use the Agent to edit an existing Board's layout and content |
+| Boards Creation & Editing | Create new Boards, edit an existing Board's layout and content, or apply one change across every affected report on a Board. |
 | Metrics | Define metrics in plain language and save them for reuse across your project |
 | Cohorts | Build behavioral cohorts from a description and save them for analysis or targeting |
 | Search project data | Search across your project's events, properties, saved reports, Boards, feature flags, and experiments to find what already exists before building something new |
@@ -32,9 +32,20 @@ The Mixpanel Agent has access to a broad set of Mixpanel capabilities and select
 
 **Working on an analysis?** The Agent automatically picks up your current page as context. Ask it to explain a trend, dig into an anomaly, or modify what's in front of you. No need to describe what you're looking at first.
 
+## Enable Mixpanel Agent
+
+Organization owners and admins turn on Mixpanel AI features for your organization. Disabling them removes access for all users.
+
+1. Go to **Settings → Org → AI Settings**.
+2. Under **Mixpanel AI**, make sure **Enable Mixpanel AI Features** is on.
+
+  <Frame>
+    ![Mixpanel AI Settings](/images/ai-settings-screenshot.png)
+  </Frame>
+
 ## Access
 
-Where you'll find the Mixpanel Agent:
+You can access the Mixpanel Agent within Mixpanel:
 
 - **Side navigation:** Click Mixpanel Agent to open a full-page experience
 - **Contextual panel:** Click "Open in side view" to open the Agent in a side panel so you can bring the Agent with you as you navigate Mixpanel
@@ -43,6 +54,8 @@ Where you'll find the Mixpanel Agent:
 <Frame>
   ![Image](/images/image-4.png)
 </Frame>
+
+To query Mixpanel from an external AI assistant, use the [Mixpanel MCP Server](/docs/mcp).
 
 ## Example Use Cases
 
@@ -89,6 +102,10 @@ _Make a Board for our weekly growth review_
 _Save our activation definition_
 
 _Create a cohort of power users so we can target them in experiments_
+
+Mixpanel Agent can also plan and then apply bulk edits to reports on a board, such as adding a new filter, breakdown, or date range.
+
+_Add a Region filter to every report on this board that tracks checkout_
 
 ### Understand your users
 
@@ -183,12 +200,4 @@ Mixpanel’s AI is built with privacy-by-design principles. For details:
   ![Mixpanel Agent Feedback](/images/mixpanel-agent-feedback.png)
 </Frame>
 
-**4. How can I enable or disable AI features?**<br />
-Access to Mixpanel AI features can be managed from the "AI Settings" tab in your organization's settings by both Owners and Admins.
-Do note that disabling these features removes access for all users.
-
-<Frame>
-  ![Mixpanel AI Settings](/images/image-3.png)
-</Frame>
-
-**5. What happened to Spark?**<br />Looking for Spark? This is the right page. Mixpanel Agent is the next evolution of Spark!
+**4. What happened to Spark?**<br />Looking for Spark? This is the right page. Mixpanel Agent is the next evolution of Spark!

@@ -10,6 +10,22 @@ Get all the latest updates in your inbox.
 
 <SubscribeButtonWithModal />
 
+<Update label="2026-12-17">
+  ## MCP Server: Auto-connect ChatGPT users with managed authorization (Beta)
+
+  Admins can now connect ChatGPT to the [Mixpanel MCP Server](/docs/mcp) for many members at once. Members in the roles you choose connect to Mixpanel without signing in or approving access. With this update:
+
+  - **One-time setup:** A ChatGPT workspace admin and a Mixpanel organization admin connect the two. In ChatGPT, go to **Workspace settings** → **Plugins** → **Mixpanel** and select **Set up** on the **Managed authorization** banner. In Mixpanel, go to **Organization Settings** → **Access Security** → **AI Agent Access**.
+  - **Choose the issuer:** Use OpenAI as the issuer for the quickest setup. If your workspace signs in with Okta SSO, you can use Okta instead, so its sign-in and MFA rules apply and you choose which users get access.
+  - **Choose who connects automatically:** Connect everyone with access to the Mixpanel plugin, or, on ChatGPT Enterprise, only specific roles. Members outside those roles connect to Mixpanel themselves.
+  - **Your permissions stay the same:** ChatGPT acts as each member, and Mixpanel checks their project and data access on every request. Managed authorization grants no extra access.
+  - **Every connection is audited:** Each connection appears in the [audit log](/docs/access-security/audit-log) as an `mcp_client.authorized` entry.
+
+  Managed authorization (also called Enterprise Managed Auth) is in Beta on all Mixpanel plans, including Free. It requires a ChatGPT Business or Enterprise workspace, and members need access to the Mixpanel plugin. Only Mixpanel projects in the US region are supported. Your Mixpanel organization also needs MCP enabled and a claimed email domain that matches the emails members use in ChatGPT.
+
+  [Learn more →](/docs/mcp/chatgpt-enterprise-managed-auth)
+</Update>
+
 <Update label="2026-12-16">
   ## Agent Intelligence: Send Claude Platform traces to Mixpanel
 
@@ -3758,10 +3774,6 @@ Get all the latest updates in your inbox.
 
   Our multi-touch attribution models allow you to to assign fractional credit to each touchpoint in a user journey and find the highest performers. It’s also possible to compare how these models affect your conversion moment in one table.
 
-  <Frame>
-    ![changelog Image](/images/changelog/attributioninsights.gif)
-  </Frame>
-
   You can also adjust the Lookback Window of your Attribution calculation to take into account a shorter or longer period for users to reach a touchpoint. This can be useful when analyzing your marketing campaigns that have a longer lasting impact on customer decision making.
 
   <Frame>
@@ -3851,10 +3863,6 @@ Get all the latest updates in your inbox.
   </Frame>
 
   An example question you can ask in Mixpanel with the power of Cart Analysis might be “how many cart checkouts with a total of over \$75 have a sneaker product as an item?”
-
-  <Frame>
-    ![changelog Image](/images/changelog/cart_analysis.gif)
-  </Frame>
 
   A key feature we used to create the above visualization was the "Sum" computed property, which select a numeric property contained within the objects of the list and sums those values together (in this case, price). The other computed properties available with Cart Analysis are:
 
