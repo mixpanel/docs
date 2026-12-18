@@ -605,86 +605,34 @@ A few commonly used group methods are highlighted below:
 
 ## App Extensions
 
-You can use the Objective-C SDK in App Extensions, such as keyboard, share, widget, and Siri intent extensions. The SDK detects that it's running in an extension and changes some of its behavior. The sections below explain what's different and how to set up tracking.
+The Objective-C SDK can run in App Extensions, such as keyboard, share, and widget extensions. The SDK checks whether its bundle path ends in `.appex`, and if so changes the behavior described below.
 
-### Initialize in the Extension Entry Point
-
-App Extensions don't have an `AppDelegate`. Initialize Mixpanel in your extension's entry point instead, such as `viewDidLoad` of your extension's main view controller.
-
-**Example Usage**
-
-```objc Objective-C
-#import "Mixpanel/Mixpanel.h"
-
-- (void)viewDidLoad {
-  [super viewDidLoad];
-  [Mixpanel sharedInstanceWithToken:@"YOUR_PROJECT_TOKEN" trackAutomaticEvents:NO];
-}
-```
+Extensions don't have an `AppDelegate`, so initialize Mixpanel with [`sharedInstanceWithToken:`](https://mixpanel.github.io/mixpanel-iphone/Classes/Mixpanel.html#//api/name/sharedInstanceWithToken:) in your extension's own code before you track anything.
 
 ### Features Not Available in Extensions
 
-The following features are turned off when the SDK runs in an App Extension:
+The following are turned off when the SDK runs in an App Extension, whatever your configuration:
 
 - [Legacy automatically tracked events](#legacy-automatically-tracked-events), including App Session (`$ae_session`)
 - Crash tracking (`trackCrashes`)
 - Radio and carrier properties
+- Flushing when the extension moves to the background
 
-If you need session data from your extension, track your own event, such as "Extension Opened", when the extension starts.
+### Flushing in Extensions
 
-### Flushing Events in Extensions
+In an App Extension, the SDK starts a flush after each `track:`, `identify:`, profile update, and group profile update, instead of waiting for the flush interval.
 
-In an App Extension, the SDK starts a flush after every `track:` and `identify:` call instead of batching events. The system can suspend or end an extension shortly after it finishes its work, so a flush might not complete in time.
+### Identity and Storage in Extensions
 
-For important events, call [`flushWithCompletion:`](https://mixpanel.github.io/mixpanel-iphone/Classes/Mixpanel.html#//api/name/flushWithCompletion:) and finish your extension's work inside the completion block.
+An App Extension runs in its own container, separate from your main app. The SDK in the extension keeps its own `distinct_id`, super properties, and event queue. Calling `identify:` in your main app doesn't change the `distinct_id` in the extension. The SDK has no option to share its storage between your main app and its extensions.
 
-**Example Usage**
+### Extension Events in Reports
 
-```objc Objective-C
-Mixpanel *mixpanel = [Mixpanel sharedInstance];
-[mixpanel track:@"Item Shared"];
-
-// wait for the flush to finish before ending the extension's work
-[mixpanel flushWithCompletion:^{
-  [self.extensionContext completeRequestReturningItems:@[] completionHandler:nil];
-}];
-```
-
-### Identity in Extensions
-
-Each App Extension has its own storage, separate from your main app. The extension doesn't share the main app's `distinct_id`, super properties, or event queue, so by default its events are attributed to a different user.
-
-To attribute extension events to the same user, save the user's ID in your main app somewhere both targets can read it, such as a shared [App Group](https://developer.apple.com/documentation/xcode/configuring-app-groups) or a shared Keychain item. Then call [`identify:`](https://mixpanel.github.io/mixpanel-iphone/Classes/Mixpanel.html#//api/name/identify:) with that ID in the extension.
-
-**Example Usage**
-
-```objc Objective-C
-// in your main app, after you call identify:
-NSUserDefaults *appGroup = [[NSUserDefaults alloc] initWithSuiteName:@"group.com.example.yourapp"];
-[appGroup setObject:@"12345" forKey:@"mixpanel_user_id"];
-
-// in your extension, after initializing Mixpanel
-NSUserDefaults *appGroup = [[NSUserDefaults alloc] initWithSuiteName:@"group.com.example.yourapp"];
-NSString *userId = [appGroup stringForKey:@"mixpanel_user_id"];
-if (userId) {
-  [[Mixpanel sharedInstance] identify:userId];
-}
-```
-
-### Distinguish Extension Events in Reports
-
-Mixpanel treats events from an App Extension the same as events from your main app. To tell them apart in reports, register a [super property](#setting-super-properties) in the extension.
-
-**Example Usage**
-
-```objc Objective-C
-// add "Source" to every event sent from the extension
-[[Mixpanel sharedInstance] registerSuperProperties:@{@"Source": @"Keyboard Extension"}];
-```
+The SDK doesn't add any property that marks an event as coming from an App Extension. In reports, events from an extension look the same as events from your main app.
 
 ### Keyboard Extensions
 
-Custom keyboard extensions can't make network requests until the user turns on "Allow Full Access" in Settings. Set `RequestsOpenAccess` to `YES` in your keyboard extension's `Info.plist`. Until the user grants full access, the SDK can't send events. Learn more in Apple's [Configuring open access for a custom keyboard](https://developer.apple.com/documentation/uikit/configuring-open-access-for-a-custom-keyboard).
+Apple only lets custom keyboard extensions make network requests when the user turns on "Allow Full Access" for the keyboard. Without it, the SDK can't send events from a keyboard extension. Learn more in Apple's [Configuring open access for a custom keyboard](https://developer.apple.com/documentation/uikit/configuring-open-access-for-a-custom-keyboard).
 
 ## Debug Mode
 
