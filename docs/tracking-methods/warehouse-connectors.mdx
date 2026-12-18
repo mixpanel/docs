@@ -292,7 +292,7 @@ After validating your use case, navigate to the imported table and select "Delet
 
 ### How do I update credentials or connection details for a source?
 
-Edit the existing source in Warehouse Sources and enter the new values, such as a new Snowflake password or key pair, a new Databricks access token or OAuth secret, or updated Redshift or Postgres connection settings. Your existing syncs and their progress are kept.
+Edit the existing source in Warehouse Sources and enter the new values. For example, set a new Snowflake password or rotate the Snowflake key pair (Mixpanel generates the new public key for you to add to the Snowflake user), set a new Databricks access token or OAuth secret, or update Redshift or Postgres connection settings. The Snowflake account and the Databricks compute type can't be changed; create a new source for those. Your existing syncs and their progress are kept.
 
 Avoid deleting and recreating a source just to change credentials. Syncs can't be moved to a different source, so a new source needs new syncs, and new syncs re-import the full table, which can create duplicate events in Mixpanel.
 
