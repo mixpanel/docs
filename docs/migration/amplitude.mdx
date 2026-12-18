@@ -162,13 +162,13 @@ Once you've transformed your data in your data warehouse, you can set up the [Mi
 You can learn more about event mappings [here](/docs/tracking-methods/warehouse-connectors#events). Here's an example of mappings for event table:
 
 <Frame>
-  ![image](/images/amp_event_warehouse_connector.png)
+  ![Warehouse Connector event table mappings from source columns to Mixpanel event fields](/images/event-table-mappings.png)
 </Frame>
 
 You can learn more about user mappings [here](/docs/tracking-methods/warehouse-connectors#user-profiles). Here's an example of mappings for user table:
 
 <Frame>
-  ![image](/images/amp_user_warehouse_connector.png)
+  ![Warehouse Connector user table mappings, with the distinct ID column and sync settings](/images/user-table-mappings.png)
 </Frame>
 
 ##### Post-migration data validation
@@ -183,7 +183,7 @@ You can use our [Lexicon](/docs/data-governance/lexicon) or Events page to check
 Please filter by tracked name, \$warehouse\_import\_id instead of the display name, “Warehouse Import ID”. You can find the properties values on the Warehouse Connector’ sync logs:
 
 <Frame>
-  ![image](/images/amp_event_validation.png)
+  ![Sync log showing the import ID and job ID that map to warehouse import properties on events](/images/warehouse-import-ids.png)
 </Frame>
 
 ## Identifying your implementation method

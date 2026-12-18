@@ -26,32 +26,32 @@ _Automatically collect customer events with minimal steps_
 2. Go to your Store Dashboard \> Sales Channels \> Online Store \> Theme and click “Edit code”
 
    <Frame>
-     ![](/images/shopify_store_channel.png)
+     ![Shopify Themes page with the theme's more menu open and Edit code highlighted](/images/shopify-edit-code-menu.png)
    </Frame>
 3. Open the theme.liquid file and scroll down to the closing `</head>` tag
 
    <Frame>
-     ![](/images/shopify_theme_editor.png)
+     ![Shopify code editor with the layout/theme.liquid file open](/images/shopify-theme-liquid.png)
    </Frame>
 4. Paste the code snippet you just copied to add Mixpanel’s SDK (we’re almost there—we just need to do one more thing to enable it)
 
    <Frame>
-     ![](/images/shopify_code_snippet_1.png)
+     ![Shopify theme.liquid with the Mixpanel JavaScript SDK snippet pasted before the closing head tag](/images/shopify-sdk-snippet.png)
    </Frame>
 5. Go to your Mixpanel Dashboard \> Project Settings and copy your Project Token under Access Keys
 
    <Frame>
-     ![](/images/access_keys_project_token.png)
+     ![Project Settings with the Project Token under Access Keys highlighted](/images/project-settings-access-keys.png)
    </Frame>
 6. Back in your Shopify `theme.liquid` file, enable Mixpanel’s SDK by adding your Project Token to the `mixpanel.init` code (wrapped in `script` tags). Altogether, it should look like this:
 
    <Frame>
-     ![](/images/shopify_code_snippet_2.png)
+     ![Shopify theme.liquid with the mixpanel.init call added below the SDK snippet](/images/shopify-init-snippet.png)
    </Frame>
 7. Confirm the configuration in your Mixpanel Project and enjoy a data pipeline flowing with `[Auto]` tracked events!
 
    <Frame>
-     ![](/images/autotracked_events.png)
+     ![Mixpanel Events view showing an auto-tracked element click event arriving from Shopify](/images/autotracked-events-list.png)
    </Frame>
 
 ## Mixpanel SDK \+ [Shopify Web Pixel](https://shopify.dev/docs/api/web-pixels-api#custom-web-pixels)
@@ -62,7 +62,7 @@ _Define your own customer events with an approachable setup_
 2. Go to your Shopify Store \> Settings \> [Customer Events](https://admin.shopify.com/settings/customer_events), click “Add custom Pixel”, and name your Pixel something snazzy
 
    <Frame>
-     ![](/images/shopify_web_pixel.png)
+     ![Shopify Customer events settings page with the Add custom pixel button](/images/shopify-customer-events.png)
    </Frame>
 3. Add some code to get your Pixel up and running. This code is a three-part recipe that will:
 
@@ -147,20 +147,20 @@ _Define your own customer events with an approachable setup_
 4. Click “Test” to confirm the Shopify Web Pixel API is connected (next, we’ll confirm Mixpanel is receiving those events from Shopify)
 
    <Frame>
-     ![](/images/shopify_web_pixel_test.png)
+     ![Shopify Pixel helper on the storefront showing the pixel loaded and a product_viewed event received](/images/shopify-pixel-helper.png)
    </Frame>
 5. Connect the Pixel to release it into the wild
 
    <Frame>
-     ![](/images/shopify_pixel_connect.png)
+     ![Dialog to confirm connecting the custom web pixel to the store](/images/shopify-connect-pixel.png)
    </Frame>
 6. Visit your Shopify storefront and trigger your custom events
 7. Verify data is flowing into your Mixpanel dashboard and enjoy tracking custom conversions  in real time! 🎉
 
    <Frame>
-     ![](/images/shopify_events_in_MXP_1.png)
+     ![Mixpanel Events view listing recent Shopify events, including product_viewed](/images/shopify-events-in-mixpanel.png)
    </Frame>
 
    <Frame>
-     ![](/images/shopify_events_in_MXP_2.png)
+     ![Mixpanel Insights chart showing one unique user triggering product_viewed from Shopify](/images/shopify-product-viewed-chart.png)
    </Frame>

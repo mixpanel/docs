@@ -20,7 +20,7 @@ This guide describes how Mixpanel exports your data to a [Google BigQuery](https
 </Warning>
 
 <Frame>
-  ![image](/images/230698685-c02cb9a1-d66f-42a7-8063-8e78b79e7b1f.png)
+  ![Diagram of Mixpanel event data flowing through the Data Warehouse Export into BigQuery](/images/bigquery-export-diagram.png)
 </Frame>
 
 As part of the export pipeline, a new dataset `mixpanel_nessie_day_partitioned_<PROJECT_ID>` will be created if the customer chose to export into Mixpanel managed BigQuery or a dataset should be created with appropriate permissions on customer-managed BigQuery and provide us with a name. We also apply [transformation rules](/docs/data-pipelines/old-pipelines/schematized-export-pipeline#transformation-rules) to make the data compatible with data warehouses.
@@ -106,7 +106,7 @@ We recommend exporting Mixpanel data into customer-managed BigQuery, for this th
 1. Create a dataset in their BigQuery
 
    <Frame>
-     ![image](/images/230698727-1216833e-8321-46de-a388-8b554a00938c.png)
+     ![BigQuery Explorer menu on a project with the Create dataset option](/images/bigquery-create-dataset.png)
    </Frame>
 2. Give Mixpanel the necessary permissions to export into this dataset.
 
@@ -121,7 +121,7 @@ We recommend exporting Mixpanel data into customer-managed BigQuery, for this th
    - Add new principal "[export-upload@mixpanel-prod-1.iam.gserviceaccount.com](mailto:export-upload@mixpanel-prod-1.iam.gserviceaccount.com)" and set role as "BigQuery Job User", and save.
 
      <Frame>
-       ![image](/images/230698732-4dadbccf-1eeb-4e64-a6c7-8926eb49e5cc.png)
+       ![Google Cloud IAM Add principals panel assigning the BigQuery Job User role to the Mixpanel service account](/images/bigquery-iam-principal.png)
      </Frame>
 
    **BigQuery Data Owner**
@@ -133,6 +133,6 @@ We recommend exporting Mixpanel data into customer-managed BigQuery, for this th
    - Add new principal "[export-upload@mixpanel-prod-1.iam.gserviceaccount.com](mailto:export-upload@mixpanel-prod-1.iam.gserviceaccount.com)" and set role as "BigQuery Data Owner", and save.
 
      <Frame>
-       ![image](/images/230698735-972aedb5-1352-4ebc-82c4-ef075679779b.png)
+       ![Add principals panel for a dataset granting the Mixpanel service account the BigQuery Data Owner role](/images/bigquery-dataset-owner.png)
      </Frame>
 3. You need to pass this dataset and gcp project id as params when you [create your pipeline](/reference/create-warehouse-pipeline)
