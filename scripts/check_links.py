@@ -102,6 +102,9 @@ def is_internal(link: str) -> bool:
 
 def absolute_url_errors(link: str) -> list[str]:
     """Policy violations for an absolute link (empty list when fine)."""
+    # Markdown allows wrapping a destination in angle brackets: [a](<http://x>)
+    if link.startswith("<") and link.endswith(">"):
+        link = link[1:-1]
     parsed = urlparse(link)
     errors: list[str] = []
     if parsed.scheme == "http":
