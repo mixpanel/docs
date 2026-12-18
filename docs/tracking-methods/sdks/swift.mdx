@@ -978,7 +978,7 @@ Install the [Session Replay SDK for Swift](/docs/tracking-methods/sdks/swift/swi
 
 ## App Extensions
 
-The Swift SDK can run in App Extensions, such as keyboard, share, and widget extensions. The SDK checks whether its bundle path ends in `.appex`, and if so changes the behavior described below.
+The Swift SDK has limited support for App Extensions. When the SDK runs inside an App Extension (its bundle path ends in `.appex`), it changes the behavior described below.
 
 Extensions don't have an `AppDelegate`, so initialize Mixpanel with `Mixpanel.initialize(options:)` in your extension's own code before you track anything.
 
@@ -988,19 +988,20 @@ The following are turned off when the SDK runs in an App Extension, whatever you
 
 - [Legacy automatically tracked events](#legacy-automatically-tracked-events), including App Session (`$ae_session`)
 - [Click autocapture](#click-events) (`autocaptureOptions`)
-- Flushing when the extension moves to the background
 
 ### Flushing in Extensions
 
-In an App Extension, the SDK starts a flush after each `track(event:properties:)`, `identify(distinctId:)`, profile update, and group profile update, instead of waiting for the flush interval.
+In an App Extension, the SDK starts a flush after each `track(event:properties:)`, `identify(distinctId:)`, and profile update call, instead of waiting for the flush interval.
 
 ### Identity and Storage in Extensions
 
 An App Extension runs in its own container, separate from your main app. The SDK in the extension keeps its own `distinct_id`, super properties, and event queue. Calling `identify(distinctId:)` in your main app doesn't change the `distinct_id` in the extension. The SDK has no option to share its storage between your main app and its extensions.
 
+To send extension events to the same user profile as your main app, call `identify(distinctId:)` in the extension with the same ID your main app uses. Otherwise, events from the extension go to a different user.
+
 ### Extension Events in Reports
 
-The SDK doesn't add any property that marks an event as coming from an App Extension. In reports, events from an extension look the same as events from your main app.
+The SDK doesn't add any property that marks an event as coming from an App Extension. In reports, events from an extension look the same as events from your main app. If you want to tell them apart, register a [super property](#setting-super-properties) in the extension, such as `"Source": "Keyboard Extension"`.
 
 ### Keyboard Extensions
 
