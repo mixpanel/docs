@@ -47,7 +47,7 @@ mintlify dev
 
 # Images and Videos
 
-For how to add images, diagrams, alt text, and videos, see [Images, alt text, and video](/docs/images-video).
+For how to add images, diagrams, alt text, and videos, see [Images, alt text, and video](https://docs.mixpanel.com/docs/images-video).
 
 # Previewing Changes
 
