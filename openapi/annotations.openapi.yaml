@@ -118,7 +118,7 @@ paths:
       summary: Create Annotations
       description: Create an Annotation. Requires a role of at least Analyst.
       responses:
-        '201':
+        '200':
           description: Success
           content:
             application/json:
