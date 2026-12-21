@@ -69,6 +69,9 @@ paths:
                   type: string
                   format: date-time
                   description: End of the time range to export. Bounds the exported time range; cannot be combined with compliance_type (400).
+                token:
+                  type: string
+                  description: Alternative to the token query parameter.
                 status_callback_urls:
                   type: array
                   minItems: 1
@@ -104,6 +107,9 @@ paths:
                   type: string
                   format: date-time
                   description: End of the time range to export. Bounds the exported time range; cannot be combined with compliance_type (400).
+                token:
+                  type: string
+                  description: Alternative to the token query parameter.
       tags:
       - Create a Retrieval
       summary: Create a Retrieval
@@ -212,6 +218,9 @@ paths:
                   type: string
                   format: uuid
                   description: Caller-chosen lowercase UUID v4 identifying this request. Must be unique per project; reusing one gets a 400.
+                token:
+                  type: string
+                  description: Alternative to the token query parameter.
                 status_callback_urls:
                   type: array
                   minItems: 1
@@ -237,6 +246,9 @@ paths:
                   type: string
                   format: uuid
                   description: Caller-chosen lowercase UUID v4 identifying this request. Must be unique per project; reusing one gets a 400.
+                token:
+                  type: string
+                  description: Alternative to the token query parameter.
       tags:
       - Create a Deletion
       summary: Create a Deletion
@@ -518,7 +530,7 @@ components:
       in: query
       schema:
         type: string
-      description: Your project token
+      description: Your project token. POST requests may send it in the request body instead.
       required: true
     TrackingId:
       name: tracking_id
