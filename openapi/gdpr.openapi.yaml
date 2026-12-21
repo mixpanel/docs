@@ -370,6 +370,34 @@ paths:
                     type: string
                     enum:
                     - error
+        '404':
+          description: No deletion found with that tracking id
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    description: Details about the error that occurred
+                  status:
+                    type: string
+                    enum:
+                    - error
+        '405':
+          description: 'The job can no longer be cancelled (error: "unable to cancel deletion")'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    description: Details about the error that occurred
+                  status:
+                    type: string
+                    enum:
+                    - error
 components:
   securitySchemes:
     ServiceAccount:
@@ -429,11 +457,16 @@ components:
               - REVOKED
               - NOT_FOUND
               - UNKNOWN
+              - EXPIRED
               example: SUCCESS
-            results:
+            result:
               type: string
-              description: Link to the export if retrieval job is completed. Will be an empty string if job is incomplete
+              description: Link to the export once the retrieval job has completed. May be omitted while the job is incomplete.
               example: linktoexportfile.com/9871287366712
+            subject_request_id:
+              type: string
+              nullable: true
+              description: The subject_request_id supplied when the job was created, if any
             distinct_ids:
               $ref: '#/components/schemas/DistinctIds'
     CheckDeletionResponse:
@@ -484,6 +517,7 @@ components:
           description: The user that created the deletion job request
         compliance_type:
           type: string
+          nullable: true
           description: GDPR or CCPA
         project_id:
           type: number
@@ -493,6 +527,16 @@ components:
           description: The timestamp when the deletion job was requested
         distinct_ids:
           $ref: '#/components/schemas/DistinctIds'
+        id:
+          type: integer
+          description: The internal id of the deletion job
+        num_retries:
+          type: integer
+          description: The number of times the deletion job has been retried
+        subject_request_id:
+          type: string
+          nullable: true
+          description: The subject_request_id supplied when the job was created, if any
       example:
         tracking_id: job tracking_id
         status: SUCCESS
