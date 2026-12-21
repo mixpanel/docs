@@ -361,6 +361,9 @@ paths:
         content:
           application/json:
             schema:
+              type: object
+              required:
+                - name
               properties:
                 name:
                   $ref: '#/components/schemas/TagName'
