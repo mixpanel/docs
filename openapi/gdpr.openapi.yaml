@@ -57,6 +57,27 @@ paths:
                   $ref: '#/components/schemas/ComplianceType'
                 disclosure_type:
                   $ref: '#/components/schemas/DisclosureType'
+                subject_request_id:
+                  type: string
+                  format: uuid
+                  description: Caller-chosen lowercase UUID v4 identifying this request. Must be unique per project; reusing one gets a 400.
+                start_date:
+                  type: string
+                  format: date-time
+                  description: Start of the time range to export. Bounds the exported time range; cannot be combined with compliance_type (400).
+                end_date:
+                  type: string
+                  format: date-time
+                  description: End of the time range to export. Bounds the exported time range; cannot be combined with compliance_type (400).
+                status_callback_urls:
+                  type: array
+                  minItems: 1
+                  maxItems: 5
+                  items:
+                    type: string
+                    format: uri
+                    maxLength: 2048
+                  description: HTTPS URLs that receive job status callbacks. Requires subject_request_id. Not yet available on all projects (400 "status_callback_urls is not yet available for this project"). Duplicate URLs are de-duplicated.
           multipart/form-data:
             schema:
               type: object
@@ -71,6 +92,18 @@ paths:
                   $ref: '#/components/schemas/ComplianceType'
                 disclosure_type:
                   $ref: '#/components/schemas/DisclosureType'
+                subject_request_id:
+                  type: string
+                  format: uuid
+                  description: Caller-chosen lowercase UUID v4 identifying this request. Must be unique per project; reusing one gets a 400.
+                start_date:
+                  type: string
+                  format: date-time
+                  description: Start of the time range to export. Bounds the exported time range; cannot be combined with compliance_type (400).
+                end_date:
+                  type: string
+                  format: date-time
+                  description: End of the time range to export. Bounds the exported time range; cannot be combined with compliance_type (400).
       tags:
       - Create a Retrieval
       summary: Create a Retrieval
@@ -175,6 +208,19 @@ paths:
                     - $ref: '#/components/schemas/DistinctIds'
                 compliance_type:
                   $ref: '#/components/schemas/ComplianceType'
+                subject_request_id:
+                  type: string
+                  format: uuid
+                  description: Caller-chosen lowercase UUID v4 identifying this request. Must be unique per project; reusing one gets a 400.
+                status_callback_urls:
+                  type: array
+                  minItems: 1
+                  maxItems: 5
+                  items:
+                    type: string
+                    format: uri
+                    maxLength: 2048
+                  description: HTTPS URLs that receive job status callbacks. Requires subject_request_id. Not yet available on all projects (400 "status_callback_urls is not yet available for this project"). Duplicate URLs are de-duplicated.
           multipart/form-data:
             schema:
               type: object
@@ -187,6 +233,10 @@ paths:
                   description: CSV file of distinct IDs (comma or newline separated). Sending both a file and distinct_ids gets a 400.
                 compliance_type:
                   $ref: '#/components/schemas/ComplianceType'
+                subject_request_id:
+                  type: string
+                  format: uuid
+                  description: Caller-chosen lowercase UUID v4 identifying this request. Must be unique per project; reusing one gets a 400.
       tags:
       - Create a Deletion
       summary: Create a Deletion
@@ -456,10 +506,12 @@ components:
       - distinct_id_3
     ComplianceType:
       type: string
-      description: Select CCPA or GDPR. Default is GDPR.
+      default: GDPR
+      description: Allowed values are GDPR and CCPA (case-insensitive). Default is GDPR.
     DisclosureType:
       type: string
-      description: Only required if compliance_type = CCPA. Can be Data, Categories, or Sources. Default is Data.
+      default: Data
+      description: Allowed values are Data, Categories and Sources (case-insensitive). Default is Data. With compliance_type GDPR only Data is allowed; CCPA allows all three. Other combinations get a 400.
   parameters:
     ProjectToken:
       name: token
