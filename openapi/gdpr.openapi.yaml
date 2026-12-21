@@ -45,9 +45,28 @@ paths:
         content:
           application/json:
             schema:
+              type: object
+              required:
+                - distinct_ids
               properties:
                 distinct_ids:
-                  $ref: '#/components/schemas/DistinctIds'
+                  description: Distinct IDs to retrieve data for. Must contain at least one ID.
+                  allOf:
+                    - $ref: '#/components/schemas/DistinctIds'
+                compliance_type:
+                  $ref: '#/components/schemas/ComplianceType'
+                disclosure_type:
+                  $ref: '#/components/schemas/DisclosureType'
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - file
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: CSV file of distinct IDs (comma or newline separated). Sending both a file and distinct_ids gets a 400.
                 compliance_type:
                   $ref: '#/components/schemas/ComplianceType'
                 disclosure_type:
@@ -146,9 +165,26 @@ paths:
         content:
           application/json:
             schema:
+              type: object
+              required:
+                - distinct_ids
               properties:
                 distinct_ids:
-                  $ref: '#/components/schemas/DistinctIds'
+                  description: Distinct IDs to delete. Must contain at least one ID; empty strings are rejected. A request accepts fewer than floor(2000 / (number of data groups + 1)) unique IDs.
+                  allOf:
+                    - $ref: '#/components/schemas/DistinctIds'
+                compliance_type:
+                  $ref: '#/components/schemas/ComplianceType'
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - file
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: CSV file of distinct IDs (comma or newline separated). Sending both a file and distinct_ids gets a 400.
                 compliance_type:
                   $ref: '#/components/schemas/ComplianceType'
       tags:
