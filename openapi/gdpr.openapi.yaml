@@ -45,9 +45,14 @@ paths:
         content:
           application/json:
             schema:
+              type: object
+              required:
+                - distinct_ids
               properties:
                 distinct_ids:
-                  $ref: '#/components/schemas/DistinctIds'
+                  description: List of distinct IDs. Must contain at least one ID.
+                  allOf:
+                    - $ref: '#/components/schemas/DistinctIds'
                 compliance_type:
                   $ref: '#/components/schemas/ComplianceType'
                 disclosure_type:
@@ -146,9 +151,14 @@ paths:
         content:
           application/json:
             schema:
+              type: object
+              required:
+                - distinct_ids
               properties:
                 distinct_ids:
-                  $ref: '#/components/schemas/DistinctIds'
+                  description: List of distinct IDs. Must contain at least one ID.
+                  allOf:
+                    - $ref: '#/components/schemas/DistinctIds'
                 compliance_type:
                   $ref: '#/components/schemas/ComplianceType'
       tags:
