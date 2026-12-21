@@ -36,6 +36,49 @@ tags:
   description: Creates a data retrieval job
 paths:
   /data-retrievals/v3.0:
+    get:
+      parameters:
+      - $ref: '#/components/parameters/ProjectToken'
+      operationId: list-retrievals
+      tags:
+      - Check Status of Retrieval
+      summary: List Retrievals
+      description: Lists the tracking ids of retrievals for the project.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListTasksResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    description: Details about the error that occurred
+                  status:
+                    type: string
+                    enum:
+                    - error
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    description: Details about the error that occurred
+                  status:
+                    type: string
+                    enum:
+                    - error
     post:
       parameters:
       - $ref: '#/components/parameters/ProjectToken'
@@ -195,6 +238,49 @@ paths:
                     enum:
                     - error
   /data-deletions/v3.0:
+    get:
+      parameters:
+      - $ref: '#/components/parameters/ProjectToken'
+      operationId: list-deletions
+      tags:
+      - Check Status of Deletion
+      summary: List Deletions
+      description: Lists the tracking ids of deletions for the project.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListTasksResponse'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    description: Details about the error that occurred
+                  status:
+                    type: string
+                    enum:
+                    - error
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    description: Details about the error that occurred
+                  status:
+                    type: string
+                    enum:
+                    - error
     post:
       parameters:
       - $ref: '#/components/parameters/ProjectToken'
@@ -431,6 +517,24 @@ components:
               type: string
               description: The task_id of the retrieval/deletion job.
               example: job-tracking-id
+    ListTasksResponse:
+      title: ListTasksResponse
+      description: A JSON response object listing the task ids of the project's retrieval/deletion jobs
+      type: object
+      required:
+      - status
+      - results
+      properties:
+        status:
+          $ref: '#/components/schemas/ResponseStatus'
+        results:
+          type: object
+          properties:
+            task_ids:
+              type: array
+              items:
+                type: string
+              description: The task ids of the jobs
     CheckRetrievalResponse:
       title: CheckRetrievalResponse
       description: A JSON response object containing data about a retrieval job
