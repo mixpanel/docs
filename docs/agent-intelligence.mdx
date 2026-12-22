@@ -288,7 +288,7 @@ Any attribute Mixpanel does not set itself arrives as a property with the same n
 
 Standard attributes cover cost, latency, errors, models, and tools. They don't cover what makes your product unique.
 
-Any attribute Mixpanel doesn't recognize is kept as a custom property. Send any dimensions you'd want to break down by. For example:
+Any attribute Mixpanel doesn't recognize is kept as a [custom property](/docs/features/custom-properties). Send any dimensions you'd want to break down by. For example:
 
 ```tsx
 span.setAttributes({
@@ -406,7 +406,7 @@ Data Classification isn't available on every plan. For current plan availability
 
 You need the **Mark Classified Data** permission.
 
-1. In **Lexicon**, open **Event Properties**.
+1. In **[Lexicon](/docs/data-governance/lexicon)**, open **Event Properties**.
 2. Select the properties in the table below.
 3. Click **Mark Classified**.
 
@@ -487,7 +487,7 @@ Spans are events, so agent data works in every Mixpanel report. You can answer q
 
 **Does the agent drive conversion?** Build a funnel with an agent turn as step one and your conversion event as step two. Break down by `gen_ai.agent.name` to compare agents, or by `gen_ai.request.model` to see whether a model change moved the conversion rate.
 
-**Do agent users stick around?** Run a retention report on users who complete an agent turn. Compare it to retention for users who never touch the agent.
+**Do agent users stick around?** Run a [retention report](/docs/reports/retention) on users who complete an agent turn. Compare it to retention for users who never touch the agent.
 
 **Which users are having a bad time?** Create a cohort of users with a high share of errored conversations. Use the cohort to compare they retain against everyone else. Or dig into the underlying conversations to understand their experience.
 

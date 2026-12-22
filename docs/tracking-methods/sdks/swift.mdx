@@ -117,7 +117,7 @@ Configure the Mixpanel SDK using [`MixpanelOptions`](https://mixpanel.github.io/
 | `useGzipCompression` | Enable gzip compression for network requests | `true` |
 
 <Note>
-  **Best Practice:** Configure all settings (especially `serverURL` for data residency) during initialization using `MixpanelOptions`. This ensures all SDK components (events, profiles, feature flags) use the correct configuration from the start, avoiding potential race conditions.
+  **Best Practice:** Configure all settings (especially `serverURL` for data residency) during initialization using `MixpanelOptions`. This ensures all SDK components (events, profiles, [feature flags](/docs/featureflags)) use the correct configuration from the start, avoiding potential race conditions.
 </Note>
 
 After initialization, you can further customize the instance using methods on [`MixpanelInstance`](https://mixpanel.github.io/mixpanel-swift/Classes/MixpanelInstance.html).
@@ -907,7 +907,7 @@ let options = MixpanelOptions(
 )
 ```
 
-Autocapture is iOS-only — not available on Mac Catalyst, tvOS, watchOS or visionOS — and does not run inside app extensions.
+[Autocapture](/docs/tracking-methods/autocapture) is iOS-only — not available on Mac Catalyst, tvOS, watchOS or visionOS — and does not run inside app extensions.
 
 #### Disabling Click Autocapture
 

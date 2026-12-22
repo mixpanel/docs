@@ -12,7 +12,7 @@ This guide demonstrates how to stream events from Stripe Webhooks to Mixpanel, v
 Note: This guide assumes you are running in Google Cloud Platform, and have the necessary IAM Access to have Cloud Functions read from GCS. An equivalent process works using AWS Lambda.
 
 <Note>
-  If you prefer not to build and maintain your data pipelines, consider using [Vendo](/docs/tracking-methods/integrations/vendo). The Vendo integration with Mixpanel enables you to integrate Stripe purchase and subscription data into Mixpanel without needing any custom development. Learn more [here](https://www.vendodata.com/connections/stripe?utm_source=mixpanel-partner-portal&utm_medium=partner).
+  If you prefer not to build and maintain your [data pipelines](/docs/data-pipelines), consider using [Vendo](/docs/tracking-methods/integrations/vendo). The Vendo integration with Mixpanel enables you to integrate Stripe purchase and subscription data into Mixpanel without needing any custom development. Learn more [here](https://www.vendodata.com/connections/stripe?utm_source=mixpanel-partner-portal&utm_medium=partner).
 </Note>
 
 ## Step 1: Create a Cloud Function
@@ -80,4 +80,4 @@ We recommend selecting all events, since it affords the most flexibility and you
 
 ## Next Steps
 
-You can start doing analysis on the Stripe events. If you want to model your data more prior to ingesting it into Mixpanel, you can update the Cloud Function to do additional transformations. If you have historical Stripe data in a data warehouse, you can also use our Warehouse Connectors to BigQuery and Snowflake to load it into Mixpanel.
+You can start doing analysis on the Stripe events. If you want to model your data more prior to ingesting it into Mixpanel, you can update the Cloud Function to do additional transformations. If you have historical Stripe data in a data warehouse, you can also use our [Warehouse Connectors](/docs/tracking-methods/warehouse-connectors) to BigQuery and Snowflake to load it into Mixpanel.

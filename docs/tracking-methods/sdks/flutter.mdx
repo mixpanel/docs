@@ -710,7 +710,7 @@ A scroll, focus change, navigation, or another tap before the time window ends c
 - Tap history resets after each rage click, so 8 rapid taps send 2 rage clicks, not 5.
 - Taps spread out in time or across the screen do not count.
 
-Rage clicks and dead clicks show where your app frustrates users without throwing an error. Break them down by `$el_id` to find the problem controls, or use them to pick sessions to watch in Session Replay.
+Rage clicks and dead clicks show where your app frustrates users without throwing an error. Break them down by `$el_id` to find the problem controls, or use them to pick sessions to watch in [Session Replay](/docs/session-replay).
 
 #### One-Time Setup: Element IDs
 
@@ -801,7 +801,7 @@ Both `timeWindow` values take a `Duration` from 1 ms to 1 minute (microsecond pr
 
 #### Disabling Click Autocapture
 
-Autocapture is set at init and cannot be toggled at runtime. If you omit `autocaptureOptions`, the click detectors are not set up, and a wrapper left in place just passes pointer events through. `trackScreenView` and `trackScreenLeave` still work. To turn it off in an app that already has it on, stop passing the options or disable each signal.
+[Autocapture](/docs/tracking-methods/autocapture) is set at init and cannot be toggled at runtime. If you omit `autocaptureOptions`, the click detectors are not set up, and a wrapper left in place just passes pointer events through. `trackScreenView` and `trackScreenLeave` still work. To turn it off in an app that already has it on, stop passing the options or disable each signal.
 
 **Example Usage**
 

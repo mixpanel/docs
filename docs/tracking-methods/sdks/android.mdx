@@ -716,7 +716,7 @@ Both events automatically include `current_page_title` (the screen name) and `$m
 
 #### Passing Custom Properties
 
-Both methods accept an optional `JSONObject` parameter for custom properties. For example, forwarding UTM params from a deep link:
+Both methods accept an optional `JSONObject` parameter for [custom properties](/docs/features/custom-properties). For example, forwarding UTM params from a deep link:
 
 ```kotlin
 val utmProps = JSONObject().apply {
@@ -845,7 +845,7 @@ AutocaptureOptions autocaptureOptions = new AutocaptureOptions.Builder()
 
 #### Disabling Click Autocapture
 
-Autocapture is a decision made at initialization: omit `autocaptureOptions` and none of the machinery is constructed. To turn it off in an app that already ships with it enabled, either stop passing the options, or disable each signal:
+[Autocapture](/docs/tracking-methods/autocapture) is a decision made at initialization: omit `autocaptureOptions` and none of the machinery is constructed. To turn it off in an app that already ships with it enabled, either stop passing the options, or disable each signal:
 
 ```java Java
 AutocaptureOptions autocaptureOptions = new AutocaptureOptions.Builder()
@@ -1027,7 +1027,7 @@ Route data to Mixpanel's EU servers by setting the `serverURL` to `https://api-e
 Learn more about [EU Data Residency](/docs/privacy/eu-residency).
 
 <Note>
-  Setting `serverURL` during initialization ensures all requests (events, profiles, and feature flags) use the correct endpoint from the start.
+  Setting `serverURL` during initialization ensures all requests (events, profiles, and [feature flags](/docs/featureflags)) use the correct endpoint from the start.
 </Note>
 
 ```java Java
