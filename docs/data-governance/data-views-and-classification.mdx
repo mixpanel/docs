@@ -132,7 +132,7 @@ The saved content you create in Mixpanel is not contained to the data view in wh
 The following are limitations to be aware of when using data views:
 
 - [JQL](/docs/reports/apps/jql) features are only available in the ‘All Project Data’ data view.
-- Any Mixpanel APIs that use Project Token or Secret (e.g., Export API) work at a project level and not at the data view level. That said, any APIs that use OAuth (e.g., Query API) do work at the data view level.
+- Any Mixpanel APIs that use Project Token or Secret (e.g., Export API) work at a project level and not at the data view level. That said, any APIs that use OAuth (e.g., [Query API](/reference/query-api)) do work at the data view level.
 - Lexicon shows events and properties filtered based on the data view you have selected. However, if you edit an event or property in Lexicon in one data view, the changes will persist across the project. All data views will be impacted.
 - Applying any user profile property filter will remove the ability to analyze by all group identifiers except user.
 - Data view filters can't use borrowed properties, behavioral properties, First Event Time, or saved [custom properties](/docs/features/custom-properties). Custom properties created directly in the filter are supported. This applies only to the data view's own filter definition: borrowed and custom properties still work in reports inside a data view.
