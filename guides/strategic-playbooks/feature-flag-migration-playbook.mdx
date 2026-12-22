@@ -117,7 +117,7 @@ Now that you've recreated your flags and experiments base configurations through
 There are custom configurations that require additional effort to set up in Mixpanel, such as user targeting, rollout conditions, and runtime evaluation. Set these up in Mixpanel directly under the [Feature Flags](/docs/featureflags) menu by searching for the name of the feature flag that you have created via the Mixpanel API.
 
 <Frame>
-  ![Feature Flag Setup](/images/FeatureFlagSetup.png)
+  ![Feature flag targeting by user cohort and rollout split across control and two variants.](/images/flag-rollout-targeting.png)
 </Frame>
 
 ### Experiment setup
@@ -131,7 +131,7 @@ This step is only relevant if you have imported experiments into Mixpanel. A cor
 Map each of your vendor's experiment metrics to a Mixpanel metric so the same success criteria are measured.
 
 <Frame>
-  ![Experiment Setup Metrics](/images/ExperimentSetupMetrics.png)
+  ![Experiment overview listing primary, guardrail, and other metrics with lift for each variant.](/images/experiment-metrics-results.png)
 </Frame>
 
 ## Step 4. Recreate critical flags and experiments in your code
