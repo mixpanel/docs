@@ -42,13 +42,13 @@ B. If you create a custom app, you must fill the form found in the **Configure S
 The following screenshot highlights what you should place in the fields:
 
 <Frame>
-  ![Okta Config SAML 1 Image](/images/okta_config_1.png)
+  ![Okta SAML Settings with the Mixpanel SSO, recipient, destination, and audience URLs filled in](/images/okta-saml-general-settings.png)
 </Frame>
 
 To add the Requestable SSO URLs field, navigate to Advanced Settings:
 
 <Frame>
-  ![Okta Config SAML 2 Image](/images/okta_config_2.png)
+  ![Okta's Other Requestable SSO URLs field with the Mixpanel SAML URL at index 0](/images/okta-requestable-sso-urls.png)
 </Frame>
 
 Additionally, it is required that you use `email` as an attribute statement, other attributes we recommend include `firstName` and `lastName`.
@@ -60,7 +60,7 @@ Additionally, it is required that you use `email` as an attribute statement, oth
 | email | user.email |
 
 <Frame>
-  ![Okta Config SAML 2 Image](/images/okta_config_3.png)
+  ![Okta Attribute Statements with an email attribute mapped to user.email](/images/okta-attribute-statements.png)
 </Frame>
 
 ### Obtain Information From Okta
@@ -72,7 +72,7 @@ To access this information, first select the select the Mixpanel app under the *
 In the right **About** column under the **SAML Setup** section, click **View SAML setup instructions**.
 
 <Frame>
-  ![Okta Info 1 Image](/images/Admin/Okta/okta_saml_setup_instructions_fixed.png)
+  ![Okta Mixpanel app Sign On tab with the View SAML setup instructions link highlighted](/images/admin/okta/okta-saml-setup-link.png)
 </Frame>
 
 #### Public Certificate
@@ -82,13 +82,13 @@ The X.509 certificate allows users signing in through a third-party identity pro
 Click **Download Certificate** in the second entry to download your certificate.
 
 <Frame>
-  ![Okta Info 2 Image](/images/okta_info2.png)
+  ![Okta setup page with the Download certificate button highlighted](/images/okta-download-certificate.png)
 </Frame>
 
 You can also find the Public Certificate in the **Sign On** tab of the **Mixpanel** app. Scroll down to the **SAML Signing Certificates** section. Click **Actions** for the SHA-2 certificate and **Download certificate**.
 
 <Frame>
-  ![Okta Certificate Download Image](/images/Admin/Okta/okta_download_certificate.png)
+  ![Okta SAML Signing Certificates list with Download certificate highlighted in the Actions menu](/images/admin/okta/okta-download-certificate.png)
 </Frame>
 
 If your Public Certificate is expired or compromised, click **Generate new certificate** to generate a new certificate to upload in Mixpanel.
@@ -98,7 +98,7 @@ If your Public Certificate is expired or compromised, click **Generate new certi
 Your Authentication URL is in the third entry labeled **Redirect Login URL**.
 
 <Frame>
-  ![Okta Info 3 Image](/images/okta_info3.png)
+  ![Okta setup page with the Identity Provider Single Sign-On URL highlighted](/images/okta-sso-url.png)
 </Frame>
 
 #### Issuer URL
@@ -106,7 +106,7 @@ Your Authentication URL is in the third entry labeled **Redirect Login URL**.
 You will find your Issuer URL in the third entry labeled **Identity Provider Issuer**.
 
 <Frame>
-  ![Okta Info 4 Image](/images/okta_info4.png)
+  ![Okta setup page with the Identity Provider Issuer field highlighted](/images/okta-issuer-url.png)
 </Frame>
 
 ### Enable SSO in Mixpanel
@@ -132,7 +132,7 @@ The following prerequisites must be met to set up SCIM provisioning:
 - You need to have generated a SCIM OAuth token to use with the app. This token is located in **SCIM** menu of the **Access Security** tab in your Organization Settings. You will need to be an Organization Owner or Admin to access this.
 
 <Frame>
-  ![Okta SCIM 1 Image](/images/Admin/Okta/sso_scim_token_updated_2024.png)
+  ![SCIM tab in Access Security with the Generate Token button highlighted](/images/admin/okta/okta-scim-generate-token.png)
 </Frame>
 
 The following provisioning features are supported:
@@ -169,7 +169,7 @@ Note that it is advised you turn on **IDP Managed Access** if you are using SCIM
 1. Click the **Configure API Integration** button in Okta to begin.
 
 <Frame>
-  ![Okta SCIM 2 Image](/images/okta_scim2.png)
+  ![Okta Provisioning tab showing provisioning is not enabled, with the Configure API Integration button](/images/okta-provisioning-tab.png)
 </Frame>
 
 2. Check the **Enable API Integration** box, then enter your SCIM token.
@@ -177,7 +177,7 @@ Note that it is advised you turn on **IDP Managed Access** if you are using SCIM
 Select the supported features (Create / Update / Deactivate) you wish to enable:
 
 <Frame>
-  ![Okta SCIM 3 Image](/images/okta_scim3.png)
+  ![Okta Provisioning to App settings for creating, updating, and deactivating users](/images/okta-provisioning-features.png)
 </Frame>
 
 3. The following profile attributes are required to be sent from Okta to Mixpanel:
@@ -188,13 +188,13 @@ Select the supported features (Create / Update / Deactivate) you wish to enable:
 - Primary email
 
 <Frame>
-  ![Okta SCIM 4 Image](/images/okta_scim4.png)
+  ![Okta attribute mappings for username, given name, family name, and primary email](/images/okta-scim-attribute-mappings.png)
 </Frame>
 
 4. Select and assign the users you wish to provision:
 
 <Frame>
-  ![Okta SCIM 5 Image](/images/okta_scim5.png)
+  ![Okta Assignments tab with the Assign menu open to assign people or groups](/images/okta-assign-users.png)
 </Frame>
 
 #### Troubleshooting

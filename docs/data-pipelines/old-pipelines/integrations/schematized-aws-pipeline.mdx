@@ -16,7 +16,7 @@ Mixpanel's [Schematized Export Pipeline](/docs/data-pipelines/old-pipelines/sche
 ## Design
 
 <Frame>
-  ![image](/images/230698348-abb2656e-fe2a-4d9c-ad61-8f80793e9c07.png)
+  ![Diagram of Mixpanel data exported to Amazon S3, cataloged in AWS Glue, and queried with Athena or Redshift Spectrum](/images/aws-pipeline-diagram.png)
 </Frame>
 
 Mixpanel applies [transformation rules](/docs/data-pipelines/old-pipelines/schematized-export-pipeline#transformation-rules) to make the data compatible with data warehouses and then transfers the transformed data to your S3 bucket. You can then choose to use a Glue crawler to create the schema out of the transformed data or let Mixpanel to directly create the schema in your glue database. Having the data and the glue schema in place, you can use SQL with multiple AWS products, including [Amazon Athena](https://aws.amazon.com/athena/) and [Redshift Spectrum](https://docs.aws.amazon.com/redshift/latest/dg/c-getting-started-using-spectrum.html), to query the imported data.
@@ -200,7 +200,7 @@ Mixpanel can write and update a schema in your Glue instance as soon as new data
 - Enter a database name and click **Create**.
 
 <Frame>
-  ![image](/images/230698403-de71ee8f-03c2-4528-abd7-94be5a5d1e30.png)
+  ![AWS Glue Add database dialog with a database name entered](/images/glue-add-database.png)
 </Frame>
 
 2. Create an IAM policy.
@@ -275,7 +275,7 @@ Note: AWS does not support granular resources when granting Glue access. So you 
 - Save the contents.
 
 <Frame>
-  ![image](/images/230698416-039e4357-f8f3-4c9a-bba9-c6b0a16311b6.png)
+  ![The IAM role summary page with the Role ARN circled, which you copy for the pipeline](/images/iam-role-arn.png)
 </Frame>
 
 <Warning>
