@@ -84,11 +84,11 @@ The first column is reserved for the join key used to map to the property you ch
 
 The first row column header is unimportant since it is reserved for the join key and can be any text as long as it is unique to all other column headers in the CSV.
 
-Mixpanel matches the mapped property to the join key exactly:
+Join keys in the CSV are stored as text, and Mixpanel matches the mapped property to them exactly:
 
 - Matching is case-sensitive: `ABC` doesn't match `abc`
 - Spaces and leading zeros count: `00123` doesn't match `123`
-- A numeric property value of `123` matches the key `123`
+- A property value of `123` matches the key `123`, whether the property is sent as a number or a string
 - Join keys and mapped property values longer than 255 bytes are truncated, so keep IDs within 255 bytes
 
 To avoid missed matches, send the mapped property as a string in exactly the same format as the join key in your CSV.
@@ -96,8 +96,8 @@ To avoid missed matches, send the mapped property as a string in exactly the sam
 <Note>
   If your join key is a large numeric ID, track the mapped event or user property
   as a string. Numeric values above 2^53 (9,007,199,254,740,992) lose precision when
-  ingested, so the stored value no longer matches the key. The Lookup Table CSV key
-  is stored as text, which keeps every digit, so only the mapped property needs to change.
+  ingested, so the stored value no longer matches the key. The CSV key keeps
+  every digit, so only the mapped property needs to change.
   See [Numeric data type](/docs/data-structure/property-reference/data-type#numeric).
 </Note>
 
