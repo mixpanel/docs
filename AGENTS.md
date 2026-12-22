@@ -6,18 +6,33 @@ The site is built with Mintlify and published at [docs.mixpanel.com](https://doc
 
 ## Repository layout
 
-The README has a [folder table](README.md#where-things-live).
+A page's file path matches its URL: `docs/what-is-mixpanel.mdx` is `/docs/what-is-mixpanel`. The README has a [folder table](README.md#where-things-live) that shows what each folder holds.
+
+## Before you begin
+
+Search the repository for existing content before you add or change anything. Look in `docs/`, `docs.json`, and `changelogs.mdx` for the feature, tool, or term you're writing about.
+
+Existing content might:
+
+- Already cover the topic. Update it instead of adding a duplicate page.
+- Need updating because of your change. Check:
+  - The feature's own page and the `docs.json` navigation.
+  - [Changelog](changelogs.mdx) entries.
+  - [Pricing](docs/pricing.mdx) and plan pages.
+  - Guides that still say Beta or describe old behavior.
+  - Tool and feature lists, such as [MCP tools](docs/mcp.mdx) and [Mixpanel Agent](docs/mixpanel-agent.mdx).
+  - Product names. See [Terminology and product names](docs/style-guide/terminology.mdx).
 
 ## Writing and editing content
 
-Follow the [style guide](docs/style-guide.mdx) for any new page and for any line you change. The rules that agents most often miss:
+Follow the [style guide](docs/style-guide.mdx) for any new page and for any line you change.
+
+The rules that agents most often miss:
 
 - Use sentence case for titles and headings.
-- Every page needs a `title` and a one-sentence `description` in its frontmatter. Don't repeat the title in the description.
 - Write to the reader as "you," in the active voice and present tense.
 - Bold UI labels. Use code font for code, file names, parameters, and values.
 - Use placeholders such as `YOUR_PROJECT_TOKEN` in examples. Never use real tokens, secrets, or customer data.
-- Give every code block a language. See [Code and examples](docs/style-guide/code-examples.mdx) for language names and cURL conventions.
 - In MDX, text in angle brackets is read as a component. Put placeholders such as `<YOUR_PROJECT_ID>` in code font.
 - Add images to `images/` with lowercase, hyphenated file names, and write alt text for every image. See [Images, alt text, and video](docs/style-guide/images-video.mdx).
 
@@ -25,7 +40,7 @@ Match the style of the page you're editing, and change only what the task needs.
 
 ## Links, moves, and redirects
 
-- Link to internal pages with a path from the site root, such as `/docs/style-guide/terminology`. Don't use relative paths, full URLs, or file extensions.
+- Link to internal pages with a path from the site root, such as `/docs/style-guide/terminology`. In page links, don't use relative paths, full URLs, or file extensions.
 - When you add a page, add it to the navigation in `docs.json`.
 - When you move, rename, or delete a page, update every link to it and add a redirect in `docs.json`. A redirect's destination must be the final page, not another redirect.
 
@@ -52,5 +67,5 @@ To preview a change, run `mintlify dev` at the repository root. The preview open
 ## Working with git
 
 - Don't commit, push, or open a pull request unless you're asked to.
-- Keep changes small and related. The README explains that related changes go together in one pull request.
+- Keep related changes together in one pull request, and keep each change small.
 - The repository is public, so don't put anything confidential in files, commit messages, or pull request descriptions.
