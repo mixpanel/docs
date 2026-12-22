@@ -44,3 +44,6 @@ jobs:
       - name: Check OpenAPI specs
         if: '!cancelled()'
         run: python scripts/check_openapi.py
+      - name: Check filename conventions
+        if: '!cancelled()'
+        run: python scripts/check_filenames.py
