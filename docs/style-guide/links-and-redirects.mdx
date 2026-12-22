@@ -1,0 +1,97 @@
+---
+title: "Links and redirects"
+description: "Write internal and external links, and add redirects when you move, rename, or delete a page, so that Docs CI passes and readers never reach a dead end"
+---
+
+A broken link ends the reader's task, and a redirect chain slows every request. This page covers how to write links, when to add a redirect, and what Docs CI checks.
+
+For link text, see [Links](/docs/style-guide/grammar-punctuation#links) and [Write descriptive link text](/docs/style-guide/accessibility#write-descriptive-link-text).
+
+## Links
+
+### Internal links
+
+- **Start with a slash.** Use a path from the site root, such as `/docs/tracking-methods/id-management`.
+- **Don't use the full URL** for a page on this site. It breaks in staging and preview builds.
+- **Don't use relative paths**, such as `../id-management`. They break when a page moves, and Docs CI doesn't check them.
+- **Don't add a file extension.** Write `/docs/quickstart`, not `/docs/quickstart.mdx`.
+- **Link to the current page, not to a redirect.** Docs CI accepts a link to a redirect's old URL, but every redirect adds a round trip.
+- **Follow the same rules in components.** The `href` in a `<Card>` works like a Markdown link.
+
+### Anchors
+
+An anchor links to a section, such as `/docs/style-guide/code-examples#placeholders`. Mintlify builds it from the heading text: lowercase, with hyphens for spaces and punctuation.
+
+- Copy the anchor from the rendered page instead of typing it.
+- When you rename a heading, update every link to the old anchor. A redirect can't fix an anchor, because the browser doesn't send it to the server.
+- Docs CI doesn't check anchors. Open the link in the preview to confirm it lands on the right section.
+
+### External links
+
+- Link to authoritative sources, such as standards bodies, vendor documentation, and the project that owns the code.
+- Use `https://`, and link to the specific page, not a home page.
+- Don't link to pages that change often or sit behind a login.
+- Docs CI doesn't check external links. Open each one before you publish.
+
+## Redirects
+
+A redirect sends readers from an old URL to a current one. Add redirects to the `redirects` array in `docs.json`:
+
+```json
+{
+  "source": "/docs/old-page",
+  "destination": "/docs/new-page"
+}
+```
+
+### When to add a redirect
+
+Add a redirect in the same pull request when you:
+
+- Move or rename a page, including its file name or folder.
+- Delete a page that readers or other sites might link to. Point the redirect at the closest page that answers the same question.
+- Merge two pages.
+
+You don't need one for a page that was never published, or for a title or description change.
+
+### Write a redirect
+
+- **Use a path as the source.** It must start with `/` and can't contain spaces, `#`, or `?`. The server never receives an anchor or query string, so such a source never matches.
+- **Point to the final page.** The destination must exist and can't be another redirect. It can include an anchor, such as `/docs/new-page#setup`.
+- **Don't create chains.** If A redirects to B and you move B to C, point A at C and add a redirect from B to C. Each hop is another request, and chains often become loops.
+- **Use each source once.**
+- **Move a section with a wildcard.** `/docs/old-section/*` can redirect to `/docs/new-section/*`. The destination must match at least one existing page.
+
+### Move or rename a page
+
+1. Move the file. Use lowercase letters and hyphens in the file name.
+2. Update the page's entry in the navigation in `docs.json`.
+3. Search the repository for the old path, and update every link to it, including cards and `README.md`.
+4. Add a redirect from the old path to the new one.
+5. Run the [Docs CI](#docs-ci) checks locally, and open the preview to confirm the old URL redirects.
+
+If a page is replaced rather than moved, see [Handle deprecated and outdated content](/docs/style-guide/writing-for-agents#handle-deprecated-and-outdated-content).
+
+## Docs CI
+
+Docs CI runs on every pull request to `main`, and a failing check blocks the merge. Two checks cover links and redirects:
+
+| Check | Script | Fails when |
+| --- | --- | --- |
+| Check internal links | `scripts/check_links.py` | A link that starts with `/` doesn't match an existing page or a redirect source. |
+| Check redirects | `scripts/check_redirects.py` | A redirect has a duplicate source, loops, points to another redirect, points to a page that doesn't exist, or has a malformed source. |
+
+To run them locally, use these commands from the repository root. Neither needs extra packages.
+
+```bash
+python scripts/check_links.py
+python scripts/check_redirects.py
+```
+
+### Known violations
+
+Violations that existed when a check was added are listed in `scripts/docs-ci-baseline.json` and don't fail the build. Only new violations fail. Fix a link or redirect instead of adding it to the baseline. After you fix a baselined violation, remove its entry with:
+
+```bash
+python scripts/check_redirects.py --update-baseline
+```
