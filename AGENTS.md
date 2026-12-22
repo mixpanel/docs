@@ -62,6 +62,8 @@ python3 scripts/check_openapi.py
 
 Violations that existed before a check was added are listed in `scripts/docs-ci-baseline.json`. Fix new violations. Don't add them to the baseline.
 
+Greptile also reviews pull requests against the rules in [`.greptile/config.json`](.greptile/config.json). Read that file to see what it flags, such as file names and changelog entries, and follow those rules when you write.
+
 To preview a change, run `mintlify dev` at the repository root. The preview opens at `http://localhost:3000`. See [Testing locally](README.md#testing-locally) for setup.
 
 ## Working with git
