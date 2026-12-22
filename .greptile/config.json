@@ -8,7 +8,7 @@
     },
     {
       "id": "changelog-related-docs",
-      "rule": "Flag related pages the PR should update but doesn't, and name each page. Check the feature page, docs.json navigation, pricing and plan pages, linked guides that still say Beta or describe old behavior, tool and feature inventories (MCP tools, Mixpanel Agent), and product names that must match the rest of the docs.",
+      "rule": "Flag related pages the PR should update but doesn't, and name each page. Check the feature page, docs.json navigation, pricing page, plan information, linked guides that still say Beta or describe old behavior, tool and feature inventories (MCP tools, Mixpanel Agent), and product names that must match the rest of the docs.",
       "scope": ["changelogs.mdx"],
       "severity": "high"
     },
