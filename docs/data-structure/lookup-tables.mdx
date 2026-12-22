@@ -89,15 +89,15 @@ Mixpanel matches the mapped property to the join key exactly:
 - Matching is case-sensitive: `ABC` doesn't match `abc`
 - Spaces and leading zeros count: `00123` doesn't match `123`
 - A numeric property value of `123` matches the key `123`
-- Keys longer than 255 bytes are truncated
+- Join keys and mapped property values longer than 255 bytes are truncated, so keep IDs within 255 bytes
 
 To avoid missed matches, send the mapped property as a string in exactly the same format as the join key in your CSV.
 
 <Note>
   If your join key is a large numeric ID, track the mapped event or user property
   as a string. Numeric values above 2^53 (9,007,199,254,740,992) lose precision when
-  ingested, so the stored value no longer matches the key. The lookup table CSV key
-  is always stored exactly as written, so only the mapped property needs to change.
+  ingested, so the stored value no longer matches the key. The Lookup Table CSV key
+  is stored as text, which keeps every digit, so only the mapped property needs to change.
   See [Numeric data type](/docs/data-structure/property-reference/data-type#numeric).
 </Note>
 
@@ -115,7 +115,7 @@ The column headers in the first row will serve as names for the Lookup Table pro
 
 Under each column, add the Lookup Table property values, corresponding to the join key value of each row.
 
-Values in Lookup Table property columns that look like numbers are stored as numbers, so a code such as `00123` loses its leading zeros. To keep a code as text, add a text prefix, such as `SKU-00123`. This doesn't affect the [join key column](/docs/data-structure/lookup-tables#join-key-column), which is stored exactly as written.
+Values in Lookup Table property columns that look like numbers are stored as numbers, so a code such as `00123` loses its leading zeros. To keep a code as text, add a text prefix, such as `SKU-00123`. This doesn't affect the [join key column](/docs/data-structure/lookup-tables#join-key-column), which is stored as text and keeps its leading zeros.
 
 Using the existing example from above, we add the "artist", "genre", "is\_platinum", "name", and "release\_date" Lookup Property names as column headers to the right of the first join key column. Then we add values for each Lookup Table property for each join key.
 

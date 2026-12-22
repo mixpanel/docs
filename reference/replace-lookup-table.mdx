@@ -51,7 +51,7 @@ print(resp.json()
 
 #### Types
 
-These rules apply to every column except the first. The first column is the join key, and its values are stored as text, exactly as written.
+These rules apply to every column except the first. The first column is the join key, and its values are stored as text, so leading zeros and every digit are kept.
 
 - Integers or floats will be parsed as numbers. A code such as `00123` loses its leading zeros, so add a text prefix, such as `SKU-00123`, to keep it as text.
 - RFC3339 timestamps (`2021-08-21T05:36:01Z`) will parsed as datetimes.
