@@ -20,7 +20,7 @@
     },
     {
       "id": "changelog-customer-action",
-      "rule": "For deprecations, breaking changes, limit changes, and API or SDK changes, require a before and after (old and new value, request, or behavior) and one clear deadline. For new features, require where to find them, such as a navigation path (Settings → ...). Skip purely informational changes.",
+      "rule": "If customers must change something (deprecation, breaking change, limit change, API or SDK change), show before and after, and give a deadline only if one exists. For new features, say where to find them (for example, Settings → ...). Optional additions and informational changes need no before and after.",
       "scope": ["changelogs.mdx"],
       "severity": "medium"
     },
