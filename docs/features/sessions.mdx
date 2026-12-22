@@ -47,19 +47,19 @@ Each Session event comes with a "Session Duration (seconds)" property, which is 
 You can use any of our aggregations (sum, average, 90th percentile, etc.) to study the time spent by your users per session. Here, we look at the average time spent per session:
 
 <Frame>
-  ![session-average-duration](/images/session-average-duration.png)
+  ![Insights line chart of average session duration in minutes, using a formula that divides seconds by 60](/images/session-average-duration.png)
 </Frame>
 
 It looks like people spend ~5 minutes on average on our documentation site. Averages can hide skew, so we can also see a distribution by breaking down by the Session Duration property:
 
 <Frame>
-  ![](/images/session-duration-distribution.png)
+  ![Insights bar chart breaking sessions into duration buckets, mostly under a minute](/images/session-duration-buckets.png)
 </Frame>
 
 Now we see a bi-modal distribution -- 70% of users spend less than a minute on the site, while only 20% spend more than 5 minutes. From here, you can click into the "\>5 minutes" segment, select "View Users", and see a few qualitative examples of users who spent a lot of time on your site (where did they come from and what pages did they view?).
 
 <Frame>
-  ![](/images/sessions-view-users.png)
+  ![Menu on a duration bucket bar with View Users selected](/images/session-view-users-menu.png)
 </Frame>
 
 ### What are the average number of pages visited per session?
@@ -74,13 +74,13 @@ You can do this by dividing the number of Page View events by the number of Sess
 See [Formulas](/docs/reports/insights#formulas) for more details.
 
 <Frame>
-  ![](/images/pages-per-session.png)
+  ![Insights report of Page View divided by Session Start, averaging about 1.3 pages per session](/images/pages-per-session.png)
 </Frame>
 
 This tells us that the average number of pages per session is ~1.3 and has been fairly stable. This is fairly common due to bounces (sessions where users just see one page and quickly bounce). To filter out bounces, we can filter for sessions that are longer than 10 seconds:
 
 <Frame>
-  ![](/images/pages-per-session-nobounce.png)
+  ![Insights report of pages per session excluding short sessions, averaging about 3.3](/images/pages-per-session-nobounce.png)
 </Frame>
 
 This looks more reasonable: it seems like most users view ~3 pages per session.
@@ -90,7 +90,7 @@ This looks more reasonable: it seems like most users view ~3 pages per session.
 The Session Start event automatically inherits certain properties from the first event in the session (more on this [below](#session-properties)). Breaking down by the Current URL property tells you which pages are the most common landing pages for a session:
 
 <Frame>
-  ![](/images/sessions-landing-pages.png)
+  ![Insights report of Session Start events broken down by Current URL to show top landing pages](/images/session-landing-pages.png)
 </Frame>
 
 Here we see that the most common landing page is the "What is Mixpanel?" page of our docs, followed by the page on "Identifying Users". We might use this insight to decide which parts of our documentation to invest more in.
@@ -100,7 +100,7 @@ Here we see that the most common landing page is the "What is Mixpanel?" page of
 This example uses our [E-Commerce demo dataset](https://mixpanel.com/project/3018488/view/3536632/app/funnels#bgRv2KTan2Tm) and shows how you can use Sessions in our funnels report:
 
 <Frame>
-  ![](/images/sessions-funnel.png)
+  ![Funnel from Session Start to Checkout Started, with conversion counted within one session](/images/session-start-funnel.png)
 </Frame>
 
 Here we see that ~22% of sessions lead to the user starting the Checkout flow. You can click any step of the funnel to dig into specific sessions that were successful or unsuccessful to understand this more.
@@ -138,11 +138,11 @@ Sessions are reset every 24 hours at midnight (according to your project timezon
 Use your [Time to Convert Chart in Funnels](/docs/reports/funnels/funnels-advanced#time-to-convert) to help determine an appropriate session timeout period that aligns with your users’ behavior.
 
 <Frame>
-  ![image](/images/44f40194-1aff-493b-828e-f9a1c750ac03.png)
+  ![Funnels Time to Convert chart, with the Distribution dropdown highlighted](/images/funnel-time-to-convert.png)
 </Frame>
 
 <Frame>
-  ![image](/images/2e831c9f-d3cc-4dcf-abb9-a741e22de34d.png)
+  ![Funnels Time to Convert chart with the Median selector highlighted, used to gauge a session timeout](/images/time-to-convert-median.png)
 </Frame>
 
 In your Funnel you can select the event that denotes a "Session Start" in your app (such as “Log In”), and the "Session End" event (such as “Log Out”). Check the time it takes users to convert from the start event to the end event in the Time to Convert Chart, and this will give you an indicator of the average amount of time a session lasts in your app.
@@ -175,7 +175,7 @@ Custom events are not supported for exclusions. If you want to exclude a custom 
 ##### Example 1
 
 <Frame>
-  ![/sessions6.png](/images/sessions6.png)
+  ![Timeline of events A to E showing two sessions that each expire 30 minutes after the last event](/images/session-timeout-example.png)
 </Frame>
 
 Session timeout length is set for 30 minutes.
@@ -191,7 +191,7 @@ Session timeout length is set for 30 minutes.
 ##### Example 2
 
 <Frame>
-  ![/sessions7.png](/images/sessions7.png)
+  ![Timeline where a session ends at its last event before midnight and a new session starts after midnight](/images/session-midnight-split.png)
 </Frame>
 
 Session timeout length is set for 30 minutes.
@@ -218,7 +218,7 @@ Sessions are reset every 24 hours at midnight (according to your project timezon
 ##### Example 1
 
 <Frame>
-  ![/Untitled\_\_3\_.png](/images/Untitled__3_.png)
+  ![Timeline of two sessions split at midnight, each with a session length of 0 minutes](/images/session-midnight-example-2.png)
 </Frame>
 
 Session Start Event is set to `Login` and Session End Event is set to `Logout`.
@@ -230,7 +230,7 @@ Session Start Event is set to `Login` and Session End Event is set to `Logout`.
 ##### Example 2
 
 <Frame>
-  ![/Untitled\_\_4\_.png](/images/Untitled__4_.png)
+  ![Timeline where a session_id change at event B ends the first session, giving it a 45 minute length](/images/session-id-change-example.png)
 </Frame>
 
 Session Start Event is set to `Login` and Session End Event is set to `Logout`.
@@ -253,7 +253,7 @@ Like Event Based Sessions, Sessions are reset every 24 hours at midnight (accord
 ##### Example 1
 
 <Frame>
-  ![/10260746661780](/images/10260746661780.png)
+  ![Timeline where events before and after midnight share one session ID but split into two sessions](/images/session-midnight-example.png)
 </Frame>
 
 Session ID Property is set to `session_id`
@@ -267,7 +267,7 @@ Session ID Property is set to `session_id`
 ##### Example 2
 
 <Frame>
-  ![/Untitled\_\_6\_.png](/images/Untitled__6_.png)
+  ![Timeline where a session_id change splits events into a 0 minute session and a 60 minute session](/images/session-id-split-example.png)
 </Frame>
 
 Session ID Property is set to `session_id`
@@ -313,7 +313,7 @@ By default, the list of associated properties is as follows:
 You can add additional properties to be associated with the session by going under Project Settings to Session Settings and selecting the list of properties you wish to be associated with. They will then be accessible for analysis in Mixpanel reports. Note that there is a limit of 4 additional properties that can be associated with session analysis.
 
 <Frame>
-  ![/10494738316692](/images/10494738316692.png)
+  ![Session Settings panel where you add properties to associate with each session](/images/session-settings-properties.png)
 </Frame>
 
 ## Session Controls in Reports
@@ -323,13 +323,13 @@ You can add additional properties to be associated with the session by going und
 In [Funnels](/docs/reports/funnels/funnels-overview), once you have set up sessions, a “Session Start” and “Session End” events will be generated in the report based on the funnel criteria.
 
 <Frame>
-  ![image](/images/e6c12438-00da-4ebe-8302-a52f5a9da511.png)
+  ![Funnel step picker showing Session Start and Session End events](/images/funnel-session-events.png)
 </Frame>
 
 The event properties "Session Duration (Seconds)", "Session Event Count", "Session End Event Name", and "Session Start Event Name" can be used to break down or filter these results.
 
 <Frame>
-  ![image](/images/5608f64b-3514-406f-8a65-fe6a588f36fb.png)
+  ![Property picker listing session properties such as Session Duration for filters and breakdowns](/images/sessions-property-picker.png)
 </Frame>
 
 You can also choose to count Sessions instead of Uniques or Totals in the Conversion Details section. If you choose to count Sessions, the conversion window will be limited to one session.
@@ -337,13 +337,13 @@ You can also choose to count Sessions instead of Uniques or Totals in the Conver
 Whenever you make a change to session settings, you can then review the impact of this change in the Funnels Time to Convert Chart. If you see a large group of users doing 4\+ hour sessions or just having sessions of \< 1 minute, you can create cohorts from these user segments and then evaluate their behavior in Flows to confirm Sessions is set up correctly.
 
 <Frame>
-  ![image](/images/e986f4f1-ad96-408b-8217-2a979b66e9eb.png)
+  ![Funnel conversion criteria with Sessions highlighted as a counting option](/images/funnel-sessions-counting.png)
 </Frame>
 
 If you choose to count Uniques or Totals, you will be able to select a conversion window as usual, including Sessions.
 
 <Frame>
-  ![image](/images/d0be7cb4-9cd4-46cd-849e-af4687b6aa1c.png)
+  ![Funnel conversion window unit menu with sessions highlighted as an option](/images/conversion-window-sessions.png)
 </Frame>
 
 ### Flows
@@ -363,7 +363,7 @@ In [Insights](/docs/reports/insights), you can use the “Session Start” and �
 - Sessions calculated in formulas
 
 <Frame>
-  ![image](/images/ee999c27-c70f-438e-a95d-6ea4925b8474.png)
+  ![Insights event picker with Session Start selected](/images/insights-session-start.png)
 </Frame>
 
 When you select sessions in Insights, you will be viewing total session counts, rather than uniques or totals.
@@ -375,7 +375,7 @@ The event properties "Session Duration (Seconds)", "Session Event Count", "Sessi
 In Insights, you can also count the number of sessions that contained a particular event. Select the **Total** drop-down beside an event in your Insights query to select **Sessions**.
 
 <Frame>
-  ![image](/images/350c4606-4366-40af-a050-21cbe01bf543.png)
+  ![Insights event menu with Count Sessions highlighted to count sessions that contain the event](/images/insights-count-sessions.png)
 </Frame>
 
 For example, select an event that determines success for your company, such as "Product Purchase". Using this aggregation you can track how many sessions contained a purchase.
