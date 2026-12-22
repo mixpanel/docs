@@ -5,8 +5,9 @@ CI gate: content and asset filenames must follow the file conventions
 
   - lowercase only
   - dashes between words (no spaces, no underscores)
-  - no other special characters (only letters, digits, '-' and '.')
+  - no other special characters (only letters, digits and '-')
   - no consecutive dashes ('--')
+  - at most one '.' per name (the one before a file's extension)
 
 Filenames and directory names are both checked; each offending directory is
 reported once, not once per file inside it. Scope is documentation content
@@ -54,16 +55,16 @@ def in_scope(parts: list[str]) -> bool:
     )
 
 
-# Anything outside lowercase letters, digits, '-' and '.', or a '--' run.
-INVALID_NAME = re.compile(r"[^a-z0-9.\-]|--")
+# lowercase words joined by single dashes, plus at most one ".ext".
+VALID_NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9]+)?")
 
 
 def suggest(name: str) -> str:
     """Best-effort lowercase-with-dashes rename (a hint, not authoritative)."""
     stem, ext = os.path.splitext(name)
     stem = re.sub(r"(?<=[a-z])(?=[A-Z])", "-", stem)  # camelCase -> camel-Case
-    stem = re.sub(r"[\s_]+(?:&[\s_]+)?", "-", stem).lower()
-    stem = re.sub(r"[^a-z0-9.\-]", "", stem)  # drop remaining special characters
+    stem = re.sub(r"[\s_.]+(?:&[\s_.]+)?", "-", stem).lower()
+    stem = re.sub(r"[^a-z0-9\-]", "", stem)  # drop remaining special characters
     return re.sub(r"-{2,}", "-", stem).strip("-") + ext.lower()
 
 
@@ -82,11 +83,12 @@ def main() -> int:
             if path in seen:
                 continue
             seen.add(path)
-            if INVALID_NAME.search(name):
+            if not VALID_NAME.fullmatch(name):
                 kind = "filename" if i == len(parts) - 1 else "directory name"
                 errors.append(
-                    f"{path}: {kind} must use only lowercase letters, digits, '-' and '.' "
-                    f"(dashes between words, no '--'), e.g. '{suggest(name)}'"
+                    f"{path}: {kind} must use only lowercase letters, digits and '-' "
+                    f"(dashes between words, no '--', no extra '.'), "
+                    f"e.g. '{suggest(name)}'"
                 )
     return report("filenames", "Filename check", errors, f"{checked} files checked")
 
