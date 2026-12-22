@@ -45,7 +45,7 @@ Saved Definitions
 Events are actions a user performs in your application or website.
 
 <Frame>
-  ![Lexicon Events](/images/lexicon-events-with-em.png)
+  ![The Lexicon Events list with filters and columns for display name, description, volume, and owners.](/images/lexicon-events-list.png)
 </Frame>
 
 This table contains descriptions for each field in the “Events” view.
@@ -81,7 +81,7 @@ This table contains descriptions for each field in the “Event Properties” vi
 Lexicon contains property definitions for the default properties that Mixpanel’s client-side libraries automatically send with each event across web and mobile platforms.
 
 <Frame>
-  ![Lexicon Event Properties](/images/lexicon-default-properties.png)
+  ![An event's Mixpanel Properties tab in Lexicon lists the default properties sent with the event.](/images/lexicon-default-properties.png)
 </Frame>
 
 ### Profile Properties
@@ -103,7 +103,7 @@ This table contains descriptions for each field in the “Profile Properties” 
 If you have Group Analytics enabled, you will see a dropdown on the Profile Properties tab that will let you select any Group Types that you may have configured. The default selection will be "User Profiles" which correspond to User properties.
 
 <Frame>
-  ![Lexicon Profile Properties](/images/lexicon-group-analytics-GIF.gif)
+  ![Profile Properties tab in Lexicon with the profile type dropdown open to filter by User Profiles or group profiles](/images/profile-properties-group-filter.gif)
 </Frame>
 
 ### Cohorts
@@ -142,7 +142,7 @@ Lexicon provides several options for you to filter your events, custom events, e
 You can filter by visible or hidden events, blocked events, merged events, tags, your defined events, autotracked events, and default Mixpanel events. These filtering options help you arrive at the most useful data to analyze your performance.
 
 <Frame>
-  ![Lexicon Filtering](/images/lexiconFiltering.png)
+  ![Lexicon Events table with the Status filter open, listing Visible, Hidden, Dropped, and Merged options](/images/events-status-filter.png)
 </Frame>
 
 ## Viewing Query Volumes for Events and Properties
@@ -152,7 +152,7 @@ In each view, you can see the total UI and API queries in the last 30 days for a
 This data lets you easily discover the parts of your implementation that are most valuable and the parts that are not being used. You can use this information to determine which events and properties you should block.
 
 <Frame>
-  ![Lexicon Query Volumes](/images/thirtyDayMetrics.png)
+  ![Lexicon Events table with the 30 day volume and 30 day queries columns highlighted](/images/lexicon-30-day-metrics.png)
 </Frame>
 
 ## Blocking Data
@@ -192,13 +192,13 @@ To block an event in Lexicon:
 1. Select an event to block. The Block icon appears.
 
 <Frame>
-  ![Lexicon Block Events](/images/lexicon-block-event.png)
+  ![The Block button in Lexicon blocks the selected event at ingestion time.](/images/lexicon-block-event.png)
 </Frame>
 
 2. Click Block. A “Confirm blocking your event(s)” warning indicates you cannot recover the data associated with the event.
 
 <Frame>
-  ![Lexicon Block Events Warning](/images/lexicon-block-event-warning.png)
+  ![Block Events confirmation warning that blocked data cannot be recovered.](/images/lexicon-block-event-warning.png)
 </Frame>
 
 3. Click Block. The status of the event indicates **Blocked**.
@@ -212,7 +212,7 @@ To unblock an event:
 1. Select a blocked event. The “Status” column indicates if an event is blocked.
 
 <Frame>
-  ![Lexicon Unblock Events](/images/lexicon-unblock-event.png)
+  ![A blocked event selected in Lexicon with the Unblock button and its tooltip shown](/images/unblock-event-button.png)
 </Frame>
 
 2. Click **Unblock**. The “Status” column no longer contains “Blocked”.
@@ -226,7 +226,7 @@ To block a property in Lexicon:
 1. Select a property to block. The Block icon appears.
 
 <Frame>
-  ![Lexicon Block Properties](/images/lexicon-block-property.png)
+  ![The Block button in Lexicon blocks the selected property at ingestion time.](/images/lexicon-block-property.png)
 </Frame>
 
 2. Click **Block**. A warning indicates that you cannot recover the data that you choose to block. Click Block to confirm. The status of the property will indicate Blocked.
@@ -236,7 +236,7 @@ To block a property in Lexicon:
 1. Select a blocked property. The “Status” column indicates if a property is blocked.
 
 <Frame>
-  ![Lexicon Unblock Properties](/images/lexicon-unblock-property.png)
+  ![A selected property in Lexicon with the Unblock button and its tooltip shown](/images/unblock-property-button.png)
 </Frame>
 
 2. Click **Unblock**. The “Status” column no longer contains “Blocked”.
@@ -264,13 +264,13 @@ To hide an event or property:
 1. Select one or more visible events, event properties, or profile properties. The “Hide” icon appears. You can check the “Status” field to determine whether an event or property is visible or hidden.
 
 <Frame>
-  ![Lexicon Hide Events](/images/hide-events.png)
+  ![The Hide button in Lexicon hides the selected event from the Mixpanel UI.](/images/hide-events.png)
 </Frame>
 
 2. Select **Hide**. A message appears to allow you to confirm hiding the event(s). After you select **Hide**, the event or property status changes to “Hidden”.
 
 <Frame>
-  ![Lexicon Hide Events Warning](/images/lexicon-hide-events2.png)
+  ![Hide Events confirmation dialog explaining that hiding does not stop events from being sent to Mixpanel](/images/hide-events-warning.png)
 </Frame>
 
 Another option for hiding an event, property, or property value is to let it inactivate until it is hidden in report dropdown menus. Mixpanel’s report dropdown menus hide events that have not been fired within the last 30 days. Event properties and property values that have not been sent to your project in 28 days are hidden from dropdown menus.
@@ -283,7 +283,7 @@ To show an event or property:
 2. Select **Unhide**. After you select **Unhide**, the event or property status changes to “Visible”.
 
 <Frame>
-  ![Lexicon Show Events and Properties](/images/show-events-and-properties.png)
+  ![Lexicon with a hidden event selected and the Unhide button highlighted](/images/lexicon-unhide-events.png)
 </Frame>
 
 ## Merging Data
@@ -310,7 +310,7 @@ To merge events:
 2. Click Merge. The “Merge Events” window appears. It shows the events you selected and explains that merging the selected events combines them into a single event, which does not affect the raw data.
 
 <Frame>
-  ![Lexicon Merge Events](/images/lexicon-merge-events.png)
+  ![Events tab with two similarly named events selected and the Merge button highlighted](/images/merge-events-button.png)
 </Frame>
 
 3. In the “MERGE SELECTED EVENTS INTO…” section, specify which event Mixpanel should consider as the new unique event.
@@ -323,7 +323,7 @@ To unmerge events:
 1. Select the merged event to unmerge. The “Unmerge” icon appears.
 
 <Frame>
-  ![Lexicon Unmerge Events](/images/unmerge-events.png)
+  ![The Unmerge button above the Lexicon events list with a merged event selected](/images/unmerge-events.png)
 </Frame>
 
 2. Click Unmerge. The merged event appears as the original two distinct events.
@@ -336,7 +336,7 @@ To merge properties:
 2. Click Merge. The “Merge Properties” window appears. It shows the properties you selected and explains that merging the selected properties combines them into a single property, which does not affect the raw data.
 
 <Frame>
-  ![Lexicon Merge Events](/images/merge-properties.png)
+  ![Merge Properties dialog combining two selected properties, Genre and genre, into one](/images/merge-properties-dialog.png)
 </Frame>
 
 3. In the “MERGE SELECTED PROPERTIES INTO…” section, specify which property Mixpanel should recognize as the newly merged property name.
@@ -349,7 +349,7 @@ To unmerge properties:
 1. Select the merged property to unmerge. The “Unmerge” icon appears.
 
 <Frame>
-  ![Lexicon Unmerge Events](/images/unmerge-properties.png)
+  ![The Unmerge button above the Lexicon event properties list with a merged property selected](/images/unmerge-properties.png)
 </Frame>
 
 2. Click Unmerge. The merged property appears as the original two distinct properties.
@@ -372,7 +372,7 @@ By providing a clear distinction between vetted and non-vetted data, it becomes 
 4. Now, whenever end users are creating reports, or browsing data in Lexicon, they will see a Verified icon next to this data item.
 
 <Frame>
-  ![verifyButton](/images/verifyButton.png)
+  ![The Verify Event button in the event detail view, next to Event History and Analyze Event](/images/verify-event-button.png)
 </Frame>
 
 ## Session Replay in Event Metadata
@@ -398,7 +398,7 @@ For Session Replay setup and configuration, see our [Session Replay documentatio
 Mixpanel supports exporting and importing Lexicon data dictionaries. Project owners, admins, and analysts can click **Export** in Lexicon to receive a CSV file via email that contains the events and properties, and/or user profile properties data from a project.
 
 <Frame>
-  ![Lexicon Export](/images/lexiconExport.png)
+  ![The Export button in Lexicon, highlighted next to Import Event Schema](/images/lexicon-export-button.png)
 </Frame>
 
 In the Export panel, you can select:
@@ -419,7 +419,7 @@ When you export your Lexicon Data into a CSV file, you can make modifications, a
 To import CSV files, they must be in the exported CSV format, otherwise the file will be rejected:
 
 <Frame>
-  ![Lexicon CSV Import Format](/images/lexicon-csv-import-format.png)
+  ![Example spreadsheet layout for a Lexicon CSV import, with event and property columns.](/images/lexicon-csv-import-format.png)
 </Frame>
 
 Once you've made your modifications, you can directly import the CSV file into Lexicon:
