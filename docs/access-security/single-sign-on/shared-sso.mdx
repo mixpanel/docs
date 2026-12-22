@@ -29,7 +29,7 @@ An "Admin" Organization is different from a regular Organization in that it will
 An Admin Organization can have multiple Linked Organizations which will share SSO settings. A regular Organization can only be linked to one Admin Organization.
 
 <Frame>
-  ![SSO Admin Organization Image](/images/sso_view_admin_org.png)
+  ![Admin Organization overview page showing the organization's name](/images/admin-org-overview.png)
 </Frame>
 
 ## How It Works
@@ -71,17 +71,17 @@ This configuration supports [SCIM](/docs/access-security/single-sign-on#scim).
 For an existing Organization in Mixpanel, go to Organization Settings \> Access Security \> Shared SSO.
 
 <Frame>
-  ![SSO Create Admin Organization Image](/images/sso_create_admin_org1.png)
+  ![Shared SSO tab offering Link Organization and Create Admin Organization buttons](/images/shared-sso-tab.png)
 </Frame>
 
 <Frame>
-  ![SSO Create Admin Organization Image](/images/sso_create_admin_org2.png)
+  ![Form for naming a new shared SSO Admin Organization](/images/create-admin-org.png)
 </Frame>
 
 The new Admin Organization will be listed in the left nav in Organization Settings.
 
 <Frame>
-  ![SSO Admin Organization Navigation Image](/images/sso_admin_org_nav.png)
+  ![Organization Settings sidebar with Your Admin Organization listed under Admin Organizations](/images/sso-admin-org-nav.png)
 </Frame>
 
 ### 2. [Set up SSO](/docs/access-security/single-sign-on) for the Admin Organization
@@ -97,13 +97,13 @@ Follow the [SSO setup steps](/docs/access-security/single-sign-on#setup-steps) i
 Start by generating a linking code in the new Admin Organization. In the "Linked Organizations" section, click "Link Organization", then copy the generated linking code.
 
 <Frame>
-  ![SSO Generate Linking Code Image](/images/sso_generate_linking_code.png)
+  ![Linking Code dialog in the Admin Organization showing a token to enter in the organization you link](/images/generate-linking-code.png)
 </Frame>
 
 Then complete the linking by entering the linking code in the Organization to be linked.
 
 <Frame>
-  ![SSO Enter Linking Code Image](/images/sso_enter_linking_code.png)
+  ![Link Organizations form where you paste the invitation code from the Admin Organization](/images/link-organization-code.png)
 </Frame>
 
 The Organizations are now linked. The Linked Organization will now follow the SSO settings and claimed domains from the Admin Org.
@@ -113,7 +113,7 @@ The Organizations are now linked. The Linked Organization will now follow the SS
 Once your organizations are linked, you can then transfer any domains you might have claimed from the Linked Organization to the Admin Organization. Go to domain claiming on the Linked Organization and click the “Transfer domain” button for all the domains you want to transfer.
 
 <Frame>
-  ![SSO Domain Transfer Image](/images/sso_domain_transfer_image.png)
+  ![Pending claimed domain with the Transfer Domain to Your Admin Org button](/images/domain-transfer-button.png)
 </Frame>
 
 ### 5. (Optional) Set up [SCIM](/docs/access-security/single-sign-on#scim)
@@ -121,7 +121,7 @@ Once your organizations are linked, you can then transfer any domains you might 
 The configurable "SCIM Name" for the Linked Organization must match a group in your IdP. Members of the matching group will be added to the Linked Organization.
 
 <Frame>
-  ![SSO Linked Organizations Image](/images/sso_linked_orgs.png)
+  ![Linked Organizations page listing each organization with its SCIM group name](/images/linked-organizations.png)
 </Frame>
 
 ## SCIM With Shared SSO

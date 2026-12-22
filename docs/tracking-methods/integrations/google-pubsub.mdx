@@ -12,7 +12,7 @@ This guide demonstrates how to plug Mixpanel into an event collection pipeline h
 > Note: if you are on AWS, this approach is very similar using Kinesis and AWS Lambda.
 
 <Frame>
-  ![image](/images/230694918-71c5be55-a04f-4915-9de4-cf3ac8724937.png)
+  ![Diagram of client data flowing through Snowplow or in-house collection to Pub/Sub, a cloud function, and Mixpanel](/images/pubsub-import-pipeline.png)
 </Frame>
 
 ## Step 1: Create a Cloud Pub/Sub Topic
@@ -22,7 +22,7 @@ This guide demonstrates how to plug Mixpanel into an event collection pipeline h
 Create a [new Pub/Sub Topic](https://console.cloud.google.com/cloudpubsub/topic). All events that will ultimately route to Mixpanel will flow through this Pub/Sub topic.
 
 <Frame>
-  ![image](/images/230694928-a155186e-33cf-4302-90b0-0cdf1324e66d.png)
+  ![Google Cloud Create a topic dialog with a topic ID entered and a default subscription added](/images/pubsub-create-topic.png)
 </Frame>
 
 ### Step 2a: Add a Cloud Function Trigger to your Pub/Sub Topic
@@ -32,11 +32,11 @@ In this step, we set up a Cloud Function to trigger whenever events are pushed t
 From your newly created topic, click `+Trigger Cloud Function`. Give the Cloud Function a name and Save.
 
 <Frame>
-  ![image](/images/230694959-ec45da0e-571f-4a9d-88e5-3b0338e0e826.png)
+  ![The Trigger Cloud Function button at the top of a Pub/Sub topic page](/images/pubsub-trigger-function.png)
 </Frame>
 
 <Frame>
-  ![image](/images/230694939-ccaaff07-1a57-4dc4-a8c3-8f88ea1e581c.png)
+  ![Create function form with a Cloud Pub/Sub trigger and topic selected](/images/gcf-create-function.png)
 </Frame>
 
 ### Step 2b: Write the Cloud Function
@@ -114,7 +114,7 @@ Now messages published to our Pubsub topic will trigger an invocation of the fun
 On the topic page, navigate to `Messages -> Publish message`.
 
 <Frame>
-  ![image](/images/230695002-37659b46-07d4-4b22-8591-65cb7aef5d5d.png)
+  ![The Messages tab of a Pub/Sub topic with the Publish Message button](/images/pubsub-publish-message.png)
 </Frame>
 
 Then paste in the following events as the message body.
@@ -137,7 +137,7 @@ Once you `Publish`, the function will trigger and pass the above payload to the 
 You can then navigate to the [Events](http://mixpanel.com/report/live) page to see the events in Mixpanel.
 
 <Frame>
-  ![image](/images/230695027-ed9f09e9-1df2-46b2-a477-1013aa25e298.png)
+  ![Mixpanel Live View showing test_event events that arrived from the Pub/Sub import](/images/live-view-pubsub-events.png)
 </Frame>
 
 ## Step 4: Connecting your production pipeline
