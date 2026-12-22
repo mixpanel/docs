@@ -23,7 +23,7 @@ Note that backfilling historical data can have significant impact on your billin
 #### Loading historical data via Mixpanel BigQuery Warehouse Connector
 
 <Frame>
-  ![image](/images/ga4_overview.png)
+  ![Diagram of GA4 data flowing through BigQuery and the Warehouse Connector into Mixpanel](/images/ga4-bigquery-mixpanel.png)
 </Frame>
 
 At a high-level, the migration consists of 4 steps:
@@ -95,7 +95,7 @@ Under sync settings select One Time to backfill the data or Append to bring in n
 Preview the events and associated event properties to ensure the data looks as expected then select Create to import the data into Mixpanel.
 
 <Frame>
-  ![image](/images/ga4_events.png)
+  ![Warehouse connector setup for GA4 events, with columns mapped automatically and a daily append sync](/images/ga4-events-sync.png)
 </Frame>
 
 Navigate to [Project Settings → Warehouse Data](https://mixpanel.com/report/settings/%23project%2F%24project_id%24%2Fwarehousedata/) and click \+User Table.
@@ -111,7 +111,7 @@ Under sync settings select One Time to backfill the data or Append to bring in n
 Preview the users and associated user properties to ensure the data looks as expected then select Create to import the data into Mixpanel. Once the import is complete, navigate to the Users tab and ensure the profiles have been imported as expected.
 
 <Frame>
-  ![image](/images/ga4_users.png)
+  ![Warehouse connector setup for GA4 users, mapping user_id to the distinct ID with a daily append sync](/images/ga4-users-sync.png)
 </Frame>
 
 ##### Post-migration data validation
@@ -126,7 +126,7 @@ You can use our [Lexicon](/docs/data-governance/lexicon) or Events page to check
 Please filter by tracked name, \$warehouse\_import\_id instead of the display name, “Warehouse Import ID”. You can find the properties values on the Warehouse Connector’ sync logs:
 
 <Frame>
-  ![image](/images/ga4_event_validation.png)
+  ![A warehouse import run showing the import ID and job ID, which map to properties on imported events](/images/warehouse-import-ids-2.png)
 </Frame>
 
 ### Track forward looking real-time data
