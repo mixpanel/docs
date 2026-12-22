@@ -218,7 +218,7 @@ Sessions are reset every 24 hours at midnight (according to your project timezon
 ##### Example 1
 
 <Frame>
-  ![Timeline of two sessions split at midnight, each with a session length of 0 minutes](/images/session-midnight-example-2.png)
+  ![Timeline of two sessions split at midnight, each labeled with a session length of 0 min](/images/session-midnight-example-2.png)
 </Frame>
 
 Session Start Event is set to `Login` and Session End Event is set to `Logout`.
@@ -230,7 +230,7 @@ Session Start Event is set to `Login` and Session End Event is set to `Logout`.
 ##### Example 2
 
 <Frame>
-  ![Timeline where a session_id change at event B ends the first session, giving it a 45 minute length](/images/session-id-change-example.png)
+  ![Timeline of four events: Login at 11:00 am with session_id=123, then Login at 11:15 am and Logout at 11:45 am and 12:15 pm with session_id=456. Session 1 runs from the first event to the 11:45 am Logout, labeled 45 min](/images/session-id-change-example.png)
 </Frame>
 
 Session Start Event is set to `Login` and Session End Event is set to `Logout`.
