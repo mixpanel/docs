@@ -104,19 +104,19 @@ By default, Flows shows you the first 3 events performed by users after the sele
 Use the "\+" icon on the right of the visualization to add steps after your selected events of interest to see what paths your users took following these key events.
 
 <Frame>
-  ![The plus icon on the right of the chart, with options to add 1, 3, or 5 steps after the events](/images/flows-add-steps-right.png)
+  ![The plus icon on the right of the chart, with options to add more steps after the events](/images/flows-add-steps-right.png)
 </Frame>
 
 The "\+" on the left of the visualization will add steps before the events you've added in the query builder. This will allow you to see what paths your users took that led up to these events of interest.
 
 <Frame>
-  ![The plus icon on the left of the chart, with options to add 1, 3, or 5 steps before the events](/images/flows-add-steps-left.png)
+  ![The plus icon on the left of the chart, with options to add more steps before the events](/images/flows-add-steps-left.png)
 </Frame>
 
 To add steps in larger quantities, you can adjust the number of steps directly in the query builder section as well.
 
 <Frame>
-  ![The query builder's Steps section set to 3 steps before and 3 steps after Exit Tutorial](/images/flows-steps-builder.png)
+  ![The query builder's Steps section with steps set before and after Exit Tutorial](/images/flows-steps-builder.png)
 </Frame>
 
 ### Multiple Anchor Steps
@@ -206,7 +206,7 @@ Your selected counting method determines how many times Mixpanel will count a pa
 By default, Flows calculations are based on **uniques**. To change to a different counting method, click on the word **Uniques** in the conversion criteria, and select between **totals or sessions** from the drop-down list.
 
 <Frame>
-  ![The conversion criteria showing a 30-day window and Uniques as the default counting method](/images/flows-conversion-criteria.png)
+  ![The conversion criteria showing a conversion window and Uniques as the default counting method](/images/flows-conversion-criteria.png)
 </Frame>
 
 **Uniques:** counts a single entry per user (determined by distinct\_id). Each can do the first step only once, and this is on the first time they perform the Step A event in the date range. Even if a particular user completes the funnel multiple times in the date range, they will only be counted towards conversion once, and on the first time they entered in the span of the funnel.

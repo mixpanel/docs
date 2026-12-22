@@ -173,7 +173,7 @@ To add an exclusion step in your funnel, expand the “Advanced” menu and clic
 Select an event from the list and choose whether you would like the event to be excluded from all steps or between specific steps. Click the Filter icon beside the step to filter that event by an event or user profile property.
 
 <Frame>
-  ![Funnel query with an Exclude Product Added setting between steps 2 and 3](/images/funnel-exclude-step.png)
+  ![Funnel query with an Exclude Product Added setting between two steps](/images/funnel-exclude-step.png)
 </Frame>
 
 ## Saved Funnel Behaviors
@@ -362,7 +362,7 @@ Consider a three-step funnel where a user must View Item → Add to Cart → Pur
 As you can see in the activity feed below, this user's first "View Item" event happens more than one hour before they "Add to Cart", so they would drop off after the initial "View Item". As such, the funnel would show one entry with no conversions.
 
 <Frame>
-  ![Diagram of a user who enters the funnel on Chrome but fails to convert within the 1-hour window](/images/inline-filter-timeout.png)
+  ![Diagram of a user who enters the funnel on Chrome but fails to convert within the conversion window](/images/inline-filter-timeout.png)
 </Frame>
 
 However, if you put an **inline filter on the "View Item" event with "Browser = Safari"**, then users will only enter the funnel with "View Item" events on Safari browsers.
