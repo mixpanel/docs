@@ -1,0 +1,40 @@
+{
+  "rules": [
+    {
+      "id": "changelog-learn-more",
+      "rule": "Each new entry must end with `[Learn more →](<path>)`. The link must resolve, any #anchor must match a real heading, and the target must document the announced change, not a general overview. If no page documents it, flag that docs are needed. Inline links do not replace the closing link.",
+      "scope": ["changelogs.mdx"],
+      "severity": "high"
+    },
+    {
+      "id": "changelog-related-docs",
+      "rule": "Flag related pages the PR should update but doesn't, and name each page. Check the feature page, docs.json navigation, pricing and plan pages, linked guides that still say Beta or describe old behavior, tool and feature inventories (MCP tools, Mixpanel Agent), and product names that must match the rest of the docs.",
+      "scope": ["changelogs.mdx"],
+      "severity": "high"
+    },
+    {
+      "id": "changelog-what-and-why",
+      "rule": "The first sentence must name the specific feature and the customer outcome. Flag entries that only announce a name, use generic wording like 'updates' or 'improvements', or don't say what customers can now do.",
+      "scope": ["changelogs.mdx"],
+      "severity": "medium"
+    },
+    {
+      "id": "changelog-customer-action",
+      "rule": "For deprecations, breaking changes, limit changes, and API or SDK changes, require a before and after (old and new value, request, or behavior) and one clear deadline. For new features, require where to find them, such as a navigation path (Settings → ...). Skip purely informational changes.",
+      "scope": ["changelogs.mdx"],
+      "severity": "medium"
+    },
+    {
+      "id": "changelog-availability",
+      "rule": "If the change is limited by plan, beta or preview stage, region, or minimum SDK or app version, the entry must say so. Skip entries that apply to everyone.",
+      "scope": ["changelogs.mdx"],
+      "severity": "medium"
+    },
+    {
+      "id": "changelog-format",
+      "rule": "Titles use 'Product: Feature or change'. <Update label> dates use YYYY-MM-DD. Deprecations have one deadline, and date ranges use 'to' and 'through' correctly. Entries over roughly 900 words should link to a standalone page instead.",
+      "scope": ["changelogs.mdx"],
+      "severity": "low"
+    }
+  ]
+}
