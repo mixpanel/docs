@@ -81,7 +81,7 @@
     "docs/features/saved-metrics-and-behaviors.mdx: front-matter is missing required 'description' field",
     "docs/features/slack-integration.mdx: front-matter is missing required 'description' field",
     "docs/mcp.mdx: front-matter is missing required 'description' field",
-    "docs/metric_tree.mdx: front-matter is missing required 'description' field",
+    "docs/metric-tree.mdx: front-matter is missing required 'description' field",
     "docs/migration.mdx: front-matter is missing required 'description' field",
     "docs/migration/adobe-analytics.mdx: front-matter is missing required 'description' field",
     "docs/migration/amplitude.mdx: front-matter is missing required 'description' field",

@@ -386,7 +386,7 @@
                   "docs/experiments/holdout-groups"
                 ]
               },
-              "docs/metric_tree",
+              "docs/metric-tree",
               {
                 "group": "Users",
                 "root": "docs/users",
@@ -680,7 +680,7 @@
               "docs/grammar-punctuation",
               "docs/style-guide-exceptions",
               "docs/code-examples",
-              "docs/API-reference",
+              "docs/api-reference",
               "docs/images-video",
               "docs/accessibility",
               "docs/writing-for-agents"
@@ -2864,6 +2864,10 @@
     {
       "source": "/docs/mixpanel-ai/mcp",
       "destination": "/docs/mcp"
+    },
+    {
+      "source": "/docs/metric_tree",
+      "destination": "/docs/metric-tree"
     },
     {
       "source": "/docs/features/saved-behaviors",
