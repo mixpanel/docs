@@ -141,13 +141,13 @@ Some nuances to note
 - In a time-series chart, the first and last qualifying conversion is within the chart interval. For example, if you have a 6M chart with a monthly interval, you’re looking at first and last conversion within a month, not 6M.
 
 <Frame>
-  ![A 6-month line chart with a monthly interval, counting each user's last qualifying conversion per month.](/images/attribution-unique-monthly.png)
+  ![A line chart with a monthly interval, counting each user's last qualifying conversion per month.](/images/attribution-unique-monthly.png)
 </Frame>
 
 - In non-time series charts, the chart interval and the qualifying conversion interval are the same. If your chart is for 6M, the first and last conversion is also seen within the 6M period.
 
 <Frame>
-  ![A bar chart over 6 months counting each user once, by last qualifying conversion, broken down by UTM Source.](/images/attribution-unique-six-months.png)
+  ![A bar chart over a time range counting each user once, by last qualifying conversion, broken down by UTM Source.](/images/attribution-unique-six-months.png)
 </Frame>
 
 **3. What does filtering do in attribution?**
@@ -190,7 +190,7 @@ On Jan 30th, doing some attribution analysis, here's how you could answer a few 
   - Answer: 2 - Purchases 1 and 3
 
 <Frame>
-  ![Filter and Breakdown set on the Attributed by UTM Source property with a 30 day lookback](/images/attribution-filter-breakdown.png)
+  ![Filter and Breakdown set on the Attributed by UTM Source property with a lookback window](/images/attribution-filter-breakdown.png)
 </Frame>
 
 - I want to look at how many last-touch purchases came via Google.
@@ -198,7 +198,7 @@ On Jan 30th, doing some attribution analysis, here's how you could answer a few 
   - Answer: 1 - Purchase 3
 
 <Frame>
-  ![Query panel filtering by UTM Source "google" with last-touch attribution, which counts Purchase 3 only.](/images/attribution-filter-last-touch.png)
+  ![Query panel filtering by UTM Source "google" with last-touch attribution, which counts one purchase.](/images/attribution-filter-last-touch.png)
 </Frame>
 
 - I want to look at how many purchases came via Google (can be any touch in the last 30 days).
@@ -206,7 +206,7 @@ On Jan 30th, doing some attribution analysis, here's how you could answer a few 
   - Answer: 2 - Purchases 1 and 3
 
 <Frame>
-  ![Same query using participation attribution, which counts Purchases 1 and 3.](/images/attribution-filter-participation.png)
+  ![Same query using participation attribution, which counts every qualifying purchase.](/images/attribution-filter-participation.png)
 </Frame>
 
 You can apply a filter on an attribution property only after an attribution breakdown has been applied. Here's how: 1: Turn on Attribution analysis by going to the breakdown section and choosing `Attributed by..` and property `XYZ`. 2a: Once the attribution model has been applied, go to the Filters section and choose the `Attributed by XXX` computed property - you can apply an attribution filter only on the property used in the attribution breakdown. 2b: Once the attribution model has been applied, click on the chart bar and filter/exclude the segments as needed.
