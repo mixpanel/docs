@@ -84,11 +84,20 @@ The first column is reserved for the join key used to map to the property you ch
 
 The first row column header is unimportant since it is reserved for the join key and can be any text as long as it is unique to all other column headers in the CSV.
 
+Join keys in the CSV are stored as text, and Mixpanel matches the mapped property to them exactly:
+
+- Matching is case-sensitive: `ABC` doesn't match `abc`
+- Spaces and leading zeros count: `00123` doesn't match `123`
+- A property value of `123` matches the key `123`, whether the property is sent as a number or a string
+- Join keys and mapped property values longer than 255 bytes are truncated, so keep IDs within 255 bytes
+
+To avoid missed matches, send the mapped property as a string in exactly the same format as the join key in your CSV.
+
 <Note>
   If your join key is a large numeric ID, track the mapped event or user property
   as a string. Numeric values above 2^53 (9,007,199,254,740,992) lose precision when
-  ingested, so the stored value no longer matches the key. The lookup table CSV key
-  is always stored exactly as written, so only the mapped property needs to change.
+  ingested, so the stored value no longer matches the key. The CSV key keeps
+  every digit, so only the mapped property needs to change.
   See [Numeric data type](/docs/data-structure/property-reference/data-type#numeric).
 </Note>
 
@@ -105,6 +114,8 @@ Any additional columns to the right of the first join key column are Lookup Tabl
 The column headers in the first row will serve as names for the Lookup Table properties for each column. This is the name value that will appear in Mixpanel when you query for your Lookup Table properties. Header names must be unique.
 
 Under each column, add the Lookup Table property values, corresponding to the join key value of each row.
+
+Values in Lookup Table property columns that look like numbers are stored as numbers, so a code such as `00123` loses its leading zeros. To keep a code as text, add a text prefix, such as `SKU-00123`. This doesn't affect the [join key column](/docs/data-structure/lookup-tables#join-key-column), which is stored as text and keeps its leading zeros.
 
 Using the existing example from above, we add the "artist", "genre", "is\_platinum", "name", and "release\_date" Lookup Property names as column headers to the right of the first join key column. Then we add values for each Lookup Table property for each join key.
 
@@ -148,9 +159,11 @@ Multiple Mixpanel properties can map to the same Lookup Table. For example, if y
 
 ### Locally within a Report
 
-You can also upload Lookup Tables straight from your reports. Lookup Tables uploaded directly in reports create a local mapping that can only be used while you are in the report. This mapping is not global, and can't be used in other reports.
+You can also upload and map Lookup Tables straight from your reports. This creates a local mapping that applies only to that report and isn't used in other reports. The mapping is saved with the report, so other people who open the report, or a Board that includes it, see the same Lookup Table properties.
 
-This feature can be useful if you need to have the Lookup Table mapping only for a specific report or if you wish to override an existing globally mapped lookup table for a property within a report.
+This feature can be useful if you need to have the Lookup Table mapping only for a specific report or if you wish to override an existing globally mapped Lookup Table for a property within a report. Later changes to the Lexicon mapping don't affect a report that has a local mapping.
+
+A CSV uploaded from a report is also stored in the project and listed in Lexicon as an unmapped Lookup Table until someone deletes it. To see which roles can delete a Lookup Table, see [Who has access?](/docs/data-structure/lookup-tables#who-has-access)
 
 <Steps>
   <Step title='Click the "..." button next to the breakdown property from your report and choose "Map Lookup Table"'>
@@ -169,7 +182,11 @@ This feature can be useful if you need to have the Lookup Table mapping only for
   </Step>
 </Steps>
 
-Lookup Tables can be replaced with a fresh copy, either via our UI, [API](/reference/replace-lookup-table), or [Warehouse Connectors](/docs/tracking-methods/warehouse-connectors#lookup-tables).
+### Replace a Lookup Table
+
+You can replace a Lookup Table with a fresh copy through the Mixpanel UI, the [API](/reference/replace-lookup-table), or [Warehouse Connectors](/docs/tracking-methods/warehouse-connectors#lookup-tables). Reports use the new data the next time they load.
+
+The first column is always the join key. Mixpanel doesn't check the new file's columns against the old one, so keep the existing header names the same. Saved reports that use a renamed or removed column show `(not set)` or no matches, with no error.
 
 ## Use a Lookup Table
 
@@ -187,7 +204,7 @@ These Lookup Table properties can be used like any normal property in reports as
 
 ## Limits
 
-- Lookup Tables have a limit of **100MB** per CSV file or roughly 1M rows.
+- Lookup Tables have a limit of **100MB** per CSV file (uncompressed). That's roughly 1 million rows at about 100 bytes per row. The actual number depends on how many columns you have and how long the values are.
 - You can use multiple lookup tables in your projects, but the total count of rows has to be less than **5 million rows** across all uploaded CSVs.
 - Lookup Tables does not support Objects or List of Objects [data types](/docs/data-structure/property-reference/data-type).
 
@@ -208,7 +225,7 @@ We don't recommend using Lookup Tables for anything with very high cardinality I
 
 All users will be able to upload and map a Lookup Table to an existing property [locally from within a report](/docs/data-structure/lookup-tables#locally-within-a-report). Only users with "Admin" or "Owner" roles will be able to [make the mapping persistent in Lexicon globally](/docs/data-structure/lookup-tables#globally-using-lexicon) for other users in the project to use.
 
-Project Owners can delete any Lookup Table in a project while Admins can only delete their own. Consumers and Analysts cannot delete lookup tables even if they own them.
+Project Owners can delete any Lookup Table in a project. Admins can delete Lookup Tables that they own or that are shared with them with edit access. Consumers and Analysts cannot delete Lookup Tables even if they own them. To remove a Lookup Table they uploaded, they can share it with an Admin with edit access, or ask a Project Owner to delete it.
 
 Customers on the Free plan will be able to locally map a property to a Lookup Table, but not have the option of persisting the mapping.
 
