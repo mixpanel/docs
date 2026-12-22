@@ -38,7 +38,7 @@
     },
     {
       "id": "filenames-meaningful",
-      "rule": "Files and folders added or renamed in the PR must have names that describe their content in a few specific words. Flag names that are generic or filler (new, updated, final, misc, temp, test, copy, untitled, page, doc, stuff, v2), contain version or date suffixes, or don't match what the file covers. Do not flag existing files that the PR doesn't rename.",
+      "rule": "Names of files and folders added or renamed in the PR should say what they contain, in a few specific words. Flag filler words (new, final, misc, temp, copy, untitled, screenshot, v2) and names that don't match the content.",
       "severity": "low"
     }
   ]
