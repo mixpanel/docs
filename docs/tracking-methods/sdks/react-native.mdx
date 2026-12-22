@@ -945,7 +945,7 @@ mixpanel.autocapture.trackClick({
 });
 ```
 
-`elementId` is required and becomes `$el_id`; `x` and `y` become `$x` and `$y`. `tagName`, `role` and `elements` are optional and map to `$el_tag_name`, `$attr-role` and `$elements`. Each method takes an optional second argument of [custom properties](/docs/features/custom-properties). `$mp_autocapture: true` is added for you, so these events land in the same reports as the automatic ones.
+`elementId` is required and becomes `$el_id`; `x` and `y` become `$x` and `$y`. `tagName`, `role` and `elements` are optional and map to `$el_tag_name`, `$attr-role` and `$elements`. Each method takes an optional second argument of custom properties. `$mp_autocapture: true` is added for you, so these events land in the same reports as the automatic ones.
 
 <Warning>
   These methods also accept an `accessibleLabel` field, which is sent as `$attr-aria-label`. Automatic capture never populates it. Pass it only if you are certain the label carries no personal data.

@@ -38,7 +38,7 @@ Complete the following steps to get your Redshift connector up and running:
    - **S3 Staging Bucket** - This is the name of S3 staging bucket you need to create. We'll use it to extract data from your Redshift tables before importing the data into Mixpanel.
    - Copy the command generated below in the AWS CLI to create the S3 Staging Bucket with the name you specified.
    - **Database Name** - Input the name of the Database where the tables you want to import are stored.
-   - (Optional) **Policy Name** - This is an optional name for the policy, which contains role permissions that you need to grant the Mixpanel [Service Account](/reference/service-accounts). After inputting a policy name, you can either copy-paste the JSON in the AWS UI or copy-paste the inline command line version that we generate and run in the AWS CLI.
+   - (Optional) **Policy Name** - This is an optional name for the policy, which contains role permissions that you need to grant the Mixpanel Service Account. After inputting a policy name, you can either copy-paste the JSON in the AWS UI or copy-paste the inline command line version that we generate and run in the AWS CLI.
    - **Role Name** - Input the name of the role. After inputting a role name, you can either copy-paste the JSON in the AWS UI or copy-paste the inline command line version that we generate and run in the AWS CLI. Running this command grants the Mixpanel Service Account the necessary permissions to read and export data from your Redshift tables.
    - Finally, attach the policy you created to the role you created by copy-pasting the command in the AWS CLI.
    - Then, click `Create Source`.
