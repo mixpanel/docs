@@ -51,7 +51,9 @@ print(resp.json()
 
 #### Types
 
-- Integers or floats will be parsed as numbers.
+These rules apply to every column except the first. The first column is the join key, and its values are stored as text, exactly as written.
+
+- Integers or floats will be parsed as numbers. A code such as `00123` loses its leading zeros, so add a text prefix, such as `SKU-00123`, to keep it as text.
 - RFC3339 timestamps (`2021-08-21T05:36:01Z`) will parsed as datetimes.
 - `true` or `false` (case-insensitive) will be parsed as boolean.
 - Empty fields (two adjacent commas) will be treated as `undefined`
@@ -83,6 +85,6 @@ We will return at most the first 10 rows that failed validation.
 
 ### Limits
 
-This endpoint will return a 429 error if called more than 100 times in a rolling 24 hour window. We recommend updating lookup tables at most hourly to stay within this limit.
+This endpoint will return a 429 error if called more than 100 times in a rolling 24 hour window. The limit is per project, and uploading or replacing Lookup Tables in the Mixpanel UI, including from within a report, counts toward it. We recommend updating lookup tables at most hourly to stay within this limit.
 
-This endpoint will return a 413 error if a Lookup Table exceeds 100MB uncompressed. In practice, this translates to 1-2M rows. If you have a lookup table that exceeds the limit, we recommend pruning the number of columns to those that are useful to analysis. Removing long URLs or user-generated content can bring a lookup table within this limit. If you still exceed the limit, please reach out to us at [apis@mixpanel.com](mailto:apis@mixpanel.com) -- we'd love to hear your use case!
+This endpoint will return a 413 error if a Lookup Table exceeds 100MB uncompressed. That's roughly 1 million rows at about 100 bytes per row. The actual number depends on how many columns you have and how long the values are. If you have a lookup table that exceeds the limit, we recommend pruning the number of columns to those that are useful to analysis. Removing long URLs or user-generated content can bring a lookup table within this limit. If you still exceed the limit, please reach out to us at [apis@mixpanel.com](mailto:apis@mixpanel.com) -- we'd love to hear your use case!
