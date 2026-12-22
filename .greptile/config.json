@@ -35,6 +35,11 @@
       "rule": "Titles use 'Product: Feature or change'. <Update label> dates use YYYY-MM-DD. Deprecations have one deadline, and date ranges use 'to' and 'through' correctly. Entries over roughly 900 words should link to a standalone page instead.",
       "scope": ["changelogs.mdx"],
       "severity": "low"
+    },
+    {
+      "id": "filenames-meaningful",
+      "rule": "Files and folders added or renamed in the PR must have names that describe their content in a few specific words. Flag names that are generic or filler (new, updated, final, misc, temp, test, copy, untitled, page, doc, stuff, v2), contain version or date suffixes, or don't match what the file covers. Do not flag existing files that the PR doesn't rename.",
+      "severity": "low"
     }
   ]
 }
