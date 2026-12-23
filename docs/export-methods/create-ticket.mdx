@@ -36,4 +36,11 @@ RCA and automation tickets use these description sections: **Summary**, **Confid
 
 ## Before you begin
 
-Mixpanel creates tickets through your personal MCP connection to Linear or Jira, so the ticket is created under your account. If you haven't connected yet, the Create Ticket flow walks you through connecting Linear or Jira. You can also connect in **Settings** → **Profile** → **MCP Connections** first. See [MCP connections](/docs/mcp-connections) and [Connect Jira](/docs/mcp-connections/jira). You need permission to create issues in the Linear team or Jira project you choose.
+You need the following to create a ticket:
+
+- **Mixpanel AI and MCP connectors turned on.** An organization admin turns on MCP connectors in **Settings** → **Org** → **AI Settings**, and Mixpanel AI must be on. If connectors are off, the Create Ticket modal asks non-admins to ask an admin. Admins can turn connectors on from the modal.
+- **Project write access.** Users with read-only access to the project see the Create Ticket button disabled.
+- **A write-capable connection.** Your personal MCP connection to Linear or Jira must allow creating issues. If it doesn't, the modal says that creating issues isn't available for your organization yet.
+- **Sensitive-data access for replays that hold sensitive data.** If a project's replays contain sensitive data, you need sensitive-data access to create a ticket from one.
+- **A personal MCP connection to Linear or Jira.** Mixpanel creates tickets under your account. If you haven't connected yet, the Create Ticket flow walks you through connecting Linear or Jira. You can also connect in **Settings** → **Profile** → **MCP Connections** first. See [MCP connections](/docs/mcp-connections) and [Connect Jira](/docs/mcp-connections/jira).
+- **Permission to create issues** in the Linear team or Jira project you choose.
