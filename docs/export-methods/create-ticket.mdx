@@ -1,0 +1,35 @@
+---
+title: "Create tickets (Linear and Jira)"
+description: "Create a Linear or Jira ticket from a session replay, an RCA board, a Mixpanel Agent answer, or an automation run, with the evidence already in it"
+related:
+  - /docs/session-replay
+  - /docs/root-cause-analysis
+  - /docs/agentic-automations
+  - /docs/mcp-connections/jira
+  - /docs/mcp-connections
+---
+
+import CreateTicketSteps from "/snippets/create-ticket-steps.mdx";
+
+When you find a problem in Mixpanel, you can create a ticket for it in Linear or Jira without leaving Mixpanel. Mixpanel writes the ticket from what it already knows, so engineers get the evidence with the ticket and nobody has to rebuild the context in another tool.
+
+## Where you can create a ticket
+
+Click **Create Ticket** in any of these places:
+
+| Where you found the problem | What the ticket includes |
+| --- | --- |
+| Session replay | What the user did leading up to the moment, where it happened, and the signals around it. The ticket links to that exact second of the recording. |
+| Root cause analysis (RCA) board | What changed, the evidence behind it, and who's affected. |
+| Mixpanel Agent RCA answer | What changed, the evidence behind it, and who's affected. |
+| Automation run | What changed, the evidence behind it, and who's affected. |
+
+## Create a ticket
+
+Open a session replay, an RCA board, a Mixpanel Agent RCA answer, or an automation run, then:
+
+<CreateTicketSteps />
+
+## Before you begin
+
+Connect Linear or Jira to Mixpanel so that Mixpanel can create tickets in your workspace. See [Connect Jira](/docs/mcp-connections/jira) and [MCP connections](/docs/mcp-connections). You need permission to create issues in the team you choose in the tool.

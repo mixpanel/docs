@@ -555,7 +555,8 @@
                 "group": "Export Methods",
                 "root": "docs/export-methods",
                 "pages": [
-                  "docs/export-methods/export-all-data"
+                  "docs/export-methods/export-all-data",
+                  "docs/export-methods/create-ticket"
                 ]
               },
               {
