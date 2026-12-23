@@ -27,7 +27,7 @@ This connection requires setup on both mParticle and Mixpanel.
 3. Select the **Feed** input type and search for **Mixpanel Cohorts**.
 
    <Frame>
-     ![mParticle 1 Image](/images/mparticle1.png)
+     ![mParticle feed configuration for a new Mixpanel input, with a name, active status, platform, and Only Update Profiles](/images/mparticle-feed-setup.png)
    </Frame>
 
 - Set Input Protection Level to Only Update Profiles to ensure only existing profiles can be updated and no new profiles will be created from cohort syncs.
@@ -35,7 +35,7 @@ This connection requires setup on both mParticle and Mixpanel.
 4. Save and copy your **Webhook URL**.
 
    <Frame>
-     ![mParticle 2 Image](/images/mparticle2.png)
+     ![The configured mParticle feed, showing the webhook URL to copy into Mixpanel](/images/mparticle-feed-webhook.png)
    </Frame>
 
 ### Mixpanel Setup
@@ -47,7 +47,7 @@ Mixpanel uses your mParticle API token to send data to the following endpoint: `
 3. Click **Continue** to establish the connection.
 
    <Frame>
-     ![mParticle 5 Image](/images/mparticle5.png)
+     ![The Set up mParticle form in Mixpanel, with connector name and webhook URL fields](/images/mixpanel-mparticle-connector.png)
    </Frame>
 
 ---
@@ -78,7 +78,7 @@ To export a Mixpanel cohort to mParticle:
     4. Click **Start Sync**.
 
     <Frame>
-      ![mParticle 6 Image](/images/mparticle6.png)
+      ![The Export to mParticle dialog showing a connected recurring sync with its status and Disconnect option](/images/mparticle-export-status.png)
     </Frame>
   </Tab>
 </Tabs>
@@ -190,7 +190,7 @@ Once the export begins, you can verify the data flow in mParticle:
 2. Select your Mixpanel input feed in the inputs dropdown to see of user profile updates received from the mixpanel cohort sync.
 
    <Frame>
-     ![mParticle 3 Image](/images/mparticle3.png)
+     ![mParticle Data Platform Trends chart showing a spike in active users after a Mixpanel cohort syncs](/images/mparticle-trends-spike.png)
    </Frame>
 
 ### User specific validation (requires org setup and user permission for user profile lookup)
@@ -199,7 +199,7 @@ Once the export begins, you can verify the data flow in mParticle:
 2. Go to mParticle \> Customer 360 \> User Profiles and search the user
 
    <Frame>
-     ![mParticle 4 Image](/images/mparticle4.png)
+     ![mParticle User Search by mParticle ID, used to confirm a synced user's profile](/images/mparticle-user-search.png)
    </Frame>
 3. Check that the user has a user attribute with the name of your cohort.
 

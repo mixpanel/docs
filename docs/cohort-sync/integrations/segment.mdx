@@ -28,19 +28,19 @@ The connection requires a Segment Write Key. You can obtain this key via Segment
 3. Search for **Mixpanel Cohorts**, select and hit next
 
 <Frame>
-  ![Segment 1 Image](/images/segment1.png)
+  ![Segment's Add a Source page with Mixpanel Cohorts found by searching for mix](/images/segment-choose-source.png)
 </Frame>
 
 4. Create a Mixpanel Cohorts source.
 
 <Frame>
-  ![Segment 2 Image](/images/segment2.png)
+  ![Segment step to name the Mixpanel Cohorts source before clicking Create Source](/images/segment-source-name.png)
 </Frame>
 
 5. Copy the **Write Key** displayed there.
 
 <Frame>
-  ![Segment 3 Image](/images/segment3.png)
+  ![Segment source overview showing the Write Key to copy into Mixpanel's Segment integration setup](/images/segment-write-key.png)
 </Frame>
 
 ### Mixpanel Setup
@@ -55,7 +55,7 @@ We will use the Write Key from Segment to enable the connection in Mixpanel.
 </Note>
 
 <Frame>
-  ![Segment 5 Image](/images/segment5.png)
+  ![Set up Segment dialog for naming the connector, choosing a region, and entering the API key](/images/segment-connector-setup.png)
 </Frame>
 
 3. Click **Continue** to complete the process.
@@ -76,7 +76,7 @@ To export a Mixpanel cohort into Segment.
     2. Select the overflow menu on cohort that you want to export and click Export to... → Segment.
 
     <Frame>
-      ![Segment 6 Image](/images/segment6.png)
+      ![The cohort's more menu with Export to and the Segment destination selected](/images/cohort-export-segment.png)
     </Frame>
 
     3. Select either one-time sync or dynamic sync, Click **Start Sync**.
@@ -100,7 +100,7 @@ In dynamic sync, Mixpanel initiates sync between a cohort and Segment every 15 m
 Once the export completes, you can open the debugger on the source you created in Segment above and you'll see "identify" calls flowing in for each user that has been added or removed from the cohort.
 
 <Frame>
-  ![Segment 7 Image](/images/segment7.png)
+  ![Segment debugger listing Identify calls that confirm the cohort sync reached Segment](/images/segment-live-identify-events.png)
 </Frame>
 
 Mixpanel sets a property on the user's profile in Segment indicating whether they are currently part of the cohort.

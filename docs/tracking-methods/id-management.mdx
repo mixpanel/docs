@@ -44,8 +44,8 @@ Let's walk through how identity management affects your implementation using an 
 
 <Frame>
   <img
-    src="/images/no_id_management.png"
-    alt="no_id_management"
+    src="/images/unmerged-distinct-ids.png"
+    alt="A laptop and a phone, each with its own distinct ID, shown as two unconnected users"
     width="400"
   />
 </Frame>
@@ -59,7 +59,7 @@ Without identity management, a user who accesses your product from multiple devi
 ### With ID Management
 
 <Frame>
-  ![with\_id\_management](/images/with_id_management.png)
+  ![Timeline of a user's distinct IDs across two devices merging into one ID cluster after identify calls](/images/id-management-timeline.png)
 </Frame>
 
 1. A user accesses your product on the website through a computer. The Javascript SDK automatically generates a Distinct ID for them, with the value of `123`.
@@ -87,13 +87,13 @@ Simplified ID Merge API is the default for new organizations created from April 
 You can set the default Identity Merge API version for your projects in the Organization Settings:
 
 <Frame>
-  ![Untitled](/images/Tracking/id-merge-org-settings.png)
+  ![The Identity Merge page in Organization Settings with the default API for new projects](/images/tracking/id-merge-org-settings.png)
 </Frame>
 
 For new projects without any data in it, you can switch the Identity Merge API version for the project in the Project Settings:
 
 <Frame>
-  ![Untitled](/images/Tracking/id-merge-project-settings.png)
+  ![The Identity Merge page in Project Settings with a button to switch to the Simplified API](/images/tracking/id-merge-project-settings.png)
 </Frame>
 
 Once there are any data in your project, your Identity API version cannot be changed.

@@ -134,14 +134,14 @@ Lookup Tables that are uploaded globally via the Lexicon can be accessed by othe
     Navigate to **Lexicon**, select **Lookup Tables** from the left-hand sidebar, then click **"Import Lookup Table"** to upload a CSV file or manage existing Lookup Tables.
 
     <Frame>
-      ![image](/images/lexicon-lookup-table.png "Lexicon Lookup Tables")
+      ![Lexicon Lookup Tables page, with arrows pointing to the Lookup Tables menu item and Import Lookup Table button](/images/lookup-tables-empty-page.png "Lexicon Lookup Tables")
     </Frame>
   </Step>
   <Step title="Map the Lookup Table to an event or user profile property">
     Once you have uploaded the CSV file for the Lookup Table, map it to an event or user profile property, which is the ID (e.g. song\_id) that the Lookup Table join key will map to. Mixpanel will assume the first column of the CSV is the ID and will join it with that property.
 
     <Frame>
-      ![image](/images/lexicon-import-lookup-table.png "Lexicon Import Lookup Table Modal")
+      ![Import Lookup Table dialog with a CSV file uploaded and mapped to the song_id property](/images/import-lookup-table-modal.png "Lexicon Import Lookup Table Modal")
     </Frame>
   </Step>
 </Steps>
@@ -170,14 +170,14 @@ A CSV uploaded from a report is also stored in the project and listed in Lexicon
     This breakdown property will be used as the ID that the Lookup Table join key will map to.
 
     <Frame>
-      ![image](/images/map-ephemeral-lookup-table.png "Ephemeral Lookup Tables")
+      ![Breakdown property menu with Map Lookup Table highlighted to enrich the property with a lookup table](/images/map-lookup-table-menu.png "Ephemeral Lookup Tables")
     </Frame>
   </Step>
   <Step title="Select a Lookup Table to map to the breakdown property">
     Alternatively, you may upload a new Lookup Table CSV for use locally in the report.
 
     <Frame>
-      ![image](/images/create-ephemeral-lookup-table-modal.png "Ephemeral Lookup Table Modal")
+      ![Create Lookup Table Mapping dialog for selecting a table or importing a CSV and mapping it to a property](/images/create-ephemeral-lookup-table-modal.png "Ephemeral Lookup Table Modal")
     </Frame>
   </Step>
 </Steps>
@@ -193,13 +193,13 @@ The first column is always the join key. Mixpanel doesn't check the new file's c
 Once a Lookup Table is mapped, you can access if by clicking on the mapped property and it will expand the columns from the Lookup Table as if they are nested properties. Lookup Table property names are derived from the header (1st row) in the CSV; these labels cannot be renamed (i.e. using a Lexicon Display Name) within the Mixpanel UI.
 
 <Frame>
-  ![image](/images/lookup-table-properties.png "Lookup Tables Properties")
+  ![Breakdown menu listing the lookup table properties, with artist and genre highlighted under song_id](/images/lookup-table-property-list.png "Lookup Tables Properties")
 </Frame>
 
 These Lookup Table properties can be used like any normal property in reports as filters or breakdowns or even in [custom properties](/docs/features/custom-properties).
 
 <Frame>
-  ![image](/images/lookup-table-insights.png "Lookup Table in Insights")
+  ![Insights report broken down by song_id and its lookup table properties, shown in a table](/images/lookup-table-breakdowns.png "Lookup Table in Insights")
 </Frame>
 
 ## Limits
@@ -234,7 +234,7 @@ Customers on the Free plan will be able to locally map a property to a Lookup Ta
 When replacing a lookup table using the [API](/reference/replace-lookup-table), you would need to pass the lookup table's ID as part of the URL in the API call. This `id` can be found in Lexicon under the Lookup Table's Details. See below screenshot as example:
 
 <Frame>
-  ![image](/images/lookup-table-id.png "Lookup Table ID")
+  ![A lookup table's ID in Lexicon, highlighted and linked to the id path parameter in the Replace API docs](/images/lookup-table-id.png "Lookup Table ID")
 </Frame>
 
 ### Can I map it to the \$distinct\_id property?
