@@ -34,19 +34,19 @@ Below are a few examples:
 **Filter by users who watched more than 10 videos in the last 7 days**
 
 <Frame>
-  ![/cohort\_example\_1.gif](/images/cohort_example_1.gif)
+  ![The Users tab filter menu listing events and cohorts available for defining a cohort](/images/cohort-filter-example.gif)
 </Frame>
 
 **Filter to only users who watched a video for the very first time in the past 30 days**
 
 <Frame>
-  ![/cohort\_example\_2.gif](/images/cohort_example_2.gif)
+  ![Users page filter for users who did Watch Video at least once in a recent time period](/images/cohort-watch-video-filter.gif)
 </Frame>
 
 **Chaining cohorts together using the AND/OR operators**
 
 <Frame>
-  ![/cohort\_example\_3.gif](/images/cohort_example_3.gif)
+  ![Users list where cohort filters are chained together with AND and OR operators](/images/users-profile-list.gif)
 </Frame>
 
 You can also access the builder directly from the query builder in any of our reports, by clicking Create Custom \> Cohort. This will create a temporary cohort that only persists for your analysis session.
@@ -68,19 +68,19 @@ Cohorts can also be created and managed in [Lexicon](/docs/data-governance/lexic
 With historical user or group properties, you can optionally Add Time and Measurement to specify the time-range over which to search for the property value
 
 <Frame>
-  ![image](/images/historical_cohort_1.webp)
+  ![The filter's more menu offers Add Time and Measurement for a historical property.](/images/cohort-time-measurement-menu.webp)
 </Frame>
 
 This brings up time selector options.
 
 <Frame>
-  ![image](/images/historical_cohort_2.webp)
+  ![The As of date picker sets the point in time at which the historical property value is evaluated.](/images/cohort-as-of-date.webp)
 </Frame>
 
 To go back to the default of using the latest value of the historical property, you can Remove Time and Measurement.
 
 <Frame>
-  ![image](/images/historical_cohort_3.webp)
+  ![The same menu now offers Remove Time and Measurement to return to the current property value.](/images/cohort-remove-time-measurement.webp)
 </Frame>
 
 ### Creating a Cohort via a CSV
@@ -92,19 +92,19 @@ We will [use the CSV to update users in bulk](/docs/data-structure/user-profiles
 For example, if you have a list of 1,000 distinct\_id values to group into a Cohort, create a CSV file with two columns: one containing the distinct\_id values and another containing a user property value that identifies cohort membership (e.g. `inCohort == "yes"`). Exclude column headers from the CSV, as you will define them during the upload process in the CSV upload wizard within the UI.
 
 <Frame>
-  ![cohort\_csv1.png](/images/cohort_csv1.png)
+  ![A sample spreadsheet with distinct_id values in one column and a membership value in the other](/images/cohort-csv-sample.png)
 </Frame>
 
 After you create the CSV, go to the **Users** tab, click **Add/Edit Profile**, select **Import from CSV**, and upload your file.
 
 <Frame>
-  ![cohort\_csv2.png](/images/cohort_csv2.png)
+  ![The Users tab with an arrow pointing to the Add/Edit Profile button](/images/add-edit-profile-button.png)
 </Frame>
 
 Next, define the property names for each column in the CSV uploaded. Assign "\$distinct\_id" as the property name for the column containing the distinct\_id values, and choose a property name for the column containing the user property value. Once you verify that the column assignment is correct, click **Import Profiles**.
 
 <Frame>
-  ![cohort\_csv3.png](/images/cohort_csv3.png)
+  ![The Import from CSV dialog, with property names assigned to the distinct_id and inCohort columns](/images/import-csv-dialog.png)
 </Frame>
 
 <Warning>
@@ -114,7 +114,7 @@ Next, define the property names for each column in the CSV uploaded. Assign "\$d
 Finally, use the newly uploaded user property to define your Cohort.
 
 <Frame>
-  ![cohort\_csv4.png](/images/cohort_csv4.png)
+  ![The Create New Cohort dialog filtering users where the inCohort property is yes](/images/create-cohort-incohort.png)
 </Frame>
 
 Note that Cohorts created using this method are static; they will not update over time, as the associated user property remains unchanged.
