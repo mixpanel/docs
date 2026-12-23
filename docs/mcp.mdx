@@ -19,6 +19,27 @@ A typical workflow looks like:
 3. **Create**: Build dashboards, organize Lexicon, or manage data quality issues
 4. **Iterate**: Refine with follow-up questions in the same conversation
 
+## Supported Clients
+
+Mixpanel's MCP server works with the AI clients below. Each row links to its setup section, and the table covers every client listed under [Connecting with OAuth](#connecting-with-oauth) and [Connecting with Service Accounts](#connecting-with-service-accounts).
+
+| Client | OAuth | Service account | Enterprise-managed auth |
+| --- | --- | --- | --- |
+| Claude | [Setup](#claude) | [Setup](#claude-2) | Yes |
+| Claude Code | [Setup](#claude-code) | [Setup](#claude-code-2) | |
+| ChatGPT | [Setup](#chatgpt) | — | Yes |
+| Codex | [Setup](#codex) | [Setup](#codex-2) | |
+| Codex CLI | [Setup](#codex-cli) | [Setup](#codex-cli-2) | |
+| Notion | [Setup](#notion) | Not supported | |
+| Glean | [Setup](#glean) | — | |
+| Gemini CLI | [Setup](#gemini-cli) | [Setup](#gemini-cli-2) | |
+| Cursor | [Setup](#cursor) | [Setup](#cursor-2) | |
+| Microsoft Copilot and other JSON-configured clients | [Setup](#microsoft-copilot-json-configured-clients) | [Setup](#microsoft-copilot-json-configured-clients-2) | |
+
+For ideas on combining Mixpanel with Salesforce, Stripe, Sentry, Slack, Notion and Glean, see [MCP Integration Pairings](/guides/mcp/integrations).
+
+Building your own client? See [Building Custom Integrations (OAuth)](#building-custom-integrations-oauth).
+
 ## Available Tools
 
 | Category | Tool | Description |
@@ -217,6 +238,20 @@ codex mcp login mixpanel
 1. Create a new Agent from the **Agents** section in the Notion sidebar
 2. In the Agent's **Settings**, go to **Tools and Access → + Add Connection**
 3. Select **Mixpanel** and complete the OAuth flow
+
+### Glean
+
+Mixpanel is available as an MCP app in [Glean Assistant](https://www.glean.com/blog/mcp-apps-assistant-apr-drop-2026).
+
+1. In Glean, search for **Mixpanel** in the [Glean connectors directory](https://www.glean.com/connectors), or find it in Glean's MCP Apps template library.
+2. Follow Glean's setup instructions to connect your Mixpanel workspace and complete the Mixpanel OAuth flow.
+
+<Note>
+  The Glean integration is available on all Mixpanel plans at no additional cost.
+</Note>
+
+{/* TODO(verify): whether a Glean admin has to enable the Mixpanel app before users can connect. */}
+{/* TODO(verify): whether EU or IN projects need the custom MCP Server URL (see #mcp-server-urls), as the Claude and ChatGPT sections describe. */}
 
 ### Gemini CLI
 

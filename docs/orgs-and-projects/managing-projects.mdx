@@ -33,6 +33,24 @@ To create a new Mixpanel project:
   ![manageprojects 2 Image](/images/manageprojects2.png)
 </Frame>
 
+### Create a Project with Stripe Projects
+
+Developers and AI agents can provision a Mixpanel account and project from the Stripe Projects CLI. Account creation, authentication and plan selection all happen in one place.
+
+1. Find **Mixpanel** in the [Stripe App Marketplace](https://marketplace.stripe.com/apps/mixpanel-provider-integration), or discover it through the Stripe Projects CLI.
+2. See the [Stripe Projects documentation](https://docs.stripe.com/projects) for the CLI commands.
+
+When provisioning finishes, you have a configured Mixpanel project that's ready to receive events. When an AI agent provisions the project, its credentials are passed to the agent's project automatically.
+
+<Note>
+  Stripe Projects provisioning is available on Free and Growth plans. Enterprise provisioning through Stripe Projects isn't supported.
+</Note>
+
+{/* TODO(verify): which data residency (US, EU or IN) a Stripe-provisioned project gets, and whether it can be chosen. Residency can't be changed after the project is created. */}
+{/* TODO(verify): whether the provisioned project joins an existing Mixpanel organization or always creates a new one. */}
+
+Next, [start sending events](/docs/tracking-methods) to your new project.
+
 ## Viewing Project Information
 
 To view project information:
