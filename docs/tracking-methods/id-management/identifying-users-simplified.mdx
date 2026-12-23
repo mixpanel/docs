@@ -4,7 +4,7 @@ title: Identifying Users (Simplified)
 description: "Identify users and link pre-login and post-login activity for projects on the Simplified ID Merge API, using $device_id and $user_id"
 related:
   - /docs/tracking-methods/id-management
-  - /docs/quickstart/identify-users
+  - /docs/overview/identify-users
   - /docs/data-structure/user-profiles
 ---
 
@@ -149,7 +149,9 @@ Let's walk through a few user flows where ID Merge is useful, and when to call `
    | 2 | D1 | U1 | U1 | Links D1 ⇒ U1 |
    | 3 | D2 |  | _~~\$device:D2~~_ ⇒ **U2** | Retroactively updated |
    | 4 | D2 |  | _~~\$device:D2~~_ ⇒ **U2** | Retroactively updated |
-   | 5 | D2 | U2 | U2 | Links D2 ⇒ U2, D1, D2, and U1 are inside one ID cluster |
+   | 5 | D2 | U2 | U2 | Links D2 ⇒ U2. D2 and U2 are inside one ID cluster, separate from U1's cluster (D1, U1) |
+
+   Each cluster has one `$user_id`. After `.reset()`, a new user on the same device starts a new cluster and does not merge with the previous user's.
 
 ## Server-side Identity Management
 

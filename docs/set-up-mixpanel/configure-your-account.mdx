@@ -23,7 +23,7 @@ sidebarTitle: "Configure Your Account"
 
 ## Overview
 
-This phase sets up your organization so it can grow with you. You'll decide who owns it, what Mixpanel's AI knows about your business, and who can get in and see what. You'll do this once for your whole account, not again for each use case.
+This phase sets up your organization so it can grow with you. You'll decide who owns Mixpanel, what Mixpanel's AI knows about your business, how your team reaches it in their AI tools, and who can get in and see what. You'll do this once for your whole account, not again for each use case.
 
 <Info>
   Most delays in this phase come from waiting on someone else, like the team that manages your company's sign-in. Start those conversations early, and keep working on the rest in the meantime.
@@ -47,16 +47,24 @@ Owners have full control of your organization. If your only owner leaves, you'll
 
 Pick a person or a small group to decide how events get named, described, and approved as your team grows. [Data Standards](/docs/data-governance/data-standards) · [Event Approval](/docs/data-governance/event-approval) · [Data Clean-Up](/docs/data-governance/data-clean-up)
 
-## AI context
+## AI setup
 
-Give Mixpanel's AI, including the Mixpanel Agent and anything you connect through MCP, the background it can't get from your events. 
+Get Mixpanel's AI ready to use. Give the Mixpanel Agent and anything you connect through MCP the background they can't get from your events. Make Mixpanel available in the AI tools your team already uses.
 
 ### Write your business context
 
-What you write here shapes the answers Mixpanel's AI gives your team, so it's worth getting right. Cover how your business works, you measure success, and your projects track data. [Business Context](/docs/business-context) · [Write business context that grounds AI answers](/guides/guides-by-workflow/write-business-context)
+What you write here shapes the answers Mixpanel's AI gives your team, so it's worth getting right. Cover how your business works, you measure success, and your projects track data. [Business Context](/docs/business-context) · [Write business context that grounds AI answers](/guides/use-mixpanel-ai/write-business-context)
 
 <Tip>
   **Write as if for a new teammate.** If someone on their first day would need it explained, include it. Leave out anything sensitive.
+</Tip>
+
+### Connect Mixpanel to your team's AI tools
+
+An organization admin can connect Mixpanel to your team's AI tools, such as Claude or ChatGPT, for everyone at once. Your team can then ask questions about your data from the tools they already work in, with no setup on their end. We recommend doing this early, so Mixpanel is part of how people work from the start. [Enterprise-managed connections](/docs/mcp/enterprise-managed-auth)
+
+<Tip>
+  **Can't use enterprise-managed connections?** You can still connect Mixpanel to your team's AI tools. [See all connection options](/docs/mcp#connecting-to-the-mcp-server)
 </Tip>
 
 ## Access

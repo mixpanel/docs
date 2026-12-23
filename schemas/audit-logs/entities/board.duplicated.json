@@ -22,6 +22,18 @@
         },
         "target_project_id": {
           "type": "string"
+        },
+        "created_by_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "ID of the user recorded as the creator of the duplicated board."
         }
       },
       "required": [

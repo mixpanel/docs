@@ -165,6 +165,8 @@ In Lexicon, you can intercept and block incoming events or properties. Mixpanel 
 
 When an event is blocked, all events of that type that have previously been ingested (before blocking it) will still show in the interface. Only project owners can block events and properties. **Note: It takes a few hours for Mixpanel to process the blocked event.**
 
+To drop events that Mixpanel classifies as bot traffic, see [Bot management](/docs/data-governance/data-rules#bot-management) in Data Rules.
+
 Sample use cases for blocking events and properties are:
 
 **Sensitive data:** If you accidentally send sensitive data, such as passwords or credit card information, you can block the event or property with that data and prevent it from being stored in Mixpanel servers.

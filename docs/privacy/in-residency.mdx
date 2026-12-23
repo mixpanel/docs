@@ -12,7 +12,7 @@ related:
 
 Mixpanel believes in respecting and protecting people’s fundamental online privacy and data rights, which is why we've built Mixpanel's analysis tools in compliance with industry best practices and global data regulations like India's DPDPA.
 
-Visit our [Privacy Hub](https://mixpanel.com/legal/privacy-hub/) to see how we comply with various privacy guidelines.
+Visit our [Privacy Hub](https://mixpanel.com/legal/privacy-policy/) to see how we comply with various privacy guidelines.
 
 <Note>
   If you would like access to the India Data Center, reach out to your Mixpanel account manager or [contact us here](https://mixpanel.com/m/india-mixpanel-analytics-for-fintech/).
@@ -29,12 +29,25 @@ Mixpanel provides you with the option to process and store your customers' perso
 | API | Standard Server | India Residency Server |
 | --- | --- | --- |
 | [Ingestion API](/reference/ingestion-api) | `api.mixpanel.com` | `api-in.mixpanel.com` |
-| [Query API](/reference/query-api) | `mixpanel.com/api` | `in.mixpanel.com/api` |
-| [Raw Data Export API](/reference/raw-data-export-api) | `data.mixpanel.com/api/2.0/export` | `data-in.mixpanel.com/api/2.0/export` |
-| [Data Pipelines API](/reference/create-warehouse-pipeline) | `data.mixpanel.com/api/2.0/nessie` | `data-in.mixpanel.com/api/2.0/nessie` |
-| [Lexicon Schemas API](/reference/lexicon-schemas-api) | `mixpanel.com/api/app/projects` | `in.mixpanel.com/api/app/projects` |
+| [Query API](/reference/query-api) | `mixpanel.com/api/query` | `in.mixpanel.com/api/query` |
+| [Raw Data Export API](/reference/raw-data-export-api) | `data.mixpanel.com/api/2.0` | `data-in.mixpanel.com/api/2.0` |
+| [Data Pipelines API  (deprecated)](/reference/overview-2) | `data.mixpanel.com/api/2.0` | `data-in.mixpanel.com/api/2.0` |
+| [Lexicon Schemas API](/reference/lexicon-schemas-api) | `mixpanel.com/api/app` | `in.mixpanel.com/api/app` |
+| [Warehouse Connectors API](/reference/warehouse-connectors-api) | `mixpanel.com/api/app` | `in.mixpanel.com/api/app` |
+| [Feature Flags API](/reference/feature-flags-api) | `api.mixpanel.com` | `api-in.mixpanel.com` |
+| [Platform API](/reference/platform-api) | `platform-us.mixpanel.com` | `platform-in.mixpanel.com` |
+| [GDPR API](/reference/gdpr-api) | `mixpanel.com/api/app` | `in.mixpanel.com/api/app` |
+| [Annotations API](/reference/overview-1) | `mixpanel.com/api/app` | `in.mixpanel.com/api/app` |
+| [Experiments API](/reference/experiments-api) | `mixpanel.com/api/app` | `in.mixpanel.com/api/app` |
+| [Feature Flags Management API](/reference/feature-flags-management-api) | `mixpanel.com/api/app` | `in.mixpanel.com/api/app` |
+| [Identity API](/reference/identity-api) | `api.mixpanel.com` | `api-in.mixpanel.com` |
+| [Service Accounts API](/reference/service-accounts-api) | `mixpanel.com/api/app` | `in.mixpanel.com/api/app` |
 
 You can find where your data is stored under Project Settings \> Data Residency for existing projects. Additionally, projects stored in the India will have a URL that starts with 'in.mixpanel.com', whereas projects stored in the US will have a 'mixpanel.com' URL. If the wrong Data Residency location was chosen before implementation, you will need to create a new project with the applicable data storage option and migrate all your existing data. Mixpanel cannot assist with migrating an existing project with the wrong residency location. You can find out more about creating a new project [here](/docs/orgs-and-projects/managing-projects#creating-projects).
+
+## Collaboration features
+
+Some collaboration features, including [Metric Trees](/docs/metric_tree), comments on reports and boards, and certain in-app notifications, use a real-time collaboration service hosted in the United States. For projects in the EU or India data residency regions, content in these features, such as metric definitions and comment text, is stored and processed in the US. Event data stays in your project's region.
 
 ## Using Our SDKs
 
@@ -50,6 +63,9 @@ Next, you'll need to set the server location to India when initializing the Mixp
 - [Node.js](/docs/tracking-methods/sdks/nodejs#india-data-residency)
 - [React Native](/docs/tracking-methods/sdks/react-native#india-data-residency)
 - [Flutter](/docs/tracking-methods/sdks/flutter#india-data-residency)
+- [Go](/docs/tracking-methods/sdks/go#in-data-residency)
+- [PHP](/docs/tracking-methods/sdks/php#india-data-residency)
+- [Unity](/docs/tracking-methods/sdks/unity#india-data-residency)
 
 ## Log in via SSO
 

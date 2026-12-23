@@ -1,30 +1,32 @@
 ---
 sidebarTitle: Session Replay
 title: "Session Replay"
-description: "Watch playbacks of user digital experiences"
+description: "Watch replays of user sessions on web and mobile apps to see why users drop off, and find plan allowances, SDK setup, and retention"
 related:
   - /docs/session-replay/heatmaps
   - /docs/session-replay/session-replay-privacy-controls
   - /docs/tracking-methods/sdks/javascript/javascript-replay
 ---
 
-Mixpanel Session Replay provides the fastest way to gain a comprehensive understanding of your customers and make informed product decisions by combining both quantitative and qualitative insights.
+Session Replay is a built-in Mixpanel feature that records user sessions on your website or mobile app so you can watch them alongside your event data.
 
-While analyzing customer journeys using Mixpanel's analytics, you can identify **where** customers drop off. Now, with Mixpanel Session Replay, you can quickly follow up by exploring **why** customers drop off.
+Mixpanel reports show **where** customers drop off in a journey. Session Replay shows **why**, by letting you watch what those customers did.
 
 ## Plan Availability
 
-Session Replay is available for customers on Free, Growth, and Enterprise plans. Customers must be on the latest Mixpanel plans to access free replays. Free replays reset monthly, and do not rollover to subsequent months.
+Session Replay is available on the Free, Growth, and Enterprise plans. Each plan includes a monthly Replay allowance, shown in the table below. Your organization must be on the latest Mixpanel plans to get these free Replays. Free Replays reset monthly and don't roll over to later months.
+
+To collect more Replays than your plan includes, purchase the Session Replay add-on. See [What happens when I reach my Session Replay limit?](/docs/session-replay#what-happens-when-i-reach-my-session-replay-limit) for how each plan handles usage beyond its allowance.
 
 | Plan | Replay Allowance | How to Access |
 | --- | --- | --- |
 | Free | 10k free Replays per month | Switch to the latest Free plan (includes 1M monthly events \+ 10k replays) via the [pricing page](https://mixpanel.com/pricing/). |
-| Growth | 20k free Replays per month | You're on the latest plan if you purchased or edited your plan after April 2024. If you are not sure if your organization is using the latest plan, you confirm on our [pricing page](https://mixpanel.com/pricing/) - if you see "Make the Switch" on the Growth plan, then you are on an older version. |
-| Enterprise | 20k free Replays per month | Contact your Account Manager to determine your plan status. |
+| Growth | 25k free Replays per month | Switch plans from the [pricing page](https://mixpanel.com/pricing/). |
+| Enterprise | 25k free Replays per month | Contact your Account Manager to determine your plan status. |
 
 ## Implementation
 
-Session Replay is supported on four primary platforms: Web, iOS, Android, and React Native. You can use Session Replay with CDPs (e.g., Segment and mParticle) on both Web and Mobile. We also support Electron desktop apps.
+Session Replay is supported on five primary platforms: Web, iOS, Android, React Native, and Flutter. You can use Session Replay with CDPs (e.g., Segment and mParticle) on both Web and Mobile. We also support Electron desktop apps.
 
 See our developer guides on implementing Session Replay for these platforms below:
 
@@ -40,12 +42,15 @@ See our developer guides on implementing Session Replay for these platforms belo
 
   <Card title="React Native" href="/docs/tracking-methods/sdks/react-native/react-native-replay">
   </Card>
+
+  <Card title="Flutter" href="/docs/tracking-methods/sdks/flutter/flutter-replay">
+  </Card>
 </CardGroup>
 
 ## UI Controls
 
 <Note>
-  UI Controls is currently available for Web, iOS, and Android. Support for React Native and Flutter is coming soon.
+  UI Controls is available for Web, iOS, Android, React Native, and Flutter.
 </Note>
 
 With UI Controls, teams can manage Session Replay sampling directly from the Mixpanel UI — no code changes or redeployment required. This is available exclusively to customers with the paid Session Replay Add-On. **Changes take effect within an hour.**
@@ -64,6 +69,8 @@ To use UI Controls, your project must meet the following requirements:
   - [JavaScript](/docs/tracking-methods/sdks/javascript/javascript-replay#remote-configuration)
   - [Android](/docs/tracking-methods/sdks/android/android-replay#remote-configuration)
   - [iOS](/docs/tracking-methods/sdks/swift/swift-replay#remote-configuration)
+  - [React Native](/docs/tracking-methods/sdks/react-native/react-native-replay#remote-configuration)
+  - [Flutter](/docs/tracking-methods/sdks/flutter/flutter-replay#remote-configuration)
 
 ### Baseline Sampling Rate
 
@@ -344,4 +351,4 @@ Yes, you can configure the percentage of total replays that our SDK will capture
 
 #### Can I record cross-origin iframes within my page?
 
-Yes, Session Replay supports recording cross-origin iframes embedded within your page (Web only, SDK v2.77.0\+). Both the parent page and child iframe must have the Mixpanel SDK initialized with `record_allowed_iframe_origins` configured to include each other's origins. For detailed setup instructions, see [Cross-Origin Iframe Recording](/docs/tracking-methods/sdks/javascript/javascript-replay#cross-origin-iframe-recording).
+Yes, Session Replay supports recording cross-origin iframes embedded within your page (Web only, SDK v2.77.0\+). Both the parent page and child iframe must have the Mixpanel SDK initialized with `record_allowed_iframe_origins` configured to include each other's origins. For detailed setup instructions, see [Cross-Origin Iframe Recording](/docs/tracking-methods/sdks/javascript/javascript-replay#cross-origin-iframe-recording-requires-minimum-sdk-version-2-77).

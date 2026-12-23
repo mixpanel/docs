@@ -10,6 +10,156 @@ Get all the latest updates in your inbox.
 
 <SubscribeButtonWithModal />
 
+<Update label="2026-12-18">
+  ## MCP Connections: Write Access is now Generally Available
+
+  Write access for [MCP Connections](/docs/mcp-connections) is now available to all customers. Mixpanel Agent can make changes in GitHub, Jira, Linear, and Notion, not only read from them. For example, it can create a Jira ticket for a drop it found in a funnel or comment on a GitHub pull request. With this update:
+
+  - **Reads run on their own:** Calls that only read from a connected tool run without asking.
+  - **You confirm every change:** Calls that would change something pause and show what the Agent is about to do. They run only if you confirm. If you cancel, nothing changes.
+  - **Unclear calls need confirmation too:** If Mixpanel can't assess a call, for example because the check timed out, it asks you to confirm before running it.
+  - **The Agent acts as you:** It can only do what your account on the connected tool allows, and changes appear under your name there.
+
+  [Learn more →](/docs/mcp-connections)
+</Update>
+
+<Update label="2026-12-17">
+  ## MCP Server: Auto-connect ChatGPT users with managed authorization (Beta)
+
+  Admins can now connect ChatGPT to the [Mixpanel MCP Server](/docs/mcp) for many members at once. Members in the roles you choose connect to Mixpanel without signing in or approving access. With this update:
+
+  - **One-time setup:** A ChatGPT workspace admin and a Mixpanel organization admin connect the two. In ChatGPT, go to **Workspace settings** → **Plugins** → **Mixpanel** and select **Set up** on the **Managed authorization** banner. In Mixpanel, go to **Organization Settings** → **Access Security** → **AI Agent Access**.
+  - **Choose the issuer:** Use OpenAI as the issuer for the quickest setup. If your workspace signs in with Okta SSO, you can use Okta instead, so its sign-in and MFA rules apply and you choose which users get access.
+  - **Choose who connects automatically:** Connect everyone with access to the Mixpanel plugin, or, on ChatGPT Enterprise, only specific roles. Members outside those roles connect to Mixpanel themselves.
+  - **Your permissions stay the same:** ChatGPT acts as each member, and Mixpanel checks their project and data access on every request. Managed authorization grants no extra access.
+  - **Every connection is audited:** Each connection appears in the [audit log](/docs/access-security/audit-log) as an `mcp_client.authorized` entry.
+
+  Managed authorization (also called Enterprise Managed Auth) is in Beta on all Mixpanel plans, including Free. It requires a ChatGPT Business or Enterprise workspace, and members need access to the Mixpanel plugin. Only Mixpanel projects in the US region are supported. Your Mixpanel organization also needs MCP enabled and a claimed email domain that matches the emails members use in ChatGPT.
+
+  [Learn more →](/docs/mcp/chatgpt-enterprise-managed-auth)
+</Update>
+
+<Update label="2026-12-16">
+  ## Agent Intelligence: Send Claude Platform traces to Mixpanel
+
+  Claude Platform can send OpenTelemetry traces to Mixpanel Agent Intelligence. Connect Mixpanel as a destination in the Claude Console to analyze Claude activity alongside your product data. With this update, you can:
+
+  - **Connect Claude to Mixpanel:** Select Mixpanel as your OpenTelemetry destination and configure your project token and region.
+  - **Connect traces to product analytics:** Send a user ID with each request so Mixpanel can associate spans with that user.
+  - **Inspect agent activity:** View Managed Agents conversations, model runs, tool uses, and token usage in Agent Intelligence.
+  - **Choose what content to send:** Export full conversation and tool content, or send metadata only.
+
+  Agent Intelligence is in public beta and available to every Mixpanel account.
+
+  [Learn more →](/docs/agent-intelligence/integrations/claude)
+</Update>
+
+<Update label="2026-12-10">
+  ## Query API: Default rate limit raised to 200 queries per hour
+
+  The default Query API rate limit is now 200 queries per hour per project, up from 60. A limit of 60 queries per minute applies alongside it. The limit of 5 concurrent queries and the JQL limit of 60 queries per hour are unchanged. Projects that already have a custom hourly limit above 200 are not affected.
+
+  [Learn more →](/reference/rate-limits)
+</Update>
+
+<Update label="2026-12-10">
+  ## Agent Intelligence: Send LiteLLM traces to Mixpanel (Beta)
+
+  LiteLLM v1.113.0 and later includes a Mixpanel callback that sends OpenTelemetry traces to Agent Intelligence. With this update, you can:
+
+  - **Set up the callback:** Add `mixpanel` to your LiteLLM callbacks and configure your project token and region.
+  - **Connect traces to product analytics:** Send a user ID with each request so Mixpanel can associate spans with that user.
+  - **Route teams and keys to separate projects:** Send a LiteLLM team's or key's traces to its own Mixpanel project and region.
+  - **Choose whether to capture content:** Prompts and completions aren't sent by default; you can opt in.
+
+  Agent Intelligence is in public beta and available to every Mixpanel account.
+
+  [Learn more →](/docs/agent-intelligence#c-send-traces-from-litellm)
+</Update>
+
+<Update label="2026-12-09">
+  ## Agent Intelligence is now in Public Beta
+
+  Agent Intelligence is now in public beta, and every Mixpanel account has access. Most agent tools stop at observability or help you build a better agent. Agent Intelligence ties each agent conversation to the same user as the rest of your product data, so you can measure how your agent changes user behavior and whether it drives the outcomes you care about. With this update, you can:
+
+  - **Measure agent impact on user outcomes:** Build funnels, retention reports, and cohorts that compare users who engage with your agent against users who don't.
+  - **Weigh value against cost:** Compare conversion, retention, or revenue against agent spend, broken down by agent or model.
+  - **Find and fix failing conversations:** Read every turn and span, see which step errored, and check whether failures cost you conversions.
+  - **Test changes to your agent:** Run experiments on models, prompts, and tools, with cost and error rate as metrics alongside your product KPIs.
+  - **Ask in plain language:** Mixpanel Agent and the Mixpanel MCP server can run Usage reports and read conversation transcripts for you.
+
+  To get started, send your agent's OpenTelemetry traces to your Mixpanel project. There is no extra charge for access to Agent Intelligence. Ingested spans count toward your event volume.
+
+  [Learn more →](/docs/agent-intelligence)
+</Update>
+
+<Update label="2026-12-03">
+  ## Agent Classification: Analyze AI agent and bot traffic
+
+  AI agents and bots use your product alongside people, but their events looked like everyone else's in Mixpanel. That made it hard to see what this traffic does, or to keep unwanted bot events out of your project.
+
+  Agent Classification is now generally available. Mixpanel classifies the user agent behind each event, so you can analyze agent and bot traffic across all of your events. With this update, you can:
+
+  - **See the user agent behind each event:** The raw user agent is available as the event property `$mp_raw_user_agent`. Mixpanel infers it from the request automatically, and you can set it yourself to override it.
+  - **Break down agent and bot traffic:** Events from a detected agent or bot are labelled with Actor Type (`$mp_actor_type`, either `agent` or `bot`), Actor Name (`$mp_actor_name`, such as `GPTBot` or `ClaudeBot`), and Automation Provider (`$mp_automation_provider`). Events that aren't flagged as either are treated as human.
+  - **Drop bot traffic:** Turn on **Drop bot traffic** under Bot management in [Data Rules](/docs/data-governance/data-rules#bot-management) to drop events labelled `bot` automatically. Agent events are kept, so you can still analyze them.
+
+  To exclude bots or agents from a report, filter on Actor Type is not `bot` or `agent`. Don't filter on Actor Type equals `none`: events tracked before classification was available show `(not set)` and would be left out.
+
+  If you track server-side, forward your end user's user agent as `$mp_raw_user_agent`. Otherwise, Mixpanel classifies your server's user agent instead. See [Tracking Browser, Device, and OS](/docs/tracking-best-practices/server-side-best-practices#tracking-browser-device-and-os).
+
+  To compare how agents and people use your product, see [Measure how AI agents use your product](/guides/guides-by-use-case/engage-your-users/measure-agent-users).
+
+  [Learn more →](/docs/tracking-best-practices/bot-traffic#identify-ai-agent-and-bot-traffic)
+</Update>
+
+<Update label="2026-12-03">
+  ## Platform API: Manage Lexicon data definitions programmatically
+
+  There was no public API that covered every type of Lexicon definition, so teams and AI agents that wanted to manage definitions in code had to work around it.
+
+  Data Definitions endpoints in the Platform API are now generally available for all projects. They give you a managed, structured contract for reading and writing your Lexicon definitions. With this update, you can:
+
+  - **Create, read, update, and delete definitions:** Manage events, event properties, custom events, custom properties, cohorts, metrics, and behaviors.
+  - **Plan your Lexicon before you send data:** Create definitions for events and properties you plan to track before any data is ingested.
+  - **Connect with standard HTTPS requests:** Authenticate with [service account](/reference/service-accounts) credentials. No MCP connection is required, so an AI agent can manage definitions with only a service account and an HTTPS request.
+  - **Build your own tooling:** Build custom views and workflows on the same endpoints, with [Lexicon](/docs/data-governance/lexicon) as the single source of truth.
+
+  [Learn more →](/reference/platform-api)
+</Update>
+
+<Update label="2026-12-01">
+  ## Mixpanel Agent: Carry context across conversations with memory
+
+  Mixpanel Agent remembers what you told it in earlier conversations, so you don't have to explain the same definitions and findings each time you start a new chat.
+
+  With this update, you can:
+
+  - **Skip re-explaining definitions:** Tell the Agent once that "triage SLA" means a 30-day window, and it uses that definition the next time it's relevant.
+  - **Build on earlier findings:** Causes you identified, known data problems, and questions your data can't answer carry over to later conversations.
+  - **Get only relevant context:** The Agent recalls a memory when it fits your question and leaves out one-off details.
+  - **Use your memory in other AI tools:** MCP clients connected to Mixpanel can recall the same memories with the `Recall-Context` tool.
+  - **Stay in control:** Deleting a chat deletes what the Agent remembered from it. Memories that go unused for 30 days are removed automatically.
+
+  Memory is personal. The Agent recalls only what you told it, never what your teammates told it.
+
+  Memory is available wherever Mixpanel Agent is. Owners and Admins can turn off Mixpanel AI features in **AI Settings**.
+
+  Define your key metrics once, and the Agent uses those definitions from then on. [Learn more →](/docs/mixpanel-agent#memory)
+</Update>
+
+<Update label="2026-12-01">
+  ## Feature Flags: Flag exposure events outside experiments no longer count toward Monthly Events
+
+  On event-based plans, exposure events from Mixpanel feature flags that aren't running an experiment, such as feature gates and dynamic configs, no longer count toward your Monthly Events. The change applies to usage from December 1, 2026 onward and needs no change to your implementation.
+
+  The exclusion covers the `$experiment_started` events that Mixpanel's flags SDKs track for a feature gate, a dynamic config, or a flag whose experiment has ended. Exposure events from flags running an experiment are metered as MEU rather than Monthly Events. This change doesn't apply to exposure events from third-party flagging tools or in-house systems, which are still metered as MEU.
+
+  Applies to organizations on event-based plans that use Mixpanel Feature Flags. MTU plans already exclude `$experiment_started` from MTU.
+
+  For example, rolling out a feature gate to all of your users no longer adds to your event usage. [Learn more →](/docs/featureflags#do-flag-exposure-events-count-toward-my-monthly-events)
+</Update>
+
 <Update label="2026-11-30">
   ## Navigate Mixpanel faster with the command palette
 
@@ -537,7 +687,7 @@ Get all the latest updates in your inbox.
   **What's included:**
 
   - **Free plan:** Unlimited experiments, 1k Monthly Experiment Users (MEU), up to 10 active feature flags.
-  - **Growth plan:** 5k MEU/month, up to 50 active feature flags. Add up to 100k MEU/month and up to 500 active feature flags with additional MEUs.
+  - **Growth plan:** 50k MEU/month, up to 50 active feature flags. Add up to 100k MEU/month and up to 500 active feature flags with additional MEUs.
 
   MEU = number of users exposed to an experiment.
 
@@ -743,7 +893,7 @@ Get all the latest updates in your inbox.
   ## Introducing Mixpanel Agent: your always-on product analyst
 
   <Frame>
-    ![Introducing Mixpanel Agent: your always-on product analyst](/images/changelog/mp_agent_changelog_header.png)
+    ![Mixpanel Agent chat finding signup opportunities next to the funnel report it created](/images/changelog/agent-signup-analysis.png)
   </Frame>
 
   Mixpanel Agent is now available for your team. It's an always-on product analyst that answers questions about your data in plain language, automatically investigates metric changes, and keeps you informed on the numbers you own.
@@ -1010,7 +1160,7 @@ Get all the latest updates in your inbox.
   ## Stripe Projects: set up Mixpanel without leaving your CLI
 
   <Frame>
-    ![Stripe Projects: set up Mixpanel without leaving your CLI](/images/stripe_project.png)
+    ![Mixpanel and Stripe logos side by side for the Stripe Projects integration](/images/mixpanel-stripe-logo.png)
   </Frame>
 
   When you're building with Stripe, adding analytics shouldn't mean stopping to create a separate account. Mixpanel is now available in Stripe Projects — developers and AI agents can provision and configure Mixpanel directly from the Stripe Projects CLI, with account creation, authentication, and plan selection all handled in one place.
@@ -1112,7 +1262,7 @@ Get all the latest updates in your inbox.
   ## Glean integration: Mixpanel insights inside your enterprise AI
 
   <Frame>
-    ![Glean integration: Mixpanel insights inside your enterprise AI](/images/changelog/gleanIntegration.png)
+    ![Banner showing Glean and Mixpanel logos for the MCP Apps integration in Glean Assistant](/images/changelog/glean-mixpanel-integration.png)
   </Frame>
 
   Mixpanel is now live as an MCP app in [Glean Assistant](https://www.glean.com/blog/mcp-apps-assistant-apr-drop-2026). You can ask Glean about conversion rates, retention trends, and feature adoption and get live Mixpanel data back — in the same conversation as your Slack threads, Jira tickets, and Google Docs. No separate tab. No query builder.
@@ -1150,7 +1300,7 @@ Get all the latest updates in your inbox.
   ## Alerts: Take control with scheduling, history, and webhooks
 
   <Frame>
-    ![Alerts: Take control with scheduling, history, and webhooks](/images/changelog/alertsImprovements.png)
+    ![Alert notification schedule settings beside an Alert History panel listing triggered alerts](/images/changelog/alert-history-schedule.png)
   </Frame>
 
   A well-configured alert can be the difference between catching a problem before it becomes a crisis and spotting an opportunity before it passes. That's why we've enhanced Mixpanel Alerts to give you more precision over when alerts fire, more visibility into how they're working, and more flexibility in where notifications go.
@@ -1281,7 +1431,7 @@ Get all the latest updates in your inbox.
   ## Mixpanel MCP: Talk to Your Data
 
   <Frame>
-    ![Mixpanel MCP: Talk to Your Data](/images/changelog/changelog-mcp-launch.png)
+    ![Banner introducing Mixpanel MCP, with logos of supported AI tools](/images/changelog/mcp-launch-clients.png)
   </Frame>
 
   Mixpanel MCP brings your product data into the AI tools you already use - Claude, ChatGPT, Gemini, Cursor, Notion, and more. Ask questions in natural language, get answers backed by real data, and take action without switching context.
@@ -1326,7 +1476,7 @@ Get all the latest updates in your inbox.
   ## Metric Trees: Build your first draft instantly with AI
 
   <Frame>
-    ![Metric Trees: Build your first draft instantly with AI](/images/ai-for-metric-trees-v2.png)
+    ![The Create KPI Tree dialog, where AI builds a first draft of a metric tree from your business details](/images/create-kpi-tree-dialog.png)
   </Frame>
 
   Metric Trees are a structured way to map how your business actually grows, connecting your north star metric to the bets, drivers, and inputs that move it. [Learn more about Metric Trees →](https://mixpanel.com/blog/mixpanel-metric-trees/)
@@ -1340,7 +1490,7 @@ Get all the latest updates in your inbox.
   - **Get a thoughtful structure:** Receive a first draft with your north star, outputs, strategic bets, and input metrics
   - **Make it yours:** Edit the structure and connect nodes to your real Mixpanel metrics
 
-  Generate your first AI Metric Tree and turn a blank canvas into a working foundation. [Learn more →](/docs/metric_tree#option-build-with-ai)
+  Generate your first AI metric tree and turn a blank canvas into a working foundation. [Learn more →](/docs/metric_tree#option-build-with-ai)
 
   **Note:** Metric Trees are available as an add-on for Enterprise customers.
 
@@ -1469,7 +1619,7 @@ Get all the latest updates in your inbox.
   Tip: You can create a [Custom Property](/docs/features/custom-properties) to quickly bucket users. For example, the following Custom Property can help check against Chrome and Firefox.
 
   <Frame>
-    ![Custom Prop Example](/images/changelog/tls-dep-custom-prop-example.png)
+    ![A custom property formula that buckets browsers and versions that may still use TLS 1.0/1.1](/images/changelog/browser-version-formula.png)
   </Frame>
 
   ## <u>Recommended Actions</u>
@@ -1490,7 +1640,7 @@ Get all the latest updates in your inbox.
   ## Postgres Connectors now in Public Beta
 
   <Frame>
-    ![Postgres Connectors now in Public Beta](/images/changelog/postgres-connector-changelog.png)
+    ![Postgres Warehouse Connector announcement, with Postgres highlighted in a list of warehouse connectors](/images/changelog/postgres-connector-banner.png)
   </Frame>
 
   ## New: Postgres Connector (Public Beta)
@@ -1536,7 +1686,7 @@ Get all the latest updates in your inbox.
   ## SSO, Data Views, and Sensitive Data Classification now available on Growth Plans
 
   <Frame>
-    ![SSO, Data Views, and Sensitive Data Classification Are Now Available on All Growth Plans](/images/changelog/growth-security-features.png)
+    ![Shield icon representing security features now available on Growth plans](/images/changelog/growth-security-features.png)
   </Frame>
 
   Growth customers now have access to powerful security and governance capabilities that give teams more control, protection, and flexibility as they scale.
@@ -1676,7 +1826,7 @@ Get all the latest updates in your inbox.
   ## Feature Flags — Group Cohort Targeting
 
   <Frame>
-    ![Feature Flags — Group Cohort Targeting](/images/changelog/data-group-cohort-targeting.png)
+    ![Feature flag cohort filter targeting specific project entities by distinct ID](/images/changelog/data-group-cohort-targeting.png)
   </Frame>
 
   Feature flag rollout groups can now target **group cohorts** — cohorts built on a group key dimension such as Company, Organization, or any custom group entity.
@@ -1746,7 +1896,7 @@ Get all the latest updates in your inbox.
   ## Data Volume Monitoring Default On for New Enterprise Customers
 
   <Frame>
-    ![Data Volume Monitoring Default On for New Enterprise Customers](/images/changelog/dvm-default-on.png)
+    ![Toggle graphic representing Data Volume Monitoring turned on by default](/images/changelog/dvm-default-on.png)
   </Frame>
 
   New Enterprise accounts now have Data Volume Monitoring (DMV) enabled by default. Enterprise projects automatically monitor event volume, detect sudden or significant spikes, and notify admins so they can take corrective action quickly. No manual setup is required during project.
@@ -1803,7 +1953,7 @@ Get all the latest updates in your inbox.
   ## Mixpanel Data Inspector, now available for all Mixpanel JavaScript SDK users
 
   <Frame>
-    ![Mixpanel Data Inspector Browser Extension](/images/changelog/browser-extension.png)
+    ![Mixpanel Data Inspector browser extension listing tracked events as they fire](/images/changelog/data-inspector-extension.png)
   </Frame>
 
   The Mixpanel Data Inspector Browser Extension is now available for all [JavaScript SDK users](/docs/tracking-methods/sdks/javascript), making it easier to debug issues and validate your Mixpanel implementation in real time, right in your browser. The extension can also now be used in each Chrome's DevTools window, enabling continuous usage even if the page refreshes.
@@ -1817,7 +1967,7 @@ Get all the latest updates in your inbox.
   ## 📱 Session Replay is now available for React Native
 
   <Frame>
-    ![📱 Session Replay is now available for React Native](/images/rn-sr-ga.png)
+    ![Session Replay playback of a React Native app, with a timeline of events alongside the recording](/images/react-native-session-replay.png)
   </Frame>
 
   Now you can replay user sessions for React Native apps, bringing Session Replay to your cross-platform mobile development workflow. With React Native Session Replay, you can:
@@ -1835,7 +1985,7 @@ Get all the latest updates in your inbox.
   ## Feature Flagging: Runtime Targeting
 
   <Frame>
-    ![Feature Flagging: Runtime Targeting](/images/changelog/runtime.png)
+    ![A feature flag rollout rule that filters at runtime for iOS users before applying a 50% rollout](/images/changelog/runtime-targeting-filter.png)
   </Frame>
 
   Use Runtime Targeting to evaluate feature flags using a live evaluation context, without storing data in Mixpanel.
@@ -1901,7 +2051,7 @@ Get all the latest updates in your inbox.
   ## Dynamic Segments
 
   <Frame>
-    ![Dynamic Segments](/images/changelog/topn.png)
+    ![A table showing the top 12 operating systems as dynamic segments with average signups](/images/changelog/dynamic-segments-table.png)
   </Frame>
 
   You can now choose between Dynamic and Manual Segments in all reports and visualizations when you add Breakdowns.
@@ -1919,7 +2069,7 @@ Get all the latest updates in your inbox.
   ## Expanded regional support for MCP
 
   <Frame>
-    ![Expanded regional support for MCP](/images/changelog/MCP-region.png)
+    ![Banner announcing expanded regional support for Mixpanel MCP, with a globe icon](/images/changelog/mcp-regional-support.png)
   </Frame>
 
   ## MCP Support for India and EU Projects
@@ -1937,7 +2087,7 @@ Get all the latest updates in your inbox.
   ## Session Replay: Heatmap Comparison Mode
 
   <Frame>
-    ![Session Replay: Heatmap Comparisons](/images/nov_sr_changelog_hmcomparisons.png)
+    ![Heatmaps of Control and Test Variant pages shown side by side in a Purchase Experiment comparison](/images/heatmap-comparison.png)
   </Frame>
 
   ## See engagement differences at a glance with side-by-side heatmap comparisons
@@ -1960,7 +2110,7 @@ Get all the latest updates in your inbox.
   ## Session Replay: Frustration Signals
 
   <Frame>
-    ![Session Replay Frustration Signals](/images/nov_sr_changelog_rage.png)
+    ![Session Replay timeline with a Rage Click marker highlighted at 0:12](/images/replay-rage-click.png)
   </Frame>
 
   ## Find user friction fast—view frustration signals in replays and analyze them in your reports
@@ -1984,7 +2134,7 @@ Get all the latest updates in your inbox.
   ## Session Replay: AI Summaries
 
   <Frame>
-    ![Session Replay AI Summaries](/images/nov_sr_changelog_ai.png)
+    ![The Session Replay AI Summary panel describing a user's session and listing key actions](/images/replay-ai-summary.png)
   </Frame>
 
   ## Let AI do the watching for you with accurate summaries that help you understand the "why" instantly
@@ -1998,7 +2148,7 @@ Get all the latest updates in your inbox.
   ## Filter at Item Level
 
   <Frame>
-    ![Filter at item level](/images/changelog/segment-coloring.png)
+    ![A theme color picker for a segment in a chart legend](/images/changelog/segment-coloring.png)
   </Frame>
 
   Mixpanel now allows you to choose “Matching items” to filter and aggregate only the list elements that meet your condition. Previously, when filtering on list properties like cart, filters used to apply to the entire list — not the individual items inside it. For example, if you filtered for cart.category = Garden, Mixpanel would include the entire cart’s revenue if just one item was from Garden, even if the rest were not.
@@ -2012,7 +2162,7 @@ Get all the latest updates in your inbox.
   ## Connect Your LLM Metrics to Mixpanel with Langfuse
 
   <Frame>
-    ![Connect Your LLM Metrics to Mixpanel with Langfuse](/images/changelog/mixpanel-langfuse-integration.png)
+    ![Mixpanel and Langfuse logos above a board that tracks AI agent cost per user](/images/changelog/langfuse-integration-board.png)
   </Frame>
 
   We're excited to announce our integration with [Langfuse](https://langfuse.com), the open-source LLM engineering platform. Now you can automatically sync your AI application metrics from Langfuse directly into Mixpanel.
@@ -2048,7 +2198,7 @@ Get all the latest updates in your inbox.
   ## Feature Flagging — Precision control for every rollout
 
   <Frame>
-    ![Feature Flagging — Precision control for every rollout](/images/changelog/feature_flags.png)
+    ![Feature Flags list showing status, flag type, tags, and daily usage for each flag](/images/changelog/feature-flags-list.png)
   </Frame>
 
   Feature flagging gives teams fine-grained control over who sees what and when — so you can test new features safely, measure their impact, and roll out with confidence.
@@ -2069,7 +2219,7 @@ Get all the latest updates in your inbox.
   ## Mixpanel Data Inspector Browser Extension
 
   <Frame>
-    ![Mixpanel Data Inspector Browser Extension](/images/changelog/browser-extension.png)
+    ![Mixpanel Data Inspector browser extension listing tracked events as they fire](/images/changelog/data-inspector-extension.png)
   </Frame>
 
   Validate your Mixpanel tracking implementation with a new browser extension that provides real-time visibility into events being sent from your website.
@@ -2089,7 +2239,7 @@ Get all the latest updates in your inbox.
   ## Session Replay automatically appears in Event Metadata
 
   <Frame>
-    ![Session Replay automatically appears in Event Metadata](/images/changelog/session-replay-in-lexicon.png)
+    ![An event's metadata card that now includes a recent Session Replay preview](/images/changelog/event-metadata-replay.png)
   </Frame>
 
   Event details now include relevant Session Replays directly in Query Builder, Lexicon, and Event pages.
@@ -2107,7 +2257,7 @@ Get all the latest updates in your inbox.
   ## Annotations, Now with Tags & Filters
 
   <Frame>
-    ![Annotations, Now with Tags & Filters](/images/changelog/annotations-tags.png)
+    ![Annotations panel next to a chart, with annotations filtered and labeled by tags](/images/changelog/annotations-tags.png)
   </Frame>
 
   Annotations let you add time-stamped notes so you can see metrics with context that matters to you. We’ve seen teams add valuable context about everything from product launches, marketing campaigns, outages, to holidays.
@@ -2125,7 +2275,7 @@ Get all the latest updates in your inbox.
   ## Mixpanel Model Context Protocol (MCP) Beta
 
   <Frame>
-    ![Mixpanel Model Context Protocol (MCP) Beta](/images/changelog/changelog-mcp-beta.png)
+    ![Banner showing an AI assistant answering a question about Sign Up data using Mixpanel MCP](/images/changelog/mcp-beta-answers.png)
   </Frame>
 
   What if you could talk to your data using natural language? Now you can with Mixpanel MCP Server beta, democratizing analytics access across your entire organization.
@@ -2147,7 +2297,7 @@ Get all the latest updates in your inbox.
   ## Cohorts now in Lexicon
 
   <Frame>
-    ![Cohorts now in Lexicon](/images/changelog/cohorts-change.png)
+    ![Navigation menu with Lexicon highlighted, showing where Cohorts now appear](/images/changelog/lexicon-nav-cohorts.png)
   </Frame>
 
   Cohorts have now been integrated into Lexicon, making it easier to manage and reference them alongside your other saved definitions like metrics, custom events, and custom properties.
@@ -2157,7 +2307,7 @@ Get all the latest updates in your inbox.
   ## Updated Billing & Data Retention: Simpler Pricing, Enhanced Privacy
 
   <Frame>
-    ![Updated Billing & Data Retention: Simpler Pricing, Enhanced Privacy](/images/changelog/billing-data-retention.png)
+    ![Banner announcing updated billing and data retention, with a shield icon](/images/changelog/billing-data-retention.png)
   </Frame>
 
   We're making two important updates to improve your Mixpanel experience:
@@ -2175,7 +2325,7 @@ Get all the latest updates in your inbox.
   ## Expand Event Images in Context Panel
 
   <Frame>
-    ![Expand Event Images in Context Panel](/images/changelog/image-expansion.gif)
+    ![Event image expanding inside the context panel](/images/changelog/event-image-expansion.gif)
   </Frame>
 
   Expand images in Query Builder's context panel for a clearer view. When hovering over the event name, you can click associated images to easily view without leaving Query Builder.
@@ -2187,7 +2337,7 @@ Get all the latest updates in your inbox.
   ## Growth customers can now buy custom volumes of session replay
 
   <Frame>
-    ![Growth customers can now buy custom volumes of session replay](/images/changelog/growth-custom-session-replay.png)
+    ![Banner announcing more session replays available on Growth plans](/images/changelog/growth-custom-session-replay.png)
   </Frame>
 
   Growth customers can now buy custom volumes of Session Replay in addition to their 20k free replays!
@@ -2206,7 +2356,7 @@ Get all the latest updates in your inbox.
   ## 📱 Session Replay is now available for iOS and Android
 
   <Frame>
-    ![📱 Session Replay is now available for iOS and Android](/images/changelog/mobile-sr.png)
+    ![A Session Replay of a mobile app shown on a phone, next to the list of replays](/images/changelog/mobile-session-replay.png)
   </Frame>
 
   Now you can replay user sessions for web and mobile (iOS \+ Android), all in one unified platform alongside your analytics. With Mobile Session Replay, you can:
@@ -2224,7 +2374,7 @@ Get all the latest updates in your inbox.
   ## Metric Trees
 
   <Frame>
-    ![Metric Trees](/images/changelog/latest_metric_trees.gif)
+    ![A Metric Tree canvas linking a top-level metric to supporting metrics, with an annotations panel on the right](/images/changelog/metric-tree-canvas.gif)
   </Frame>
 
   Metric Trees gives you a complete picture of what drives success, helping you make data backed decisions in the context of your growth strategy.
@@ -2246,7 +2396,7 @@ Get all the latest updates in your inbox.
   ## Experimentation Reporting 2.0 - Trusted Insights, Maximum Impact
 
   <Frame>
-    ![Experimentation Reporting 2.0 - Trusted Insights, Maximum Impact](/images/changelog/experimentation_reporting.webp)
+    ![Experiment report with a Ready for Review status, hypothesis, health, and primary metric results](/images/changelog/experiment-report-results.webp)
   </Frame>
 
   With Mixpanel’s new Experimentation Reports, you can monitor every experiment with any Mixpanel Metric — business, performance, or behavioral — and ensure you’re making decisions based on statistically significant results.
@@ -2268,7 +2418,7 @@ Get all the latest updates in your inbox.
   ## Save Column Widths in Tables
 
   <Frame>
-    ![Save Column Widths in Tables](/images/changelog/column-widths.png)
+    ![Insights table with a column border being dragged to resize and save column width](/images/changelog/column-widths.png)
   </Frame>
 
   Create stakeholder-ready reports that are polished and clear. You can now save custom column widths for the segments in table visualizations so your data always looks the way you want it to.
@@ -2280,7 +2430,7 @@ Get all the latest updates in your inbox.
   ## Saved Metrics
 
   <Frame>
-    ![Saved Metrics](/images/changelog/saved_metrics.png)
+    ![The metric picker showing saved funnel and retention metrics, with a preview of one selected metric](/images/changelog/saved-metrics-picker.png)
   </Frame>
 
   Saved Metrics lets you standardize and reuse your KPIs throughout Mixpanel. No more data inconsistencies or wasted effort. Saved Metrics empowers your entire organization to define your most important metrics.
@@ -2317,7 +2467,7 @@ Get all the latest updates in your inbox.
   ## Customize Your Project Homepage
 
   <Frame>
-    ![Customize Your Project Homepage](/images/changelog/homepage-board.png)
+    ![A Board set as the project homepage, titled Company Metrics, with the Home badge](/images/changelog/home-board-customization.png)
   </Frame>
 
   Tailor your Mixpanel experience to suit the needs of your organization. Now, project admins can set any Board in the project as the default project homepage. This means a personalized and productive start for every employee logging into Mixpanel.
@@ -2335,7 +2485,7 @@ Get all the latest updates in your inbox.
   ## Track key AI metrics
 
   <Frame>
-    ![Track key AI metrics](/images/changelog/analytics-for-ai-template.png)
+    ![The AI Company KPIs template card, a set of reports for measuring AI product engagement](/images/changelog/analytics-for-ai-template.png)
   </Frame>
 
   When building AI products and features, we want to help you measure impact and effectiveness. You need clear answers to questions like:
@@ -2369,7 +2519,7 @@ Get all the latest updates in your inbox.
   ## Global Sidenav
 
   <Frame>
-    ![An easier way to navigate](/images/changelog/global-sidenav.png)
+    ![The new global sidebar navigation listing Home, Discover, Events, Users, Lexicon, and Cohorts](/images/changelog/global-sidenav.png)
   </Frame>
 
   We’ve reorganized Mixpanel’s navigation into a persistent left-side panel to make getting around simpler and more intuitive. Here’s what’s new:
@@ -2393,7 +2543,7 @@ Get all the latest updates in your inbox.
   ## Enforce better governance with Data Standards
 
   <Frame>
-    ![Enforce better governance with Data Standards](/images/changelog/data-standards.png)
+    ![Event Standards settings for event name format, descriptions, owner, and image requirements](/images/changelog/data-standards.png)
   </Frame>
 
   ### **Enforce better governance with Data Standards**
@@ -2449,7 +2599,7 @@ Get all the latest updates in your inbox.
 
   ---
 
-  We have also deprecated the Revenue App as of Dec. 31, 2024. Thanks to our recently released [Revenue Analytics](/changelogs/2024-10-08-revenue-analytics), you can rebuild this report (and more) and save anything you create to dashboards. This [help document](/docs/features/revenue-analytics#metrics-definitions) guides you through step-by-step.
+  We have also deprecated the Revenue App as of Dec. 31, 2024. Thanks to our recently released [Revenue Analytics](/changelogs#2024-10-08), you can rebuild this report (and more) and save anything you create to dashboards. This [help document](/docs/features/revenue-analytics#metrics-definitions) guides you through step-by-step.
 
   \*Requires ingesting revenue data from [Data Warehouse Connectors](/docs/tracking-methods/warehouse-connectors).
 </Update>
@@ -2458,7 +2608,7 @@ Get all the latest updates in your inbox.
   ## Introducing Autocapture from Mixpanel
 
   <Frame>
-    ![Set up analytics in minutes with Autocapture](/images/changelog/auto-capture.png)
+    ![Autocapture announcement banner](/images/changelog/auto-capture.png)
   </Frame>
 
   Introducing Autocapture from Mixpanel! With just a single code snippet, you can now track common events like pageviews, button clicks, and form fills without custom code, enabling you to get started with analytics in less than 2 minutes.
@@ -2472,7 +2622,7 @@ Get all the latest updates in your inbox.
   ## Our Growth plan just got 100x more generous
 
   <Frame>
-    ![No more feature limits. Get 1M monthly events free on Mixpanel’s Growth plan.](/images/changelog/1million-free-events.png)
+    ![Banner announcing 1M free monthly events on the Growth plan](/images/changelog/1million-free-events.png)
   </Frame>
 
   No more getting stuck on arbitrary feature limits—get 1M monthly events free on Mixpanel’s Growth plan by simply putting down a credit card. Powerful analytics, unlimited reports, 20K session replays, cohorts for behavioral segmentation, and more… now starting at the affordable price of free.
@@ -2484,7 +2634,7 @@ Get all the latest updates in your inbox.
   ## Watch replays for any event — even backend events
 
   <Frame>
-    ![Watch replays for any event — even backend events](/images/changelog/server-side-stitching.png)
+    ![The Replays panel with the Enable Stitching toggle on, linking backend events to a user's session](/images/changelog/replay-stitching-toggle.png)
   </Frame>
 
   ### **Watch replays for any event—even server-side**
@@ -2510,7 +2660,7 @@ Get all the latest updates in your inbox.
   ## Mixpanel for Startups now provides over \$150k in value
 
   <Frame>
-    ![Mixpanel for Startups now provides over \\\$150k in value](/images/changelog/revamped-startup-program.png)
+    ![Mixpanel for Startups banner with the tagline Where startups grow](/images/changelog/startup-program-banner.png)
   </Frame>
 
   The [Mixpanel for Startups](https://mixpanel.com/startups/) program has been revamped to ensure founders and product teams have the tools they need to build and scale, from day one.
@@ -2534,7 +2684,7 @@ Get all the latest updates in your inbox.
   ## Pin Filters to Boards
 
   <Frame>
-    ![Pin Filters to Boards](/images/changelog/pinned-filters-settings-2.png)
+    ![The filter settings menu for a pinned board filter, with the option to limit values to the selection](/images/changelog/pinned-filter-settings.png)
   </Frame>
 
   Mixpanel has new customization options for the filters applied to your Boards. These Board-wide filter settings give you more control and flexibility over how people interact with your Boards.
@@ -2551,7 +2701,7 @@ Get all the latest updates in your inbox.
   ## Session Replay is now available on Free and Growth plans
 
   <Frame>
-    ![Session Replay is now available on Free and Growth plans](/images/changelog/session-replay-all-plans.png)
+    ![Announcement graphic for Session Replay, now available on all Mixpanel plans](/images/changelog/session-replay-plans.png)
   </Frame>
 
   Session Replay is now available on Free and Growth plans!
@@ -2580,7 +2730,7 @@ Get all the latest updates in your inbox.
   ## Add verification tags to your data
 
   <Frame>
-    ![Add verification tags to your data](/images/changelog/verified-content.png)
+    ![The event picker with a verified badge, and a tooltip showing who verified it and when](/images/changelog/verified-event-tooltip.png)
   </Frame>
 
   Introducing Verified Content!
@@ -2604,7 +2754,7 @@ Get all the latest updates in your inbox.
   ## India Data Residency for Mixpanel
 
   <Frame>
-    ![India Data Residency for Mixpanel](/images/changelog/mixpanel-india-data-residency.png)
+    ![India Data Residency announcement showing a database pin over a map of India](/images/changelog/india-data-residency.png)
   </Frame>
 
   Like our EU Data Residency, Mixpanel's India Data Residency helps you process, protect, and manage personal data securely and according to local requirements.
@@ -2618,7 +2768,7 @@ Get all the latest updates in your inbox.
   ## Choose colors for your segments
 
   <Frame>
-    ![Choose colors for your segments](/images/changelog/segment-coloring.png)
+    ![The color picker for a segment, shown from the chart legend](/images/changelog/segment-coloring.png)
   </Frame>
 
   Mixpanel now allows you to select the colors of various segments in your reports. You can choose the color for a particular segment by clicking the legend at the top of the chart. Choose between colors that exist in the theme, or choose an entirely separate color.
@@ -2639,7 +2789,7 @@ Get all the latest updates in your inbox.
   ## Set units for your metrics
 
   <Frame>
-    ![Set units for your metrics](/images/changelog/metric-units.png)
+    ![The metric unit menu, with options for unit, abbreviation, and decimals and a live preview](/images/changelog/metric-units.png)
   </Frame>
 
   Mixpanel now allows you to set the units for each of your metrics. You can set the unit, the precision, and whether or not you want an abbreviated value. This gets updated for tooltips as well as in the table below the chart.
@@ -2678,13 +2828,13 @@ Get all the latest updates in your inbox.
   ## Mixpanel in your language
 
   <Frame>
-    ![Mixpanel in your language](/images/changelog/localization.png)
+    ![Banner announcing that the Mixpanel UI is now available in multiple languages](/images/changelog/multilingual-ui-banner.png)
   </Frame>
 
   Mixpanel is now available to use in additional languages, including Français, Español, Português, 한국어, 日本語, 繁體中文, 简体中文, and Bahasa Indonesia. You can choose your language from the settings menu in the top right of the page.
 
   <Frame>
-    ![localization-settings](/images/changelog/localization-settings.gif)
+    ![A Mixpanel board displayed in Korean after switching the language in settings](/images/changelog/localized-board-korean.gif)
   </Frame>
 
   Everything in Mixpanel other than events, properties, and named entities (such as board and cohorts) are translated. Mixpanel intentionally won't translate your data or named entities because you may attach your own meaning, and you have the ability to rename, or set a display name. If you have any feedback on translations, whether that is a missing translation or incorrectly translated words, please submit feedback to use [here](http://mixpanel.com/submit-feedback).
@@ -2694,7 +2844,7 @@ Get all the latest updates in your inbox.
   ## Mixpanel Session Replay is Now Available
 
   <Frame>
-    ![Mixpanel Session Replay is Now Available](/images/changelog/session-replay.png)
+    ![The Session Replay player replaying a checkout flow, next to a list of recorded sessions](/images/changelog/session-replay-player.png)
   </Frame>
 
   Mixpanel Session Replay is officially out of beta!
@@ -2710,7 +2860,7 @@ Get all the latest updates in your inbox.
   ## Pick time ranges down to the minute
 
   <Frame>
-    ![Pick time ranges down to the minute](/images/changelog/minute-granularity.png)
+    ![A date range picker with start and end times set to the minute, above an hourly line chart](/images/changelog/minute-granularity.png)
   </Frame>
 
   You choose date ranges that are specified up to the minute. If there's a metric that you want to drill in on for only a few hours, you can set your time range and see only that exact range. This saves you work from having to create a detailed time filter or custom property to do the same thing. Use this new feature to:
@@ -2728,7 +2878,7 @@ Get all the latest updates in your inbox.
   ## Color Themes
 
   <Frame>
-    ![Color Themes](/images/changelog/color-themes.png)
+    ![Chart tab Themes panel with a color theme applied to a column chart](/images/changelog/color-themes.png)
   </Frame>
 
   You can now set the color theme of your charts in Mixpanel. We have a few preset themes for you, but you can also create and save your own theme. You use a different theme for every report, and even have a dashboard with reports using different themes. You'll also be able to set a project wide default for color themes.
@@ -2742,7 +2892,7 @@ Get all the latest updates in your inbox.
   ## Axis Customization
 
   <Frame>
-    ![Axis Customization](/images/changelog/axis-customization.png)
+    ![Chart tab Axis settings for label, unit, threshold, and scale beside a column chart](/images/changelog/axis-customization.png)
   </Frame>
 
   You can now customize the axes of your charts. Using this, you can build better dashboards and tell the story you want more easily. Any changes you make can be saved and will be reflected on the dashboard. To access these new options, go to the "Chart" tab of the query builder.
@@ -2763,7 +2913,7 @@ Get all the latest updates in your inbox.
   ## Know where you are with a persistent navigation panel
 
   <Frame>
-    ![Know where you are with a persistent navigation panel](/images/changelog/persistent-nav.png)
+    ![An Insights report with the persistent left navigation panel showing pinned boards](/images/changelog/persistent-nav.png)
   </Frame>
 
   Now when switch between Boards or reports, you will always see the side navigation panel and keep your context. Your current Board will also be highlighted on the side as you're viewing a report within a Board. You'll be able to see where you are with respect to your Boards, and easily create a new Board, search, or go to Home.
@@ -2787,7 +2937,7 @@ Get all the latest updates in your inbox.
   ## Home
 
   <Frame>
-    ![Home](/images/changelog/home.png)
+    ![The Home page, with recent reports, key metrics, top boards, new events, and resources](/images/changelog/project-home-page.png)
   </Frame>
 
   Home is the new landing experience in Mixpanel. It’s for you to jump back into your workflows and get a glimpse into what’s happening across your product and your project in Mixpanel.
@@ -2807,7 +2957,7 @@ Get all the latest updates in your inbox.
   ## Column Chart Visualization
 
   <Frame>
-    ![Column Chart Visualization](/images/changelog/column-chart.png)
+    ![Column chart of purchases by payment method, grouped by day](/images/changelog/column-chart.png)
   </Frame>
 
   You can now view your time series as a column or stacked column chart in Insights report. You can use Column charts to:
@@ -2878,7 +3028,7 @@ Get all the latest updates in your inbox.
   ## Ask your questions in natural language with Spark AI
 
   <Frame>
-    ![spark](/images/changelog/spark-changelog.png)
+    ![Spark AI turning a natural-language question into a chart, with a Generate button](/images/changelog/spark-ai-prompt.png)
   </Frame>
 
   Spark is now available on Boards. Launch a Spark card and use it to ask any question in natural language. You’ll be able to iterate on the prompt and jump in to see what was produced.
@@ -2929,7 +3079,7 @@ Get all the latest updates in your inbox.
   All it takes is setting the schedule of how often you want to receive this information and selecting where you want to read it (email or Slack). Teams that are collectively informed on their data can stay on the same page, and using Subscribe to Boards can help them get there.
 
   <Frame>
-    ![changelog Image](/images/changelog/subscribetoboards.png)
+    ![The Create a Subscription menu on a board, with email or Slack and a daily, weekly, or monthly schedule](/images/changelog/board-subscription-menu.png)
   </Frame>
 
   You can also subscribe people outside of your team to continuously provide them a quick and meaningful insight into key metrics.
@@ -2953,7 +3103,7 @@ Get all the latest updates in your inbox.
   In our own example, you can dig into what actions a user does within 7 days after signup that lead them to watch more videos long term. The result we find is that the more channels they subscribe to, the more likely they are to retain. This insight can drive a strategy to create an experience that prompts users to subscribe to popular channels when they first signup.
 
   <Frame>
-    ![changelog Image](/images/changelog/retentionbp.png)
+    ![A retention query broken down by Frequency per User, with a table of retention rates by times subscribed](/images/changelog/retention-behavioral-breakdown.png)
   </Frame>
 </Update>
 
@@ -2961,10 +3111,10 @@ Get all the latest updates in your inbox.
   ## Compare against the best with the Benchmarks 2024 Report
 
   <Frame>
-    ![changelog Image](/images/benchmarks-changelog.png)
+    ![A Board comparing company KPIs against 2024 benchmarks, including a MoM Growth card and growth reports](/images/benchmarks-changelog.png)
   </Frame>
 
-  Find out what good versus great performance looks like and put your own performance in perspective. Try out our new Company KPIs template to see how your key metrics in 2023 directly measure up to those of your peers. Simply click "New board", select "Use a Template", and pick the Company KPIs template - Benchmarks 2024 edition. After inputting your signup and value moment events, you'll see your last year's growth, retention, stickiness, and engagement metrics next to your industry's benchmarks. Use these to shape your product plans and visions for 2024. You can also download the [Benchmarks report](https://mixpanel.com/benchmarks/)to explore product benchmarks by industry. From layoffs in the Tech space, to a surge in mobile users in Gaming, to consumer trends in Ecommerce, 2023 performance varied greatly. We examined data from over 7,500 companies to understand what growth, retention, engagement, and marketing metrics looked like last year across six key industries.
+  Find out what good versus great performance looks like and put your own performance in perspective. Try out our new Company KPIs template to see how your key metrics in 2023 directly measure up to those of your peers. Simply click "New board", select "Use a Template", and pick the Company KPIs template - Benchmarks 2024 edition. After inputting your signup and value moment events, you'll see your last year's growth, retention, stickiness, and engagement metrics next to your industry's benchmarks. Use these to shape your product plans and visions for 2024. You can also download the [Benchmarks report](https://mixpanel.com/content/benchmarks-2026)to explore product benchmarks by industry. From layoffs in the Tech space, to a surge in mobile users in Gaming, to consumer trends in Ecommerce, 2023 performance varied greatly. We examined data from over 7,500 companies to understand what growth, retention, engagement, and marketing metrics looked like last year across six key industries.
 </Update>
 
 <Update label="2024-03-05">
@@ -2978,7 +3128,7 @@ Get all the latest updates in your inbox.
   - Year to Date (YTD): The duration from the beginning of the current calendar year to the present day.
 
   <Frame>
-    ![changelog Image](/images/changelog/xtd.png)
+    ![The XTD date menu with Week, Month, Quarter, and Year to Date options](/images/changelog/xtd-date-menu.png)
   </Frame>
 
   Adjusting your visualizations to these time frames can be a useful way to align to the way you track progress in your business.
@@ -2986,7 +3136,7 @@ Get all the latest updates in your inbox.
   You can select the start of the week and the start of the quarter in your project settings.
 
   <Frame>
-    ![changelog Image](/images/changelog/xtdsettings.png)
+    ![Project settings for choosing the start of the week and the start of the quarter](/images/changelog/time-period-settings.png)
   </Frame>
 </Update>
 
@@ -3021,7 +3171,7 @@ Get all the latest updates in your inbox.
   - Who are the users that look the lowest amount of time to signup after viewing our new landing page?
 
   <Frame>
-    ![changelog Image](/images/changelog/funnelsttc1.png)
+    ![Time to Convert menu with Average selected, charting average time to convert over months](/images/changelog/funnel-average-time-convert.png)
   </Frame>
 
   Can also bucket any of these funnel metrics by the Time To Convert on the whole funnel or a certain step.
@@ -3029,7 +3179,7 @@ Get all the latest updates in your inbox.
   - How many users converted through our signup funnel based on how quickly they went from step 3 (Upload Media) to step 4 (Invite Friends)?
 
   <Frame>
-    ![changelog Image](/images/changelog/funnelsttc2.png)
+    ![Funnel users bucketed by time to convert from Upload Media to Invite Friend](/images/changelog/funnel-time-convert-buckets.png)
   </Frame>
 
   Finally, you can decouple the time to convert metric from the time to convert breakdown based on a specific step in the funnel to understand which actions lead users to reach value faster.
@@ -3037,7 +3187,7 @@ Get all the latest updates in your inbox.
   - Do prospects purchase faster when their time to convert from viewing a product to adding it to cart is quick?
 
   <Frame>
-    ![changelog Image](/images/changelog/funnelsttc3.png)
+    ![Time to convert buckets for the product viewed to added step, with an overall average metric](/images/changelog/funnel-time-convert-step.png)
   </Frame>
 </Update>
 
@@ -3058,7 +3208,7 @@ Get all the latest updates in your inbox.
   - Result: when a user finishes a video, autoplay another similar video in an attempt to keep them watching more.
 
   <Frame>
-    ![changelog Image](/images/changelog/funnelsbp2.png)
+    ![Funnel with an average time to convert metric broken down by how often users watched videos](/images/changelog/funnel-video-frequency.png)
   </Frame>
 
   2. It’s also possible to learn how actions outside of your funnel influence overall conversion or certain steps. We’ve built this workflow so that you don’t have to put arbitrary steps into your funnel:
@@ -3067,7 +3217,7 @@ Get all the latest updates in your inbox.
   - Result: make help docs more apparent at the beginning of the funnel.
 
   <Frame>
-    ![changelog Image](/images/changelog/funnelsbp1.png)
+    ![Funnel measured by conversion rate and broken down by page view frequency per user](/images/changelog/funnel-page-view-frequency.png)
   </Frame>
 
   3. The other unique functionality to Funnels Behavioral Properties is the ability to decouple the breakdown step from the metric step. This is useful to answer questions about whether the frequency of a step in a funnel influenced a different step:
@@ -3076,7 +3226,7 @@ Get all the latest updates in your inbox.
   - Result: when a user adds an item to the cart, show them a pop up with other related items they might also want to add to cart.
 
   <Frame>
-    ![changelog Image](/images/changelog/funnelsbp3.png)
+    ![Step 2 to 3 conversion rate broken down by how often users completed step 1 to 2](/images/changelog/funnel-step-conversion-frequency.png)
   </Frame>
 
   4. Use the _Aggregate Property per User_ breakdown to segment metrics by things like time, cost, or “variety”.
@@ -3085,7 +3235,7 @@ Get all the latest updates in your inbox.
   - Result: Create Black Friday landing page to have an assortment of goods rather than focused on one specific category.
 
   <Frame>
-    ![changelog Image](/images/changelog/funnelsbp4.png)
+    ![Breakdown by distinct count of brands in a cart, showing conversion rate for each count](/images/changelog/funnel-brand-distinct-count.png)
   </Frame>
 
   5. Set a Behavioral Property as a filter to dig deep into a select group of users who are behaving a specific way in the funnel
@@ -3094,7 +3244,7 @@ Get all the latest updates in your inbox.
   - Result: Can grab their email and send them a note when there is an offer for another five items at a different date.
 
   <Frame>
-    ![changelog Image](/images/changelog/funnelsbp5.png)
+    ![Funnel filtered to users who added at least five products, showing 234 users](/images/changelog/funnel-behavioral-filter.png)
   </Frame>
 </Update>
 
@@ -3105,7 +3255,7 @@ Get all the latest updates in your inbox.
 
   [Link to Demo](https://www.loom.com/share/0284fcd216c74397966996fbb558b053)
 
-  We’ve expanded the amount of funnel metrics you can set an [Alert](/changelogs/2023-03-29-custom-alerts) on so you can have full coverage into knowing whether your product is running smoothly:
+  We’ve expanded the amount of funnel metrics you can set an [Alert](/changelogs#2023-03-29) on so you can have full coverage into knowing whether your product is running smoothly:
 
   - Conversion Rate
   - Unique Converting Users
@@ -3114,7 +3264,7 @@ Get all the latest updates in your inbox.
   - Sum of a property
   - The metrics above, but for specific step ranges in a funnel
 
-  When your funnel metric is visualized as a line chart, it is also possible to use our [Anomaly Detection](/changelogs/2023-05-05-anomaly-detection-and-root-cause-analysis) feature.
+  When your funnel metric is visualized as a line chart, it is also possible to use our [Anomaly Detection](/changelogs#2023-05-05) feature.
 </Update>
 
 <Update label="2024-02-27">
@@ -3125,7 +3275,7 @@ Get all the latest updates in your inbox.
   Ad-performance metrics are key to help marketers adjust their marketing spend and create the most return on investment. On a daily basis, it’s important to measure ROAS, CPC, CPM and ad-spend — and now, Mixpanel has made it quick and easy to bring this data into Mixpanel.
 
   <Frame>
-    ![changelog Image](/images/changelog/addatatable.png)
+    ![Table report showing return on ad spend, revenue, and ad spend by UTM source](/images/changelog/roas-by-source-table.png)
   </Frame>
 
   Our solution was built based on two key market trends:
@@ -3264,7 +3414,7 @@ Get all the latest updates in your inbox.
   An important feature we have available to organize your events is Tagging. In our old experience, it wasn’t clear as to where to find Tagged events. Now, Tags are easily discoverable on the left side of the menu. You can leverage Tagging to hone in on a set of behaviors you’re interested in analyzing (setup, mobile, payment, etc) and quickly find the events related to those behaviors.
 
   <Frame>
-    ![changelog Image](/images/changelog/eventmenu.png)
+    ![Before and after of the event menu, which now has a tag sidebar and a search that filters by tag](/images/changelog/event-menu-before-after.png)
   </Frame>
 
   ## Property Menu
@@ -3277,7 +3427,7 @@ Get all the latest updates in your inbox.
   - Duration: find the time spent between two continuous events, like Page View
 
   <Frame>
-    ![changelog Image](/images/changelog/propertymenu.png)
+    ![The property picker before and after the redesign, which adds categories and a Recents list](/images/changelog/property-menu-redesign.png)
   </Frame>
 </Update>
 
@@ -3362,7 +3512,7 @@ Get all the latest updates in your inbox.
   3. Make any edits you need to channel definitions, change the title to “Channels”, and click save
 
   <Frame>
-    ![changelog Image](/images/changelog/channelclassifier.gif)
+    ![Insights report where a custom Channel Classifier breakdown is added from an example](/images/changelog/channel-classifier-breakdown.gif)
   </Frame>
 
   This initial setup needs to happen once so that all members of your organization can access the _Channels_ property.
@@ -3390,13 +3540,13 @@ Get all the latest updates in your inbox.
   After creating a new metric using a Formula, you can save it. This allows you and others to reuse it once you start a new analysis - no need to rebuild it from scratch. Simply navigate to Metric, click on Formulas, and you’ll find you Saved Formula.
 
   <Frame>
-    ![changelog Image](/images/changelog/formulacreate.gif)
+    ![Insights report where a formula is saved for reuse from the Metric menu](/images/changelog/saved-formula-create.gif)
   </Frame>
 
   You can also expand the Saved Formula to see the components that contribute to the calculation. Other tools might come with calculated metrics built in (like Bounce Rate), but you can’t see how they’re calculated or adjust the calculation to your use case.
 
   <Frame>
-    ![changelog Image](/images/changelog/formulachange.gif)
+    ![Insights report where a saved formula is expanded to show the metrics it is built from](/images/changelog/saved-formula-expand.gif)
   </Frame>
 
   Once you have your Saved Formulas, your organization can trust them as standardized metrics. There’s no pressure for you and your team to have to figure out how to build this metric again and again, simply add it to the visualization just like you’d do any other event, metric, or cohort.
@@ -3430,7 +3580,7 @@ Get all the latest updates in your inbox.
   In the past, when breaking down an event counted by _Uniques_, you often came across this question: why is the sum of users in segments not equating the the overall uniques? In the below example, unique users is 1760, but sum of users in segments Chrome \+ Firefox \+ all others = 1900. Why don’t these numbers match?
 
   <Frame>
-    ![changelog Image](/images/changelog/uniquescount.png)
+    ![Before and after: counting each user in only one segment makes segment totals match the overall unique count](/images/changelog/unique-count-comparison.png)
   </Frame>
 
   While there are 1,760 unique users who made a purchase, one of those unique users might make a purchase on two different browsers, and so the user gets counted in both the browsers (segments). The focus was on the segment, so you were looking at how many users were part of each segment.
@@ -3485,13 +3635,13 @@ Get all the latest updates in your inbox.
   In the past, Mixpanel was switched into a different “mode” in order to access Profile Metrics. While in this mode, you weren’t able to add other events or cohorts to your visualization, and you could not plot a Profile Metric as a trend (ex. line chart).
 
   <Frame>
-    ![changelog Image](/images/changelog/oldprofilemode.jpg)
+    ![The previous Profiles mode in Insights, which blocked adding events or cohorts to the report](/images/changelog/old-profile-mode.jpg)
   </Frame>
 
   Now, Profile Metrics behave like any other Event, Cohort, or Formula metric. You add them to your visualization in the same spot, and can compare them in the same chart type and date range. Profile metrics can also be used in a Formula with other events.
 
   <Frame>
-    ![changelog Image](/images/changelog/profilemetric.gif)
+    ![Profile metrics added to an Insights report alongside event metrics, with a chart comparing both](/images/changelog/profile-metric-insights.gif)
   </Frame>
 </Update>
 
@@ -3510,13 +3660,13 @@ Get all the latest updates in your inbox.
   - Total Per User has been updated to Frequency Per User
 
   <Frame>
-    ![changelog Image](/images/changelog/insightsmeasurementmenu1.png)
+    ![Before and after of the Insights measurement menu, now defaulting to Unique Users](/images/changelog/measurement-menu-before-after.png)
   </Frame>
 
   - DAU/WAU/MAU has moved under Unique Users (click on the “\>” button)
 
   <Frame>
-    ![changelog Image](/images/changelog/insightsmeasurementmenu2.png)
+    ![The updated measurement menu, where DAU, WAU, and MAU sit under Unique Users](/images/changelog/insights-unique-users-menu.png)
   </Frame>
 
   **Individual metrics can now be measured as Rolling or Cumulative**
@@ -3526,7 +3676,7 @@ Get all the latest updates in your inbox.
   - This allows for comparisons that aren’t bottle necked by needing all metrics to be Rolling or Cumulative, for example, you can set a “target metric” in the same analysis as multiple cumulative metrics to visualize how long it will take for a trend to reach a goal.
 
   <Frame>
-    ![changelog Image](/images/changelog/rollingcumulative.png)
+    ![Three rolling-average metrics plotted with a fixed target line of 250 on one chart](/images/changelog/rolling-cumulative-metrics.png)
   </Frame>
 </Update>
 
@@ -3538,7 +3688,7 @@ Get all the latest updates in your inbox.
   For example, when you have two events and one formula, your formula metric might be difficult to analyze since it’s a significantly smaller number than the other events. By hiding the other events, your visualization can scale appropriately to view the formula properly.
 
   <Frame>
-    ![changelog Image](/images/changelog/hideunhide.gif)
+    ![Insights report with two metrics, where one is hidden to make the other easier to read](/images/changelog/hide-unhide-metrics.gif)
   </Frame>
 </Update>
 
@@ -3550,19 +3700,19 @@ Get all the latest updates in your inbox.
   In the past, Formulas behaved as their own entity in the query builder, and you had to create separate Formulas (A = Product Added, B = Purchase Completed) to resurface the original events in the visualization.
 
   <Frame>
-    ![changelog Image](/images/changelog/formulasold.png)
+    ![Previous Insights query builder with a separate Formulas section listing B/A, A, and B](/images/changelog/old-formulas-section.png)
   </Frame>
 
   Now, Formulas are added through the Metric button, and they behave like a metric. This means that the original events aren’t removed from the visualization when you add a Formula (note: you can hide the original metrics to focus on just the Formula).
 
   <Frame>
-    ![changelog Image](/images/changelog/formulacreation.gif)
+    ![Adding a formula through the Metric button so the original events stay in the chart](/images/changelog/formula-as-metric.gif)
   </Frame>
 
   Since Formulas behave like a Metric, you can also reorder them without any adjustments and setup your ideal visualization.
 
   <Frame>
-    ![changelog Image](/images/changelog/formulamove.gif)
+    ![Net Products Added formula listed with other metrics, which can be reordered like a metric](/images/changelog/formula-reorder.gif)
   </Frame>
 </Update>
 
@@ -3572,7 +3722,7 @@ Get all the latest updates in your inbox.
   Templates are supposed to make your life easier, but we heard that figuring out how to access templates was confusing and difficult. So we’ve rolled out phase one of our plan to make finding templates easier, starting with when you click the New Board button.
 
   <Frame>
-    ![changelog Image](/images/changelog/new-board-empty-state.gif)
+    ![The Boards Discover page, where the New Board option now leads to sample templates](/images/changelog/boards-discover-templates.gif)
   </Frame>
 
   Instead of a greyed out button, you’re greeted with a nice tile welcoming you to the template world. From there, you can follow the same process as before: select your template and input your events. You can start building analyses more easily with a clear entry point into templates.
@@ -3584,7 +3734,7 @@ Get all the latest updates in your inbox.
   ## Automagically answer questions with Starter Board
 
   <Frame>
-    ![changelog Image](/images/changelog/Starter-Animated.gif)
+    ![Animation of a Starter Board filling in with active user reports by city and country](/images/changelog/starter-board-animation.gif)
   </Frame>
 
   Now when creating a new project, you will be prompted to view your automatically generated 🌱Starter Board. You’ll be greeted by empty reports, but they won’t stay that way for long. Starter Board automatically populates when you connect data to the new project. This means that once data is flowing, you can get things going by answering key questions about your active users in seconds.
@@ -3645,14 +3795,10 @@ Get all the latest updates in your inbox.
 
   Our multi-touch attribution models allow you to to assign fractional credit to each touchpoint in a user journey and find the highest performers. It’s also possible to compare how these models affect your conversion moment in one table.
 
-  <Frame>
-    ![changelog Image](/images/changelog/attributioninsights.gif)
-  </Frame>
-
   You can also adjust the Lookback Window of your Attribution calculation to take into account a shorter or longer period for users to reach a touchpoint. This can be useful when analyzing your marketing campaigns that have a longer lasting impact on customer decision making.
 
   <Frame>
-    ![changelog Image](/images/changelog/attributionlookback.gif)
+    ![Breakdown "Attributed by UTM Source" with a 30 day lookback window applied to sign-ups](/images/changelog/attribution-lookback-window.gif)
   </Frame>
 
   We hope you enjoy Attribution, and stay tuned — we’ll soon be bringing this feature to both the Funnels and Retention reports.
@@ -3693,7 +3839,7 @@ Get all the latest updates in your inbox.
   We’re excited to announce that we have released a new design for Boards without data. Now when a report can’t populate, it will display one of two states: a faded out sample report or a “no data” status.
 
   <Frame>
-    ![changelog Image](/images/changelog/empty-states-screenshot.png)
+    ![Board with reports showing a faded sample state and "Selections needed" prompts when there is no data](/images/changelog/board-empty-state.png)
   </Frame>
 
   - Charts that show "no data" occur when an event has been tracked in the last 30 days, but a selected filter or date range result in no data for the report.
@@ -3714,7 +3860,7 @@ Get all the latest updates in your inbox.
   Introducing Move, a powerful new feature that allows you to move Boards from one project to another, or one organization to another. Simply hover over the menu icon in the top right corner and mouse over “Move to” to move a Board to a new project. This feature is available on all plan types at no additional charge. Permissions for this feature are managed by group admins, who have the ability to allow moving Boards between projects, or even organizations. It's important to note that if you would like a version of the Board to stay in the parent project, duplicate it and move the new duplicate Board. Moving boards from projects based in the US -\> EU as well as EU -\> US is unavailable at this time.
 
   <Frame>
-    ![changelog Image](/images/Demo_mv_x_proj.gif)
+    ![Animation of moving a Board to another project from the Board's menu.](/images/move-board-demo.gif)
   </Frame>
 
   For example:
@@ -3734,14 +3880,10 @@ Get all the latest updates in your inbox.
   For ecommerce companies, understanding the purchase behavior of your users is vital when creating any revenue-driving strategy — whether that’s through website changes, marketing tactics, or product offerings. That’s why we built Cart Analysis to allow you to surface details about the items in your user’s cart (brand, category, price, etc) at different moments in their purchase journey (viewed product, added to cart, purchased). This is made possible by being able to look at any sub-property within a list of objects.
 
   <Frame>
-    ![changelog Image](/images/changelog/cart_analysis.png)
+    ![A cart list property in an event payload on the left, used as a filter in an Insights query on the right](/images/changelog/cart-list-filter.png)
   </Frame>
 
   An example question you can ask in Mixpanel with the power of Cart Analysis might be “how many cart checkouts with a total of over \$75 have a sneaker product as an item?”
-
-  <Frame>
-    ![changelog Image](/images/changelog/cart_analysis.gif)
-  </Frame>
 
   A key feature we used to create the above visualization was the "Sum" computed property, which select a numeric property contained within the objects of the list and sums those values together (in this case, price). The other computed properties available with Cart Analysis are:
 
@@ -3778,7 +3920,7 @@ Get all the latest updates in your inbox.
   ## Learn how users engage with your marketing tactics
 
   <Frame>
-    ![webtracking](/images/799423bf-aeec-431d-bbe1-08ad9e6ac9d9.png)
+    ![Bar chart of the top pages visited by a new user, from the web marketing analytics update](/images/top-pages-new-user.png)
   </Frame>
 
   Your analysis is only as good as the data you capture, and we work hard to make it easy to setup the right data tracking to get you to insights quick and easy.
@@ -3802,7 +3944,7 @@ Get all the latest updates in your inbox.
   ## Track key ad metrics
 
   <Frame>
-    ![ad\_spend](/images/1d171623-615f-4b47-a54d-883306fcd30c.png)
+    ![Table of ad sources with clicks, impressions, cost per click, and ad spend metrics](/images/ad-spend-table.png)
   </Frame>
 
   It’s easier than ever to start sending ad network data to Mixpanel with our [how-to guide](/docs/tracking-methods/integrations/ad-spend).
@@ -3941,13 +4083,13 @@ Get all the latest updates in your inbox.
   **Age Cohorts:** Group an age breakdown to determine how a new feature has affected a key usage metric for different generations (Gen Z = ages 18-26, Millennial = ages 27-41) since last month.
 
   <Frame>
-    ![changelog Image](/images/changelog-2023-03-28-custom-buckets1.png)
+    ![Age breakdown before and after applying a custom bucket that groups ages 18-26 and 27-41](/images/custom-buckets-age.png)
   </Frame>
 
   **Channel Source:** Group all social channel segments into a single value (Social Media Channels = Facebook \+ Instagram \+ Twitter) to determine if your investment in social is driving signups.
 
   <Frame>
-    ![changelog Image](/images/changelog-2023-03-28-custom-buckets2.png)
+    ![Campaign source breakdown before and after a custom bucket groups social channels into one value](/images/custom-buckets-channel.png)
   </Frame>
 </Update>
 
@@ -3965,7 +4107,7 @@ Get all the latest updates in your inbox.
   Please checkout our help document if you would like to learn more on how to use Calendar Retention.
 
   <Frame>
-    ![changelog Image](/images/changelog-2023-02-28-retention-calendar-interval.png)
+    ![Retention criteria set to On or after each Calendar Day, with the Group by Date toggle turned on](/images/calendar-retention-setting.png)
   </Frame>
 </Update>
 
@@ -3973,7 +4115,7 @@ Get all the latest updates in your inbox.
   ## Embed Mixpanel in Figma, Notion, Coda, and more
 
   <Frame>
-    ![changelog Image](/images/changelog-2023-01-31-embed.gif)
+    ![Mixpanel Board embedded in a Figma-style page alongside OKR status notes and collaborator cursors](/images/embed-mixpanel-figma.gif)
   </Frame>
 
   You can now embed Mixpanel across your favorite product tools like Figma, Notion, Coda, Jira, and more. Specifically, Mixpanel Boards and reports can be embedded in any third party tool that supports embedding, unlocking integrations with many apps at no additional cost.
@@ -3981,8 +4123,6 @@ Get all the latest updates in your inbox.
   A few ideas to get started on collaborating with data:
 
   Add OKRs to your team hub Embed success metrics in your PRDs Check in on metrics progress for your weekly syncs
-
-  Check out more use cases in [our blog](https://mixpanel.com/blog/introducing-embeddable-reports/).
 </Update>
 
 <Update label="2023-01-23">
@@ -4001,7 +4141,7 @@ Get all the latest updates in your inbox.
   - **Pie Chart** in Insights report
 
   <Frame>
-    ![changelog Image](/images/changelog-2023-01-23-users-flows.png)
+    ![Flows report with the View users panel listing users who completed a step](/images/view-users-flows.png)
   </Frame>
 </Update>
 
@@ -4011,7 +4151,7 @@ Get all the latest updates in your inbox.
   If you’re a fan of visualizing data in table format, you can now save your table to a Board and preserve your analysis. To leverage this new capability, simply add a table to your Board or switch an existing Insights chart into its table format.
 
   <Frame>
-    ![changelog Image](/images/changelog-2023-01-18-table-boards1.png)
+    ![Board with a line chart next to an Insights table of metrics by browser, labeled New](/images/insights-table-board.png)
   </Frame>
 
   ## Other Updates
@@ -4035,7 +4175,7 @@ Get all the latest updates in your inbox.
 <Update label="2022-12-01">
   ## Mixed Improvements in Mixpanel
 
-  [Perfecting Mixpanel’s workflows are a top priority for us](https://mixpanel.com/blog/mixpanel-product-polish-updates-user-friction/), and that’s why our customers appreciate our best-in-class design when answering their everyday product questions. We take pride in focusing on the small, but vital incremental improvements that help Mixpanel become faster, more intuitive, and an overall joyous experience for our users.
+  Perfecting Mixpanel’s workflows are a top priority for us, and that’s why our customers appreciate our best-in-class design when answering their everyday product questions. We take pride in focusing on the small, but vital incremental improvements that help Mixpanel become faster, more intuitive, and an overall joyous experience for our users.
 
   This month, we’re introducing our **Mixed Improvements**: updates that enhance Mixpanel’s workflows and upgrade your product analytics experience.
 
@@ -4044,25 +4184,25 @@ Get all the latest updates in your inbox.
   - Report tabs have been adjusted and color-coded to help you easily recognize where you are during an analysis.
 
   <Frame>
-    ![changelog Image](/images/changelog-2022-12-01-improvements1.gif)
+    ![Hovering the Insights report tab, which is color-coded, in the query builder](/images/report-tab-colors.gif)
   </Frame>
 
   - The query builder is much easier to scan, all thanks to the new way of adding event and cohort blocks via the header of each section.
 
   <Frame>
-    ![changelog Image](/images/changelog-2022-12-01-improvements2.gif)
+    ![Query builder section headers with plus buttons for adding events, formulas, filters, and breakdowns](/images/query-builder-headers.gif)
   </Frame>
 
   - Query blocks feel super reactive with their new design that reflects all the possible states they can be in.
 
   <Frame>
-    ![changelog Image](/images/changelog-2022-12-01-improvements3.jpeg)
+    ![Count Total query block shown in its normal, hover, focus, and pressed states](/images/query-block-states.jpeg)
   </Frame>
 
   - Headers, like **Event & Cohorts**, stick to the top so you don’t have to scroll back up to add other query blocks.
 
   <Frame>
-    ![changelog Image](/images/changelog-2022-12-01-improvements4.gif)
+    ![Query builder with the Events & Cohorts header staying at the top while the panel scrolls](/images/sticky-query-headers.gif)
   </Frame>
 
   - We’ve added arrow controls for a quicker way to input your number of steps in Flows report.
@@ -4073,7 +4213,7 @@ Get all the latest updates in your inbox.
   - Flows report has been made even more intuitive - hover over a path to find the percent of users who performed that next step, and left-click on an event to pull up the action menu.
 
   <Frame>
-    ![changelog Image](/images/changelog-2022-12-01-improvements5.gif)
+    ![Flows report where hovering a path shows the percent of users who took that step](/images/flows-path-hover.gif)
   </Frame>
 
   - Dashboards feel quicker than ever now that loading times for report editing in a Dashboard have decreased considerably.
@@ -4125,7 +4265,7 @@ Get all the latest updates in your inbox.
   ## Layout Controls
 
   <Frame>
-    ![changelog Image](/images/changelog-2022-07-08-reorient1.gif)
+    ![Retention report switching between chart focus, split view, and table focus using the layout buttons](/images/layout-controls.gif)
   </Frame>
 
   We’ve added three buttons to give you control over the viewable area of your charts and tables:
@@ -4139,7 +4279,7 @@ Get all the latest updates in your inbox.
   ## Visual Grouped Sort
 
   <Frame>
-    ![changelog Image](/images/changelog-2022-07-08-reorient2.gif)
+    ![Retention report table where rows are grouped by platform and gender for easier comparison](/images/visual-grouped-sort.gif)
   </Frame>
 
   Across all reports, data tables now include hierarchal structures that reduce repetitive information. This update makes it easier to group together the same metric so you can compare the results side-by-side. Checkout the before and after:
@@ -4147,13 +4287,13 @@ Get all the latest updates in your inbox.
   ### Before
 
   <Frame>
-    ![changelog Image](/images/changelog-2022-07-08-reorient1.png)
+    ![Retention table before grouped sort, with platform and gender repeated on separate rows](/images/grouped-sort-before.png)
   </Frame>
 
   ### After
 
   <Frame>
-    ![changelog Image](/images/changelog-2022-07-08-reorient2.png)
+    ![Retention table after grouped sort, with platform values grouped over their gender rows](/images/grouped-sort-after.png)
   </Frame>
 </Update>
 

@@ -1,24 +1,24 @@
-# Documentation content → docs reviewers (default for everything)
+# Documentation content → docs reviewers / product content (default for everything)
 # ======================
-*                       @mixpanel/docs-reviewers
+*                       @mixpanel/docs-reviewers @mixpanel/product-content
 
 
-# Guides (either can approve)
+# Guides (any can approve)
 # ======================
-/guides/                @mixpanel/customer-education @mixpanel/docs-reviewers
+/guides/                @mixpanel/customer-education @mixpanel/docs-reviewers @mixpanel/product-content
 
-# API docs → product platform devs or docs reviewers (either can approve)
+# API docs → product platform devs, docs reviewers, or product content (any can approve)
 # ======================
-/reference/             @mixpanel/product-platform-devs @mixpanel/docs-reviewers
-/openapi/               @mixpanel/product-platform-devs @mixpanel/docs-reviewers
+/reference/             @mixpanel/product-platform-devs @mixpanel/docs-reviewers @mixpanel/product-content
+/openapi/               @mixpanel/product-platform-devs @mixpanel/docs-reviewers @mixpanel/product-content
 
-# tofu or docs reviewers (either can approve)
+# tofu, docs reviewers, or product content (any can approve)
 # ======================
-/docs.json              @mixpanel/tofu @mixpanel/docs-reviewers
-/style.css              @mixpanel/tofu @mixpanel/docs-reviewers
-/README.md              @mixpanel/tofu @mixpanel/docs-reviewers
-/.github/               @mixpanel/tofu @mixpanel/docs-reviewers
-/.gitignore             @mixpanel/tofu @mixpanel/docs-reviewers
+/docs.json              @mixpanel/tofu @mixpanel/docs-reviewers @mixpanel/product-content
+/style.css              @mixpanel/tofu @mixpanel/docs-reviewers @mixpanel/product-content
+/README.md              @mixpanel/tofu @mixpanel/docs-reviewers @mixpanel/product-content
+/.github/               @mixpanel/tofu @mixpanel/docs-reviewers @mixpanel/product-content
+/.gitignore             @mixpanel/tofu @mixpanel/docs-reviewers @mixpanel/product-content
 
 # Engineering-owned files → tofu only
 # ======================

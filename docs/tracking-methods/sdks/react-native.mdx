@@ -10,7 +10,7 @@ related:
 
 ## Getting Started
 
-Please refer to our [Quickstart Guide](/docs/quickstart/install-mixpanel#react-native).
+Please refer to our [Quickstart Guide](/docs/overview/install-mixpanel#react-native).
 
 The [Full API Reference](https://mixpanel.github.io/mixpanel-react-native/Mixpanel.html), [Library Source Code](https://github.com/mixpanel/mixpanel-react-native), and an [Example Application](https://github.com/mixpanel/mixpanel-react-native/tree/master/Samples) is documented in our GitHub repo.
 
@@ -140,7 +140,7 @@ When using Javascript Mode:
 
 - [Legacy Automatically Tracked Events](/docs/tracking-methods/sdks/android#legacy-automatically-tracked-events) are not supported
 - Javascript Mode does not have the same default properties as Native Mode
-- Data does not automatically flush when the app is backgrounded. Be sure to call [`.flush()`](https://mixpanel.github.io/mixpanel-react-native/Mixpanel.html#flush) more frequently for key events
+- Data is sent every 10 seconds and does not automatically flush when the app is backgrounded. Be sure to call [`.flush()`](https://mixpanel.github.io/mixpanel-react-native/Mixpanel.html#flush) more frequently for key events
 
 ## Sending Events
 
@@ -178,7 +178,10 @@ mixpanel.track("Image Upload");
 
 ### Flushing Events
 
-To preserve battery life and customer bandwidth, the Mixpanel library doesn't send the events you record immediately. Instead, it sends batches to the Mixpanel servers every 60 seconds while your application is running, as well as when the application transitions to the background.
+To preserve battery life and customer bandwidth, the Mixpanel library doesn't send the events you record immediately. Instead, it queues them and sends them to the Mixpanel servers in batches. When it sends depends on the mode:
+
+- **Native Mode:** The library sends queued data every 60 seconds while the app is in the foreground and when the app moves to the background. On Android, it also sends as soon as 40 events, 40 profile updates, or 40 group updates are queued.
+- **JavaScript Mode:** The library sends queued data every 10 seconds while the app is running. It doesn't send when the app moves to the background.
 
 Call [`.flush()`](https://mixpanel.github.io/mixpanel-react-native/Mixpanel.html#flush) manually if you want to force a flush at a particular moment.
 
@@ -191,13 +194,13 @@ mixpanel.flush();
 
 **Flush Batch Size**
 
-By default, Mixpanel will flush events immediately if a batch reaches 50 events. Use the [`.setFlushBatchSize()`](https://mixpanel.github.io/mixpanel-react-native/Mixpanel.html#setFlushBatchSize) method to adjust the batch size limit for flushing.
+Each flush sends the whole queue, split into requests of up to 50 events by default. Use [`.setFlushBatchSize()`](https://mixpanel.github.io/mixpanel-react-native/Mixpanel.html#setFlushBatchSize) to change the maximum number of events per request. This doesn't change how often the SDK flushes. On iOS, the maximum is 50, and higher values are treated as 50.
 
 **Example Usage**
 
 ```javascript Javascript
-// flush if event batch size reaches 100
-mixpanel.setFlushBatchSize(100);
+// send at most 25 events per request
+mixpanel.setFlushBatchSize(25);
 ```
 
 #### Importing Historical Events

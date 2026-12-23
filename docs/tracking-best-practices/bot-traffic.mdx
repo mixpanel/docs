@@ -1,20 +1,27 @@
 ---
 sidebarTitle: "Bot & Unwanted Traffic"
 title: Block Unwanted Traffic
-description: "Keep bot traffic out of your Mixpanel data using the $ignore property, the JavaScript SDK's default bot filters, and user agent checks"
+description: "Keep bot traffic out of your Mixpanel data using Drop bot traffic in Data Rules, the $ignore property, the JavaScript SDK's default bot filters, and user agent checks"
 related:
   - /docs/tracking-best-practices/server-side-best-practices
   - /docs/data-governance/data-clean-up
   - /docs/tracking-best-practices/debugging
+  - /docs/data-governance/data-rules
 ---
 
 In this guide, we describe how to avoid bot traffic from affecting your tracking.
 
-At its core, blocking unwanted traffic relies on the reserved event property `$ignore` to drop unwanted traffic. Anytime our ingestion API detects the `$ignore` property on an event, it drops that event from ingestion.
+You can drop traffic that Mixpanel classifies as bots with [Drop bot traffic](#drop-bot-traffic-with-data-rules) in Data Rules, with no code changes. For other unwanted traffic, use the reserved event property `$ignore`: anytime our ingestion API detects the `$ignore` property on an event, it drops that event from ingestion.
 
 ## Identify AI Agent and Bot Traffic
 
 AI agents aren't always unwanted traffic. Mixpanel classifies agent and bot traffic automatically, so you decide which to keep in your reports and which to exclude. Events you block with `$ignore` never reach Mixpanel, so any traffic, including agent traffic, caught by those rules can't be analyzed later. To set up the comparison, see [Measure how AI agents use your product](/guides/guides-by-use-case/engage-your-users/measure-agent-users).
+
+## Drop bot traffic with Data Rules
+
+To drop bot traffic without changing your implementation, turn on **Drop bot traffic** in [Data Rules](/docs/data-governance/data-rules#bot-management). Mixpanel drops events whose Actor Type is `bot` at ingestion and keeps events whose Actor Type is `agent`. Unlike `$ignore`, which you set in your code, this setting relies on Mixpanel's bot classification.
+
+Drop bot traffic applies only to events ingested after you turn it on, and dropped events can't be recovered. Only project Owners can turn it on.
 
 ## Exclude Bot Traffic From Javascript SDK
 

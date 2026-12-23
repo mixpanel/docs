@@ -3,6 +3,7 @@ sidebarTitle: Data Standards
 title: "Data Standards"
 description: "Keep Your Data Clean and Consistent"
 related:
+  - /docs/data-governance/data-rules
   - /docs/data-governance/lexicon
   - /docs/data-governance/event-approval
   - /docs/tracking-best-practices/tracking-plan
@@ -20,14 +21,14 @@ This feature evaluates your event metadata against predefined standards and assi
 
 ## Enabling Data Standards
 
-To define data standards, organizations can navigate to the Data Standards tab in Lexicon. There, they can configure rules such as:
+To define data standards, go to **Lexicon** → **Data Governance** → **Data Rules**, and edit the **Data standards** card. For more about the other rulesets on this page, see [Data Rules](/docs/data-governance/data-rules). You can configure these rules:
 
 | Rule | Description |
 | --- | --- |
-| **Naming conventions** | Events must follow a required syntax (e.g., snake\_case, camelCase). |
+| **Naming conventions** | Events must follow a naming format: camelCase, snake\_case, PascalCase, Start Case, kebab-case, or a custom regular expression. A regex tester on the card lets you check a custom pattern against sample event names. |
 | **Descriptions** | All events must include a description. |
 | **Ownership** | Events must have an assigned owner. |
-| **Rich media uploads** | Events should have relevant media assets uploaded (like Figma or app screenshots). |
+| **Require image** | Events must have an image uploaded, such as a Figma design or an app screenshot. |
 
 ## Viewing Compliancy Status in Lexicon
 
@@ -37,9 +38,11 @@ For every event in your project, Mixpanel will automatically evaluate against yo
 - Filter / sort events based on their compliancy status.
 - Take corrective actions by updating metadata directly within Lexicon.
 
+The **Data standards** card in Data Rules shows a banner with the percentage of events that fail your standards. The banner links to the Events view in Lexicon, filtered to those events.
+
 ## Additional Notes
 
 - The feature will check the standard against the Display Name if set. If no Display Name is set, it will check against the tracked event name
 - Only Project Admins or Owners can define data standards.
 - This feature is only available on Enterprise plans.
-- We will soon be adding automated actions to be applied when Data Standards are violated. Please reach out to your Account Manager if you're interested in getting early access to these tools.
+- To make new events that meet your data standards visible automatically, turn on auto-approve in [Event Approval](/docs/data-governance/event-approval#auto-approve-events-that-meet-data-standards).

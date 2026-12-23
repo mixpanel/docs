@@ -6,6 +6,7 @@ related:
   - /docs/experiments
   - /docs/featureflags/runtime-events
   - /docs/tracking-methods/sdks/javascript/javascript-flags
+  - /docs/experiments/holdout-groups
 ---
 
 Ship a feature to a subset of users, roll it back without a deploy, and measure what it changed — all from the same project your analytics already live in.
@@ -20,9 +21,7 @@ Each plan limits your **active flags**: flags marked Enabled, counted across you
 | --- | --- | --- | --- |
 | Free | Up to 10 flags simultaneously active | Cohorts up to 100k users, in one rollout group | Switch plans from the [pricing page](https://mixpanel.com/pricing/). |
 | Growth | Up to 50 flags simultaneously active, or 500 with purchased Experiments volume | Cohorts up to 20M users | Purchase Experiments volume under Organization Settings > Plan Details & Billing. |
-| Enterprise | Up to 3 flags created, or 500 simultaneously active with purchased Experiments | Cohorts up to 20M users | Purchase Experiments to raise your limit to 500 active flags — [contact us](https://mixpanel.com/contact-us/sales/) or reach out to your account team. |
-
-The Enterprise allowance of up to 3 flags created is the default Enterprise trial amount for evaluating Feature Flags; purchasing Experiments removes this limitation and allows for up to 500 flags simultaneously active. [Contact us](https://mixpanel.com/contact-us/sales/) to inquire about an unlimited usage Enterprise trial.
+| Enterprise | Up to 50 flags simultaneously active, or 500 with purchased Experiments volume | Cohorts up to 20M users | Purchase Experiments volume to raise your limit to 500 active flags. [Contact us](https://mixpanel.com/contact-us/sales/) or reach out to your account team. |
 
 Enterprise customers who need Feature Flags without Experiments can [contact us](https://mixpanel.com/contact-us/sales/) about a standalone arrangement, which is priced on Feature Flag API requests. On every other plan, API requests are unlimited.
 
@@ -292,7 +291,7 @@ NOTE: Cohort membership is refreshed every 2 hours when targeting anything aside
 
 **Rate limits**
 
-The `/flags` endpoint is rate limited to 500 requests per minute per IP address.
+The `/flags` endpoint is rate limited to 500 requests per minute per IP address. This limit applies only to client-side SDKs. It doesn't apply to server-side SDKs, whether they use remote or local evaluation.
 
 ## Implementation
 
@@ -515,6 +514,16 @@ Feature Flag rollouts may include configuration that references data groups in a
 #### How is Feature Flags priced?
 
 Feature Flags is included with [Experiments](/docs/experiments) on every Mixpanel plan. Usage is limited by the number of active flags and the maximum cohort size for targeting — see [Plan Availability](#plan-availability). When Feature Flags is included with Experiments, API requests are unlimited. Standalone Feature Flags, purchased without Experiments on an Enterprise plan, is priced on Feature Flag API requests.
+
+#### Do flag exposure events count toward my Monthly Events?
+
+On event-based plans, exposure events that Mixpanel's flags SDKs track for flags that aren't running an experiment, such as feature gates, dynamic configs, and flags whose experiment has ended, are excluded from your Monthly Events. This applies to usage from December 1, 2026 onward. Earlier months aren't recalculated. See [events excluded from Monthly Events](/docs/pricing#computed-monthly-across-projects).
+
+On MTU plans, exposure events (`$experiment_started`) are already excluded from your MTU count. See [events excluded from MTU](/docs/pricing/legacy-mtu-billing#excluded-events).
+
+Exposure events from flags that are running an experiment are metered as [MEU](/docs/experiments#pricing-unit) rather than Monthly Events. This change doesn't apply to exposure events from third-party flagging tools or in-house systems. Those are still metered as MEU; see [Exposure events and MEU metering](/docs/experiments/exposure-event-metering).
+
+If you track exposure events yourself instead of letting a Mixpanel SDK track them, contact your account team for guidance.
 
 #### What counts as an active flag?
 

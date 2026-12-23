@@ -1,0 +1,182 @@
+---
+title: "Claude Platform"
+description: "Send OpenTelemetry traces of your Claude Messages API requests and Claude Managed Agents sessions to Mixpanel Agent Intelligence, and tie each trace to your end users."
+sidebarTitle: "Claude"
+---
+
+The Claude API can send an OpenTelemetry span for every Messages API request, model run, tool use, and Claude Managed Agents turn to Mixpanel. The spans arrive in Agent Intelligence as `$mp_ai_span` events with the model, token usage, cost, and optionally the full conversation text, tied to the user who made the request.
+
+Set up a destination in the Claude Console once, then follow the section for each way you use Claude:
+
+- [Messages API](#messages-api)
+- [Claude Managed Agents](#claude-managed-agents)
+- [Anthropic SDK](#anthropic-sdk)
+
+For more about Claude's traces, see Anthropic's [OpenTelemetry overview](https://platform.claude.com/docs/en/manage-claude/opentelemetry) and [span reference](https://platform.claude.com/docs/en/api/opentelemetry/spans).
+
+## Before you start
+
+You need:
+
+- The admin role in your Claude Console organization
+- A Mixpanel project with Agent Intelligence, and its project token
+- An ID for each of your end users, the same value you use as `distinct_id` in Mixpanel
+
+## Connect Claude to Mixpanel
+
+1. Open [Add destination](https://platform.claude.com/settings/opentelemetry/new?provider=mixpanel) in the Claude Console. **Mixpanel** is selected as the provider.
+2. Select your Mixpanel project's region and enter its project token.
+3. Choose the Claude workspaces to send to this project. Under **Span content**, choose **Full content** to read prompts, replies, and tool content in Mixpanel, or **Metadata only** to exclude them. Metadata can still include names and descriptions of agents and tools.
+4. Click **Add destination**. The destination's page opens, where you can use **Send test** to check the connection.
+
+To send different Claude workspaces to different Mixpanel projects, add a destination for each project. To edit a destination, open it from the Claude Console's **OpenTelemetry** settings. If it isn't listed, set the workspace filter to **All**.
+
+## Identify your users
+
+Mixpanel ties every span to a user and drops spans that have no `user.id`. Claude sets `user.id` from the W3C `baggage` header of each request: send `baggage: user.id=<your user's ID>` to include it on that request's spans.
+
+Set `user.id` to the user's `distinct_id` in Mixpanel, so Claude activity joins the rest of that user's events.
+
+<Warning>
+  Claude omits `user.id` when it contains an email address, for Message Batch requests, for organizations with data-handling restrictions such as HIPAA or FERPA, and for Managed Agents turns whose messages have different user IDs. Mixpanel drops spans without `user.id`, so they don't appear in your project.
+</Warning>
+
+Each section below shows where to send the header.
+
+## Messages API
+
+Send the `baggage` header with every request you make on behalf of a user:
+
+```bash
+curl https://api.anthropic.com/v1/messages \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2023-06-01" \
+  -H "content-type: application/json" \
+  -H "baggage: user.id=4f2a" \
+  -d '{
+    "model": "claude-opus-5-5",
+    "max_tokens": 1024,
+    "messages": [{"role": "user", "content": "Hello, Claude"}]
+  }'
+```
+
+`max_tokens` is not a placeholder. It caps how many tokens Claude can generate in the reply, and Claude cuts the reply off when it hits that limit. Set it to the length your use case needs.
+
+Each request sends these spans:
+
+| Span | What it is | Useful properties |
+| :-- | :-- | :-- |
+| `anthropic.messages.create` | The request | `gen_ai.request.model`, token usage, `gen_ai.input.messages` and `gen_ai.output.messages` (Full content) |
+| `anthropic.model_request` | Each model run in the request | `gen_ai.request.model`, token usage |
+| Tool spans, such as `anthropic.tool_use web_search` | Each server tool the API runs | Tool name, arguments and result (Full content) |
+
+Messages API requests count toward users, tokens, and cost on **Agent Intelligence → Usage** and in your Mixpanel reports. They don't appear on the **Conversations** page.
+
+<Note>
+  Request spans such as `anthropic.messages.create` can repeat token counts on `anthropic.model_request` spans. Mixpanel doesn't currently filter these spans by provider, so the Usage page can overstate estimated cost, and reports that sum both spans can double-count tokens and cost. See Anthropic's [token counting guidance](https://platform.claude.com/docs/en/manage-claude/opentelemetry#count-tokens) when building your own reports. Span-based totals can include tokens that aren't billed.
+</Note>
+
+## Claude Managed Agents
+
+Send the `baggage` header on the request that creates the session and on every request that sends the session a message or tool result. A tool result can start another turn, so include the same user ID on the request that sends it:
+
+```bash
+SESSION_ID=$(curl -s https://api.anthropic.com/v1/sessions \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2023-06-01" \
+  -H "anthropic-beta: managed-agents-2026-04-01" \
+  -H "content-type: application/json" \
+  -H "baggage: user.id=4f2a" \
+  -d '{"agent": "'"$AGENT_ID"'", "environment_id": "'"$ENVIRONMENT_ID"'"}' | jq -r .id)
+
+curl https://api.anthropic.com/v1/sessions/$SESSION_ID/events \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2023-06-01" \
+  -H "anthropic-beta: managed-agents-2026-04-01" \
+  -H "content-type: application/json" \
+  -H "baggage: user.id=4f2a" \
+  -d '{"events": [{"type": "user.message", "content": [{"type": "text", "text": "Summarize the open issues"}]}]}'
+```
+
+Each session thread is a conversation in **Agent Intelligence → Conversations**, and each message you send is a turn. Open a conversation to read each turn's user message and the agent's reply (Full content), with the model runs and tool uses behind it.
+
+| Span | What it is | Useful properties |
+| :-- | :-- | :-- |
+| `anthropic.sessions.create`, `anthropic.sessions.events.send` | Your requests to the session | `anthropic.session.id`, `gen_ai.agent.name` |
+| `anthropic.session.turn` | One agent turn | `gen_ai.agent.name`, `gen_ai.conversation.id`, the user's message and the agent's reply (Full content) |
+| `anthropic.model_request` | Each model run in the turn | `gen_ai.request.model`, token usage, `gen_ai.conversation.id` |
+| Tool spans, such as `anthropic.tool_use bash` | Each tool the agent uses | Tool name, arguments and result (Full content) |
+
+`gen_ai.agent.name` is the agent's name in the Claude Console, so you can compare agents in any report.
+
+## Anthropic SDK
+
+The Anthropic SDK sends the baggage in your OpenTelemetry context with each request. Install the SDK with the OpenTelemetry SDK:
+
+```bash
+pip install anthropic opentelemetry-sdk
+```
+
+Then set `user.id` in the baggage around the calls you make for a user:
+
+```python
+from anthropic import Anthropic
+from opentelemetry import baggage, context, trace
+from opentelemetry.sdk.trace import TracerProvider
+
+trace.set_tracer_provider(TracerProvider())
+client = Anthropic()
+
+token = context.attach(baggage.set_baggage("user.id", current_user.id))
+try:
+    message = client.messages.create(
+        model="claude-opus-5-5",
+        max_tokens=1024,
+        messages=[{"role": "user", "content": prompt}],
+    )
+finally:
+    context.detach(token)
+```
+
+For other languages, see Anthropic's guide to [identifying your end users](https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk#identify-your-end-users).
+
+The destination you added in the Claude Console sends the API's spans to Mixpanel. You don't need to export the SDK's own spans.
+
+### Managed Agents with the SDK
+
+Mixpanel counts one trace as one turn. If your application runs the SDK inside its own spans, the SDK connects the API's spans to your trace, so send each user message from a new trace. Otherwise all messages in the session show as one turn. For example:
+
+```python
+tracer = trace.get_tracer("support-app")
+
+def send_user_message(session_id, user_id, text):
+    # Start from an empty context so the span below is a new root span, with its own trace.
+    token = context.attach(baggage.set_baggage("user.id", user_id, context.Context()))
+    try:
+        with tracer.start_as_current_span("agent_turn"):
+            client.beta.sessions.events.send(
+                session_id,
+                events=[{"type": "user.message", "content": [{"type": "text", "text": text}]}],
+            )
+    finally:
+        context.detach(token)
+```
+
+## Verify
+
+1. Send a request with the `baggage` header, in a Claude workspace that the destination covers.
+2. In the Claude Console's **OpenTelemetry** settings, open the destination and check that **Delivery** shows **Healthy**. If the destination isn't listed, set the workspace filter to **All**.
+3. In Mixpanel, open **Agent Intelligence → Conversations** to find a Managed Agents session, or **Agent Intelligence → Usage** to see Messages API requests.
+
+The Console's **Send test** button sends a span without a `user.id`. It checks that the Console can reach Mixpanel, but the test span doesn't appear in your project.
+
+## Troubleshooting
+
+| Problem | What to check |
+| :-- | :-- |
+| **Delivery** shows **Failing** | Confirm the destination uses the correct Mixpanel project token and region. |
+| **Delivery** is **Healthy**, but nothing appears in Mixpanel | Your requests send `baggage: user.id=…`, and the ID isn't an email address. Check the other cases in [Identify your users](#identify-your-users) where Claude omits the ID. |
+| A Managed Agents conversation shows fewer turns than messages | Send each message from a new trace. See [Managed Agents with the SDK](#managed-agents-with-the-sdk). |
+| No prompts or replies in conversations | The destination's **Span content** is **Full content**. |
+
+Agent Intelligence handles your Claude data like the rest of your project. See [Data privacy](/docs/agent-intelligence#data-privacy).

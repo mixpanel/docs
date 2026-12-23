@@ -1,10 +1,6 @@
 ---
 title: "Images, alt text, and video"
 description: "Add screenshots, alt text, and video to Mixpanel docs"
-related:
-  - /docs/accessibility
-  - /docs/grammar-punctuation
-  - /docs/docs-style-guide
 ---
 
 Images help when a reader needs to find something on screen or understand a layout or flow. But the product changes often, and every screenshot needs upkeep. Add an image only when it explains something that text alone can't.
@@ -14,6 +10,8 @@ Images help when a reader needs to find something on screen or understand a layo
 - **Use an image** to show where something is in a busy UI, what a finished result looks like, or how parts of a system connect.
 - **Don't use an image** to repeat what the text already says clearly, or in place of text. Readers who use screen readers, search, and AI agents can't read text inside an image.
 - **Don't capture a whole step-by-step flow** in screenshots. Write the steps, and add an image only for the step that's hardest to follow.
+- **Use a screenshot** when a task is simple but often confuses readers, or is hard to describe in words alone. Don't add screenshots without a clear purpose.
+- **Use a diagram** to show a process, an architecture, or how product parts interact. Diagrams fit any page type.
 
 ## Screenshots
 
@@ -24,16 +22,47 @@ Images help when a reader needs to find something on screen or understand a layo
 | Crop to the part of the UI that matters. | Include the browser bar, the full navigation, or your desktop. |
 | Check that the text on the page matches the image. | Update an image without updating the text that refers to it. |
 | Highlight one area with a simple box or arrow if needed. | Add many arrows, callouts, or annotations to one image. |
+| Keep the original aspect ratio. | Stretch or distort the image. |
+| Save at 72 dpi, 500–600 pixels wide. | Save at higher resolution or leave it at an arbitrary width. |
+| Capture only UI that changes rarely. | Capture UI that changes often, such as sidebar navigation. |
+| Hide sensitive values in the page in your browser before you capture it. | Crop around sensitive values and hope they're out of frame. |
 
 <Warning>
   Before you add a screenshot, check it for tokens, secrets, email addresses, names, and other personal or account data.
 </Warning>
+
+Changelog entries are a point-in-time record, so they can use screenshots more freely. Outdated screenshots are acceptable there.
 
 When an existing image is out of date:
 
 - If only part of the image is wrong and that part isn't needed, crop it out.
 - If the image is still needed, replace it with a new one.
 - If the page is clear without the image, remove it.
+
+## Diagrams
+
+Diagrams show a process, an architecture, or how product parts interact.
+
+- **Use SVG** rather than PNG or JPEG. SVG stays sharp when readers zoom in.
+- **Write clear, straightforward alt text** that describes the relationships the diagram shows.
+- **Add a caption** when the diagram needs context. Use the `caption` attribute on `<Frame>`, shown below the image.
+- **Mermaid** is preferred when it fits, because text is searchable and easier to change. No page in this repo uses Mermaid yet, so confirm it renders in the preview before you rely on it.
+
+```mdx
+<Frame caption="An example flow diagram.">
+  ![A simple flow diagram shows the main steps between the user, Mixpanel, and the data warehouse.](/images/data-flow-overview.svg)
+</Frame>
+```
+
+### Dark mode
+
+Diagrams can look different in dark mode, so provide a separate dark version when a diagram depends on colors:
+
+- Save the dark version next to the light one with a `-dark` suffix, for example `data-flow-overview.svg` and `data-flow-overview-dark.svg`.
+- Make both files the same size, so the page doesn't shift when the theme changes.
+- For SVGs, use two files. Don't switch colors inside one SVG with a `prefers-color-scheme` media query. Some browsers follow the operating system setting instead of the site's theme toggle.
+
+Screenshots stay in light mode, even if the site is in dark mode.
 
 ## Adding an image to a page
 
