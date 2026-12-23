@@ -563,7 +563,6 @@
                 "tag": "BETA",
                 "root": "docs/real-time-event-streams",
                 "pages": [
-                  "docs/real-time-event-streams/overview",
                   "docs/real-time-event-streams/setup",
                   "docs/real-time-event-streams/delivery-and-reliability",
                   "docs/real-time-event-streams/states-and-monitoring"
@@ -1417,6 +1416,10 @@
     ]
   },
   "redirects": [
+    {
+      "source": "/docs/real-time-event-streams/overview",
+      "destination": "/docs/real-time-event-streams"
+    },
     {
       "source": "/",
       "destination": "/docs/what-is-mixpanel"
