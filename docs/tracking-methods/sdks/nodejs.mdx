@@ -466,6 +466,147 @@ A few commonly used group methods are highlighted below:
   </Tab>
 </Tabs>
 
+## Hierarchical Groups
+
+<Note>
+  This section only applies to projects that have [Hierarchical Groups](/docs/data-structure/group-analytics/hierarchical-groups) enabled. It requires Node.js SDK `v0.26.0` or later.
+</Note>
+
+### Enabling Hierarchical Groups
+
+Set the `hierarchical_groups` config option to `true` when initializing the library. The option is read once at initialization.
+
+```javascript
+const Mixpanel = require('mixpanel');
+const { MixpanelIdentity } = Mixpanel;
+
+const mp = Mixpanel.init('YOUR_PROJECT_TOKEN', {
+    hierarchical_groups: true
+});
+```
+
+### Sending Events for a User in a Company
+
+Create a `MixpanelIdentity` with the user's `user_id` and `company_id`, and pass it as the first argument to `track()` or `import()`. The SDK sends the IDs as the `$user_id` and `$company_id` event properties.
+
+Each ID is a string or an integer, and is sent as a string.
+
+**Example Usage**
+
+```javascript
+// mp and MixpanelIdentity are defined in the Enabling Hierarchical Groups snippet above
+const user = new MixpanelIdentity({
+    user_id: 'user_123',
+    company_id: 'acme'
+});
+
+// track "some_event" for user_123 in the acme company
+mp.track(user, 'some_event', {
+    'Plan Type': 'Premium'
+});
+
+// import a historical event for the same user
+mp.import(user, 'old_event', new Date(2024, 0, 15, 12, 0, 0), {
+    'Plan Type': 'Free'
+});
+```
+
+### Setting User Profile Properties
+
+Pass the same `MixpanelIdentity` to the `people` methods in place of the distinct\_id to update the user's profile within the company.
+
+The supported methods are `people.set()`, `people.set_once()`, `people.unset()`, `people.union()`, `people.remove()`, and `people.delete_user()`.
+
+**Example Usage**
+
+```javascript
+// mp and MixpanelIdentity are defined in the Enabling Hierarchical Groups snippet above
+const user = new MixpanelIdentity({
+    user_id: 'user_123',
+    company_id: 'acme'
+});
+
+// set "name" and "plan" on the profile of user_123 in acme
+mp.people.set(user, {
+    name: 'sam',
+    plan: 'premium'
+});
+
+// add "reports" to the "features" list property
+mp.people.union(user, {
+    features: ['reports']
+});
+
+// remove the "plan" property
+mp.people.unset(user, 'plan');
+```
+
+### Setting Company Profile Properties
+
+A company profile is a group profile with the group key `$company_id` and the company's ID as the group ID.
+
+The SDK does not add the company to group profile calls. Pass it yourself on every call, as `{ $company_id: ... }` in the `modifiers` argument. For a company profile, the company ID therefore appears twice: once as the group ID and once in `modifiers`.
+
+| Profile | Group key | Group ID | `$company_id` in `modifiers` |
+|---|---|---|---|
+| Company | `$company_id` | The company's ID | The same company ID |
+| Custom group | Your key, such as `team_id` | The group's ID | The ID of the company the group belongs to |
+
+- If `$company_id` is missing from `modifiers`, the call throws `MixpanelCompanyRequiredError`.
+- If the group key is `$company_id` and the group ID differs from the `modifiers` value, the call throws `MixpanelArgumentError`.
+
+**Example Usage**
+
+```javascript
+// mp is defined in the Enabling Hierarchical Groups snippet above
+// set "name" and "industry" on the acme company profile
+mp.groups.set(
+    '$company_id',  // group key
+    'acme',         // group ID: the company's ID
+    {               // properties
+        name: 'Acme Inc.',
+        industry: 'Manufacturing'
+    },
+    { $company_id: 'acme' }  // required: must match the group ID
+);
+```
+
+`modifiers` is the argument after the properties in `groups.set()`, `groups.set_once()`, `groups.union()`, `groups.remove()`, and `groups.unset()`. In `groups.delete_group()` it comes after the group ID.
+
+### Custom Groups
+
+A custom group, such as a team, belongs to a company. Use your own group key and group ID, and pass the owning company as `{ $company_id: ... }` in the `modifiers` argument. Here the two values differ: the group ID identifies the team, and `$company_id` identifies its company. A call without `$company_id` throws `MixpanelCompanyRequiredError`.
+
+To attribute an event to the group, send the group key as an event property. To connect a user to the group, set the group key as a property on the user's profile.
+
+**Example Usage**
+
+```javascript
+// mp and MixpanelIdentity are defined in the Enabling Hierarchical Groups snippet above
+const user = new MixpanelIdentity({
+    user_id: 'user_123',
+    company_id: 'acme'
+});
+
+// attribute "some_event" to the "platform" team in acme
+mp.track(user, 'some_event', {
+    team_id: 'platform'
+});
+
+// connect the user to the "platform" team
+mp.people.set(user, 'team_id', 'platform');
+
+// set "name" on the "platform" team profile in acme
+mp.groups.set(
+    'team_id',   // group key
+    'platform',  // group ID: the team's ID
+    {            // properties
+        name: 'Platform'
+    },
+    { $company_id: 'acme' }  // the company the team belongs to
+);
+```
+
 ## Debug Mode
 
 To enable debug mode, set the [`debug`](https://github.com/mixpanel/mixpanel-node/blob/master/lib/mixpanel-node.d.ts#L19) configuration option to `true` during the library initialization.

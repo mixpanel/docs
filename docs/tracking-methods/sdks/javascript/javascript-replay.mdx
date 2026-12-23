@@ -420,6 +420,21 @@ For example, let's say a user with Distinct ID "ABC" has a Replay recorded from 
 
 To ensure Server-Side Stitching works, call [`identify()`](/docs/tracking-methods/sdks/javascript#identify) from the client-side using our SDK with the user's `$user_id`. This guarantees that events generated from both the client-side and server-side share the same Distinct ID. Learn more about [identifying users](/docs/tracking-methods/id-management).
 
+## Hierarchical Groups
+
+On a project that uses [Hierarchical Groups](/docs/tracking-methods/sdks/javascript#hierarchical-groups), replays are attributed to the identified user and their company. No extra replay configuration is needed: initialize the SDK with `hierarchical_groups: true` and call `identify()` with the user and company.
+
+```javascript Javascript
+mixpanel.init('YOUR_PROJECT_TOKEN', {
+  hierarchical_groups: true,
+  record_sessions_percent: 100,
+});
+
+mixpanel.identify({ user_id: 'user_123', company_id: 'acme' });
+```
+
+Replay data captured before `identify()` is attributed to the anonymous device.
+
 ## Replay URL
 
 <Note>
