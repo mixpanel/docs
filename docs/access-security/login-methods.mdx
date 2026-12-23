@@ -107,3 +107,52 @@ If you signed up via an invitation from a teammate, it is possible that the invi
 ### **I forgot my password. How can I login?**
 
 You can navigate to the [login page](https://mixpanel.com/login/) and click the button at the bottom to set up a new password.
+
+**4. Why do I have to re-authenticate when trying to make important changes?**
+
+Mixpanel requires additional security verification to protect your account information, specifically in the case of:
+
+- _Your account:_
+  - Changing your email address or password
+  - Turning off or [resetting two-factor authentication (2FA)](/docs/access-security/two-factor-authentication#changing-your-two-factor-authentication-method)
+  - Adding, removing, or changing passkey settings (renaming a passkey doesn’t require confirmation)
+  - Deleting your account
+  - Refreshing your [GDPR token](/docs/privacy/end-user-data-management#generate-oauth-token)
+
+- _Organization security:_
+  - [Setting up, removing, or requiring SSO](/docs/access-security/single-sign-on#setup-steps)
+  - Turning on [JIT provisioning](/docs/access-security/single-sign-on#just-in-time-provisioning)
+  - Changing the organization’s [2FA requirement](/docs/access-security/two-factor-authentication#enable-two-factor-authentication-for-your-organization)
+  - Resetting another member’s [2FA](/docs/access-security/two-factor-authentication#resetting-two-factor-authentication-for-users)
+  - Changing session settings
+  - [Claiming or changing domains](/docs/access-security/single-sign-on#claim-a-domain), and opening [organization discoverability](/docs/orgs-and-projects/organizations#organization-discoverability) (closing it doesn’t require confirmation)
+  - Creating, resetting, or changing the [SCIM](/docs/access-security/single-sign-on#scim) token or an organization’s SCIM name
+  - Managing admin organizations and trusted identity issuers
+  - Managing [audit-log streams](/docs/access-security/audit-log-streaming)
+  - Changing the project strong-password requirement
+
+- _People and access:_
+  - [Inviting people](/docs/orgs-and-projects/roles-and-permissions#invite-users) (by form, CSV upload, or invite link, including regenerating invite links)
+  - Approving project access requests
+  - [Removing organization members](/docs/orgs-and-projects/roles-and-permissions#remove-users) or [changing their roles](/docs/orgs-and-projects/roles-and-permissions#change-a-users-role)
+  - Adding people to projects or teams, or changing their project access
+  - [Adding projects to teams](/docs/orgs-and-projects/roles-and-permissions#adding-projects-to-teams)
+  - Creating or changing [custom roles](/docs/orgs-and-projects/roles-and-permissions#custom-roles)
+  - [Transferring a project](/docs/orgs-and-projects/managing-projects#transfer-project-to-another-organization)
+
+- _Service accounts:_
+  - Creating, deleting, or changing service accounts, including adding them to or removing them from projects and teams
+
+- _Projects and data:_
+  - [Resetting](/docs/orgs-and-projects/managing-projects#reset-projects) or [deleting](/docs/orgs-and-projects/managing-projects#delete-projects) a project
+  - [Resetting an API key](/docs/orgs-and-projects/managing-projects#reset-project-api-secret) (for projects that use a legacy API secret)
+  - Changing the session replay retention period
+
+- _Billing:_
+  - Cancelling your plan or [deleting your organization](/docs/orgs-and-projects/organizations#deleting-an-organization)
+
+**How confirmation works**
+
+- A “Re-authenticate your identity” dialog appears when you try a gated action. Click **Confirm** to continue. If you close the dialog, nothing changes.
+- The confirmation method depends on how you sign in: SSO users confirm with a fresh SSO sign-in, passkey users confirm with their passkey, and everyone else confirms with their password or a 6-digit code sent by email.
+- Email codes expire after a few minutes and only work in the browser where you requested them.

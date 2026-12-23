@@ -20,6 +20,19 @@ To take a full copy of a project, see [Export All Your Data](/docs/export-method
   For GDPR/CCPA-compliant exports, please [see the End User Data Management page](/docs/privacy/end-user-data-management).
 </Note>
 
+## Choose an export method
+
+Choose a method based on where the data needs to go, how much you need, whether you need to automate it, and how comfortable your team is with APIs.
+
+| **If you need to…** | **Use** | **Good to know** |
+| :-- | :-- | :-- |
+| Export a large volume of raw events | [Raw Event Export API](/reference/raw-event-export) | Returns JSONL. Recommended for high-volume exports. Requires programming. |
+| Look at a small set of events or profiles quickly | CSV export from the Events or Users page | Exports the columns shown by default. For events, choose “All event properties” to include every event property. No code needed. |
+| Export user or group profiles | [Engage API](/reference/engage-query) | Requires programming. |
+| Export formatted report results | UI export (CSV, PNG, or PDF), or the [Query API](/reference/query-api) | The Flows report can't be exported through the API. Availability varies by plan. See [Export All Your Data](/docs/export-methods/export-all-data#plan-availability). |
+| Keep a warehouse or cloud storage in sync | [Data Pipelines](/docs/data-pipelines) | Availability varies by plan. See [Export All Your Data](/docs/export-methods/export-all-data#plan-availability). |
+| Send audiences to other tools | [Cohort Syncs](/docs/cohort-sync) | |
+
 ## Exporting Events
 
 ### Event Export via API

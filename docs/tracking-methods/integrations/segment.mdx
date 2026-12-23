@@ -73,9 +73,21 @@ Below is a high-level summary of the steps to setup the Mixpanel destination:
   ![segment\_enable\_setting](/images/segment_enable_setting.png)
 </Frame>
 
+If your project uses [EU](/docs/privacy/eu-residency) or [India](/docs/privacy/in-residency) data residency, make sure Segment's **Data Residency** setting (US, EU, or IN) matches your project's region. Wrong-region `/import` calls are rejected with a 403. Wrong-region `/engage` and `/groups` calls are accepted and then dropped silently.
+
 ## Data Mapping
 
 Segment's Actions framework allows you to configure how Segment sends the data it receives from your source to Mixpanel.
+
+### Terminology differences
+
+Segment and Mixpanel use different names for the same things.
+
+| **Segment** | **Mixpanel** |
+| :-- | :-- |
+| Properties on a `track` call | Event properties |
+| Traits on an `identify` call | User profile properties |
+| Traits on a `group` call | Group profile properties |
 
 ### Preset Actions
 
