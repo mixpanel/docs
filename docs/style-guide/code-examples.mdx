@@ -21,14 +21,28 @@ Don't use code font for UI labels, product or feature names, or emphasis.
 
 ## Code blocks
 
-- **Add a language** to every code block so it's highlighted correctly: `javascript`, `python`, \`\`\`\`bash`, \`\`\`\`json\`.
+- **Add a language** to every code block so it's highlighted correctly. Docs CI fails a code block that has no language. See [Choose the language](#choose-the-language).
 - **Show complete, working code** for the task. Include imports and initialization unless the page has already shown them.
 - **Keep samples short.** Show only what the task needs. Link to a full example in a repository if the code is long.
 - **Introduce each block** with a sentence that says what it does, ending in a colon.
 - **Explain placeholders** after the block, so readers know what to replace.
 - **Don't include a shell prompt** (`$` or `>`) in commands, so readers can copy them directly.
 - **Separate commands from output.** Put output in its own block, or describe it in a sentence.
+- **Keep the command copyable.** Put one command, or one set of commands that run together, in each block. Don't mix commands and comments about other tools in the same block.
 - **Keep comments brief.** Use them to explain why, not to repeat what the code says.
+
+### Choose the language
+
+Write language names in lowercase.
+
+| Content | Language |
+| --- | --- |
+| Shell commands for macOS and Linux, including cURL | `bash` |
+| JSON, including request bodies and responses | `json` |
+| Command output, prompts for an agent, and anything with no syntax to highlight | `txt` |
+| JavaScript, TypeScript, Python, and other languages | The lowercase language name: `javascript`, `typescript`, `python` |
+
+Use `bash` for shell commands rather than `sh`, `shell`, or `zsh`. Existing pages use several of these, and you don't need to change them.
 
 ### Multiple languages
 
@@ -48,7 +62,33 @@ mp.track('user_123', 'Sign Up', {'source': 'homepage'})
 
 Use `<Tabs>` instead when each option has its own steps or text, not just code.
 
-Keep the main answer in the page text, not only inside tabs. See [Writing for agents](/docs/writing-for-agents#keep-the-answer-in-the-main-content).
+Keep the main answer in the page text, not only inside tabs. See [Writing for agents](/docs/style-guide/writing-for-agents#keep-the-answer-in-the-main-content).
+
+## cURL
+
+Use cURL for requests to Mixpanel APIs when the page doesn't show an SDK. Follow the same rules in every sample so that readers see one pattern.
+
+- **Use long flags.** Write `--request`, `--header`, `--data`, and `--user`, not `-X`, `-H`, `-d`, and `-u`. Long flags describe themselves, which helps readers who are new to cURL.
+- **Put the URL first.** Start with `curl` and the URL, then add one flag per line, joined with a trailing `\`. Don't use `--url`.
+- **Quote the URL** when it contains a `?` query string or a placeholder in angle brackets, such as `<YOUR_PROJECT_ID>`. Bash reads `<` and `>` as file redirects, so an unquoted placeholder makes the command fail if a reader runs it as written.
+- **Show the method** only when it isn't implied. Leave out `--request GET`, and leave out `--request POST` when the request has `--data`. Include `--request` for a `POST` without a body, and for `PUT`, `PATCH`, and `DELETE`.
+- **Show authentication** with the same credential as the endpoint's reference page. See [Authentication](/docs/style-guide/api-reference#authentication).
+- **Set the content type** with `--header "Content-Type: application/json"` for a JSON body, after the authentication header.
+- **Put a JSON body in single quotes** after `--data`, formatted over multiple lines with two-space indentation. Escape a single quote inside the body as `'\''`.
+- **Don't pipe to `jq`** or other tools. Readers might not have them installed.
+- **Use straight quotes**, not curly quotes. Curly quotes break a command when readers paste it.
+- **Use placeholders** for credentials, IDs, and tokens. See [Placeholders](#placeholders).
+- **Show the response** in a separate `json` block. Include the whole response when it's short. If you trim it, say so in the sentence before the block, for example "The response includes the following fields, among others:".
+
+```bash
+curl "https://mixpanel.com/api/app/projects/<YOUR_PROJECT_ID>/annotations" \
+  --user "<serviceaccount_username>:<serviceaccount_secret>" \
+  --header "Content-Type: application/json" \
+  --data '{
+    "date": "2026-01-15 00:00:00",
+    "description": "Launched the new checkout flow"
+  }'
+```
 
 ## Placeholders
 
@@ -110,7 +150,7 @@ The docs explain how to use each Mixpanel SDK for common tasks. Each SDK's GitHu
 
 ## API reference
 
-For authentication in samples, OpenAPI specs, endpoint and parameter descriptions, and deprecations, see [API reference](/docs/API-reference).
+For authentication in samples, OpenAPI specs, endpoint and parameter descriptions, and deprecations, see [API reference](/docs/style-guide/api-reference).
 
 ## Example data
 

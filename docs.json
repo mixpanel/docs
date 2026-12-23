@@ -674,16 +674,17 @@
             "group": "Style guide",
             "hidden": true,
             "pages": [
-              "docs/docs-style-guide",
-              "docs/voice-tone",
-              "docs/terminology",
-              "docs/grammar-punctuation",
-              "docs/style-guide-exceptions",
-              "docs/code-examples",
-              "docs/API-reference",
-              "docs/images-video",
-              "docs/accessibility",
-              "docs/writing-for-agents"
+              "docs/style-guide",
+              "docs/style-guide/voice-tone",
+              "docs/style-guide/terminology",
+              "docs/style-guide/grammar-punctuation",
+              "docs/style-guide/links-and-redirects",
+              "docs/style-guide/exceptions",
+              "docs/style-guide/code-examples",
+              "docs/style-guide/api-reference",
+              "docs/style-guide/images-video",
+              "docs/style-guide/accessibility",
+              "docs/style-guide/writing-for-agents"
             ]
           }
         ]
@@ -4968,6 +4969,46 @@
     {
       "source": "/docs/mixpanel-ai/mixpanel-agent",
       "destination": "/docs/mixpanel-agent"
+    },
+    {
+      "source": "/docs/docs-style-guide",
+      "destination": "/docs/style-guide"
+    },
+    {
+      "source": "/docs/voice-tone",
+      "destination": "/docs/style-guide/voice-tone"
+    },
+    {
+      "source": "/docs/style-guide-exceptions",
+      "destination": "/docs/style-guide/exceptions"
+    },
+    {
+      "source": "/docs/images-video",
+      "destination": "/docs/style-guide/images-video"
+    },
+    {
+      "source": "/docs/API-reference",
+      "destination": "/docs/style-guide/api-reference"
+    },
+    {
+      "source": "/docs/terminology",
+      "destination": "/docs/style-guide/terminology"
+    },
+    {
+      "source": "/docs/grammar-punctuation",
+      "destination": "/docs/style-guide/grammar-punctuation"
+    },
+    {
+      "source": "/docs/code-examples",
+      "destination": "/docs/style-guide/code-examples"
+    },
+    {
+      "source": "/docs/accessibility",
+      "destination": "/docs/style-guide/accessibility"
+    },
+    {
+      "source": "/docs/writing-for-agents",
+      "destination": "/docs/style-guide/writing-for-agents"
     }
   ]
 }
