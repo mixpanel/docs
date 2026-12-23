@@ -369,7 +369,7 @@ Once a replay ends, the user's next interaction starts a new one.
 When non-null, enables debug features such as colored overlays showing masked, auto-masked, and unmasked regions.
 
 <Frame>
-  ![Debug overlay demo showing orange auto-mask, red MixpanelMask, and green MixpanelUnmask regions](/images/Tracking/flutter-session-replay/flutter_debug_overlay.png)
+  ![Debug overlay demo showing orange auto-mask, red MixpanelMask, and green MixpanelUnmask regions](/images/tracking/flutter-session-replay/flutter-debug-overlay.png)
 </Frame>
 
 The overlay is a development tool only and is not visible in the captured replay. A few specifics worth knowing:
@@ -751,7 +751,7 @@ MixpanelMask                  ← container rect + context=mask
 ```
 
 <Frame>
-  ![Sensitive container](/images/Tracking/flutter-session-replay/proposal_mask_container.png)
+  ![A sensitive container replaced by a solid gray block when wrapped in MixpanelMask](/images/tracking/flutter-session-replay/flutter-mask-container.png)
 </Frame>
 
 `MixpanelMask` masks all descendants — auto-masking config is irrelevant.
@@ -770,7 +770,7 @@ MixpanelUnmask                 context=unmask
 ```
 
 <Frame>
-  ![Insensitive container](/images/Tracking/flutter-session-replay/proposal_unmask_container.png)
+  ![A container with public label and caption visible while the password field inside stays masked](/images/tracking/flutter-session-replay/flutter-unmask-container.png)
 </Frame>
 
 `MixpanelUnmask` overrides auto-masking. Text entry is always masked regardless.
@@ -787,7 +787,7 @@ MixpanelMask (150x80)          ← container rect + context=mask
 ```
 
 <Frame>
-  ![Overflow masked](/images/Tracking/flutter-session-replay/proposal_overflow_masked.png)
+  ![A child that overflows a masked parent, with the overflowing area also masked in gray](/images/tracking/flutter-session-replay/flutter-overflow-masked.png)
 </Frame>
 
 Leaf rects ensure overflow children are masked even outside container bounds.
@@ -805,7 +805,7 @@ MixpanelMask                   ← container rect + context=mask
 ```
 
 <Frame>
-  ![MixpanelMask then MixpanelUnmask](/images/Tracking/flutter-session-replay/proposal_mask_then_unmask.png)
+  ![A masked region that stays fully gray even though an unmask wrapper sits inside it](/images/tracking/flutter-session-replay/flutter-mask-then-unmask.png)
 </Frame>
 
 The inner unmask is tracked but visually covered by the outer container rect unless the child overflows.
@@ -823,7 +823,7 @@ MixpanelMask (150x80)            ← container rect + context=mask
 ```
 
 <Frame>
-  ![MixpanelMask with MixpanelUnmask overflow](/images/Tracking/flutter-session-replay/proposal_mask_unmask_overflow.png)
+  ![An unmasked child that overflows its masked parent, with the overflowing part visible in green](/images/tracking/flutter-session-replay/flutter-unmask-overflow.png)
 </Frame>
 
 Unmasked children that overflow the container rect bounds are visible.
@@ -840,7 +840,7 @@ MixpanelUnmask                 context=unmask
 ```
 
 <Frame>
-  ![MixpanelUnmask then MixpanelMask](/images/Tracking/flutter-session-replay/proposal_unmask_then_mask.png)
+  ![A public label visible above a gray block where a mask is applied inside an unmasked region](/images/tracking/flutter-session-replay/flutter-unmask-then-mask.png)
 </Frame>
 
 Innermost directive wins — the inner `MixpanelMask` overrides the outer unmask for its subtree.
@@ -857,7 +857,7 @@ MixpanelUnmask                        context=unmask
 ```
 
 <Frame>
-  ![Text entry security](/images/Tracking/flutter-session-replay/proposal_text_entry_security.png)
+  ![Username and password fields whose entered text is always masked, with only the labels visible](/images/tracking/flutter-session-replay/flutter-text-entry-masked.png)
 </Frame>
 
 Text entry fields (`TextField`, `CupertinoTextField`, `EditableText`) are **always** masked regardless of directives or auto-masking config.
@@ -872,7 +872,7 @@ Column                    context=none (default)
 ```
 
 <Frame>
-  ![Auto-masking](/images/Tracking/flutter-session-replay/proposal_auto_masking.png)
+  ![Rendered result of auto-masking: the Hello World text and Search label stay visible, while the image and the search field appear as gray blocks](/images/tracking/flutter-session-replay/flutter-auto-masking.png)
 </Frame>
 
 Without any masking directive, auto-masking applies based on `autoMaskedViews` config. Text entry is always masked regardless.
