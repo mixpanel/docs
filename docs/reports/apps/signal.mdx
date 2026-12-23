@@ -23,13 +23,13 @@ Using a social media app as an example can highlight the value of quantifying co
 The customer may want to understand the correlation between top events and users who like a video on the app. Building this query in Signal would involve selecting the target users and how the "like video" goal event is correlated with the top events.
 
 <Frame>
-  ![Impact3](/images/impact3.png)
+  ![The Correlate report setup, which finds events correlated with a goal event for all users.](/images/correlation-report-setup.png)
 </Frame>
 
 Values are returned after running the correlation. “channel subscribe” could have a strong positive correlation with liking a video; most of the users who subscribed to a channel liked a video.
 
 <Frame>
-  ![Impact Correlation Events](/images/impact_correlation_events.png)
+  ![Correlation results ranked by opportunity, with the channel subscribe event highlighted as strongly correlated.](/images/correlation-results.png)
 </Frame>
 
 This information can be used in future product decisions. By knowing that those who subscribed to a channel are more likely to like a video, it is possible to build tools to encourage video liking and, in the end, lead to a dramatic increase in the number of users interacting with creators.
@@ -45,7 +45,7 @@ By default, Mixpanel will build a query to show how your top 50 events correla
 To access **Signal**, go to the Applications section on the bottom left-side of the screen, and then select **Signal**.
 
 <Frame>
-  ![Signal Access](/images/signal_access.png)
+  ![Apps menu listing Signal, Impact, and legacy Experiments](/images/signal-apps-menu.png)
 </Frame>
 
 Signal queries require a minimum of 60 days' worth of data. Queries with less data history than that will return a calculation error. Signal currently supports filtering only by event properties. Custom events with profile property filters will now be shown in the event dropdown.
@@ -53,25 +53,25 @@ Signal queries require a minimum of 60 days' worth of data. Queries with less da
 1. Determine and specify the target users. “All Users” is the default.
 
 <Frame>
-  ![/Screen\_Shot\_2022-07-13\_at\_10.13.57\_PM.png](/images/Screen_Shot_2022-07-13_at_10.13.57_PM.png)
+  ![The Signal query builder with the target users selector, All Users by default, highlighted](/images/signal-target-users.png)
 </Frame>
 
 2. Select any event performed by the target user by clicking the **\+** sign.
 
 <Frame>
-  ![/Screen\_Shot\_2022-07-13\_at\_10.13.57\_PM\_copy.png](/images/Screen_Shot_2022-07-13_at_10.13.57_PM_copy.png)
+  ![The plus button in the Signal query builder for adding an event performed by target users](/images/signal-add-event.png)
 </Frame>
 
 3. Further filter by property by clicking "**\+ Filter**" and selecting any properties, as well as the frequency of occurrence.
 
 <Frame>
-  ![/Screen\_Shot\_2022-07-13\_at\_10.19.21\_PM.png](/images/Screen_Shot_2022-07-13_at_10.19.21_PM.png)
+  ![The Filter button in the Signal query builder for narrowing the event by property and frequency](/images/signal-event-filter.png)
 </Frame>
 
 4. Determine and select the Goal Event and its properties. The goal event can be a specific event with a frequency (users did Goal Event at least x number of times) or one of the default Signal retention events calculated by Mixpanel.
 
 <Frame>
-  ![Signal Query Builder](/images/signal_query_builder.png)
+  ![Signal query builder choosing a cohort goal to correlate with Cart Viewed users](/images/signal-query-builder.png)
 </Frame>
 
 The default retention events available in Signal include:
@@ -87,19 +87,19 @@ The default retention events available in Signal include:
 - The correlation event can be [filtered by property](/docs/reports#event-inline-filters). To do this, select "**\+ Filter**" and select the property and property value you want to filter by.
 
 <Frame>
-  ![/Screen\_Shot\_2022-07-13\_at\_10.22.08\_PM.png](/images/Screen_Shot_2022-07-13_at_10.22.08_PM.png)
+  ![The Signal query builder with a correlation event, Filter and Breakdown options, and the Correlate button highlighted](/images/signal-correlate-button.png)
 </Frame>
 
 6. Select the time frame for the query and the users who are to be evaluated. It’s important to select a long enough time frame that allows users to complete both the correlation event(s) and the goal event.
 
 <Frame>
-  ![/Screen\_Shot\_2022-07-13\_at\_10.24.59\_PM.png](/images/Screen_Shot_2022-07-13_at_10.24.59_PM.png)
+  ![The Signal time frame menu, with preset options and a custom date range](/images/signal-time-frame.png)
 </Frame>
 
 7. Click **Correlate**.
 
 <Frame>
-  ![/Screen\_Shot\_2022-07-13\_at\_10.22.08\_PM.png](/images/Screen_Shot_2022-07-13_at_10.22.08_PM.png)
+  ![The Correlate button highlighted in the completed Signal query builder](/images/signal-correlate-button.png)
 </Frame>
 
 ## Interpreting Results
@@ -109,7 +109,7 @@ The default retention events available in Signal include:
 Each correlation will be represented by one card in the summary view results. The list-view will display the optimal action, correlation with the goal event, and key findings about the event. Results can be sorted by correlation strength or by Mixpanel opportunity score.
 
 <Frame>
-  ![/Screen\_Shot\_2022-07-13\_at\_10.32.35\_PM.png](/images/Screen_Shot_2022-07-13_at_10.32.35_PM.png)
+  ![Signal summary results listing each correlation event with its strength and key findings](/images/signal-summary-results.png)
 </Frame>
 
 ### Scores
@@ -140,7 +140,7 @@ The key findings presented are rarity analysis results and conversion measuremen
 To access the detailed view, click on a card in the summary view.
 
 <Frame>
-  ![/Screen\_Shot\_2022-07-13\_at\_10.33.37\_PM.png](/images/Screen_Shot_2022-07-13_at_10.33.37_PM.png)
+  ![A Signal result row with the Details button for opening the detailed view](/images/signal-details-button.png)
 </Frame>
 
 The detailed view provides the correlation calculations for each event evaluated. This view uses a heat map to show the strength of the correlation with the goal event.
@@ -148,7 +148,7 @@ The detailed view provides the correlation calculations for each event evaluated
 The x-axis represents the velocity, or the number of days it took users to complete the event (up to 15 days), and the y-axis shows the frequency of the event, or the number of times the event was done, up to ten times.
 
 <Frame>
-  ![/DetailedView.png](/images/DetailedView.png)
+  ![Signal detail grid showing event frequency by days, with the optimal cell highlighted in green.](/images/signal-detailed-view.png)
 </Frame>
 
 ### Optimal Action
@@ -168,13 +168,13 @@ For each combination, Mixpanel will provide supporting statistics for further an
 - **Correlation**: Association between performing this event at least x times in y days and converting to your goal.
 
 <Frame>
-  ![/Screen\_Shot\_2022-07-13\_at\_10.35.27\_PM.png](/images/Screen_Shot_2022-07-13_at_10.35.27_PM.png)
+  ![Optimal correlation data table with precision, recall, and correlation next to a conversion table](/images/signal-optimal-correlation.png)
 </Frame>
 
 To see the calculations of the optimal correlation data, hover over the ƒx in the upper right-hand corner of the chart at the bottom of the heat map.
 
 <Frame>
-  ![/Screen\_Shot\_2022-07-13\_at\_10.35.35\_PM.png](/images/Screen_Shot_2022-07-13_at_10.35.35_PM.png)
+  ![Hovering the fx icon shows the formula behind each optimal correlation value in blue](/images/signal-correlation-formulas.png)
 </Frame>
 
 ### Key Findings
@@ -186,7 +186,7 @@ Signal also presents two key findings, rarity analysis results and conversion me
 To download the results to a CSV, click the **Download CSV** icon in the upper right-hand corner of the Summary Results view or the Detailed Results view after you have run your correlation.
 
 <Frame>
-  ![/Screen\_Shot\_2022-07-13\_at\_10.37.09\_PM.png](/images/Screen_Shot_2022-07-13_at_10.37.09_PM.png)
+  ![The Download CSV icon highlighted in the upper right of the Signal results](/images/signal-download-csv.png)
 </Frame>
 
 ## Reference
