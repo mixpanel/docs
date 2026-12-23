@@ -29,6 +29,7 @@ Follow the [style guide](docs/style-guide.mdx) for any new page and for any line
 
 The rules that agents most often miss:
 
+- Add cross links to related areas of our docs
 - Use sentence case for titles and headings.
 - Write to the reader as "you," in the active voice and present tense.
 - Bold UI labels. Use code font for code, file names, parameters, and values.
