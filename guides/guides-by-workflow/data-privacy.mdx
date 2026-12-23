@@ -36,7 +36,7 @@ PII can appear in several forms:
 
 ### Classifying Data Risk
 
-While Mixpanel captures data through [events](/docs/data-structure/events-and-properties), [user profiles](/docs/data-structure/user-profiles), and (optionally) [group profiles](/docs/data-structure/group-analytics), the privacy risk lies almost entirely in the properties you attach to them. Use this matrix to classify your data before adding it to your tracking plan.
+While Mixpanel captures data through [events](/docs/data-structure/events-and-properties), [user profiles](/docs/data-structure/user-profiles), and (optionally) [group profiles](/docs/data-structure/group-analytics), the privacy risk lies almost entirely in the properties you attach to them. Use this matrix to classify your data before adding it to your [tracking plan](/docs/data-governance/tracking-plans).
 
 | Risk Level | Common Examples | Best Practice |
 | --- | --- | --- |
@@ -55,7 +55,7 @@ While Mixpanel captures data through [events](/docs/data-structure/events-and-pr
 - **DON'T send high-sensitivity data**: Never send government ID numbers, payment data, or credentials.
 - **DON'T rely on email/phone as IDs**: Treat emails and phone numbers as optional properties for communication, not as your primary stable user identifier.
 - **DON'T send unreviewed free-text**: Avoid free-text fields (like form inputs) that may contain unintentional PII.
-- **DON'T send raw identifiers in Session Replay**: [Mask](/docs/session-replay/session-replay-privacy-controls#how-does-masking-and-blocking-work-what-are-the-high-level-technical-details) or redact input fields where appropriate.
+- **DON'T send raw identifiers in [Session Replay](/docs/session-replay)**: [Mask](/docs/session-replay/session-replay-privacy-controls#how-does-masking-and-blocking-work-what-are-the-high-level-technical-details) or redact input fields where appropriate.
 
 ### Handling "Must-Have" PII
 

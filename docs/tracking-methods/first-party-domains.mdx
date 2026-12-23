@@ -17,7 +17,7 @@ Ad blockers, content blockers, and browser tracking protection commonly block re
 
 A **first-party domain** lets you send tracking traffic to a subdomain you own — for example `track.yourcompany.com` — instead of `api.mixpanel.com`. Because the request goes to your own domain, it isn't matched by blocklists that target Mixpanel's endpoints, so more of your events arrive.
 
-Mixpanel hosts and operates the endpoint for you. You point a DNS record at Mixpanel, and Mixpanel provisions and renews the TLS certificate and forwards traffic to its ingestion API. There is no proxy server for you to run, scale, or patch.
+Mixpanel hosts and operates the endpoint for you. You point a DNS record at Mixpanel, and Mixpanel provisions and renews the TLS certificate and forwards traffic to its [ingestion API](/reference/ingestion-api). There is no proxy server for you to run, scale, or patch.
 
 ### First-party domain vs. self-hosted proxy
 

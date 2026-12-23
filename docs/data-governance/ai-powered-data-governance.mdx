@@ -10,7 +10,7 @@ related:
 Mixpanel uses AI to help you keep your project clean and well-governed with less manual effort. Instead of hunting through Lexicon by hand, these capabilities proactively surface issues in your data and let you resolve them in bulk.
 
 <Info>
-AI-Powered Data Governance is available to organizations on an **Enterprise** plan that have Mixpanel's AI features (Mixpanel Agent) enabled in your organization settings. See our [pricing page](https://mixpanel.com/pricing/) for more details.
+AI-Powered Data Governance is available to organizations on an **Enterprise** plan that have Mixpanel's AI features ([Mixpanel Agent](/docs/mixpanel-agent)) enabled in your organization settings. See our [pricing page](https://mixpanel.com/pricing/) for more details.
 </Info>
 
 ## Merge suggestions
@@ -49,9 +49,9 @@ Raw event names rarely explain themselves. `btn_clk_add_crt` means something to 
 
 - **Fill every gap**: From Lexicon → Tidy Up → Fill in the blanks, Mixpanel generates a display name and description for each event missing one.
 - **Preview before you apply**: A preview shows each suggested display name and description before anything is saved. Edit any suggestion, or clear it to skip it. Display names that break your naming rules get a warning. Nothing is saved until you apply the suggestions.
-- **Get names that fit your data**: Suggestions draw on the event name, sample property values, and your project's Business Context, and follow your naming convention when Data Standards is enabled.
+- **Get names that fit your data**: Suggestions draw on the event name, sample property values, and your project's [Business Context](/docs/business-context), and follow your naming convention when Data Standards is enabled.
 - **Keep what you wrote**: Enrichment only fills gaps. Events with an existing display name or description keep what you gave them.
-- **See what changed**: Every enriched field is recorded in the event's history, attributed to the user who ran the fill, marked as AI-applied, and written to your audit log like any other Lexicon edit. A sparkle icon marks AI-written values in the events table, the sidebar, and event details, so you can see what to review.
+- **See what changed**: Every enriched field is recorded in the event's history, attributed to the user who ran the fill, marked as AI-applied, and written to your [audit log](/docs/access-security/audit-log) like any other Lexicon edit. A sparkle icon marks AI-written values in the events table, the sidebar, and event details, so you can see what to review.
 - **Undo previous fills**: Remove every display name and description written by Mixpanel AI in one click. Fields you edited in the preview are kept.
 
 The same fill is available to agents over MCP via the Fill-Event-Metadata tool and inside Mixpanel Agent.

@@ -180,7 +180,7 @@ Reconfigure your proxy to forward all necessary headers, including Authorization
 
 3. Initialization Setup
 
-Make sure you’re initializing Mixpanel correctly for session replay by including the recommended options in your mixpanel.init() call, such as track\_pageview and persistence.
+Make sure you’re initializing Mixpanel correctly for [session replay](/docs/session-replay) by including the recommended options in your mixpanel.init() call, such as track\_pageview and persistence.
 
 4. Content Security Policy (CSP)
 
@@ -198,12 +198,12 @@ Use your browser’s developer tools to inspect network requests to the record e
 
 ### Discrepancies in Mixpanel Reports
 
-Mixpanel reports calculate data in different ways. While the Insights report may be counting the total event count ('Total Events'), the funnel report may be counting based on unique user count ('Uniques'). So if you are seeing discrepancies between a Funnel and an Insights report, take a step back and look at the filtering for the events. It's important to note that the 'totals' in Funnels show total conversions, not total event count.
+Mixpanel reports calculate data in different ways. While the [Insights report](/docs/reports/insights) may be counting the total event count ('Total Events'), the funnel report may be counting based on unique user count ('Uniques'). So if you are seeing discrepancies between a Funnel and an Insights report, take a step back and look at the filtering for the events. It's important to note that the 'totals' in Funnels show total conversions, not total event count.
 
 With discrepancies within the Mixpanel interface, it's important to look out for:
 
 - Comparisons between unique user count vs. total event count? In funnels; Are you using unique, total conversions or session conversions?
-- Differences in properties - E.g. event property vs. user property vs. custom property
+- Differences in properties - E.g. event property vs. user property vs. [custom property](/docs/features/custom-properties)
 
 If you took a screenshot of a report a while ago and the data has changed since then, you can check if any user properties have been used in the report as they change over time, while event properties hold constant. You can also check if you have imported data or if data was ingested later by breaking down a report by the property mp\_processing\_time\_ms.
 

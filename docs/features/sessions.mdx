@@ -97,7 +97,7 @@ Here we see that the most common landing page is the "What is Mixpanel?" page of
 
 ### What % of sessions end with a Purchase?
 
-This example uses our [E-Commerce demo dataset](https://mixpanel.com/project/3018488/view/3536632/app/funnels#bgRv2KTan2Tm) and shows how you can use Sessions in our funnels report:
+This example uses our [E-Commerce demo dataset](https://mixpanel.com/project/3018488/view/3536632/app/funnels#bgRv2KTan2Tm) and shows how you can use Sessions in our [funnels report](/docs/reports/funnels):
 
 <Frame>
   ![](/images/sessions-funnel.png)
@@ -154,7 +154,7 @@ Exclude events that don’t denote an action made by the user from your funnel t
 #### Excluded Events
 
 <Note>
-  Events hidden in Lexicon are excluded from session calculations by default so you may notice session numbers change if you change an events status in Lexicon.
+  Events hidden in [Lexicon](/docs/data-governance/lexicon) are excluded from session calculations by default so you may notice session numbers change if you change an events status in Lexicon.
 </Note>
 
 Exclude events from being tracked as part of a session (such as backend API events that don’t denote an action made by the user on the site), to ensure the validity of session metrics. [Mixpanel API events](/docs/features/sessions#what-mixpanel-api-events-are-by-default-excluded-from-session-calculations) will be excluded by default, but external API events, such as a message sent through another program, will not be excluded. You can exclude events by going under Project Settings to Session Settings and selecting the events you wish to exclude.

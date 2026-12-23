@@ -123,7 +123,7 @@ Once live, monitor regularly:
 ## Key Takeaways
 
 - Mirror uses CDC to reflect every warehouse change — new rows, updates, and deletions — but every change counts as a billable event, so modeling decisions directly affect cost.
-- Match sync mode to how your data changes: Mirror for transactional events and profile history, Full Sync for current-state profiles and lookup tables, Append for immutable high-volume logs.
+- Match sync mode to how your data changes: Mirror for transactional events and profile history, Full Sync for current-state profiles and [lookup tables](/docs/data-structure/lookup-tables), Append for immutable high-volume logs.
 - Profile History (SCD Type 2) enables as-of analysis — associating each event with the user's state at the moment it occurred — but requires flat column structures and explicit churn rows to work correctly.
 - `distinct_id` must match exactly between your event and profile tables; mismatches fragment the user view and can't be easily fixed after the fact.
 - Schema changes to source tables trigger full resyncs. Plan them intentionally.

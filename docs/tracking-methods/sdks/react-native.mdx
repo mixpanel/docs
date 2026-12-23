@@ -100,7 +100,7 @@ await mixpanel.init(
 );
 ```
 
-The fifth argument, `featureFlagsOptions`, configures Feature Flags. Pass `{ enabled: true }` and optional `context` and `persistence` fields to opt in. See [Feature Flags](/docs/tracking-methods/sdks/react-native/react-native-flags) for the full configuration reference.
+The fifth argument, `featureFlagsOptions`, configures [Feature Flags](/docs/featureflags). Pass `{ enabled: true }` and optional `context` and `persistence` fields to opt in. See [Feature Flags](/docs/tracking-methods/sdks/react-native/react-native-flags) for the full configuration reference.
 
 A sixth argument, `autocaptureOptions`, opts in to autocaptured click events. It is omitted above because autocapture is off unless you pass it. See [Click Events](#click-events) for the full configuration reference.
 
@@ -771,7 +771,7 @@ Only interactive elements are candidates, so tapping a plain `<Text>` or a decor
 
 A `$mp_rage_click` event is emitted on the **4th tap** that lands within **1000 ms** and **44 units** (dp on Android, points on iOS) of the earlier taps — the signature of a user hammering a control that isn't responding. These three thresholds are the defaults — `clickThreshold`, `timeWindowMs` and `radius` on `rageClick` — and are [configurable](#enabling-click-autocapture). The event is emitted *in addition to* the individual `$mp_click` events, so four rapid taps produce four clicks and one rage click. The tap history resets after each rage click, so eight rapid taps produce two rage clicks. Taps spread out in time or across the screen do not qualify.
 
-Rage clicks are a **frustration signal**: alongside dead clicks, they surface the places where your app is failing users without throwing an error. Break them down by `$el_id` to find the specific controls people are fighting with, or use them to segment sessions worth watching in Session Replay.
+Rage clicks are a **frustration signal**: alongside dead clicks, they surface the places where your app is failing users without throwing an error. Break them down by `$el_id` to find the specific controls people are fighting with, or use them to segment sessions worth watching in [Session Replay](/docs/session-replay).
 
 #### One-Time Setup: Element IDs
 
@@ -846,7 +846,7 @@ Click autocapture runs on iOS and Android only. On iOS it is not available on Ma
 
 #### Disabling Click Autocapture
 
-Autocapture is a decision made at initialization: omit `autocaptureOptions` and none of the machinery is constructed. To turn it off in an app that already ships with it enabled, either stop passing the options, or disable each signal:
+[Autocapture](/docs/tracking-methods/autocapture) is a decision made at initialization: omit `autocaptureOptions` and none of the machinery is constructed. To turn it off in an app that already ships with it enabled, either stop passing the options, or disable each signal:
 
 ```javascript
 await mixpanel.init(false, {}, undefined, undefined, undefined, {

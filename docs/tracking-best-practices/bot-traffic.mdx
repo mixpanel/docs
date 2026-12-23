@@ -11,7 +11,7 @@ related:
 
 In this guide, we describe how to avoid bot traffic from affecting your tracking.
 
-You can drop traffic that Mixpanel classifies as bots with [Drop bot traffic](#drop-bot-traffic-with-data-rules) in Data Rules, with no code changes. For other unwanted traffic, use the reserved event property `$ignore`: anytime our ingestion API detects the `$ignore` property on an event, it drops that event from ingestion.
+You can drop traffic that Mixpanel classifies as bots with [Drop bot traffic](#drop-bot-traffic-with-data-rules) in Data Rules, with no code changes. For other unwanted traffic, use the reserved event property `$ignore`: anytime our [ingestion API](/reference/ingestion-api) detects the `$ignore` property on an event, it drops that event from ingestion.
 
 ## Identify AI Agent and Bot Traffic
 

@@ -12,9 +12,9 @@ Headless changes that. It's a Python SDK that gives you direct, code-level acces
 
 Headless doesn't replace the Mixpanel you already use. It extends it. Think of Mixpanel as a single data layer, now accessible through multiple interfaces depending on what you're building and where you're working:
 
-- **Mixpanel Agent** is for exploration inside the product. Ask a question in plain language, get an answer from your data. No code required.
+- **[Mixpanel Agent](/docs/mixpanel-agent)** is for exploration inside the product. Ask a question in plain language, get an answer from your data. No code required.
 - **Mixpanel MCP** is for AI tools. Connect Claude, ChatGPT, Gemini, Cursor, and [other supported tools](/docs/mcp) to your Mixpanel project and query it from your existing AI workflow.
-- **Mixpanel Headless** is for builders. Write Python that reads and acts on your Mixpanel data.
+- **[Mixpanel Headless](/docs/mixpanel-headless)** is for builders. Write Python that reads and acts on your Mixpanel data.
 
 The same retention curve, the same funnel, the same cohort: available through whichever interface fits the job. What's new isn't the data. It's the surface area.
 
@@ -50,7 +50,7 @@ Agents need a surface they can query without human mediation. Headless gives the
 
 Every Mixpanel project has a [Lexicon](/docs/data-governance/lexicon): a dictionary of events and properties with descriptions, ownership, status, and type metadata.
 
-In the UI, keeping it current is a manual task. With Headless, it's automatable. You can read the current state, diff it against a tracking plan or warehouse schema, and write updates back from a script.
+In the UI, keeping it current is a manual task. With Headless, it's automatable. You can read the current state, diff it against a [tracking plan](/docs/data-governance/tracking-plans) or warehouse schema, and write updates back from a script.
 
 Tracking plan changes propagate automatically. New events get described on deploy. Stale events get flagged on a schedule.
 

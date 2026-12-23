@@ -87,7 +87,7 @@ Conducting a thorough data audit is essential for a successful project migration
 
 **Prioritize Current Uses Cases:**
 
-- Your project Lexicon provides insight into the number of UI and API queries performed by end users over the past 30 days. Focus on consolidating a list of events and properties where the “30-day queries” count is greater than 0. Prioritize migrating only the data that is actively being queried or has a clear, measurable business impact.
+- Your project [Lexicon](/docs/data-governance/lexicon) provides insight into the number of UI and API queries performed by end users over the past 30 days. Focus on consolidating a list of events and properties where the “30-day queries” count is greater than 0. Prioritize migrating only the data that is actively being queried or has a clear, measurable business impact.
 - Build out a reverse spec that is inclusive of only the events/properties being utilized today. You can export your Lexicon data dictionary from the legacy projects as a starting point for the reverse spec. Be sure to note which events and properties will be retained for the new project as your metrics and business needs become formalized.
 
 **Understand Your Analytic Strategy:**
@@ -395,7 +395,7 @@ Update the project token for platforms actively sending data to Mixpanel today. 
 
 **1. Post-Migration Data Quality Checks**
 
-- **Count Verification:** After the migration, verify that the number of events (totals & uniques) in the migrated dataset matches the expected total. This can be easily verified using our Insights report. Any discrepancies should be investigated and resolved.
+- **Count Verification:** After the migration, verify that the number of events (totals & uniques) in the migrated dataset matches the expected total. This can be easily verified using our [Insights report](/docs/reports/insights). Any discrepancies should be investigated and resolved.
 - **Data Consistency Check:** Ensure that the data is consistent across all events. For example, verify that all related properties have been correctly migrated and that no data types, or naming convention conflicts exist.
 - **Unique Identifier Validation:** Check that all unique identifiers remain unique after the migration and that no duplicates have been introduced.
 
@@ -411,7 +411,7 @@ Update the project token for platforms actively sending data to Mixpanel today. 
 
 ## Step 11: Migrate Saved Entities
 
-Saved entities, such as reports, boards, custom events, custom properties, cohorts, and lexicon metadata, are critical components that provide valuable insights and streamline workflows. During a project migration, it's essential to carefully migrate these entities to ensure continuity and maintain the integrity of your analyses.
+Saved entities, such as reports, boards, custom events, [custom properties](/docs/features/custom-properties), cohorts, and lexicon metadata, are critical components that provide valuable insights and streamline workflows. During a project migration, it's essential to carefully migrate these entities to ensure continuity and maintain the integrity of your analyses.
 
 **Steps for Migrating Saved Entities:**
 
@@ -443,7 +443,7 @@ Saved entities, such as reports, boards, custom events, custom properties, cohor
 - **Boards & Reports**: Utilize [Move](/docs/boards/move-boards) to transfer saved boards and reports across the same region (i.e. US, EU data centers). Permissions are managed by group admins allowing Boards to be moved across Projects or Organizations, depending on your use case.
 
   - Move does not support the migration of custom events, custom properties, cohorts, and lexicon metadata. This would need to be done manually. Review these lists with stakeholders and decide if any of these saved entities would need to be recreated in the new project to set your end users up for success.
-  - Lexicon metadata can be [retrieved](/reference/list-all-schemas-for-project) from existing projects and [recreated](/reference/upload-schemas-for-project) in the new project via our Lexicon Schemas API.
+  - Lexicon metadata can be [retrieved](/reference/list-all-schemas-for-project) from existing projects and [recreated](/reference/upload-schemas-for-project) in the new project via our [Lexicon Schemas API](/reference/lexicon-schemas-api).
 
 ## Ongoing Optimization
 
@@ -461,6 +461,6 @@ Today, you can define the following standards:
 - All my events must include a description
 - All my events must include an owner
 
-If Data Standards are violated, you can define actions to be automatically applied. As a result, you can ensure your data quality stays high, without needing to invest corresponding amounts of time enforcing manually.
+If [Data Standards](/docs/data-governance/data-standards) are violated, you can define actions to be automatically applied. As a result, you can ensure your data quality stays high, without needing to invest corresponding amounts of time enforcing manually.
 
 By enforcing continuous governance practices and leveraging our in-product tooling, you can proactively address potential inconsistencies and maintain alignment across your new and existing data in Mixpanel, fostering reliability and long-term data quality.

@@ -28,7 +28,7 @@ The rules on this page apply to new specs, endpoints, and parameters. You don't 
 
 In the specs, a resource is a tag that groups related endpoints, such as Events or User Profiles.
 
-- **Name:** a short noun phrase in sentence case, such as "Group profiles" or "Lookup tables."
+- **Name:** a short noun phrase in sentence case, such as "Group profiles" or "[Lookup tables](/docs/data-structure/lookup-tables)."
 - **Description:** one sentence that says what the endpoints in the group do together. End it with a period. Don't list the individual endpoints.
 
 | Do | Don't |
@@ -90,7 +90,7 @@ Put defaults, limits, and allowed values in the spec's own fields, such as `defa
 
 State which credential each endpoint requires, and show the same credential in its samples:
 
-- **Most Ingestion API endpoints** take a project token. Show it as `YOUR_PROJECT_TOKEN`.
+- **Most [Ingestion API](/reference/ingestion-api) endpoints** take a project token. Show it as `YOUR_PROJECT_TOKEN`.
 - **Most other APIs** use a service account with HTTP basic authentication. In cURL samples, show it as `--user "<serviceaccount_username>:<serviceaccount_secret>"`.
 
 Link to [Authentication Methods](/reference/authentication) rather than explaining authentication on every page.

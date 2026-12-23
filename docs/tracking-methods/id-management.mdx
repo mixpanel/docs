@@ -30,9 +30,9 @@ The purpose of Distinct ID is to provide a single, unified identifier for a user
 
 Below are examples of Distinct ID's role in Mixpanel:
 
-**Insights report** - Distinct IDs are used to determine uniqueness, which is crucial for aggregation methods like Uniques and Average per User.
+**[Insights report](/docs/reports/insights)** - Distinct IDs are used to determine uniqueness, which is crucial for aggregation methods like Uniques and Average per User.
 
-**Funnels report** - Distinct IDs are used to follow a user through a conversion journey. If a user tracks events with inconsistent Distinct IDs between steps, they will be counted as a drop-off.
+**[Funnels report](/docs/reports/funnels)** - Distinct IDs are used to follow a user through a conversion journey. If a user tracks events with inconsistent Distinct IDs between steps, they will be counted as a drop-off.
 
 **User report** - Distinct IDs are used to index individual users. User Profiles with 2 different Distinct IDs from the same user would end up with 2 different profiles.
 
@@ -96,7 +96,7 @@ For new projects without any data in it, you can switch the Identity Merge API v
   ![Untitled](/images/Tracking/id-merge-project-settings.png)
 </Frame>
 
-Once there are any data in your project, your Identity API version cannot be changed.
+Once there are any data in your project, your [Identity API](/reference/identity-api) version cannot be changed.
 
 <Note>
   Learn more about migrating to Simplified API [here](/docs/tracking-methods/id-management/migrating-to-simplified-id-merge-system).

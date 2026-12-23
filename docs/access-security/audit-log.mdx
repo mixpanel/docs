@@ -40,7 +40,7 @@ When someone connects an AI assistant to Mixpanel through the [MCP server](/docs
 
 ### What Gets Logged
 
-Every MCP tool that changes something records an entry. That covers all of Mixpanel's write tools — boards, cohorts, experiments, feature flags, metrics, lookup tables, custom properties, Lexicon metadata, tags, and business context.
+Every MCP tool that changes something records an entry. That covers all of Mixpanel's write tools — boards, cohorts, experiments, feature flags, metrics, [lookup tables](/docs/data-structure/lookup-tables), custom properties, [Lexicon](/docs/data-governance/lexicon) metadata, tags, and business context.
 
 Two things are deliberately **not** logged:
 
@@ -64,11 +64,11 @@ A single MCP action usually produces more than one audit entry:
 
 Creating a board with ten reports through MCP, for example, produces one tool call entry, one `board.created` entry, and ten `bookmark.created` entries.
 
-Objects that Mixpanel does not audit in their own right — tags, metrics, custom properties, lookup tables, and business context — produce only the tool call entry, with no before/after state.
+Objects that Mixpanel does not audit in their own right — tags, metrics, [custom properties](/docs/features/custom-properties), lookup tables, and business context — produce only the tool call entry, with no before/after state.
 
 ### Retention
 
-MCP tool call entries are retained for **90 days on all plans, including Enterprise**, rather than the standard retention described above. The detailed entries are unaffected: a board, cohort, experiment, or feature flag change follows your plan's standard retention regardless of whether it came from MCP.
+MCP tool call entries are retained for **90 days on all plans, including Enterprise**, rather than the standard retention described above. The detailed entries are unaffected: a board, cohort, experiment, or [feature flag](/docs/featureflags) change follows your plan's standard retention regardless of whether it came from MCP.
 
 ### Things to Know
 

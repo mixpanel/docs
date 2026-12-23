@@ -95,7 +95,7 @@ To delete, pause, or unpause a JSON pipeline:
 3. Click the **3-dot** menu on the right side of the pipeline
 4. Select **Delete Pipeline**, **Pause Pipeline**, or **Unpause Pipeline** as needed
 
-Note: JSON pipelines can only be managed through the UI, not via the data pipelines API.
+Note: JSON pipelines can only be managed through the UI, not via the [data pipelines API](/reference/overview-2).
 
 ### Backfilling Historical Data
 
@@ -119,7 +119,7 @@ Discrepancies between the event counts in Mixpanel and those exported to your de
 
 - **Data Sync**: If [Events Data Sync](/docs/data-pipelines/json-pipelines#events-data-sync) is not enabled or is unsupported for your pipeline, this could prevent some data from being exported.
 - **Data Delay**: Late-arriving data may take up to one day to sync from Mixpanel to your destination, leading to temporary discrepancies.
-- **Hidden Events**: Mixpanel exports all events, including those hidden in the Mixpanel UI via Lexicon. To reconcile differences in counts, check if the events in your destination include those hidden in the Mixpanel UI.
+- **Hidden Events**: Mixpanel exports all events, including those hidden in the Mixpanel UI via [Lexicon](/docs/data-governance/lexicon). To reconcile differences in counts, check if the events in your destination include those hidden in the Mixpanel UI.
 - **Timezone Differences**: Data is exported to your warehouse in UTC, whereas data displayed in Mixpanel is in your project's timezone.
 
 ### What timezone is the data exported in?
