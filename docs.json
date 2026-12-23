@@ -49,9 +49,6 @@
       "vscode"
     ]
   },
-  "variables": {
-    "stringLimit": "255"
-  },
   "favicon": "/favicon.png",
   "seo": {
     "metatags": {

@@ -48,7 +48,7 @@ If you are backfilling history through `/track` rather than `/import`, note that
 
 ### Event Too Large
 
-Each event must be under 1MB of uncompressed JSON. Strings longer than {{stringLimit}} bytes (see [value limits](/docs/data-structure/property-reference/data-type)) are truncated rather than rejected, so a long URL or free-text field will not cause a 400 on its own.
+Each event must be under 1MB of uncompressed JSON. Strings longer than 255 bytes (see [value limits](/docs/data-structure/property-reference/data-type)) are truncated rather than rejected, so a long URL or free-text field will not cause a 400 on its own.
 
 ## How to Fix It
 
