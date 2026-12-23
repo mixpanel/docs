@@ -1,11 +1,13 @@
 ---
 sidebarTitle: Lookup Tables
 title: "Lookup Tables"
-description: "Enrich ingested data using a CSV"
+description: "Enrich ingested data using a CSV or a warehouse query"
 related:
   - /docs/data-structure/user-profiles
   - /docs/features/custom-properties
   - /docs/data-structure/events-and-properties
+  - /docs/features/warehouse-cohorts
+  - /docs/features/warehouse-metrics
 ---
 
 This guide covers Lookup Tables and how to use them effectively. Lookup Tables are optional; if you're new to Mixpanel, we recommend starting with our guide on [Events and Properties](/docs/data-structure/events-and-properties).
@@ -43,7 +45,7 @@ Then, whenever you use an event with the `song_id` property, you'll have access 
 
 The benefit is that you don't need to change your tracking code at all. You can upload this Lookup Table after the fact and it automatically joins onto all prior events or user profiles with the mapped property.
 
-We also provide an [API](/reference/replace-lookup-table) and [Warehouse Connectors](/docs/tracking-methods/warehouse-connectors#lookup-tables) to keep Lookup Tables synced on a recurring basis.
+We also provide an [API](/reference/replace-lookup-table) and [Warehouse Connectors](/docs/tracking-methods/warehouse-connectors#lookup-tables) to keep Lookup Tables synced on a recurring basis. You can also [create a Lookup Table from a warehouse query](#create-a-lookup-table-from-a-warehouse-query).
 
 ## Use Cases
 
@@ -202,11 +204,79 @@ These Lookup Table properties can be used like any normal property in reports as
   ![image](/images/lookup-table-insights.png "Lookup Table in Insights")
 </Frame>
 
+## Create a Lookup Table from a Warehouse Query
+
+Instead of uploading a CSV, you can write a SQL query against a connected data warehouse and use the results as a Lookup Table. This is useful when the data you want to join already lives in your warehouse and you want it to stay fresh on a schedule.
+
+### Supported warehouses
+
+Query-based Lookup Tables are supported on:
+
+- Snowflake
+- BigQuery
+- Redshift
+
+<Note>
+  Databricks and Postgres are not yet supported for query-based Lookup Tables. For Databricks, you can use [Warehouse Connectors](/docs/tracking-methods/warehouse-connectors#lookup-tables) to sync a whole table instead.
+</Note>
+
+### Creating a query-based Lookup Table
+
+<Steps>
+  <Step title="Open the Lookup Table builder">
+    Go to **Project Settings** > **Warehouse Data** > **Create** > **Lookup Table**, then select the connected warehouse source you want to query.
+
+    You can also start from **Lexicon** > **Lookup Tables**, which redirects you to the Warehouse Data page.
+  </Step>
+  <Step title="Choose Query mode">
+    Select **Query** (instead of **Table**) to write a SQL query rather than selecting a whole table.
+  </Step>
+  <Step title="Write your SQL query">
+    Write a query that returns a join key column and one or more attribute columns. The join key column maps to a Mixpanel property; the attribute columns become the Lookup Table properties you can use in filters and breakdowns.
+
+    ```sql
+    -- Example: enrich a product_id property with product metadata
+    SELECT product_id, product_name, category, price
+    FROM catalog.products
+    WHERE is_active = true
+    ```
+  </Step>
+  <Step title="Run and preview">
+    Click **Run** to execute the query and preview the results.
+  </Step>
+  <Step title="Select the join key and map to a property">
+    Choose which column in your results is the join key, then map it to a Mixpanel event or user profile property (for example, `product_id`).
+  </Step>
+  <Step title="Set the refresh schedule">
+    Choose how often Mixpanel re-runs the query and updates the Lookup Table. Each refresh runs the query in your warehouse.
+  </Step>
+  <Step title="Save">
+    Name and save the Lookup Table. The query runs, and the results become available as Lookup Table properties on the mapped Mixpanel property.
+  </Step>
+</Steps>
+
+<Warning>
+  After a query-based Lookup Table is created, you cannot change its SQL query, join key column, or mapped Mixpanel property. You can only change the refresh schedule. To use a different query or mapping, delete the Lookup Table and create a new one.
+</Warning>
+
+### How query-based Lookup Tables differ from CSV Lookup Tables
+
+| | CSV Lookup Table | Query-based Lookup Table |
+| --- | --- | --- |
+| **Data source** | A CSV file you upload | A SQL query against your warehouse |
+| **Updates** | Manual re-upload, API, or Warehouse Connector sync | Automatic on a schedule you set |
+| **Editable after creation** | Replace the CSV at any time | Only the refresh schedule can be changed |
+| **Supported warehouses** | N/A | Snowflake, BigQuery, Redshift |
+
+The same [join key matching rules](/docs/data-structure/lookup-tables#join-key-column) apply to query-based Lookup Tables: matching is case-sensitive, spaces and leading zeros count, and join keys longer than 255 bytes are truncated.
+
 ## Limits
 
-- Lookup Tables have a limit of **100MB** per CSV file (uncompressed). That's roughly 1 million rows at about 100 bytes per row. The actual number depends on how many columns you have and how long the values are.
-- You can use multiple lookup tables in your projects, but the total count of rows has to be less than **5 million rows** across all uploaded CSVs.
-- Lookup Tables does not support Objects or List of Objects [data types](/docs/data-structure/property-reference/data-type).
+- **CSV Lookup Tables:** 100 MB per CSV file (uncompressed), roughly 1 million rows at about 100 bytes per row.
+- **Query-based Lookup Tables:** up to **5 million rows** per Lookup Table.
+- The total count of rows across all uploaded CSVs in a project must be less than **5 million rows**.
+- One Mixpanel property can be mapped to only one Lookup Table at a time (whether CSV or query-based).
+- Lookup Tables do not support Objects or List of Objects [data types](/docs/data-structure/property-reference/data-type).
 
 ## FAQ
 

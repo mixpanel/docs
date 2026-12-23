@@ -36,18 +36,7 @@
     }
   },
   "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "download-spec",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "grok",
-      "mcp",
-      "cursor",
-      "vscode"
-    ]
+    "options": ["copy", "view", "download-spec", "chatgpt", "claude", "perplexity", "grok", "mcp", "cursor", "vscode"]
   },
   "favicon": "/favicon.png",
   "description": "Official Mixpanel documentation: product analytics guides, SDK and tracking setup, reports, session replay, feature flags, experiments, and API references.",
@@ -93,9 +82,7 @@
               "docs/install-with-ai",
               {
                 "group": "Concepts",
-                "pages": [
-                  "docs/concepts/how-tracking-works"
-                ]
+                "pages": ["docs/concepts/how-tracking-works"]
               }
             ]
           },
@@ -112,10 +99,7 @@
                   {
                     "group": "Capture Events",
                     "root": "docs/overview/capture-events",
-                    "pages": [
-                      "docs/overview/capture-events/autocapture",
-                      "docs/overview/capture-events/track-events"
-                    ]
+                    "pages": ["docs/overview/capture-events/autocapture", "docs/overview/capture-events/track-events"]
                   }
                 ]
               },
@@ -351,11 +335,7 @@
                   {
                     "group": "Apps",
                     "root": "docs/reports/apps",
-                    "pages": [
-                      "docs/reports/apps/impact",
-                      "docs/reports/apps/signal",
-                      "docs/reports/apps/jql"
-                    ]
+                    "pages": ["docs/reports/apps/impact", "docs/reports/apps/signal", "docs/reports/apps/jql"]
                   }
                 ]
               },
@@ -373,9 +353,7 @@
               {
                 "group": "Feature Flags",
                 "root": "docs/featureflags",
-                "pages": [
-                  "docs/featureflags/runtime-events"
-                ]
+                "pages": ["docs/featureflags/runtime-events"]
               },
               {
                 "group": "Experiments",
@@ -390,17 +368,12 @@
               {
                 "group": "Users",
                 "root": "docs/users",
-                "pages": [
-                  "docs/users/cohorts"
-                ]
+                "pages": ["docs/users/cohorts"]
               },
               {
                 "group": "Session Replay",
                 "root": "docs/session-replay",
-                "pages": [
-                  "docs/session-replay/session-replay-privacy-controls",
-                  "docs/session-replay/heatmaps"
-                ]
+                "pages": ["docs/session-replay/session-replay-privacy-controls", "docs/session-replay/heatmaps"]
               },
               {
                 "group": "Features",
@@ -419,6 +392,7 @@
                   "docs/features/saved-metrics-and-behaviors",
                   "docs/features/sessions",
                   "docs/features/slack-integration",
+                  "docs/features/warehouse-cohorts",
                   "docs/features/warehouse-metrics"
                 ]
               },
@@ -447,10 +421,7 @@
               {
                 "group": "MCP Connections",
                 "root": "docs/mcp-connections",
-                "pages": [
-                  "docs/mcp-connections/github",
-                  "docs/mcp-connections/jira"
-                ]
+                "pages": ["docs/mcp-connections/github", "docs/mcp-connections/jira"]
               },
               "docs/agentic-automations",
               "docs/root-cause-analysis",
@@ -517,10 +488,7 @@
                   {
                     "group": "Audit Log",
                     "root": "docs/access-security/audit-log",
-                    "pages": [
-                      "docs/access-security/audit-log-reference",
-                      "docs/access-security/audit-log-streaming"
-                    ]
+                    "pages": ["docs/access-security/audit-log-reference", "docs/access-security/audit-log-streaming"]
                   }
                 ]
               },
@@ -540,10 +508,7 @@
               {
                 "group": "Pricing",
                 "root": "docs/pricing",
-                "pages": [
-                  "docs/pricing/legacy-mtu-billing",
-                  "docs/pricing/startup-program"
-                ]
+                "pages": ["docs/pricing/legacy-mtu-billing", "docs/pricing/startup-program"]
               }
             ]
           },
@@ -554,9 +519,7 @@
               {
                 "group": "Export Methods",
                 "root": "docs/export-methods",
-                "pages": [
-                  "docs/export-methods/export-all-data"
-                ]
+                "pages": ["docs/export-methods/export-all-data"]
               },
               {
                 "group": "Real-Time Event Streams",
@@ -660,10 +623,7 @@
               {
                 "group": "Community",
                 "root": "docs/community",
-                "pages": [
-                  "links/slack",
-                  "docs/community/guidelines"
-                ]
+                "pages": ["links/slack", "docs/community/guidelines"]
               },
               "links/get-help",
               "docs/response-times",
@@ -694,11 +654,7 @@
           {
             "group": "DISCOVER",
             "icon": "/icons/flower.svg",
-            "pages": [
-              "guides/mixpanel-introduction",
-              "guides/self-guided-tours",
-              "links/whats-new"
-            ]
+            "pages": ["guides/mixpanel-introduction", "guides/self-guided-tours", "links/whats-new"]
           },
           {
             "group": "WORKFLOWS",
@@ -759,39 +715,34 @@
             "icon": "/icons/flower.svg",
             "pages": [
               {
-                        "group": "Use Mixpanel Agent",
-                        "root": "guides/mixpanel-agent",
-                        "pages": [
-                          "guides/mixpanel-agent/use-cases"
-                        ]
-                      },
+                "group": "Use Mixpanel Agent",
+                "root": "guides/mixpanel-agent",
+                "pages": ["guides/mixpanel-agent/use-cases"]
+              },
               {
-                        "group": "Use Mixpanel MCP",
-                        "root": "guides/mcp",
-                        "pages": [
-                          {
-                            "group": "MCP by Industry",
-                            "root": "guides/mcp/mcp-by-industry",
-                            "pages": [
-                              "guides/mcp/mcp-by-industry/ai",
-                              "guides/mcp/mcp-by-industry/b2bsaas",
-                              "guides/mcp/mcp-by-industry/ecommerce",
-                              "guides/mcp/mcp-by-industry/finance",
-                              "guides/mcp/mcp-by-industry/healthcare",
-                              "guides/mcp/mcp-by-industry/media"
-                            ]
-                          },
-                          "guides/mcp/integrations"
-                        ]
-                      },
-                      "guides/headless",
-                      {
-                        "group": "Use Mixpanel AI",
-                        "pages": [
-                          "guides/use-mixpanel-ai/write-business-context",
-                          "guides/use-mixpanel-ai/trust-ai-answers"
-                        ]
-                      }
+                "group": "Use Mixpanel MCP",
+                "root": "guides/mcp",
+                "pages": [
+                  {
+                    "group": "MCP by Industry",
+                    "root": "guides/mcp/mcp-by-industry",
+                    "pages": [
+                      "guides/mcp/mcp-by-industry/ai",
+                      "guides/mcp/mcp-by-industry/b2bsaas",
+                      "guides/mcp/mcp-by-industry/ecommerce",
+                      "guides/mcp/mcp-by-industry/finance",
+                      "guides/mcp/mcp-by-industry/healthcare",
+                      "guides/mcp/mcp-by-industry/media"
+                    ]
+                  },
+                  "guides/mcp/integrations"
+                ]
+              },
+              "guides/headless",
+              {
+                "group": "Use Mixpanel AI",
+                "pages": ["guides/use-mixpanel-ai/write-business-context", "guides/use-mixpanel-ai/trust-ai-answers"]
+              }
             ]
           },
           {
@@ -839,9 +790,7 @@
       },
       {
         "tab": "Changelogs",
-        "pages": [
-          "changelogs"
-        ]
+        "pages": ["changelogs"]
       },
       {
         "tab": "FAQs",
@@ -905,11 +854,7 @@
               "reference/ingestion-api-authentication",
               {
                 "group": "Events",
-                "pages": [
-                  "reference/import-events",
-                  "reference/track-event",
-                  "reference/event-deduplication"
-                ]
+                "pages": ["reference/import-events", "reference/track-event", "reference/event-deduplication"]
               },
               {
                 "group": "Group Profiles",
@@ -926,10 +871,7 @@
               },
               {
                 "group": "Lookup Tables",
-                "pages": [
-                  "reference/list-lookup-tables",
-                  "reference/replace-lookup-table"
-                ],
+                "pages": ["reference/list-lookup-tables", "reference/replace-lookup-table"],
                 "root": "reference/lookup-tables"
               },
               {
@@ -955,11 +897,7 @@
               "reference/identity-api",
               {
                 "group": "Identities",
-                "pages": [
-                  "reference/create-identity",
-                  "reference/identity-create-alias",
-                  "reference/identity-merge"
-                ]
+                "pages": ["reference/create-identity", "reference/identity-create-alias", "reference/identity-merge"]
               }
             ]
           },
@@ -970,43 +908,27 @@
               "reference/query-api-authentication",
               {
                 "group": "Cohorts",
-                "pages": [
-                  "reference/cohorts-list"
-                ]
+                "pages": ["reference/cohorts-list"]
               },
               {
                 "group": "Engage",
-                "pages": [
-                  "reference/engage-query"
-                ]
+                "pages": ["reference/engage-query"]
               },
               {
                 "group": "Funnels",
-                "pages": [
-                  "reference/funnels-query",
-                  "reference/funnels-list-saved"
-                ]
+                "pages": ["reference/funnels-query", "reference/funnels-list-saved"]
               },
               {
                 "group": "Insights",
-                "pages": [
-                  "reference/insights-query",
-                  "reference/insights-run-query"
-                ]
+                "pages": ["reference/insights-query", "reference/insights-run-query"]
               },
               {
                 "group": "JQL",
-                "pages": [
-                  "reference/query-jql",
-                  "links/jql"
-                ]
+                "pages": ["reference/query-jql", "links/jql"]
               },
               {
                 "group": "Retention",
-                "pages": [
-                  "reference/retention-query",
-                  "reference/retention-frequency-query"
-                ]
+                "pages": ["reference/retention-query", "reference/retention-frequency-query"]
               },
               {
                 "group": "Segmentation",
@@ -1019,9 +941,7 @@
               },
               {
                 "group": "Activity Feed",
-                "pages": [
-                  "reference/activity-stream-query"
-                ]
+                "pages": ["reference/activity-stream-query"]
               },
               {
                 "group": "Event Breakdown",
@@ -1043,9 +963,7 @@
               "reference/raw-data-export-api-authentication",
               {
                 "group": "Export",
-                "pages": [
-                  "reference/raw-event-export"
-                ]
+                "pages": ["reference/raw-event-export"]
               }
             ]
           },
@@ -1056,10 +974,7 @@
               "reference/lexicon-schemas-api-authentication",
               {
                 "group": "Create Schemas",
-                "pages": [
-                  "reference/upload-schemas-for-project",
-                  "reference/upload-schema-by-entity-and-name"
-                ]
+                "pages": ["reference/upload-schemas-for-project", "reference/upload-schema-by-entity-and-name"]
               },
               {
                 "group": "Delete Schemas",
@@ -1087,33 +1002,23 @@
               "reference/authentication-2",
               {
                 "group": "Create Pipelines",
-                "pages": [
-                  "reference/create-warehouse-pipeline"
-                ]
+                "pages": ["reference/create-warehouse-pipeline"]
               },
               {
                 "group": "Delete Pipelines",
-                "pages": [
-                  "reference/cancel-warehouse-pipeline"
-                ]
+                "pages": ["reference/cancel-warehouse-pipeline"]
               },
               {
                 "group": "Edit Pipelines",
-                "pages": [
-                  "reference/edit-warehouse-pipeline"
-                ]
+                "pages": ["reference/edit-warehouse-pipeline"]
               },
               {
                 "group": "Pause Pipelines",
-                "pages": [
-                  "reference/pause-warehouse-pipeline"
-                ]
+                "pages": ["reference/pause-warehouse-pipeline"]
               },
               {
                 "group": "Resume Pipelines",
-                "pages": [
-                  "reference/resume-warehouse-pipeline"
-                ]
+                "pages": ["reference/resume-warehouse-pipeline"]
               },
               {
                 "group": "Retrieve Pipelines",
@@ -1132,15 +1037,11 @@
               "reference/service-accounts-api-authentication",
               {
                 "group": "Create Service Accounts",
-                "pages": [
-                  "reference/create-service-account"
-                ]
+                "pages": ["reference/create-service-account"]
               },
               {
                 "group": "Delete Service Accounts",
-                "pages": [
-                  "reference/delete-service-account"
-                ]
+                "pages": ["reference/delete-service-account"]
               },
               {
                 "group": "Project Membership",
@@ -1152,10 +1053,7 @@
               },
               {
                 "group": "Retrieve Service Accounts",
-                "pages": [
-                  "reference/list-service-accounts",
-                  "reference/get-service-account"
-                ]
+                "pages": ["reference/list-service-accounts", "reference/get-service-account"]
               }
             ]
           },
@@ -1165,40 +1063,27 @@
               "reference/overview-1",
               {
                 "group": "Delete Annotation",
-                "pages": [
-                  "reference/delete-annotation-1"
-                ]
+                "pages": ["reference/delete-annotation-1"]
               },
               {
                 "group": "Retrieve Annotations",
-                "pages": [
-                  "reference/list-all-annotations-for-project",
-                  "reference/get-annotation-1"
-                ]
+                "pages": ["reference/list-all-annotations-for-project", "reference/get-annotation-1"]
               },
               {
                 "group": "Create Annotations",
-                "pages": [
-                  "reference/create-annotation"
-                ]
+                "pages": ["reference/create-annotation"]
               },
               {
                 "group": "Patch Annotation",
-                "pages": [
-                  "reference/patch-annotation-1"
-                ]
+                "pages": ["reference/patch-annotation-1"]
               },
               {
                 "group": "Get Annotation tags",
-                "pages": [
-                  "reference/get-annotation-tags-1"
-                ]
+                "pages": ["reference/get-annotation-tags-1"]
               },
               {
                 "group": "Create Annotation tag",
-                "pages": [
-                  "reference/create-annotation-tag-1"
-                ]
+                "pages": ["reference/create-annotation-tag-1"]
               }
             ]
           },
@@ -1208,33 +1093,23 @@
               "reference/gdpr-api",
               {
                 "group": "Create a Retrieval",
-                "pages": [
-                  "reference/create-retrieval-1"
-                ]
+                "pages": ["reference/create-retrieval-1"]
               },
               {
                 "group": "Check Status of Retrieval",
-                "pages": [
-                  "reference/get-retrieval"
-                ]
+                "pages": ["reference/get-retrieval"]
               },
               {
                 "group": "Create a Deletion",
-                "pages": [
-                  "reference/create-deletion"
-                ]
+                "pages": ["reference/create-deletion"]
               },
               {
                 "group": "Check Status of Deletion",
-                "pages": [
-                  "reference/get-deletion"
-                ]
+                "pages": ["reference/get-deletion"]
               },
               {
                 "group": "Cancel a Deletion",
-                "pages": [
-                  "reference/delete-deletion"
-                ]
+                "pages": ["reference/delete-deletion"]
               }
             ]
           },
@@ -1267,15 +1142,11 @@
               "reference/feature-flags-api",
               {
                 "group": "Get Flag Definitions",
-                "pages": [
-                  "reference/get-flag-definitions"
-                ]
+                "pages": ["reference/get-flag-definitions"]
               },
               {
                 "group": "Get Variant Assignments",
-                "pages": [
-                  "reference/get-variant-assignments"
-                ]
+                "pages": ["reference/get-variant-assignments"]
               }
             ]
           },
@@ -1326,9 +1197,7 @@
             "pages": [
               {
                 "group": "Overview",
-                "pages": [
-                  "reference/permissions"
-                ],
+                "pages": ["reference/permissions"],
                 "root": "reference/platform-api"
               }
             ],
@@ -1375,43 +1244,43 @@
       {
         "header": "Explore",
         "items": [
-          { "label": "Pricing", "href": "https://mixpanel.com/pricing/" },
-          { "label": "Mixpanel AI", "href": "https://mixpanel.com/ai/" },
-          { "label": "Integrations", "href": "https://mixpanel.com/integrations/" },
-          { "label": "Customer stories", "href": "https://mixpanel.com/customers/" },
-          { "label": "Startup program", "href": "https://mixpanel.com/startups/" }
+          {"label": "Pricing", "href": "https://mixpanel.com/pricing/"},
+          {"label": "Mixpanel AI", "href": "https://mixpanel.com/ai/"},
+          {"label": "Integrations", "href": "https://mixpanel.com/integrations/"},
+          {"label": "Customer stories", "href": "https://mixpanel.com/customers/"},
+          {"label": "Startup program", "href": "https://mixpanel.com/startups/"}
         ]
       },
       {
         "header": "Resources",
         "items": [
-          { "label": "Mixpanel University", "href": "https://university.mixpanel.com/student/catalog" },
-          { "label": "Changelog", "href": "https://docs.mixpanel.com/changelogs" },
-          { "label": "Blog", "href": "https://mixpanel.com/blog/" },
-          { "label": "Events & webinars", "href": "https://mixpanel.com/events/" },
-          { "label": "Template gallery", "href": "https://mixpanel.com/template-gallery" },
-          { "label": "Community", "href": "https://community.mixpanel.com/" },
-          { "label": "Contact support", "href": "https://mixpanel.com/get-support/" },
-          { "label": "System status", "href": "https://www.mixpanelstatus.com/" },
-          { "label": "llms.txt", "href": "https://docs.mixpanel.com/llms.txt" }
+          {"label": "Mixpanel University", "href": "https://university.mixpanel.com/student/catalog"},
+          {"label": "Changelog", "href": "https://docs.mixpanel.com/changelogs"},
+          {"label": "Blog", "href": "https://mixpanel.com/blog/"},
+          {"label": "Events & webinars", "href": "https://mixpanel.com/events/"},
+          {"label": "Template gallery", "href": "https://mixpanel.com/template-gallery"},
+          {"label": "Community", "href": "https://community.mixpanel.com/"},
+          {"label": "Contact support", "href": "https://mixpanel.com/get-support/"},
+          {"label": "System status", "href": "https://www.mixpanelstatus.com/"},
+          {"label": "llms.txt", "href": "https://docs.mixpanel.com/llms.txt"}
         ]
       },
       {
         "header": "Company",
         "items": [
-          { "label": "About us", "href": "https://mixpanel.com/about" },
-          { "label": "Careers", "href": "https://mixpanel.com/jobs/" },
-          { "label": "Partners", "href": "https://mixpanel.com/partners/" },
-          { "label": "Contact sales", "href": "https://mixpanel.com/contact-us/sales/" }
+          {"label": "About us", "href": "https://mixpanel.com/about"},
+          {"label": "Careers", "href": "https://mixpanel.com/jobs/"},
+          {"label": "Partners", "href": "https://mixpanel.com/partners/"},
+          {"label": "Contact sales", "href": "https://mixpanel.com/contact-us/sales/"}
         ]
       },
       {
         "header": "Legal",
         "items": [
-          { "label": "Terms of use", "href": "https://mixpanel.com/legal/terms-of-use/" },
-          { "label": "Privacy policy", "href": "https://mixpanel.com/legal/privacy-policy/" },
-          { "label": "Security", "href": "https://mixpanel.com/legal/security-overview/" },
-          { "label": "Your privacy rights", "href": "#trustarc-placeholder" }
+          {"label": "Terms of use", "href": "https://mixpanel.com/legal/terms-of-use/"},
+          {"label": "Privacy policy", "href": "https://mixpanel.com/legal/privacy-policy/"},
+          {"label": "Security", "href": "https://mixpanel.com/legal/security-overview/"},
+          {"label": "Your privacy rights", "href": "#trustarc-placeholder"}
         ]
       }
     ]
@@ -4911,43 +4780,43 @@
     },
     {
       "source": "/guides/strategic-playbooks/onboarding-playbook/beyond-onboarding",
-      "destination":"/guides/strategic-playbooks/onboarding-playbook"
+      "destination": "/guides/strategic-playbooks/onboarding-playbook"
     },
     {
       "source": "/guides/guides-by-use-case/empower-your-team/mixpanel-agent",
-      "destination":"/guides/mixpanel-agent"
+      "destination": "/guides/mixpanel-agent"
     },
     {
       "source": "/guides/guides-by-use-case/empower-your-team/mixpanel-agent/use-cases",
-      "destination":"/guides/mixpanel-agent/use-cases"
+      "destination": "/guides/mixpanel-agent/use-cases"
     },
     {
       "source": "/guides/guides-by-use-case/empower-your-team/mcp",
-      "destination":"/guides/mcp"
+      "destination": "/guides/mcp"
     },
     {
       "source": "/guides/guides-by-use-case/empower-your-team/mcp/*",
-      "destination":"/guides/mcp/*"
+      "destination": "/guides/mcp/*"
     },
     {
       "source": "/guides/guides-by-use-case/empower-your-team/headless",
-      "destination":"/guides/headless"
+      "destination": "/guides/headless"
     },
     {
       "source": "/guides/guides-by-workflow/write-business-context",
-      "destination":"/guides/use-mixpanel-ai/write-business-context"
+      "destination": "/guides/use-mixpanel-ai/write-business-context"
     },
     {
       "source": "/guides/guides-by-topic/trust-ai-answers",
-      "destination":"/guides/use-mixpanel-ai/trust-ai-answers"
+      "destination": "/guides/use-mixpanel-ai/trust-ai-answers"
     },
     {
       "source": "/docs/quickstart/install-with-ai",
-      "destination":"/docs/install-with-ai"
+      "destination": "/docs/install-with-ai"
     },
     {
       "source": "/docs/quickstart/*",
-      "destination":"/docs/overview/*"
+      "destination": "/docs/overview/*"
     },
     {
       "source": "/guides/glossary",

@@ -3,6 +3,8 @@ title: "Warehouse Metrics"
 sidebarTitle: Warehouse Metrics
 description: "Query your data warehouse and chart the results in Insights"
 related:
+  - /docs/features/warehouse-cohorts
+  - /docs/data-structure/lookup-tables
   - /docs/tracking-methods/warehouse-connectors
   - /docs/reports/insights
   - /docs/features/revenue-analytics
@@ -148,7 +150,6 @@ You use the same warehouse connection for both.
 
 The following are not yet supported:
 
-- **Joining warehouse data with Mixpanel data:** A warehouse metric is computed entirely from your SQL query and isn't combined with Mixpanel behavioral data in the same query.
+- **Joining warehouse data with Mixpanel data:** A warehouse metric is computed entirely from your SQL query and isn't combined with Mixpanel behavioral data in the same query. To combine warehouse and Mixpanel data, see [Warehouse Cohorts](/docs/features/warehouse-cohorts) and [query-based Lookup Tables](/docs/data-structure/lookup-tables#create-a-lookup-table-from-a-warehouse-query).
 - **Filters and breakdowns:** Query builder filters, breakdowns, and board-level global filters don't apply to warehouse metrics. To change what's returned, edit the query.
-- **Schema browser:** Available tables and columns aren't listed in Mixpanel; write your query against tables you already know.
 - **Report types other than Insights:** Warehouse metrics work only in Insights reports.
