@@ -144,7 +144,12 @@ def main() -> int:
                     f"docs.json: redirect '{src}' -> '{dest}' uses insecure 'http://' (use https)"
                 )
             parsed = urlparse(dest)
-            if parsed.hostname == DOCS_HOST and not NON_PAGE_FILE_RE.search(parsed.path):
+            # A dotted path that is a known page or redirect source (e.g. '/x/node.js')
+            # is a page, not a static file.
+            is_file = NON_PAGE_FILE_RE.search(parsed.path) and normalise(parsed.path) not in (
+                file_paths | exact_sources
+            )
+            if parsed.hostname == DOCS_HOST and not is_file:
                 relative = parsed._replace(scheme="", netloc="", path=parsed.path or "/").geturl()
                 all_errors.append(
                     f"docs.json: redirect '{src}' -> '{dest}' points at the docs host "

@@ -111,8 +111,11 @@ def is_internal(link: str) -> bool:
     return True
 
 
-def absolute_url_errors(link: str) -> list[str]:
-    """Policy violations for an absolute link (empty list when fine)."""
+def absolute_url_errors(link: str, known_pages: frozenset[str] | set[str] = frozenset()) -> list[str]:
+    """Policy violations for an absolute link (empty list when fine).
+
+    `known_pages` holds page and redirect-source paths: a dotted path such as
+    '/developer-docs-redirect/node.js' that is in it is a page, not a file."""
     # Markdown allows wrapping a destination in angle brackets: [a](<http://x>)
     if link.startswith("<") and link.endswith(">"):
         link = link[1:-1]
@@ -120,7 +123,8 @@ def absolute_url_errors(link: str) -> list[str]:
     errors: list[str] = []
     if parsed.scheme == "http":
         errors.append(f"insecure 'http://' link '{link}' (use https, or a relative path)")
-    if parsed.hostname == DOCS_HOST and not NON_PAGE_FILE_RE.search(parsed.path):
+    is_file = NON_PAGE_FILE_RE.search(parsed.path) and normalise(link) not in known_pages
+    if parsed.hostname == DOCS_HOST and not is_file:
         relative = parsed._replace(scheme="", netloc="", path=parsed.path or "/").geturl()
         errors.append(f"absolute link to docs host '{link}' (use root-relative '{relative}')")
     return errors
@@ -209,7 +213,7 @@ def main() -> int:
             all_errors.append(f"{rel}: missing image '{raw.strip()}'")
 
         for raw_link in extract_links(content):
-            for msg in absolute_url_errors(raw_link):
+            for msg in absolute_url_errors(raw_link, valid_paths):
                 all_errors.append(f"{rel}: {msg}")
             if not is_internal(raw_link):
                 continue
