@@ -449,7 +449,8 @@
                 "root": "docs/mcp-connections",
                 "pages": [
                   "docs/mcp-connections/github",
-                  "docs/mcp-connections/jira"
+                  "docs/mcp-connections/jira",
+                  "docs/mcp-connections/create-ticket"
                 ]
               },
               "docs/agentic-automations",
@@ -555,8 +556,7 @@
                 "group": "Export Methods",
                 "root": "docs/export-methods",
                 "pages": [
-                  "docs/export-methods/export-all-data",
-                  "docs/export-methods/create-ticket"
+                  "docs/export-methods/export-all-data"
                 ]
               },
               {
