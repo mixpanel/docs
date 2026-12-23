@@ -90,8 +90,6 @@ python scripts/check_redirects.py
 
 ### Known violations
 
-Violations that existed when a check was added are listed in `scripts/docs-ci-baseline.json` and don't fail the build. Only new violations fail. Fix a link or redirect instead of adding it to the baseline. After you fix a baselined violation, remove its entry with:
+Violations that existed when a check was added are listed in `scripts/docs-ci-baseline.json` and don't fail the build. Only new violations fail. Fix a link or redirect instead of adding it to the baseline.
 
-```bash
-python scripts/check_redirects.py --update-baseline
-```
+After you fix a baselined violation, the check reports that the entry is fixed. To remove fixed entries, delete them from `scripts/docs-ci-baseline.json` by hand. Don't run a check with `--update-baseline` to do this. That option rewrites the baseline from the current results, so it also records any new violation as known and makes the check pass.

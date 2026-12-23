@@ -70,7 +70,7 @@ Use cURL for requests to Mixpanel APIs when the page doesn't show an SDK. Follow
 
 - **Use long flags.** Write `--request`, `--header`, `--data`, and `--user`, not `-X`, `-H`, `-d`, and `-u`. Long flags describe themselves, which helps readers who are new to cURL.
 - **Put the URL first.** Start with `curl` and the URL, then add one flag per line, joined with a trailing `\`. Don't use `--url`.
-- **Quote the URL** only when it contains a `?` query string.
+- **Quote the URL** when it contains a `?` query string or a placeholder in angle brackets, such as `<YOUR_PROJECT_ID>`. Bash reads `<` and `>` as file redirects, so an unquoted placeholder makes the command fail if a reader runs it as written.
 - **Show the method** only when it isn't implied. Leave out `--request GET`, and leave out `--request POST` when the request has `--data`. Include `--request` for a `POST` without a body, and for `PUT`, `PATCH`, and `DELETE`.
 - **Show authentication** with the same credential as the endpoint's reference page. See [Authentication](/docs/style-guide/api-reference#authentication).
 - **Set the content type** with `--header "Content-Type: application/json"` for a JSON body, after the authentication header.
@@ -81,7 +81,7 @@ Use cURL for requests to Mixpanel APIs when the page doesn't show an SDK. Follow
 - **Show the response** in a separate `json` block. Include the whole response when it's short. If you trim it, say so in the sentence before the block, for example "The response includes the following fields, among others:".
 
 ```bash
-curl https://mixpanel.com/api/app/projects/<YOUR_PROJECT_ID>/annotations \
+curl "https://mixpanel.com/api/app/projects/<YOUR_PROJECT_ID>/annotations" \
   --user "<serviceaccount_username>:<serviceaccount_secret>" \
   --header "Content-Type: application/json" \
   --data '{
