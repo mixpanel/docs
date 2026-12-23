@@ -250,8 +250,11 @@ Mixpanel is available as an MCP app in [Glean Assistant](https://www.glean.com/b
   The Glean integration is available on all Mixpanel plans at no additional cost.
 </Note>
 
-{/* TODO(verify): whether a Glean admin has to enable the Mixpanel app before users can connect. */}
-{/* TODO(verify): whether EU or IN projects need the custom MCP Server URL (see #mcp-server-urls), as the Claude and ChatGPT sections describe. */}
+A Glean admin must add Mixpanel from the Glean connectors directory and choose who can use it. Each user then signs in to Mixpanel to authorize their own account. MCP must also be enabled for your Mixpanel organization (see [Enable MCP Connections for Your Organization](/docs/mcp-connections#enable-mcp-connections-for-your-organization)).
+
+If your project is in the EU or IN region, ask your Glean admin to add Mixpanel as a custom MCP server using your regional [MCP Server URL](#mcp-server-urls) instead of the catalog template.
+
+{/* TODO(verify): whether the Glean template has a region or URL field, and whether Glean's custom-server OAuth works with the EU and IN endpoints. A Glean admin or the partnership owner can check both. */}
 
 ### Gemini CLI
 
