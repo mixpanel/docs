@@ -3,6 +3,7 @@ sidebarTitle: Cohorts
 title: "Cohorts"
 description: "Group users by demographic and behavior"
 related:
+  - /docs/features/warehouse-cohorts
   - /docs/cohort-sync
   - /docs/users
   - /docs/data-structure/user-profiles
@@ -118,6 +119,12 @@ Finally, use the newly uploaded user property to define your Cohort.
 </Frame>
 
 Note that Cohorts created using this method are static; they will not update over time, as the associated user property remains unchanged.
+
+### Creating a Cohort from a Warehouse Query
+
+If the list of users you want to group lives in your data warehouse, you can write a SQL query to define the cohort instead of building it from Mixpanel events and properties. The query returns a list of distinct IDs, and Mixpanel creates a cohort from the matching users. The cohort re-syncs on a schedule you choose.
+
+See [Warehouse Cohorts](/docs/features/warehouse-cohorts) for the full guide.
 
 ## Using Cohorts in Analysis
 

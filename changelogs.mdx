@@ -10,6 +10,20 @@ Get all the latest updates in your inbox.
 
 <SubscribeButtonWithModal />
 
+<Update label="2026-12-23">
+  ## Warehouse Cohorts and query-based Lookup Tables
+
+  You can now write SQL against your connected warehouse to create a cohort of Mixpanel users or a lookup table, without importing data into Mixpanel.
+
+  - **Warehouse Cohorts:** Write a query that returns distinct IDs, and Mixpanel turns it into a cohort you can use in any report to filter, break down, or compare users. Cohorts re-sync on a schedule you choose (hourly, daily, or weekly).
+  - **Query-based Lookup Tables:** Define a lookup table with a SQL query instead of selecting a whole table. Map the results to a Mixpanel property and use the columns in filters and breakdowns.
+  - **Manage from one place:** Create and manage warehouse metrics, cohorts, and lookup tables from **Project Settings** > **Warehouse Data**, with matching entry points in Lexicon.
+
+  Supported on Snowflake, BigQuery, and Redshift. Up to 5M members per cohort and 5M rows per lookup table.
+
+  [Warehouse Cohorts →](/docs/features/warehouse-cohorts) · [Query-based Lookup Tables →](/docs/data-structure/lookup-tables#create-a-lookup-table-from-a-warehouse-query)
+</Update>
+
 <Update label="2026-12-18">
   ## MCP Connections: Write Access is now Generally Available
 

@@ -1,0 +1,142 @@
+---
+title: "Warehouse Cohorts"
+sidebarTitle: Warehouse Cohorts
+description: "Write a SQL query against your data warehouse to create a cohort of Mixpanel users"
+related:
+  - /docs/features/warehouse-metrics
+  - /docs/users/cohorts
+  - /docs/data-structure/lookup-tables
+  - /docs/tracking-methods/warehouse-connectors
+---
+
+Warehouse Cohorts let you write a SQL query against a connected data warehouse and turn the results into a Mixpanel cohort. The query returns a list of user IDs, and Mixpanel creates a cohort from the IDs that match users in your project. You can then use the cohort in reports like any other cohort: filter by it, break down by it, or compare it with other cohorts.
+
+This is useful when the list of users you want to analyze lives in your warehouse rather than in Mixpanel. For example, you might have a CRM stage, a support-ticket history, or a billing status in your warehouse that you want to use to segment Mixpanel behavioral data, without importing that data into Mixpanel.
+
+## Before you begin
+
+To use Warehouse Cohorts, you need a connected warehouse. Mixpanel supports the following warehouses for this feature:
+
+- Snowflake
+- BigQuery
+- Redshift
+
+<Note>
+  Databricks and Postgres are not yet supported for Warehouse Cohorts. Databricks is supported for [Warehouse Connectors](/docs/tracking-methods/warehouse-connectors) and [Warehouse Metrics](/docs/features/warehouse-metrics), but not for Warehouse Cohorts or [query-based Lookup Tables](/docs/data-structure/lookup-tables#create-a-lookup-table-from-a-warehouse-query).
+</Note>
+
+If you don't have a warehouse connected yet, follow Step 1 of [Connect a warehouse](/docs/tracking-methods/warehouse-connectors#step-1-connect-a-warehouse).
+
+## Permissions
+
+| Access | What they can do |
+| --- | --- |
+| **Project Admins** | Create, edit, and delete warehouse cohorts, set the refresh schedule, and trigger manual syncs. |
+| **Other Users** | Use a warehouse cohort in reports if it has been shared with them. |
+
+For Enterprise accounts using [Custom Roles](/docs/orgs-and-projects/roles-and-permissions#custom-roles), create and manage warehouse cohorts requires the **Create and Manage Data Warehouses** permission.
+
+## Creating a warehouse cohort
+
+<Steps>
+  <Step title="Open the warehouse cohort builder">
+    Go to **Project Settings** > **Warehouse Data** > **Create** > **Cohort**, then select the connected warehouse source you want to query.
+
+    You can also start from the cohort builder or from **Lexicon** > **Cohorts**, which redirects you to the Warehouse Data page.
+  </Step>
+  <Step title="Write your SQL query">
+    Write a query that returns a column of distinct user IDs. Each row should contain one ID that corresponds to a user's `distinct_id` in Mixpanel.
+
+    ```sql
+    -- Example: users who filed a support ticket in the last 30 days
+    SELECT DISTINCT customer_id
+    FROM support.tickets
+    WHERE created_at >= DATEADD(day, -30, CURRENT_DATE)
+    ```
+  </Step>
+  <Step title="Run and preview">
+    Click **Run** to execute the query and preview the results. The preview shows the IDs your query returns.
+
+    <Note>
+      The preview does not verify whether the returned IDs match users in your Mixpanel project. IDs that don't match any Mixpanel user are ignored when the cohort is created.
+    </Note>
+  </Step>
+  <Step title="Configure the refresh schedule">
+    Choose how often Mixpanel re-runs the query and updates the cohort membership:
+
+    - **Hourly**
+    - **Daily**
+    - **Weekly**
+
+    Each refresh runs the query in your warehouse, which uses warehouse compute and may affect your warehouse bill.
+  </Step>
+  <Step title="Name and save">
+    Give the cohort a name and save it. Mixpanel runs the query, matches the returned IDs against users in your project, and creates the cohort. You can then share it with other users in your project.
+  </Step>
+</Steps>
+
+## How ID matching works
+
+Warehouse Cohorts match the IDs your query returns against the canonical `distinct_id` of users in your Mixpanel project. A few things to keep in mind:
+
+- **Exact match only.** IDs must match exactly, including case and whitespace. `abc123` does not match `ABC123`.
+- **No alias resolution.** Mixpanel does not resolve aliases when matching. The ID in your query must be the user's canonical `distinct_id`.
+- **NULL and empty values are skipped.** Rows where the ID column is `NULL` or an empty string are ignored.
+- **Only the ID column is used.** If your query returns additional columns, they are ignored. Only the designated ID column is used for cohort membership.
+
+## Syncing and refresh
+
+After a warehouse cohort is created, Mixpanel keeps it fresh by re-running the query on the schedule you chose. You can also trigger a manual sync at any time by clicking **Sync Now** on the cohort's detail page.
+
+Each cohort tracks a **sync history** that shows:
+
+- The time of each refresh
+- The member count after each refresh
+- The query that was run
+- The sync status (success or failure)
+
+If a sync fails (for example, because of a warehouse connectivity issue or a query error), the cohort keeps the membership from its last successful sync.
+
+## Using warehouse cohorts in reports
+
+Warehouse cohorts work like any other Mixpanel cohort. You can:
+
+- **Filter** any report to only include users in the cohort.
+- **Break down** a metric by the cohort to compare users inside vs. outside it.
+- **Combine** warehouse cohorts with behavioral cohorts using AND/OR operators in the cohort builder.
+- **Visualize cohort size** over time in an Insights report.
+
+For more on how to use cohorts in analysis, see [Using Cohorts in Analysis](/docs/users/cohorts#using-cohorts-in-analysis).
+
+## Managing warehouse cohorts
+
+You can view and manage warehouse cohorts from **Project Settings** > **Warehouse Data** or from **Lexicon** > **Cohorts**.
+
+From the Warehouse Data page, you can:
+
+- View the cohort's query, refresh schedule, and sync history
+- Trigger a manual sync
+- Edit the refresh schedule
+- Delete the cohort
+
+<Note>
+  You cannot delete a warehouse cohort while another cohort's definition references it. Remove the reference first, then delete the warehouse cohort.
+</Note>
+
+## Limits
+
+- Up to **5 million members** per warehouse cohort. If your query returns more than 5 million distinct IDs, the cohort creation fails.
+- Warehouse Cohorts are supported on **Snowflake**, **BigQuery**, and **Redshift** only. Databricks is not yet supported.
+
+## Warehouse costs
+
+Each sync runs the query in your warehouse and uses warehouse compute. The refresh schedule you choose controls how often that compute is used. Mixpanel does not add a separate charge for running warehouse cohort queries.
+
+## How Warehouse Cohorts differ from other cohort types
+
+| | Behavioral cohorts | CSV cohorts | Warehouse Cohorts |
+| --- | --- | --- | --- |
+| **Defined by** | Mixpanel events and properties | A CSV upload of distinct IDs | A SQL query against your warehouse |
+| **Updates** | Dynamically recomputed on each query | Static unless you re-upload | Re-synced on a schedule you choose |
+| **Data source** | Mixpanel | A file you upload | Your data warehouse |
+| **Use case** | Segment by in-product behavior | One-time lists (e.g., experiment groups) | Segment by data that lives in your warehouse (CRM, billing, support) |
