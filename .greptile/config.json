@@ -1,6 +1,11 @@
 {
   "rules": [
     {
+      "id": "filenames-meaningful",
+      "rule": "Names of files and folders added or renamed in the PR should say what they contain, in a few specific words. Flag filler words (new, final, misc, temp, copy, untitled, screenshot, v2) and names that don't match the content.",
+      "severity": "low"
+    },
+    {
       "id": "changelog-learn-more",
       "rule": "Each new entry must end with `[Learn more →](<path>)`. The link must resolve, any #anchor must match a real heading, and the target must document the announced change, not a general overview. If no page documents it, flag that docs are needed. Inline links do not replace the closing link.",
       "scope": ["changelogs.mdx"],
@@ -35,6 +40,12 @@
       "rule": "Titles use 'Product: Feature or change'. <Update label> dates use YYYY-MM-DD. Deprecations have one deadline, and date ranges use 'to' and 'through' correctly. Entries over roughly 900 words should link to a standalone page instead.",
       "scope": ["changelogs.mdx"],
       "severity": "low"
+    },
+    {
+      "id": "docs-section-landing-pages",
+      "rule": "A .mdx page that sits next to a folder with the same name is a section landing page and must link every direct child page or subfolder in a <CardGroup> of <Card href=\"...\"> entries. Flag landing pages with prose-only or empty content, landing pages that link to fewer children than exist in their folder, and any card href that doesn't resolve to a file under docs/. Don't keep an empty landing page as a group root; point the root at a real page.",
+      "scope": ["docs/"],
+      "severity": "medium"
     }
   ]
 }
