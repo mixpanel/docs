@@ -4989,6 +4989,26 @@
     {
       "source": "/docs/API-reference",
       "destination": "/docs/style-guide/api-reference"
+    },
+    {
+      "source": "/docs/terminology",
+      "destination": "/docs/style-guide/terminology"
+    },
+    {
+      "source": "/docs/grammar-punctuation",
+      "destination": "/docs/style-guide/grammar-punctuation"
+    },
+    {
+      "source": "/docs/code-examples",
+      "destination": "/docs/style-guide/code-examples"
+    },
+    {
+      "source": "/docs/accessibility",
+      "destination": "/docs/style-guide/accessibility"
+    },
+    {
+      "source": "/docs/writing-for-agents",
+      "destination": "/docs/style-guide/writing-for-agents"
     }
   ]
 }
