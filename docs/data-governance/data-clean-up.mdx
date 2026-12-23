@@ -26,6 +26,26 @@ In this section, we will look at tips and tricks on how to clean up messy data w
 
 If you're on an Enterprise plan with AI features enabled, Mixpanel can automatically discover duplicate events and event properties for you and merge them in bulk. See [AI-Powered Data Governance → Merge suggestions](/docs/data-governance/ai-powered-data-governance#merge-suggestions).
 
+### Stale event definitions are cleaned up automatically
+
+Lexicon automatically removes event definitions that nobody uses or has documented, so your data dictionary stays focused on the events that matter. Over time, projects can accumulate hundreds of thousands of these leftover definitions, which makes governance harder.
+
+An event definition is considered stale when all of the following are true:
+
+- It has no metadata: no display name, description, tags, or owners (user or team contacts).
+- It isn't kept by any of the following: a platform, event media, an open data volume anomaly, a merge, or a link to a custom event or autocapture.
+- It isn't verified or [Blocked](/docs/data-governance/lexicon#blocking-data).
+- It isn't used, which means all of the following are true:
+  - It hasn't received any events with that name in the last 30 days.
+  - It hasn't been queried in the UI or through the API in the last 30 days.
+  - No saved report references it, regardless of when that report was created.
+
+An event you still send to Mixpanel isn't stale, even if you never query it, because it has received events in the last 30 days. Hiding an event doesn't protect it.
+
+Each project is checked weekly, and stale event definitions are marked as deleted and removed from Lexicon. They are permanently removed 60 days later, along with their attached property definitions. Your event data isn't deleted.
+
+To keep an event out of this cleanup, add a display name, description, tag, or owner to it in Lexicon. If a deleted event is sent to Mixpanel again, it reappears in Lexicon automatically.
+
 ### Leverage Lexicon for a quick spot check
 
 #### Blocking events that are not queried
