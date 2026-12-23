@@ -40,7 +40,7 @@ To disable the connector, select the Iterable dropdown and click **Disconnect**.
     3. Click Export to \> Iterable. Select either one-time sync or dynamic sync. Click **Start Sync**.
 
     <Frame>
-      ![iterable 3 Image](/images/iterable3.png)
+      ![A cohort's Export to menu with Iterable (Default) as the destination.](/images/cohort-export-iterable.png)
     </Frame>
   </Tab>
 </Tabs>
@@ -64,7 +64,7 @@ You must log in to Iterable to use the Mixpanel Cohorts to send campaigns.
 The Mixpanel Cohort is available in the Audience list. Mixpanel exports cohort data as `mixpanel_<Cohort Name>_<Cohort ID>`.
 
 <Frame>
-  ![iterable 4 Image](/images/Iterable4.png)
+  ![Iterable Audience menu with Lists highlighted, where the exported Mixpanel cohort appears.](/images/iterable-audience-lists.png)
 </Frame>
 
 ## Matching Users between Mixpanel and Iterable
@@ -74,7 +74,7 @@ The Mixpanel Cohort is available in the Audience list. Mixpanel exports cohort d
 The best way to match users from Mixpanel to Iterable is to grab the value displayed as `userId` in Iterable and store it as a profile property for the user in Mixpanel under the name `$iterable_user_id`. This also prevents Iterable from overwriting the Iterable User ID with the Mixpanel Distinct ID upon cohort sync from Mixpanel. For context, the value you should store as `$iterable_user_id` in the Mixpanel profile would look like this in Iterable:
 
 <Frame>
-  ![Iterable's user ID](/images/iterable_user_id.png)
+  ![A sample Iterable user record showing the userId field that Mixpanel cohorts sync to.](/images/iterable-user-id-field.png)
 </Frame>
 
 Iterable uses an email address to match users from the cohort with users from their system. The integration will fail if an email address is not sent. In order to use this integration, you must set email as a user profile property.
