@@ -7,6 +7,8 @@ related:
   - /docs/mixpanel-agent
 ---
 
+import EnableMCPConnections from "/snippets/enable-mcp-connections.mdx";
+
 ## Overview
 
 MCP Connections let [Mixpanel Agent](/docs/mixpanel-agent) read context from the tools your team already uses. Each connection links your own account on an external [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server to Mixpanel, so the Agent can pull in issues, pull requests, docs, and tickets alongside your Mixpanel data.
@@ -32,17 +34,7 @@ Each tool can be connected once per user.
 
 ## Enable MCP Connections for Your Organization
 
-MCP Connections are off by default. An organization admin or owner must turn them on before anyone can connect a tool.
-
-1. Go to **Settings → Org → AI Settings**.
-2. Under **Mixpanel AI**, make sure **Enable Mixpanel AI Features** is on. MCP Connections require Mixpanel AI.
-3. Turn on **Enable MCP Connectors**.
-
-  <Frame>
-    ![Mixpanel AI Settings](/images/ai-settings-screenshot.png)
-  </Frame>
-
-When this setting is off, members cannot add connections, and Mixpanel Agent does not use any existing connections. Members can still view and delete connections they already have.
+<EnableMCPConnections />
 
 ## Add a Connection
 

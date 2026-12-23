@@ -10,6 +10,7 @@ related:
 ---
 
 import CreateTicketFromMixpanel from "/snippets/create-ticket-from-mixpanel.mdx";
+import EnableMCPConnections from "/snippets/enable-mcp-connections.mdx";
 
 When you find a problem in Mixpanel, you can create a ticket for it in Linear or Jira without leaving Mixpanel. Mixpanel writes the ticket from what it already knows, so engineers get the evidence with the ticket and nobody has to rebuild the context in another tool.
 
@@ -36,9 +37,16 @@ RCA and automation tickets use these description sections: **Summary**, **Confid
 
 ## Before you begin
 
-You need the following to create a ticket:
+You need the following to create a ticket.
 
-- **Mixpanel AI and MCP connectors turned on.** An organization admin turns on MCP connectors in **Settings** → **Org** → **AI Settings**, and Mixpanel AI must be on. If connectors are off, the Create Ticket modal asks non-admins to ask an admin. Admins can turn connectors on from the modal.
+### Turn on MCP connections
+
+<EnableMCPConnections />
+
+If connectors are off, the Create Ticket modal asks non-admins to ask an admin. Admins can turn connectors on from the modal.
+
+### Requirements
+
 - **Project write access.** Users with read-only access to the project see the Create Ticket button disabled.
 - **A write-capable connection.** Your personal MCP connection to Linear or Jira must allow creating issues. If it doesn't, the modal says that creating issues isn't available for your organization yet.
 - **Sensitive-data access for replays that hold sensitive data.** If a project's replays contain sensitive data, you need sensitive-data access to create a ticket from one.
