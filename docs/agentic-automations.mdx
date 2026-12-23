@@ -7,6 +7,8 @@ related:
   - /docs/features/slack-integration
 ---
 
+import CreateTicketFromMixpanel from "/snippets/create-ticket-from-mixpanel.mdx";
+
 ## Overview
 
 Mixpanel Agentic Automations are sub-agents of Mixpanel Agent that you configure once to do recurring analysis work for you, and deliver the result where you already work. You decide when an Automation runs, on a schedule or when a metric crosses a threshold, and what it should look at; the agent does the analysis and sends you the result.
@@ -92,6 +94,12 @@ The Automation checks the condition every hour, looking at the most recent perio
 - Any shifts the agent considers notable, with the agent's reasoning.
 - If you set a breakdown, the top 5 and bottom 5 performing segments for that property.
 - If a threshold triggered the run, the rule that fired and the value that met it.
+
+## Create a ticket
+
+<CreateTicketFromMixpanel />
+
+The ticket then appears in Mixpanel, so the next person sees that it's already filed. See [Create tickets (Linear and Jira)](/docs/mcp-connections/create-ticket).
 
 ## Manage Automations with Mixpanel Agent
 
