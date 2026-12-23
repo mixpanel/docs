@@ -15,8 +15,9 @@ Get all the latest updates in your inbox.
 
   Lexicon now automatically removes event definitions that nobody uses or has documented, so your data dictionary shows the events that matter. Projects that have tracked many events over time can accumulate hundreds of thousands of these leftover definitions. With this update:
 
-  - **Stale definitions are cleaned up daily:** An event definition with no metadata, no use in the last 30 days, and no verified or dropped status is marked as deleted. It is permanently removed 60 days later, along with its property definitions.
+  - **Stale definitions are checked weekly:** Each project is checked once a week. An event definition with no metadata, no use in the last 30 days (no events received, no UI or API queries, and no saved report referencing it), and no verified or dropped status is marked as deleted. It is permanently removed 60 days later, along with its property definitions.
   - **Keep what you need:** Add a display name, description, tag, or owner to an event to keep it out of the cleanup.
+  - **Some projects are skipped:** Projects with fewer than 50 live event definitions aren't cleaned up. In Event Approval projects, only events still awaiting approval can be deleted.
   - **Event data is unchanged:** Only event definitions are removed, not the event data you've sent to Mixpanel. If a deleted event is sent again, it reappears in Lexicon automatically.
 
   [Learn more →](/docs/data-governance/data-clean-up#stale-event-definitions-are-cleaned-up-automatically)
