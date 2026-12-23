@@ -126,6 +126,18 @@
             "ruleset": {
               "additionalProperties": true,
               "type": "object"
+            },
+            "created_by_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "ID of the user recorded as the feature flag's creator."
             }
           },
           "required": [

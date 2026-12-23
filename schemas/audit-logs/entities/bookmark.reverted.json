@@ -47,6 +47,18 @@
                 }
               ],
               "default": null
+            },
+            "created_by_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "ID of the user recorded as the report's creator."
             }
           },
           "required": [
@@ -86,6 +98,18 @@
                 }
               ],
               "default": null
+            },
+            "created_by_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "ID of the user recorded as the report's creator."
             }
           },
           "required": [
