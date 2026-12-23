@@ -28,6 +28,8 @@
     opt_out_tracking_by_default: true,
     opt_out_persistence_by_default: true,
     secure_cookie: true,
+    record_sessions_percent: 5,
+    record_heatmap_data: true,
   };
   // The standard Mixpanel JS snippet, unmodified: it defines a window.mixpanel
   // stub that queues calls and loads mixpanel-2-latest.min.js.
