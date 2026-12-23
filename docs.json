@@ -477,7 +477,15 @@
                 "root": "docs/orgs-and-projects",
                 "pages": [
                   "docs/orgs-and-projects/organizations",
-                  "docs/orgs-and-projects/managing-projects",
+                  {
+                    "group": "Managing Projects",
+                    "root": "docs/orgs-and-projects/managing-projects",
+                    "pages": [
+                      "docs/orgs-and-projects/managing-projects/create-project",
+                      "docs/orgs-and-projects/managing-projects/configure-project",
+                      "docs/orgs-and-projects/managing-projects/change-remove-project"
+                    ]
+                  },
                   "docs/orgs-and-projects/roles-and-permissions"
                 ]
               },
@@ -3047,7 +3055,7 @@
     },
     {
       "source": "/hc/en-us/articles/115004490503*",
-      "destination": "/docs/orgs-and-projects/managing-projects#viewing-project-information"
+      "destination": "/docs/orgs-and-projects/managing-projects/configure-project#viewing-project-information"
     },
     {
       "source": "/hc/en-us/articles/115004490583*",
@@ -3071,7 +3079,7 @@
     },
     {
       "source": "/hc/en-us/articles/115004493763*",
-      "destination": "/docs/orgs-and-projects/managing-projects#merge-or-combine-mixpanel-projects"
+      "destination": "/docs/orgs-and-projects/managing-projects/change-remove-project#merge-mixpanel-projects"
     },
     {
       "source": "/hc/en-us/articles/115004494783*",
@@ -3123,7 +3131,7 @@
     },
     {
       "source": "/hc/en-us/articles/115004505106*",
-      "destination": "/docs/orgs-and-projects/managing-projects#creating-projects"
+      "destination": "/docs/orgs-and-projects/managing-projects/create-project"
     },
     {
       "source": "/hc/en-us/articles/115004507523-How-is-Mixpanel-different-from-Google-Analytics-",
@@ -3187,7 +3195,7 @@
     },
     {
       "source": "/hc/en-us/articles/115004547203*",
-      "destination": "/docs/orgs-and-projects/managing-projects#manage-timezones-for-projects"
+      "destination": "/docs/orgs-and-projects/managing-projects/configure-project#manage-timezones-for-projects"
     },
     {
       "source": "/hc/en-us/articles/115004547263*",
@@ -3667,7 +3675,7 @@
     },
     {
       "source": "/hc/en-us/articles/360024815311*",
-      "destination": "/docs/orgs-and-projects/managing-projects#transfer-project-to-another-organization"
+      "destination": "/docs/orgs-and-projects/managing-projects/change-remove-project#transfer-project-to-another-organization"
     },
     {
       "source": "/hc/en-us/articles/360024910951*",

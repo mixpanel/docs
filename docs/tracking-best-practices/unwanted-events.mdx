@@ -19,7 +19,7 @@ By the end, you can:
 
 - Some features in this guide depend on your plan and your role in the project. See the [pricing page](https://mixpanel.com/pricing/) and [Roles and permissions](/docs/orgs-and-projects/roles-and-permissions) to check what you can use.
 - Know where your events come from: browsers, mobile apps, your servers, or a mix. The right approach depends on it.
-- Test tracking changes in a development project before you apply them to production. See [Managing projects](/docs/orgs-and-projects/managing-projects#creating-projects).
+- Test tracking changes in a development project before you apply them to production. See [Managing projects](/docs/orgs-and-projects/managing-projects/create-project#creating-projects).
 
 ## What your project token allows
 
@@ -108,7 +108,7 @@ Data Deletion doesn't delete individual event properties. Use the [GDPR API](/re
 
 ## Replace your project token
 
-Organization and project Admins and Owners can reset a project token themselves in **Settings** -\> **Project Settings**. If you don't have that role, ask an Admin or Owner to do it, or [contact Support](https://mixpanel.com/get-support). Be ready to update the token in your code as soon as you reset it. After you reset it, the original token becomes invalid immediately. Any code that still uses the original token sends data that won't be ingested into your project, so replace it with the new token everywhere you send data. Users on older versions of your app that still use the original token can lose data, because Mixpanel no longer ingests what those versions send. See [Managing projects](/docs/orgs-and-projects/managing-projects#reset-project-token).
+Organization and project Admins and Owners can reset a project token themselves in **Settings** -\> **Project Settings**. If you don't have that role, ask an Admin or Owner to do it, or [contact Support](https://mixpanel.com/get-support). Be ready to update the token in your code as soon as you reset it. After you reset it, the original token becomes invalid immediately. Any code that still uses the original token sends data that won't be ingested into your project, so replace it with the new token everywhere you send data. Users on older versions of your app that still use the original token can lose data, because Mixpanel no longer ingests what those versions send. See [Managing projects](/docs/orgs-and-projects/managing-projects/configure-project#reset-project-token).
 
 ## Check that your changes worked
 

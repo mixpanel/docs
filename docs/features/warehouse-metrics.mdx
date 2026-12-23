@@ -88,7 +88,7 @@ For a **Timeseries Metric**, Mixpanel reads the time zone from the values in you
 - **If a value includes a UTC offset, Mixpanel uses it.** In `2026-08-25T02:00:00-04:00`, the trailing `-04:00` means Eastern time; in `2026-08-23T13:00:00+09:00`, the `+09:00` means Korea Standard Time.
 - **If a value has no offset, Mixpanel assumes UTC.** A value like `2026-08-25T02:00:00` is treated as 2:00 AM UTC.
 
-Either way, Mixpanel converts the timestamp to your [project time zone](/docs/orgs-and-projects/managing-projects#manage-timezones-for-projects) when displaying the metric on a chart, so warehouse metrics line up with your Mixpanel metrics on the same time axis.
+Either way, Mixpanel converts the timestamp to your [project time zone](/docs/orgs-and-projects/managing-projects/configure-project#manage-timezones-for-projects) when displaying the metric on a chart, so warehouse metrics line up with your Mixpanel metrics on the same time axis.
 
 <Note>
   If your warehouse stores timestamps in local time without an offset, they'll be read as UTC and may land in the wrong time bucket. Include the offset in your query's output, or convert to UTC in your SQL, so the values are unambiguous.
