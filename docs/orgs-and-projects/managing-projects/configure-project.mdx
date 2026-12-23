@@ -1,0 +1,183 @@
+---
+title: "Configure a Project"
+description: "View project details and access keys, rotate tokens, set timezones and time periods, and import or export data"
+---
+
+## Viewing Project Information
+
+To view project information:
+
+1. In Organization Settings, click **Projects**.
+2. Click a project. You’ll see information about project details, usage statistics, and access keys.
+
+### Project Details
+
+You can edit the name of the project and its time zone. To edit, click the Pencil icon in the "Name" and "Timezone" fields.
+
+<Frame>
+  ![manageprojects 3 Image](/images/manageprojects3.png)
+</Frame>
+
+This table describes the type of details Mixpanel provides for your project.
+
+| **Fields** | **Description** |
+| --- | --- |
+| Organization | The name of the organization where the project is. |
+| Project ID | The ID number of the project. |
+| Data Residency | Where the data centers hosting the data pool of this project are located. |
+| Timezone | The time zone you assign to the project. |
+| Created By | The name of the user who created the project. |
+| Date Created | The date when the project was created. |
+| Access URL | The URL where you can access the project. |
+
+### Access Keys
+
+This table provides the values for the **project token** and the **API secret**. The token is necessary when setting up your tracking.
+
+<Warning>
+  <strong>API Secret Deprecation</strong>
+
+  The project API secret is deprecated and will be retired on **March 3, 2027**. Newly created projects no longer have access to this authentication method. For new projects or integrations, use [Service Accounts](/reference/service-accounts) instead. Existing API‑secret workflows will continue to work until retirement, but should be migrated when convenient.
+</Warning>
+
+<Frame>
+  ![manageprojects 4 Image](/images/manageprojects4.png)
+</Frame>
+
+## Find Your Project Tokens
+
+Each Mixpanel account can contain multiple projects. Each project has its own unique routing number, which we call a project token. Whenever you want to send data to a specific project, you'll need to specify the project token so we know where to put the data.
+
+### Locate Current Project Token
+
+Click the Settings gear in the lower left-hand corner of your Mixpanel project and select Project Settings to see your Project Token under the Access Keys table.
+
+<Frame>
+  ![manageprojects 4 Image](/images/manageprojects4.png)
+</Frame>
+
+### Locate Tokens for All Projects in Your Mixpanel Account
+
+To view the project tokens for all your projects, click the **Settings** gear icon and select **Personal Settings**.
+
+<Frame>
+  ![manageprojects 7 Image](/images/manageprojects7.png)
+</Frame>
+
+Then select the Projects tab.
+
+<Frame>
+  ![manageprojects 8 Image](/images/manageprojects8.png)
+</Frame>
+
+#### Reset Project API Secret
+
+You can reset the API Secret for any projects you own. To do so, go to **Settings** → **Profile** → **Projects** → **Your Projects**, and click **Reset** next to the desired project.
+
+#### Reset Project Token
+
+<Note>
+  You must have an Admin or Owner organization/project role to regenerate a project's token. Learn more about [Roles and Permissions](/docs/orgs-and-projects/roles-and-permissions).
+</Note>
+
+<Warning>
+  **Resetting the project's token immediately invalidates the current one**.
+Data sent by SDKs, servers, and integrations still using the old token will be automatically discarded and **can't be recovered**. It's strongly recommended to perform this action outside business hours to avoid data loss.
+To resume sending data to your project, update your implementation(s) with the new token - do note that it can take up to about an hour for the change to take effect everywhere.
+
+This action can't be undone, so proceed carefully.
+</Warning>
+
+To rotate your project's token:
+
+1. Navigate to the 'Access Keys' section using either route:
+   - **Settings** -\> **Project Settings** -\> Overview tab -\> 'Access Keys' section.
+   - **Settings** -\> **Organization Settings** -\> **Projects** tab -\> select the project -\> Overview tab -\> 'Access Keys' section.
+2. Click the 'Reset' button.
+3. Update your SDKs, servers, and integrations with the new token.
+
+## Manage Timezones for Projects
+
+<Note>
+  For projects created before January 1st, 2023, Mixpanel converts event timestamps to your project timezone before writing the event to your Mixpanel data stores, meaning that event timestamps are stored based on the project timezone setting at the time of ingestion.
+</Note>
+
+Mixpanel records all events in [Coordinated Universal Time (UTC)](https://www.worldtimeserver.com/learn/what-is-utc/) at intake. Changing the timezone for any project under Project Settings only affects the timezone in which Mixpanel outputs results.
+
+Mixpanel sets project time zones by city or region. If a city or region observes Daylight Saving Time, the ingestion offset adjusts appropriately.
+
+### Changing your Timezone
+
+<Note>
+  You must have an admin or owner project role to change your project timezone setting. Learn more about [Roles and Permissions](/docs/orgs-and-projects/roles-and-permissions).
+</Note>
+
+By default, Mixpanel sets your timezone to UTC.
+
+Only project owners and admins can change project settings.
+
+To change the project's timezone:
+
+1. Navigate to **Settings** -\> **Project Settings**.
+2. In **Overview**, select the pencil icon in the **Timezone** field to display a list of timezones.
+3. Select a timezone and click **Save**.
+
+> Note that changing the timezone will not affect any data; it only affects the timezone in which we output results.
+
+#### Sending Date Properties to Mixpanel
+
+[Date properties are one of the five data types](/docs/data-structure/property-reference/data-type#date) Mixpanel accepts. Mixpanel events should be ingested with timestamps set to Coordinated Universal Time (UTC). If you overwrite the default timestamp, import old data, or set a property that is in date format (e.g., Account Created Date), be sure to send the timestamp or date in UTC.
+
+For this type of property, Mixpanel recommends an ISO-formatted date string (YYYY-MM-DDTHH:mm:ss) to use in your Mixpanel reports.
+
+Below are some code examples from Mixpanel's client-side libraries that allow you to send a property to Mixpanel with a correctly formatted UTC timestamp.
+
+```text
+JavaScript: new Date().toISOString()
+mixpanel.track("Sign Up", {"Account Created Date": new 
+Date().toISOString()});
+iOS: [NSDate date]
+NSDate *today = [NSDate date];
+[mixpanel.people set:@{@"Account Created Date": @today}];
+Android: dateFormat.format(new Date()) 
+final DateFormat dateFormat = new 
+SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US); 
+dateFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
+JSONObject props = new JSONObject(); 
+try {
+props.put("time-example", dateFormat.format(new Date())); 
+} catch (Exception e) {
+}
+Mixpanel.track("Account Created Date", props);
+```
+
+#### Exporting Data from Mixpanel
+
+<Note>
+  For projects created before 1 January 2023, the `from_date` and `to_date` params for the Export API are interpreted using your project's current timezone setting.
+</Note>
+
+When you’re exporting raw data from Mixpanel using the [Export API](/reference/raw-event-export), your request requires the date parameters `from_date` and `to_date` to determine which date range of data to return. Mixpanel's raw export API interprets the "from\_date" and "to\_date" parameters using UTC timezone.
+
+The `$time` property values from your raw event export are Unix timestamps, which represent the number of seconds that have elapsed since 00:00:00 on January 1, 1970. Note that [the timezone of the `$time` property in your exports depends on how your project records time at ingestion](/docs/orgs-and-projects/managing-projects/configure-project#manage-timezones-for-projects).
+
+#### Importing Data into Mixpanel
+
+Always send imported data to Mixpanel in UTC to ensure it displays correctly in your project.
+
+Mixpanel stores your data in UTC, then uses your project timezone setting to output data in your selected timezone. For projects created before January 1st, 2023, your UTC timestamps are converted to the project's timezone before ingestion, meaning that your event data is stored in the project's timezone.
+
+## Time Period Settings
+
+Time period settings control how Mixpanel groups data into weeks and quarters across reports in your project. They are configured at the project level and apply to every report.
+
+To configure these settings, navigate to **Settings** -\> **Project Settings**. You can set:
+
+- **Start of week** — the day Mixpanel treats as the first day of the week (for example, changing it from Monday to Saturday). This affects weekly bucketing and any report that groups or rolls up data by week.
+- **Start of quarter** — the month Mixpanel treats as the first month of each quarter, for organizations whose fiscal calendar doesn't begin in January.
+
+<Note>
+  These settings are respected by relative date range presets. For example, [Week to Date](/docs/reports#to-date) begins counting from your configured start of week.
+</Note>
+
+Viewing and editing time period settings is governed by the **Access Time Period Settings** permission. Editing requires a role with edit access (project Owners and Admins), while Analysts and Consumers have view-only access. Learn more about [Roles and Permissions](/docs/orgs-and-projects/roles-and-permissions).

@@ -1,0 +1,47 @@
+---
+title: "Create a Project"
+description: "Create a Mixpanel project in the app, or provision one from Stripe Projects"
+---
+
+## Creating Projects
+
+<Note>
+  To create a project, you will need an admin or owner organization role. Learn more about [Roles and Permissions](/docs/orgs-and-projects/roles-and-permissions).
+</Note>
+
+Your first project will be created automatically when you create an Organization in Mixpanel. You can create additional projects as follows -- we recommend creating a Development project to test any tracking changes before pushing them to production.
+
+<Frame>
+  ![manageprojects 1 Image](/images/manageprojects1.png)
+</Frame>
+
+To create a new Mixpanel project:
+
+1. In Organization Settings, click **Projects** in the left-side menu.
+2. Click **Create Project**. A pop-up will appear.
+3. Enter a name for the project and click **Create Project**.
+4. Choose the residency of your data. **ATTENTION!** This can't be changed once the project is created.
+5. Choose the timezone of your project.
+6. Click on "Create".
+7. The new project will appear now in the list of projects.
+
+<Frame>
+  ![manageprojects 2 Image](/images/manageprojects2.png)
+</Frame>
+
+### Create a Project with Stripe Projects
+
+Developers and AI agents can provision a Mixpanel account and project from the Stripe Projects CLI. Account creation, authentication and plan selection all happen in one place.
+
+1. Find **Mixpanel** in the [Stripe App Marketplace](https://marketplace.stripe.com/apps/mixpanel-provider-integration), or discover it through the Stripe Projects CLI.
+2. See the [Stripe Projects documentation](https://docs.stripe.com/projects) for the CLI commands.
+
+When provisioning finishes, you have a configured Mixpanel project that's ready to receive events. When an AI agent provisions the project, its credentials are passed to the agent's project automatically.
+
+<Note>
+  Stripe Projects provisioning is available on Free and Growth plans. Enterprise provisioning through Stripe Projects isn't supported.
+</Note>
+
+Projects created through Stripe Projects are added to the organization you own, or to a new organization if you don't have one. New organizations store data in the US, and the region can't be chosen during provisioning or changed later. If you need EU or IN data residency, create the project in Mixpanel instead (see [Creating Projects](/docs/orgs-and-projects/managing-projects/create-project#creating-projects)).
+
+Next, [start sending events](/docs/tracking-methods) to your new project.
