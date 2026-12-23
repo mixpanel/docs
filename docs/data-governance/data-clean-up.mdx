@@ -34,17 +34,17 @@ An event definition is considered stale when all of the following are true:
 
 - It has no metadata: no display name, description, tags, or owners (user or team contacts).
 - It isn't kept by any of the following: a platform, event media, an open data volume anomaly, a merge, or a link to a custom event or autocapture.
-- It isn't verified or Blocked.
+- It isn't verified or [Blocked](/docs/data-governance/lexicon#blocking-data).
 - It isn't used, which means all of the following are true:
   - It hasn't received any events with that name in the last 30 days.
   - It hasn't been queried in the UI or through the API in the last 30 days.
   - No saved report references it, regardless of when that report was created.
 
-An event you still send to Mixpanel isn't stale, even if you never query it, because it has received events in the last 30 days.
+An event you still send to Mixpanel isn't stale, even if you never query it, because it has received events in the last 30 days. Hiding an event doesn't protect it.
 
-Some projects are skipped entirely: projects with fewer than 50 live event definitions aren't cleaned up. In projects that use Event Approval, only events that are still awaiting approval can be deleted.
+Some projects are skipped entirely: projects with fewer than 50 live event definitions aren't cleaned up. In projects that use [Event Approval](/docs/data-governance/event-approval), only events that are still awaiting approval can be deleted.
 
-Each project is checked weekly, and stale event definitions are marked as deleted and removed from Lexicon. Hiding an event doesn't protect it. They are permanently removed 60 days later, along with their attached property definitions. Your event data isn't deleted.
+Each project is checked weekly, and stale event definitions are marked as deleted and removed from Lexicon. They are permanently removed 60 days later, along with their attached property definitions. Your event data isn't deleted.
 
 To keep an event out of this cleanup, add a display name, description, tag, or owner to it in Lexicon. If a deleted event is sent to Mixpanel again, it reappears in Lexicon automatically.
 
