@@ -21,7 +21,7 @@ Click **Create Ticket** in any of these places:
 | --- | --- |
 | Session replay | What the user did leading up to the moment, where it happened, and the signals around it. The ticket links to that exact second of the recording. |
 | Root cause analysis (RCA) board | What changed, the evidence behind it, and who's affected. The ticket links back to the board. |
-| Mixpanel Agent RCA answer | What changed, the evidence behind it, and who's affected. |
+| Mixpanel Agent RCA answer | What changed, the evidence behind it, and who's affected. The ticket belongs to the RCA run, so find it on the RCA board. |
 | Automation run | What changed, the evidence behind it, and who's affected. The ticket links back to the automation. |
 
 ## Create a ticket
@@ -30,10 +30,10 @@ Open a session replay, an RCA board, a Mixpanel Agent RCA answer, or an automati
 
 <CreateTicketFromMixpanel />
 
-On a session replay, the ticket appears on the **Details** tab, and the timeline shows a marker at the moment each ticket was filed.
+After you create the ticket, it shows where you found the problem, so the next person sees that it's already filed. On a session replay, the ticket appears on the **Details** tab, and the timeline shows a marker at the moment each ticket was filed. On an RCA board, it appears under **Linked issues**. A Mixpanel Agent RCA answer has no **Linked issues** list, so find the ticket on the RCA board.
 
 RCA and automation tickets use these description sections: **Summary**, **Confidence**, **Impact**, **Likely causes**, and **Next steps**.
 
 ## Before you begin
 
-Mixpanel creates tickets through your personal MCP connection to Linear or Jira, so the ticket is created under your account. Connect your account in **Settings** → **Profile** → **MCP Connections**. See [MCP connections](/docs/mcp-connections) and [Connect Jira](/docs/mcp-connections/jira). You need permission to create issues in the Linear team or Jira project you choose.
+Mixpanel creates tickets through your personal MCP connection to Linear or Jira, so the ticket is created under your account. If you haven't connected yet, the Create Ticket flow walks you through connecting Linear or Jira. You can also connect in **Settings** → **Profile** → **MCP Connections** first. See [MCP connections](/docs/mcp-connections) and [Connect Jira](/docs/mcp-connections/jira). You need permission to create issues in the Linear team or Jira project you choose.
