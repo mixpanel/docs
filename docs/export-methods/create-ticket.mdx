@@ -20,16 +20,20 @@ Click **Create Ticket** in any of these places:
 | Where you found the problem | What the ticket includes |
 | --- | --- |
 | Session replay | What the user did leading up to the moment, where it happened, and the signals around it. The ticket links to that exact second of the recording. |
-| Root cause analysis (RCA) board | What changed, the evidence behind it, and who's affected. |
+| Root cause analysis (RCA) board | What changed, the evidence behind it, and who's affected. The ticket links back to the board. |
 | Mixpanel Agent RCA answer | What changed, the evidence behind it, and who's affected. |
-| Automation run | What changed, the evidence behind it, and who's affected. |
+| Automation run | What changed, the evidence behind it, and who's affected. The ticket links back to the automation. |
 
 ## Create a ticket
 
-Open a session replay, an RCA board, a Mixpanel Agent RCA answer, or an automation run, then:
+Open a session replay, an RCA board, a Mixpanel Agent RCA answer, or an automation run. On a session replay, **Create Ticket** is in the player header, next to **View Heatmap**. Then:
 
 <CreateTicketFromMixpanel />
 
+On a session replay, the ticket appears on the **Details** tab, and the timeline shows a marker at the moment each ticket was filed.
+
+RCA and automation tickets use these description sections: **Summary**, **Confidence**, **Impact**, **Likely causes**, and **Next steps**.
+
 ## Before you begin
 
-Mixpanel creates tickets through your personal MCP connection to Linear or Jira, so the ticket is created under your account. Connect your account in **Personal Settings** → **MCP Connections**. See [MCP connections](/docs/mcp-connections) and [Connect Jira](/docs/mcp-connections/jira). You need permission to create issues in the team you choose in the tool.
+Mixpanel creates tickets through your personal MCP connection to Linear or Jira, so the ticket is created under your account. Connect your account in **Settings** → **Profile** → **MCP Connections**. See [MCP connections](/docs/mcp-connections) and [Connect Jira](/docs/mcp-connections/jira). You need permission to create issues in the team you choose in the tool.
