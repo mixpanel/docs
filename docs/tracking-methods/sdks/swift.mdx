@@ -976,6 +976,54 @@ Every click, dead click and rage click event carries:
 
 Install the [Session Replay SDK for Swift](/docs/tracking-methods/sdks/swift/swift-replay) to record replay data. Learn more about [Session Replay](/docs/session-replay) and [implementing Session Replay on iOS](/docs/tracking-methods/sdks/swift/swift-replay).
 
+## App Extensions
+
+The Swift SDK has limited support for App Extensions. When the SDK runs inside an App Extension (its bundle path ends in `.appex`), it changes the behavior described below.
+
+Extensions don't have an `AppDelegate`, so initialize Mixpanel in your extension's own code before you track anything, for example in `viewDidLoad()` of your extension's main view controller.
+
+**Example Usage**
+
+```swift Swift
+import Mixpanel
+
+override func viewDidLoad() {
+    super.viewDidLoad()
+    let options = MixpanelOptions(
+        token: "YOUR_PROJECT_TOKEN",
+        useUniqueDistinctId: true  // use the same setting as your main app
+    )
+    Mixpanel.initialize(options: options)
+}
+```
+
+### Features Not Available in Extensions
+
+The following are turned off when the SDK runs in an App Extension, whatever your configuration:
+
+- [Legacy automatically tracked events](#legacy-automatically-tracked-events), including App Session (`$ae_session`)
+- [Click autocapture](#click-events) (`autocaptureOptions`)
+
+### Flushing in Extensions
+
+In an App Extension, the SDK starts a flush after each `track(event:properties:)`, `identify(distinctId:)`, and user profile update call, instead of waiting for the flush interval. Group profile updates don't start a flush. They're sent with the next flush.
+
+### Identity and Storage in Extensions
+
+An App Extension runs in its own container, separate from your main app. The SDK in the extension keeps its own `distinct_id`, super properties, and event queue. Calling `identify(distinctId:)` in your main app doesn't change the `distinct_id` in the extension. The SDK has no option to share its storage between your main app and its extensions.
+
+By default, the SDK in the extension generates its own random device ID, so its anonymous `distinct_id` is different from your main app's. If you set [`useUniqueDistinctId`](#using-device-idfv) to `true` in both your main app and the extension, both use the device's IDFV, so they start with the same anonymous `distinct_id`.
+
+To send extension events to the same user profile as your main app, call `identify(distinctId:)` in the extension with the same ID your main app uses. Without this call, the extension keeps sending its anonymous ID. If that ID is shared with your main app (see `useUniqueDistinctId` above) and has been linked to a known user, Mixpanel can still attribute extension events to that user.
+
+### Extension Events in Reports
+
+The SDK doesn't add any property that marks an event as coming from an App Extension. In reports, events from an extension look the same as events from your main app. If you want to tell them apart, register a [super property](#setting-super-properties) in the extension, such as `"Source": "Keyboard Extension"`.
+
+### Keyboard Extensions
+
+Apple only lets custom keyboard extensions make network requests when the user turns on "Allow Full Access" for the keyboard. Without it, the SDK can't send events from a keyboard extension. Learn more in Apple's [Configuring open access for a custom keyboard](https://developer.apple.com/documentation/uikit/configuring-open-access-for-a-custom-keyboard).
+
 ## Debugging and Logging
 
 ### Enable SDK logs
