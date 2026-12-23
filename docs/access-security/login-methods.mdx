@@ -126,7 +126,7 @@ Mixpanel requires additional security verification to protect your account infor
   - Resetting another member’s [2FA](/docs/access-security/two-factor-authentication#resetting-two-factor-authentication-for-users)
   - Changing session settings
   - [Claiming or changing domains](/docs/access-security/single-sign-on#claim-a-domain), and opening [organization discoverability](/docs/orgs-and-projects/organizations#organization-discoverability) (closing it doesn’t require confirmation)
-  - Creating, resetting, or changing the [SCIM](/docs/access-security/single-sign-on#scim) token or organization name
+  - Creating, resetting, or changing the [SCIM](/docs/access-security/single-sign-on#scim) token or an organization’s SCIM name
   - Managing admin organizations and trusted identity issuers
   - Managing [audit-log streams](/docs/access-security/audit-log-streaming)
   - Changing the project strong-password requirement
@@ -146,13 +146,13 @@ Mixpanel requires additional security verification to protect your account infor
 - _Projects and data:_
   - [Resetting](/docs/orgs-and-projects/managing-projects#reset-projects) or [deleting](/docs/orgs-and-projects/managing-projects#delete-projects) a project
   - [Resetting an API key](/docs/orgs-and-projects/managing-projects#reset-project-api-secret) (for projects that use a legacy API secret)
-  - Changing the data retention period
+  - Changing the session replay retention period
 
 - _Billing:_
   - Cancelling your plan or [deleting your organization](/docs/orgs-and-projects/organizations#deleting-an-organization)
 
 **How confirmation works**
 
-- A “Confirm your identity” dialog appears when you try a gated action. Once you confirm, the action goes through. If you close the dialog, nothing changes.
+- A “Re-authenticate your identity” dialog appears when you try a gated action. Click **Confirm** to continue. If you close the dialog, nothing changes.
 - The confirmation method depends on how you sign in: SSO users confirm with a fresh SSO sign-in, passkey users confirm with their passkey, and everyone else confirms with their password or a 6-digit code sent by email.
 - Email codes expire after a few minutes and only work in the browser where you requested them.
