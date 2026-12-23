@@ -40,6 +40,12 @@
       "rule": "Titles use 'Product: Feature or change'. <Update label> dates use YYYY-MM-DD. Deprecations have one deadline, and date ranges use 'to' and 'through' correctly. Entries over roughly 900 words should link to a standalone page instead.",
       "scope": ["changelogs.mdx"],
       "severity": "low"
+    },
+    {
+      "id": "docs-section-landing-pages",
+      "rule": "A .mdx page that sits next to a folder with the same name is a section landing page and must link every direct child page or subfolder in a <CardGroup> of <Card href=\"...\"> entries. Flag landing pages with prose-only or empty content, landing pages that link to fewer children than exist in their folder, and any card href that doesn't resolve to a file under docs/. Don't keep an empty landing page as a group root; point the root at a real page.",
+      "scope": ["docs/"],
+      "severity": "medium"
     }
   ]
 }
