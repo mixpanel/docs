@@ -51,7 +51,7 @@ Before getting started with experiments:
 ## Overview & Workflow
 
 <Frame>
-  ![image](/images/exp_overview.png)
+  ![Experiment report with decision, hypothesis, health, and primary metric results](/images/experiment-report-overview.png)
 </Frame>
 
 The Experiment report analyzes how one variant impacts your metrics versus other variant(s), helping you decide which variant should be rolled out more broadly. To access Experiments, click on the **Experiments** tab in the navigation panel, or **Create New \> Experiment**.
@@ -331,7 +331,7 @@ Each metric's target direction is Up by default. To change it, see [One-Sided Te
 Statistical significance (p-value) helps you determine whether your experiment results are likely to hold true for the full rollout, giving you confidence in your decisions. On Bayesian experiments, the equivalent signal is the Chance to Beat Control, described under [Bayesian](#bayesian) below.
 
 <Frame>
-  ![image](/images/exp_stat_sig.png)
+  ![Bell curve showing a confidence level with significance tails at each end](/images/confidence-interval-curve.png)
 </Frame>
 
 #### How Mixpanel Calculates Results
@@ -341,7 +341,7 @@ How Mixpanel evaluates your experiment depends on two things: the [experiment mo
 To view how Mixpanel calculates each result, use the **Computation** tab when hovering over a metric.
 
 <Frame>
-  ![image](/images/computation-tab-metrics-screenshot.png)
+  ![Experiment metric panel with the Computation tab open, showing inputs and the sequential test math](/images/experiment-computation-tab.png)
 </Frame>
 
 The Frequentist and Sequential models compute p-values and confidence intervals; the Bayesian model computes a probability that each variant beats control.
@@ -833,7 +833,7 @@ The trade-off is that a one-sided test can't tell "no change" apart from "worse"
 **Setting it up:** One-sided tests are set per metric. Open a metric in the experiment, then open its display settings (the menu with **Unit**, **Abbreviation**, and **Decimals**). Set **Target Direction** to **Up** or **Down**, then set **Test** to **One-sided**. **Test** defaults to **Two-sided**. You can also reach these settings from the results: hover over a metric and click its Target Direction value.
 
 <Frame>
-![Target Direction setting in a metric's display settings](/images/exp_target_direction.png)
+![Target Direction setting in a metric's display settings](/images/metric-target-direction.png)
 </Frame>
 
 Target Direction applies to every metric, not just one-sided ones. It sets which way the metric should move, and that decides the result color: green when the variant moves in the target direction, red when it moves against it. It defaults to **Up**. On a one-sided metric, it also sets the direction being tested.
@@ -860,7 +860,7 @@ The [Sample Size Calculator](#sample-size-calculator)'s **Hypothesis** input sta
 ## Looking under the hood - How does the analysis engine work?
 
 <Frame>
-  ![image](/images/exp_under_hood.png)
+  ![Example user event streams showing which events count toward each experiment](/images/exposure-attribution-scenarios.png)
 </Frame>
 
 The Experiment report behavior is powered by [borrowed properties](/docs/features/custom-properties#borrowed-properties).
@@ -887,7 +887,7 @@ An example track call would look like this:
 You can specify the event and property that should be used as the exposure event, name, and variant. Go to **Settings → Project → Experimentation**. This allows you to use an experiment event that you're already tracking, for example, via a 3rd party feature flagging tool. Note, only string properties should be used for the 'Name' and 'Variant'.
 
 <Frame>
-  ![image](/images/exp_settings_rescale.png)
+  ![Experiment Event Settings with event name and name and variant properties](/images/experiment-event-settings.png)
 </Frame>
 
 #### Sending multiple experiments in a single exposure event
@@ -1065,5 +1065,5 @@ Every decision can include a written explanation. [Mixpanel Agent](/guides/mixpa
 You can manage all your experiments via the Experiments Home tab. You can customize which columns you’d like to see.
 
 <Frame>
-  ![image](/images/exp_management.png)
+  ![Experiments Home list with status, results, dates, and creator columns](/images/experiments-home-list.png)
 </Frame>

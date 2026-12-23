@@ -23,7 +23,7 @@ The Organization Settings for Identity Merge determines the default identity man
 - **Simplified API**: Simplified ID Merge
 
 <Frame>
-  ![image](/images/Tracking/org-setting.png "Organization ID Merge Setting")
+  ![The organization's default ID Merge API menu, with Simplified API selected and highlighted](/images/tracking/id-merge-org-default.png "Organization ID Merge Setting")
 </Frame>
 
 <br />
@@ -31,7 +31,7 @@ The Organization Settings for Identity Merge determines the default identity man
 You can change the identity management version for a specific project (without affecting other projects) via Project Settings, provided no data has been ingested into the project. For new projects, we recommend setting the Simplified ID Merge (<b>Simplified API</b>) option as it is a generally more straightforward, simpler way of managing your users' identity in Mixpanel.
 
 <Frame>
-  ![image](/images/Tracking/project-setting.png)
+  ![Project Settings showing the project is using the simplified ID Merge API](/images/tracking/id-merge-project-simplified.png)
 </Frame>
 
 ## Deciding to Migrate
@@ -47,7 +47,7 @@ The main limitation of Legacy ID Management was that anonymous user states could
 Aliasing on Legacy ID Management can only be done once. Once a User ID is aliased to an Anonymous ID (typically on the 1st device where they started using your product), subsequent attempts to alias the same User ID to a different Anonymous ID (generated from a different platform or device) will fail. Here’s a diagram illustrating how a typical user journey on different devices ends up creating an orphaned user.
 
 <Frame>
-  ![image](/images/Tracking/legacy-id-management.png)
+  ![Timeline of Charlie's visits showing how alias and identify link IDs, and the alias race condition](/images/tracking/legacy-alias-timeline.png)
 </Frame>
 
 <br />
@@ -140,7 +140,7 @@ Unlike Legacy ID Management, which requires an explicit alias call to connect an
 Simplified ID Merge can retroactively merge an unlimited number of anonymous IDs (`$device_id`) to a user (`$user_id`). This ensures that anonymous events across multiple platforms, devices, or sessions can always be merged to the respective user. The implementation above results in the following ID cluster if **charlie** is the one who re-logged in.
 
 <Frame>
-  ![image](/images/Tracking/charlie_id_cluster.png)
+  ![A user profile where the Distinct ID charlie groups two anonymous device IDs](/images/tracking/id-merge-device-id-prefix.png)
 </Frame>
 
 - Any ID provided as `$device_id` will be prefixed with `$device:` in the ID cluster.
@@ -223,7 +223,7 @@ Take note of the following details when planning for the migration from Legacy I
    - This results to phone number `+6512345678` being treated as one of the Anonymous IDs and prefixed with `$device:`. As such, if you subsequently send events with `$user_id` as `+6512345678` it will not be associated to `charlie` and would result to creating a completely different new ID cluster where `+6512345678` is the main User ID.
 
      <Frame>
-       ![image](/images/Tracking/charlie_two_user_ids.png)
+       ![Diagram showing two user IDs cannot merge into one user, so the phone number creates a duplicate user](/images/tracking/id-merge-duplicate-user.png)
      </Frame>
 
      <br />
@@ -305,7 +305,7 @@ The following guide outlines the steps required to set up the new Mixpanel proje
    Please note that the new project follows the organization’s default (Legacy or Original ID Merge). You have to switch the project to Simplified ID Merge <b><i>before</i></b> sending any data to the project. Make sure to override the default selection in every newly created project.
 
 <Frame>
-  ![image](/images/Tracking/simplified_project_settings.png)
+  ![A project using the simplified ID Merge API that differs from the organization default](/images/tracking/id-merge-project-override.png)
 </Frame>
 
 3. Continue to [set up the new project by following the guide](/docs/orgs-and-projects/managing-projects). Configure the new project's settings by referring to your existing project’s settings. Some of the setup tasks may include:
