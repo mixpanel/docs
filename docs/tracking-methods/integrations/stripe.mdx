@@ -15,6 +15,10 @@ Note: This guide assumes you are running in Google Cloud Platform, and have the 
   If you prefer not to build and maintain your data pipelines, consider using [Vendo](/docs/tracking-methods/integrations/vendo). The Vendo integration with Mixpanel enables you to integrate Stripe purchase and subscription data into Mixpanel without needing any custom development. Learn more [here](https://www.vendodata.com/connections/stripe?utm_source=mixpanel-partner-portal&utm_medium=partner).
 </Note>
 
+<Note>
+  Looking to set up a new Mixpanel project from Stripe? See [Create a Project with Stripe Projects](/docs/orgs-and-projects/managing-projects#create-a-project-with-stripe-projects). This page covers sending Stripe webhook events to an existing project.
+</Note>
+
 ## Step 1: Create a Cloud Function
 
 Create a [new Cloud Function](https://console.cloud.google.com/functions/add), set the trigger to `HTTPS`, and check the box to Allow Unauthenticated Invocations, since this will be called from Stripe. Copy the URL, which should look something like `https://<zone>-<your-gcp-project>.cloudfunctions.net/stripe-demo`.
