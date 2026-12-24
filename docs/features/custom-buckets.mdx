@@ -23,7 +23,7 @@ Example use-cases include:
 Add a property in Breakdown, then select the **Customize Buckets** option from the overflow menu
 
 <Frame>
-  ![/14342458665748](/images/14342458665748.png)
+  ![The overflow menu on a Country breakdown with Customize Buckets highlighted](/images/customize-buckets-menu.png)
 </Frame>
 
 Depending on your added property data type - string vs numeric, you will see a different custom buckets modal, designed based on the data-type use-cases **(more detail below)**
@@ -31,7 +31,7 @@ Depending on your added property data type - string vs numeric, you will see a d
 Once you define your segment buckets, click **Apply.** Only then will the custom buckets reflect in the visualization. You will also see the custom buckets as an under-item on the property
 
 <Frame>
-  ![/14342458667924](/images/14342458667924.png)
+  ![The Country breakdown now showing the bucket it was grouped by](/images/breakdown-bucketed-country.png)
 </Frame>
 
 To modify the segment buckets, click on the **under-item** and the custom buckets model will open. Once you’ve made the changes, click **Apply**
@@ -56,7 +56,7 @@ To remove all grouping and revert to the default, open the custom buckets modal 
 1. Add a breakdown - Country. Below is the default you will see
 
 <Frame>
-  ![/12828869626644](/images/12828869626644.png)
+  ![Default breakdown by country with one bar for each country value](/images/bucket-country-default.png)
 </Frame>
 
 2. Choose to bucket segments, by opening the custom buckets model and clicking Apply
@@ -69,11 +69,11 @@ To remove all grouping and revert to the default, open the custom buckets modal 
 </Note>
 
 <Frame>
-  ![/14342715436052](/images/14342715436052.png)
+  ![Bucket by dialog grouping Canada and United States, then the UK and Germany, then China](/images/bucket-country-groups.png)
 </Frame>
 
 <Frame>
-  ![/12828860042132](/images/12828860042132.png)
+  ![Chart of Watch Video events by country using the custom buckets from the previous step](/images/bucket-country-regions-chart.png)
 </Frame>
 
 #### Rename Custom Buckets Segment
@@ -82,11 +82,11 @@ To remove all grouping and revert to the default, open the custom buckets modal 
 2. Click Apply after creating and naming your segments as desired
 
 <Frame>
-  ![/14342752741140](/images/14342752741140.png)
+  ![Bucket by dialog with groups renamed North America and Europe, and the Rename Value(s) tooltip](/images/bucket-rename-values.png)
 </Frame>
 
 <Frame>
-  ![/12828869956628](/images/12828869956628.png)
+  ![Chart with countries bucketed and renamed as North America, Europe, and China](/images/bucket-country-renamed.png)
 </Frame>
 
 ## Numeric Property Use Cases
@@ -107,11 +107,11 @@ To remove all grouping and revert to the default, open the custom buckets modal 
 - In the example below, the range of duration leads to a default bucket size of 10mins.
 
 <Frame>
-  ![/14342489051028](/images/14342489051028.png)
+  ![Numeric bucket settings on the Even tab, with a minimum, maximum, and bucket size](/images/numeric-bucket-even.png)
 </Frame>
 
 <Frame>
-  ![/12828860268692](/images/12828860268692.png)
+  ![Bar chart of watch time grouped into evenly sized buckets](/images/bucket-watch-time-even.png)
 </Frame>
 
 2. Go to the overflow and open the custom buckets modal
@@ -121,11 +121,11 @@ To remove all grouping and revert to the default, open the custom buckets modal 
    - Here these buckets are \<50 mins and ≥ 100 mins
 
      <Frame>
-       ![/14342575096724](/images/14342575096724.png)
+       ![Even numeric bucket with a minimum and maximum, creating buckets below the minimum and at or above the maximum](/images/numeric-bucket-min-max.png)
      </Frame>
 
      <Frame>
-       ![/12828860573204](/images/12828860573204.png)
+       ![Bar chart with the lowest and highest watch time values grouped into single buckets](/images/bucket-watch-time-min-max.png)
      </Frame>
 
 <Note>
@@ -141,11 +141,11 @@ To remove all grouping and revert to the default, open the custom buckets modal 
 3. Enter the ‘segment’ breakpoint values in each row and click apply. You can preview the bucket as you enter values in the line item below
 
 <Frame>
-  ![/14342546138516](/images/14342546138516.png)
+  ![Numeric bucket settings on the Varied tab, with breakpoint values and a preview of the buckets](/images/numeric-bucket-varied.png)
 </Frame>
 
 <Frame>
-  ![/12828860758676](/images/12828860758676.png)
+  ![Bar chart of watch time grouped into the varied buckets defined above](/images/bucket-watch-time-varied.png)
 </Frame>
 
 <Note>
@@ -160,11 +160,11 @@ To remove all grouping and revert to the default, open the custom buckets modal 
 2. Since looking for “No bucketing”, choose **None —** This lays out all the numeric property values as-is
 
 <Frame>
-  ![/14342547991956](/images/14342547991956.png)
+  ![Numeric bucket settings on the None tab, which shows every value without bucketing](/images/numeric-bucket-none.png)
 </Frame>
 
 <Frame>
-  ![/12833587659028](/images/12833587659028.png)
+  ![Unbucketed watch time showing each individual minute value as its own bar](/images/bucket-watch-time-none.png)
 </Frame>
 
 ## Typecasting Property Use Cases
@@ -186,26 +186,26 @@ To remove all grouping and revert to the default, open the custom buckets modal 
 </Note>
 
 <Frame>
-  ![/14342634016660](/images/14342634016660.png)
+  ![The age breakdown's Data Type menu, where you can switch Number to String](/images/breakdown-data-type-menu.png)
 </Frame>
 
 <Frame>
-  ![/12833644608148](/images/12833644608148.png)
+  ![Age breakdown after changing its data type from number to string](/images/breakdown-string-type.png)
 </Frame>
 
 4. Post changing data type, open the custom buckets modal. This will now open a modal meant for string property data type
 5. Follow the steps as elaborated for the String property use-case above, and achieve the goal
 
    <Frame>
-     ![/14342637801748](/images/14342637801748.png)
+     ![Bucket by dialog with age values selected as separate buckets](/images/bucket-age-values.png)
    </Frame>
 
    <Frame>
-     ![/14342707763604](/images/14342707763604.png)
+     ![The age buckets renamed to 'Just became an adult' and 'Just Retired'](/images/bucket-age-renamed.png)
    </Frame>
 
    <Frame>
-     ![/12833899595284](/images/12833899595284.png)
+     ![Chart showing the custom age buckets 'Just retired' and 'Just became an adult' plus remaining values](/images/bucket-age-chart.png)
    </Frame>
 
 ### FAQ
@@ -233,7 +233,7 @@ No, breakdowns are fundamentally designed to sum up to 100%. To ensure your anal
 If you really need to answer a question like this, the right way here is to create these as two metrics leveraging [inline filters](/docs/reports) and NOT use breakdowns.
 
 <Frame>
-  ![/12834111393684](/images/12834111393684.png)
+  ![Two metrics with inline country filters compared in one report instead of using a breakdown](/images/bucket-two-metrics.png)
 </Frame>
 
 **Will Custom Bucket still be available if I typecasted the property?**
@@ -265,7 +265,7 @@ These values will auto-generate under (remaining values). So just select what sh
 For example — the (remaining values) below is not equal to US or India
 
 <Frame>
-  ![/12834082079380](/images/12834082079380.png)
+  ![Country chart where remaining values is a large bar that does not equal US or India](/images/bucket-remaining-values.png)
 </Frame>
 
 **How do I get a bucket of just 0 for numeric properties?**
