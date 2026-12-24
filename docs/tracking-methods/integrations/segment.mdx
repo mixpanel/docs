@@ -52,25 +52,25 @@ Below is a high-level summary of the steps to setup the Mixpanel destination:
 1. In Segment, click the **Catalog** tab, filter for **Destinations**, and select Mixpanel to add the destination.
 
 <Frame>
-  ![segment\_catalog](/images/segment_catalog_destination.png)
+  ![Mixpanel in the Segment catalog, with Add destination highlighted](/images/segment-catalog-mixpanel.png)
 </Frame>
 
 2. Select a Segment source to stream to the destination.
 
 <Frame>
-  ![segment\_source](/images/segment_source.png)
+  ![Select data source step listing the Segment sources that can connect to Mixpanel](/images/segment-select-source.png)
 </Frame>
 
 3. Set a name for the destination then choose a framework. We recommend **Actions** destination. ([Learn more about the framework options](https://segment.com/blog/mixpanel-actions-vs-classic-destinations-in-segment/))
 
 <Frame>
-  ![segment\_action\_select](/images/segment_action_select.png)
+  ![Segment setup page with the Actions destination framework selected](/images/segment-actions-framework.png)
 </Frame>
 
 4. Provide your Mixpanel project token in the Basic Settings, then click the toggle at the bottom to enable the destination. The project token is found in [your project settings](https://mixpanel.com/settings/project/) ([API Secret](/docs/orgs-and-projects/managing-projects#access-keys) is now deprecated and no longer required).
 
 <Frame>
-  ![segment\_enable\_setting](/images/segment_enable_setting.png)
+  ![Basic Settings with the Enable Destination toggle turned on](/images/segment-enable-destination.png)
 </Frame>
 
 ## Data Mapping
@@ -105,7 +105,7 @@ You can customize the preset actions mapping or create new mappings to further c
 To edit an existing mapping, click the "..." button in the actions table. To create a new mapping, click the "New Mapping" button in the top right of the UI.
 
 <Frame>
-  ![segment\_mapping](/images/segment_mapping.png)
+  ![Mappings list showing which Segment call types map to Mixpanel actions and whether each is enabled](/images/segment-mappings-list.png)
 </Frame>
 
 Editing or creating new mappings is done in 4 steps.
@@ -117,7 +117,7 @@ Define the [conditions](https://segment.com/docs/connections/destinations/action
 Let's say you want to create a mapping that is triggered for any events tracked on Android. In this case, we can set the condition to **Event Type** equal `Track` and **Event Property** `platform` equal `android`:
 
 <Frame>
-  ![segment\_condition](/images/segment_condition.png)
+  ![Trigger conditions that send only Track events with platform equal to android to Mixpanel](/images/segment-trigger-conditions.png)
 </Frame>
 
 **2. Sample Payload**
@@ -129,7 +129,7 @@ Ensure that this example payload matches the condition you set above so that the
 Since we're creating a mapping for any events tracked on Android, we insert a test event payload that includes the property `platform` set to `android`:
 
 <Frame>
-  ![segment\_sample\_payload](/images/segment_sample_payload.png)
+  ![Test event payload from the source, confirmed as matching the trigger conditions](/images/segment-test-event.png)
 </Frame>
 
 **3. Edit Mapping**
@@ -141,20 +141,20 @@ On the left side of the UI, you can configure the output value using the availab
 If we want to append "ANDROID" to the names of events coming from this Android actions mapping, specify this in the Event Name row on the left-hand side:
 
 <Frame>
-  ![segment\_mapping\_name](/images/segment_mapping_name.png)
+  ![Event Name mapping that adds ANDROID before the Segment event name](/images/segment-event-name-mapping.png)
 </Frame>
 
 To include the `messageId` from the sample Segment payload as a Mixpanel event property called "Segment Message ID", edit the Event Properties mapping:
 
 <Frame>
-  ![segment\_mapping\_properties](/images/segment_mapping_properties.png)
+  ![Event Properties mapping with Edit Object highlighted for specifying key-value pairs](/images/segment-properties-mapping.png)
 </Frame>
 
 <Note>
   By default, the track preset takes the entire `properties` object from the Segment payload and uses it to generate "Event Properties" for the Mixpanel event payload. To edit the event properties mapping, you will need to manually define each property key-value pairs manually.
 
   <Frame>
-    ![segment\_mapping\_properties\_edit](/images/segment_mapping_properties_edit.png)
+    ![Edit Object view mapping messageId to a segmentMessageId event property](/images/segment-properties-edit.png)
   </Frame>
 </Note>
 
@@ -167,7 +167,7 @@ Once you are done with configuring the mapping, preview how your sample payload 
 </Note>
 
 <Frame>
-  ![segment\_test\_event](/images/segment_test_event.png)
+  ![Send test event step previewing the event fields and values Mixpanel will receive](/images/segment-send-test-event.png)
 </Frame>
 
 ## Implementing Group Analytics using Segment
@@ -179,7 +179,7 @@ There are 4 parts to implementing Group Analytics via Segment. Learn more about 
 Create the Group Key in Mixpanel Project Settings. In this example, we are setting `company_id` as the group key.
 
 <Frame>
-  ![1groupkey\_projectsettings](/images/835de9fa-eea2-47b0-9965-4a922ebd39ab.gif)
+  ![Project Settings Overview page showing the Group Keys section and Add Group Key button](/images/project-settings-group-keys.gif)
 </Frame>
 
 **2. Configure your Group Actions Mapping**
@@ -195,7 +195,7 @@ Additionally, make sure the "Group ID" is mapped to the value of the groupId.
 Since we set the group key to `company_id` earlier, we manually enter it as the Group Key in the mapping. The `groupId` is the default key that Segment uses as the identifier for a group, so we map it to the Group ID.
 
 <Frame>
-  ![segment\_group\_mapping](/images/segment_group_mapping.png)
+  ![Group call mapping that sends groupId and traits to Mixpanel group ID, key, and properties](/images/segment-group-mapping.png)
 </Frame>
 
 **3. Create Group Profiles**
@@ -215,7 +215,7 @@ analytics.group("some_company", {
 Example Group Profile/Group Profile Properties created from the group method above:
 
 <Frame>
-  ![4groupprofile](/images/b8b7ab18-4c65-4dff-965a-d532ae49cffc.png)
+  ![An example Mixpanel group profile and its properties created from the Segment group call](/images/segment-group-profile.png)
 </Frame>
 
 **4. Add Group Key as a User Profile Property**
@@ -225,7 +225,7 @@ In order to use Group Profile Properties when analyzing User Profiles, the user 
 Declare the Group Key in the identify method as a profile property (trait):
 
 <Frame>
-  ![5identify](/images/41cc54c4-2e52-4e77-833d-cc178d1fb107.png)
+  ![Identify call code that sets company_id as a profile property for the Group Key](/images/segment-identify-group-key.png)
 </Frame>
 
 **5. Add Group Key as an Event Property to Events**
@@ -235,7 +235,7 @@ In order to connect events to a Group, the event must have the Group Key/Group I
 The Group Key must be explicitly declared as an event property on every event track call in order for the event to be compatible with Group Analytics.
 
 <Frame>
-  ![6trackcall](/images/9609917d-f00b-4450-a9d5-7d77bd338f9d.png)
+  ![Track call code with company_id declared as an event property, required in cloud mode](/images/segment-track-group-key.png)
 </Frame>
 
 If you are using [Segment Device Mode](https://segment.com/docs/connections/destinations/catalog/mixpanel/#group-using-device-mode) (Classic destination):
@@ -250,15 +250,15 @@ For debugging purposes, it can be useful to see exactly what Segment is sending 
 <Frame>
   <img
     width="1080"
-    alt="debugger screenshot"
-    src="/images/6ee0bbcd-8bf2-4f86-83a7-b0a3c39108e4.png"
+    alt="Segment debugger showing an allowed analytics.page call and its payload"
+    src="/images/segment-debugger-page-call.png"
   />
 </Frame>
 
 Click the “Validate” button in the top right corner and choose “Mixpanel” as the destination. After the event has been sent, you can click to view the request from Segment to grab the data payload:
 
 <Frame>
-  ![pasted image 0 (1)](/images/0344decc-dc96-4569-ac3d-cc530c63bdb3.png)
+  ![The request from Segment, with the highlighted data payload that Mixpanel received](/images/segment-request-payload.png)
 </Frame>
 
 You can then copy the data payload and decode it in a [base64 decoder](https://www.base64decode.org/) to see the JSON event that was sent to Mixpanel.
@@ -401,7 +401,7 @@ In analytics.js, a Page call is included in the initialization snippet by defaul
 For the Preset Action, the default Event Name mapping for page call is `Viewed {name}`. To consolidate event names (e.g. "Page Viewed" or "Loaded a Page"), modify the Event Name mapping.
 
 <Frame>
-  ![segment\_page\_name\_mapping](/images/segment_page_name_mapping.png)
+  ![Event Name mapping that prefixes the page name with the word Viewed](/images/segment-page-name-mapping.png)
 </Frame>
 
 **5. How can I filter for events that originate from Segment in my project?**
