@@ -544,6 +544,27 @@ mixpanel.init('YOUR_PROJECT_TOKEN', {
 });
 ```
 
+### Registering super properties for the current page load only
+
+Both `.register()` and `.register_once()` accept an optional options object as their last argument. Pass `{persistent: false}` to keep the super properties in memory for the current page load only. The SDK doesn't write them to the cookie or localStorage, so they're gone after the page reloads or the user navigates to a new page.
+
+To remove a non-persistent super property before the page unloads, pass the same option to [`.unregister()`](https://github.com/mixpanel/mixpanel-js/blob/master/doc/readme.io/javascript-full-api-reference.md#unregister).
+
+**Example Usage**
+
+```javascript
+// register "Name" only for the current page load
+mixpanel.register({'Name': 'Pat'}, {persistent: false});
+
+// register once, only for the current page load
+mixpanel.register_once({
+    'First interaction time': new Date().toISOString()
+}, 'None', {persistent: false});
+
+// remove a non-persistent super property
+mixpanel.unregister('Name', {persistent: false});
+```
+
 ## Managing User Identity
 
 You can handle the identity of a user using the `.identify()` and `.reset()` methods. Learn more about [identity management](/docs/tracking-methods/id-management) and [identifying users](/docs/tracking-methods/id-management/identifying-users-simplified).
