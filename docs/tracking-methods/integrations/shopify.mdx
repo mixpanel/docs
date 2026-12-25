@@ -82,7 +82,7 @@ _Define your own customer events with an approachable setup_
        
        // Define and track events example
        mixpanel.track('My plain text event name', {
-           productTitle: web.pixel.event.property.chain.here
+           productTitle: web.pixel.event.property.chain.here,
            productPrice: web.pixel.event.property.chain.here
        })
    });
@@ -139,7 +139,8 @@ _Define your own customer events with an approachable setup_
                sku: item.variant.sku,
                size: item.variant.product.size
            }
-       })
+         })
+       });
    });
    ```
 4. Click “Test” to confirm the Shopify Web Pixel API is connected (next, we’ll confirm Mixpanel is receiving those events from Shopify)
