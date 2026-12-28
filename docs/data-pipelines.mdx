@@ -97,6 +97,8 @@ To delete, pause, or unpause a JSON pipeline:
 
 Note: JSON pipelines can only be managed through the UI, not via the data pipelines API.
 
+Deleting a pipeline stops all future exports and removes the pipeline's history. To keep the history, pause the pipeline instead. Mixpanel doesn't remove data the pipeline already exported to your destination. You're responsible for deleting that data on the warehouse side. See [JSON Pipelines](/docs/data-pipelines/json-pipelines#how-are-gdpr-deletions-handled).
+
 ### Backfilling Historical Data
 
 You can schedule an initial backfill when creating a pipeline. This ensures that historical data is also exported to the data warehouse. Note that the `from_date` value must be within 6 months in the past.

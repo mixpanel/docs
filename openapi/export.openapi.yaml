@@ -64,7 +64,8 @@ paths:
         schema:
           type: integer
         description: Use this parameter if you want to limit the max number of events to be returned. Value cannot be over
-          100000.
+          100000. This endpoint doesn't paginate, so `limit` isn't a page size. To export more events, omit `limit` and
+          split the export into smaller `from_date` and `to_date` ranges.
       - in: query
         name: event
         schema:
