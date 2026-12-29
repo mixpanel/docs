@@ -277,7 +277,7 @@ We recommend deleting profiles programmatically via our [Engage API](/reference/
 
 ### What are the limits of User Properties?
 
-Each User Profile can contain up to 2000 properties. User property names can be at most 255 characters in length (longer names are truncated). User property values are limited based on data type, refer to these limits under [Supported Data Types](/docs/data-structure/property-reference/data-type).
+Each User Profile can contain up to 2000 properties. User property names can be at most 255 bytes in length (longer names are truncated). User property values are limited based on data type, refer to these limits under [Supported Data Types](/docs/data-structure/property-reference/data-type).
 
 Attempts to add more than 2000 user properties for a user profile will fail. You can remove User Properties using the [\$unset](/reference/profile-delete-property) engage operation if you find yourself close to the 2000 per profile limit.
 
