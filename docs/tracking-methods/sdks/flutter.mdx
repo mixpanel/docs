@@ -98,6 +98,32 @@ Add the following snippet to your `web/index.html` inside the `<head></head>` ta
 <script src="./assets/packages/mixpanel_flutter/assets/mixpanel.js"></script>
 ```
 
+### Web: Ad Blockers and Proxies
+
+We recommend inlining the Mixpanel JS snippet in a `<script>` tag instead of loading `mixpanel.js`, as the [example app](https://github.com/mixpanel/mixpanel-flutter/blob/main/packages/mixpanel_flutter/example/web/index.html) does. It's the same code, but inline it can't be blocked as a separate file. Copy the latest snippet from the [JavaScript SDK docs](/docs/tracking-methods/sdks/javascript).
+
+**Ad blockers.** Ad blockers often block `mixpanel.js` and `cdn.mxpnl.com`. If the snippet is blocked, `window.mixpanel` is undefined, and `Mixpanel.init` throws a `PlatformException` and returns no instance. Catch it and keep the instance nullable so your app still starts:
+
+```dart
+Mixpanel? mixpanel;
+
+try {
+  mixpanel = await Mixpanel.init("YOUR_PROJECT_TOKEN", trackAutomaticEvents: false);
+} on PlatformException catch (e) {
+  // mixpanel-js is unavailable: tracking is off on this page.
+}
+
+mixpanel?.track('Sent Message');
+```
+
+If only the library on `cdn.mxpnl.com` is blocked, `init` succeeds but events stay queued in the snippet and are never sent. To reduce blocking, serve the library and API through your own domain with a [tracking proxy](/docs/tracking-methods/sdks/javascript#tracking-via-proxy).
+
+**Loading the library through a proxy.** Set `MIXPANEL_CUSTOM_LIB_URL` before the snippet. It must point to the full library (for example `https://<YOUR_PROXY_DOMAIN>/libs/mixpanel-2-latest.min.js`), not to the snippet or to `mixpanel.js`. Otherwise the library never loads and no events are sent. Set `serverURL` in `Mixpanel.init` to send events through the proxy too.
+
+**Do Not Track.** mixpanel-js respects the browser's Do Not Track setting by default, so browsers with Do Not Track enabled send no events. To change this, pass `ignore_dnt` through `config`, for example `config: {'ignore_dnt': true}`. Check that this fits your privacy policy first.
+
+**After upgrading.** If you see `MissingPluginException` for `initialize` after deploying a new version, the browser is probably running a stale build or service worker. Run `flutter clean`, rebuild, deploy, then hard-reload the page or unregister the old service worker.
+
 ### Library Configuration
 
 <Warning>
