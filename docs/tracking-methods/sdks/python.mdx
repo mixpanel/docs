@@ -446,6 +446,119 @@ A few commonly used group methods are highlighted below:
   </Tab>
 </Tabs>
 
+## Hierarchical Groups
+
+<Note>
+  This section only applies to projects that have [Hierarchical Groups](/docs/data-structure/group-analytics/hierarchical-groups) enabled. It requires Python SDK `5.6.0` or later.
+</Note>
+
+### Enabling Hierarchical Groups
+
+Pass `hierarchical_groups=True` when you create the `Mixpanel` object.
+
+```python
+from mixpanel import Mixpanel
+
+mp = Mixpanel('YOUR_PROJECT_TOKEN', hierarchical_groups=True)
+```
+
+### Sending Events for a User in a Company
+
+Create a `MixpanelIdentity` with the user's `user_id` and `company_id`, and pass it to `track()` in place of the distinct\_id. `import_data()` accepts a `MixpanelIdentity` in the same way.
+
+Each ID is a string or an integer, and is sent as a string.
+
+**Example Usage**
+
+```python
+from mixpanel import Mixpanel, MixpanelIdentity
+
+mp = Mixpanel('YOUR_PROJECT_TOKEN', hierarchical_groups=True)
+
+# user "user_123" in the "acme" company
+user = MixpanelIdentity(user_id='user_123', company_id='acme')
+
+# this event is attributed to user_123 in acme
+mp.track(user, 'Report Viewed', {
+    'Report Type': 'Funnel'
+})
+```
+
+### Setting User Profile Properties
+
+Pass the same `MixpanelIdentity` to the `people_*` methods in place of the distinct\_id. The profile belongs to the user within their company, so the identity needs both a `user_id` and a `company_id`.
+
+The supported methods are `people_set()`, `people_set_once()`, `people_unset()`, `people_union()`, `people_remove()`, and `people_delete()`.
+
+**Example Usage**
+
+```python
+from mixpanel import Mixpanel, MixpanelIdentity
+
+mp = Mixpanel('YOUR_PROJECT_TOKEN', hierarchical_groups=True)
+user = MixpanelIdentity(user_id='user_123', company_id='acme')
+
+mp.people_set(user, {
+    '$name': 'Sam Rivera',
+    'Role': 'Admin'
+})
+mp.people_set_once(user, {'First Login': '2025-01-15T09:30:00'})
+mp.people_union(user, {'Features Used': ['reports']})
+```
+
+### Setting Company Profile Properties
+
+A company profile is a group profile with the group key `$company_id` and the company's ID as the group ID.
+
+The SDK does not add the company to group profile calls. Pass it yourself on every call, as `meta={'$company_id': ...}`. For a company profile, the company ID therefore appears twice: once as the group ID and once in `meta`.
+
+| Profile | Group key | Group ID | `$company_id` in `meta` |
+|---|---|---|---|
+| Company | `$company_id` | The company's ID | The same company ID |
+| Custom group | Your key, such as `team_id` | The group's ID | The ID of the company the group belongs to |
+
+- If `$company_id` is missing from `meta`, the call raises `CompanyRequiredError`.
+- If the group key is `$company_id` and the group ID differs from the `meta` value, the call raises `ValueError`.
+
+**Example Usage**
+
+```python
+mp = Mixpanel('YOUR_PROJECT_TOKEN', hierarchical_groups=True)
+
+# set profile properties for the "acme" company
+mp.group_set(
+    '$company_id',  # group key
+    'acme',         # group ID: the company's ID
+    {               # properties
+        '$name': 'Acme Inc.',
+        'Plan': 'Enterprise'
+    },
+    meta={'$company_id': 'acme'}  # required: must match the group ID
+)
+```
+
+`group_set()`, `group_set_once()`, `group_union()`, `group_unset()`, `group_remove()`, and `group_delete()` all take `meta` as their last argument.
+
+### Custom Groups
+
+A custom group, such as a team, belongs to a company. Use your own group key and group ID, and pass the owning company as `meta={'$company_id': ...}`. Here the two values differ: the group ID identifies the team, and `$company_id` identifies its company. A call without `$company_id` raises `CompanyRequiredError`.
+
+**Example Usage**
+
+```python
+mp = Mixpanel('YOUR_PROJECT_TOKEN', hierarchical_groups=True)
+
+# set profile properties for the "design" team in the "acme" company
+mp.group_set(
+    'team_id',  # group key
+    'design',   # group ID: the team's ID
+    {           # properties
+        'Team Size': 12
+    },
+    meta={'$company_id': 'acme'}  # the company the team belongs to
+)
+```
+
 ## Privacy-Friendly Tracking
 
 You have control over the data you send to Mixpanel. The Python SDK have a few configurations to help you protect user data.

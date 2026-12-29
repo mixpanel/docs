@@ -520,6 +520,168 @@ A few commonly used group methods are highlighted below:
   </Tab>
 </Tabs>
 
+## Hierarchical Groups
+
+<Note>
+  This section only applies to projects that have [Hierarchical Groups](/docs/data-structure/group-analytics/hierarchical-groups) enabled. It requires Go SDK `v2.4.0` or later.
+</Note>
+
+### Enabling Hierarchical Groups
+
+Pass the `mixpanel.HierarchicalGroups()` option to `NewApiClient()`.
+
+```go
+// create an instance of Mixpanel for a Hierarchical Groups project
+mp := mixpanel.NewApiClient("YOUR_PROJECT_TOKEN", mixpanel.HierarchicalGroups())
+```
+
+### Sending Events for a User in a Company
+
+Create a `mixpanel.MixpanelIdentity` with the user's `UserID` and `CompanyID`. Build the event with `NewIdentityEvent()`, then send it with `Track()` or `Import()`. The SDK sends the IDs as the `$user_id` and `$company_id` event properties.
+
+**Example Usage**
+
+```go
+ctx := context.Background()
+mp := mixpanel.NewApiClient("YOUR_PROJECT_TOKEN", mixpanel.HierarchicalGroups())
+
+// user_123 in the acme company
+user := mixpanel.MixpanelIdentity{UserID: "user_123", CompanyID: "acme"}
+
+// create "some_event" with "plan" event prop for the user
+event, err := mp.NewIdentityEvent("some_event", user, map[string]any{
+	"plan": "premium",
+})
+if err != nil {
+	return err
+}
+
+err = mp.Track(ctx, []*mixpanel.Event{event})
+if err != nil {
+	return err
+}
+```
+
+### Setting User Profile Properties
+
+Use the `ByIdentity` people methods to update the user's profile within the company:
+
+- `PeopleSetByIdentity()`
+- `PeopleSetOnceByIdentity()`
+- `PeopleUnionPropertyByIdentity()`
+- `PeopleRemoveListPropertyByIdentity()`
+- `PeopleDeletePropertyByIdentity()`
+- `PeopleDeleteProfileByIdentity()`
+
+**Example Usage**
+
+```go
+ctx := context.Background()
+mp := mixpanel.NewApiClient("YOUR_PROJECT_TOKEN", mixpanel.HierarchicalGroups())
+
+user := mixpanel.MixpanelIdentity{UserID: "user_123", CompanyID: "acme"}
+
+// set "name" and "plan" on the profile of user_123 in acme
+err := mp.PeopleSetByIdentity(ctx, user, map[string]any{
+	"name": "sam",
+	"plan": "premium",
+})
+if err != nil {
+	return err
+}
+
+// remove the "plan" property
+err = mp.PeopleDeletePropertyByIdentity(ctx, user, []string{"plan"})
+if err != nil {
+	return err
+}
+```
+
+### Setting Company Profile Properties
+
+A company profile is a group profile with the group key `$company_id` and the company's ID as the group ID.
+
+The SDK does not add the company to group profile calls. Use the `WithModifiers` variant of each group method, such as `GroupSetWithModifiers()`, and pass the company in its `modifiers` argument, as `map[string]any{"$company_id": ...}`. For a company profile, the company ID therefore appears twice: once as the group ID and once in `modifiers`.
+
+| Profile | Group key | Group ID | `$company_id` in `modifiers` |
+|---|---|---|---|
+| Company | `$company_id` | The company's ID | The same company ID |
+| Custom group | Your key, such as `team_id` | The group's ID | The ID of the company the group belongs to |
+
+- If `$company_id` is missing from `modifiers`, the call returns `ErrCompanyRequired`.
+- If the group key is `$company_id` and the group ID differs from the `modifiers` value, the call returns `ErrInvalidIdentity`.
+
+**Example Usage**
+
+```go
+ctx := context.Background()
+mp := mixpanel.NewApiClient("YOUR_PROJECT_TOKEN", mixpanel.HierarchicalGroups())
+
+// set "name" and "industry" on the acme company profile
+err := mp.GroupSetWithModifiers(ctx,
+	"$company_id", // group key
+	"acme",        // group ID: the company's ID
+	map[string]any{ // properties
+		"name":     "Acme Inc.",
+		"industry": "Manufacturing",
+	},
+	map[string]any{"$company_id": "acme"}, // required: must match the group ID
+)
+if err != nil {
+	return err
+}
+```
+
+The other group methods have the same form: `GroupSetOnceWithModifiers()`, `GroupUnionListPropertyWithModifiers()`, `GroupRemoveListPropertyWithModifiers()`, `GroupDeletePropertyWithModifiers()`, and `GroupDeleteWithModifiers()`.
+
+### Custom Groups
+
+A custom group, such as a team, belongs to a company. Use your own group key and group ID, and pass the owning company as `map[string]any{"$company_id": ...}` in the `modifiers` argument of the `WithModifiers` method. Here the two values differ: the group ID identifies the team, and `$company_id` identifies its company. A call without `$company_id` returns `ErrCompanyRequired`.
+
+To attribute an event to the group, send the group key as an event property. To connect a user to the group, set the group key as a property on the user's profile.
+
+**Example Usage**
+
+```go
+ctx := context.Background()
+mp := mixpanel.NewApiClient("YOUR_PROJECT_TOKEN", mixpanel.HierarchicalGroups())
+
+user := mixpanel.MixpanelIdentity{UserID: "user_123", CompanyID: "acme"}
+
+// attribute "some_event" to the "platform" team in acme
+event, err := mp.NewIdentityEvent("some_event", user, map[string]any{
+	"team_id": "platform",
+})
+if err != nil {
+	return err
+}
+err = mp.Track(ctx, []*mixpanel.Event{event})
+if err != nil {
+	return err
+}
+
+// connect the user to the "platform" team
+err = mp.PeopleSetByIdentity(ctx, user, map[string]any{
+	"team_id": "platform",
+})
+if err != nil {
+	return err
+}
+
+// set "name" on the "platform" team profile in acme
+err = mp.GroupSetWithModifiers(ctx,
+	"team_id",  // group key
+	"platform", // group ID: the team's ID
+	map[string]any{ // properties
+		"name": "Platform",
+	},
+	map[string]any{"$company_id": "acme"}, // the company the team belongs to
+)
+if err != nil {
+	return err
+}
+```
+
 ## Privacy-Friendly Tracking
 
 You have control over the data you send to Mixpanel. The Go SDK has a few configurations to help you protect user data.
