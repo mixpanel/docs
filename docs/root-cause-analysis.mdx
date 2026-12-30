@@ -8,6 +8,8 @@ related:
   - /docs/reports/insights
 ---
 
+import CreateTicketFromMixpanel from "/snippets/create-ticket-from-mixpanel.mdx";
+
 ## Overview
 
 Investigating anomalies or trends in your data is extremely manual. Teams spend hours each week running the same repetitive process (picking properties, running breakdowns, eyeballing segments) to figure out what drove a change in a metric.
@@ -84,6 +86,12 @@ In Project Settings, open the AI Settings tab and find the **Root Cause Analysis
 <Info>
   These settings only influence which properties RCA prioritizes. They don't control RCA's analysis sequencing or methodology — regardless of the instructions you provide, the agent still validates the anomaly, runs its breakdowns, ranks contributing dimensions, and writes up its interpretation the same way.
 </Info>
+
+## Create a ticket
+
+<CreateTicketFromMixpanel />
+
+The ticket then appears in Mixpanel, so the next person sees that it's already filed. See [Create tickets (Linear and Jira)](/docs/mcp-connections/create-ticket).
 
 ## Feedback
 

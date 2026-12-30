@@ -1,0 +1,63 @@
+---
+title: "Create tickets (Linear and Jira)"
+sidebarTitle: "Create tickets"
+description: "Create a Linear or Jira ticket from a session replay, an RCA board, a Mixpanel Agent RCA answer, or an automation run, with the evidence already in it"
+related:
+  - /docs/session-replay
+  - /docs/root-cause-analysis
+  - /docs/agentic-automations
+  - /docs/mcp-connections/jira
+  - /docs/mcp-connections
+---
+
+import CreateTicketFromMixpanel from "/snippets/create-ticket-from-mixpanel.mdx";
+import EnableMCPConnections from "/snippets/enable-mcp-connections.mdx";
+
+When you find a problem in Mixpanel, you can create a ticket for it in Linear or Jira without leaving Mixpanel. Mixpanel writes the ticket from what it already knows, so engineers get the evidence with the ticket and nobody has to rebuild the context in another tool.
+
+## Where you can create a ticket
+
+Click **Create Ticket** in any of these places:
+
+| Where you found the problem | What the ticket includes |
+| --- | --- |
+| [Session replay](/docs/session-replay) | What the user did leading up to the moment, where it happened, and the signals around it. The ticket links to that exact second of the recording. |
+| [Root cause analysis (RCA) board](/docs/root-cause-analysis) | What changed, the evidence behind it, and who's affected. The ticket links back to the board. |
+| [Mixpanel Agent](/docs/mixpanel-agent) RCA answer | What changed, the evidence behind it, and who's affected. The ticket belongs to the RCA run, so find it on the RCA board. |
+| [Automation run](/docs/agentic-automations) | What changed, the evidence behind it, and who's affected. The ticket links back to the automation. |
+
+## Requirements
+
+You need the following to create a ticket.
+
+### Org requirements
+
+Your organization needs to allow MCP connections and - for JIRA specifically - have allowed Mixpanel's domain.
+
+#### MCP connections
+
+<EnableMCPConnections />
+
+Admins can also turn on connectors from inside the Create Ticket window.
+
+#### Jira access
+
+For Jira, an Atlassian admin must allow Mixpanel's domain once for your Atlassian organization. See [Connect Jira](/docs/mcp-connections/jira).
+
+### Personal requirements
+
+You need write access to the Mixpanel project.
+
+Tickets are created through your personal MCP connection to Linear or Jira, so they appear under your account. If you haven't connected yet, Create Ticket walks you through connecting Linear or Jira. You can also connect first in **Settings → Personal Settings → [MCP Connections](https://mixpanel.com/settings/account#mcp-connections)**. See [MCP connections](/docs/mcp-connections).
+
+## Create a ticket
+
+Open a session replay, an RCA board, a Mixpanel Agent RCA answer, or an automation run. Then:
+
+<CreateTicketFromMixpanel />
+
+<Frame>
+  ![Create a Linear issue dialog with a description Mixpanel drafted](/images/create-ticket-linear-modal.png)
+</Frame>
+
+The ticket then appears under **Linked issues** on the replay's **Details** tab, the RCA board, or the automation run, so the next person sees that it's already filed.
