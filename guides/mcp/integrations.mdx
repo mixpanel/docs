@@ -74,4 +74,17 @@ Analytics meet documentation. If your team's strategy lives in Notion, this pair
   **Pitfall**: Notion pages that pull live Mixpanel data via MCP reflect a point-in-time snapshot, not a persistent live connection. Treat them as up-to-date when generated, not as dashboards that auto-refresh.
 </Warning>
 
+## Mixpanel \+ Glean
+
+Product data meets the company's Slack, Jira and Docs context. Glean brings Mixpanel metrics into the same conversation as Slack threads, Jira tickets and Google Docs, so non-analysts (CS, marketing, execs) get metrics where they already work.
+
+| # | Question |
+| --- | --- |
+| 1 | Conversion dropped last Thursday. What happened, and does the deploy log or the Slack thread explain it? |
+| 2 | How is the new onboarding flow performing? Glean picks the date range from when the flow shipped. |
+| 3 | Which accounts in this Jira escalation saw a drop in usage? |
+| 4 | Can CS leads and execs pull feature adoption numbers without learning the query builder? |
+
+To set up the connection, see [Connect Mixpanel to Glean](/docs/mcp#glean).
+
 👉 **Next step**: See [MCP by Industry](/guides/mcp/mcp-by-industry) for vertical-specific use cases and role-based prompts, or return to [Explore Data with AI](/guides/mcp) for the full MCP workflow guide.
